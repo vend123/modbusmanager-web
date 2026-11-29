@@ -43,6 +43,7 @@
   "url": "https://modbusmanager.com/eastron-sdm230-sdm72-modbus.html",
   "image": "https://modbusmanager.com/og-eastron-sdm230-sdm72.png",
   "datePublished": "2026-11-08",
+  "dateModified": "2026-11-29",
   "author": {
     "@type": "Organization",
     "name": "ModbusManager",
@@ -490,6 +491,18 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
     <tr><td class="mono">30225</td><td class="mono">224</td><td>Neutral current</td><td>A</td></tr>
     <tr><td class="mono">30397</td><td class="mono">396</td><td>Net kWh (import &minus; export)</td><td>kWh</td></tr>
   </table>
+
+  <h2>SDM120, SDM230, SDM72 or SDM630: Which Eastron Meter Is on the Wall?</h2>
+  <p>They look alike on a DIN rail and they share one register style &mdash; Float32 in two input registers, read with FC04 &mdash; so one script reads them all. What differs is the factory serial setting, how much of the map exists, and how hard the meter is to change over Modbus. Check these before you wire a line of mixed meters:</p>
+  <table>
+    <tr><th>Meter</th><th>Phases, current</th><th>Factory serial setting</th><th>What the map has</th><th>Guide</th></tr>
+    <tr><td><strong>SDM120-Modbus</strong></td><td>single phase, 45&nbsp;A direct</td><td class="mono">2400 baud, ID 1</td><td>voltage, current, powers, PF, frequency, import / export energy</td><td><a href="/eastron-sdm120-modbus.html">SDM120 guide</a></td></tr>
+    <tr><td><strong>SDM230-Modbus</strong></td><td>single phase, 100&nbsp;A direct</td><td class="mono">9600 baud, ID 1</td><td>the SDM120 values plus demand, two tariffs and resettable energy; two pulse outputs</td><td>this page</td></tr>
+    <tr><td><strong>SDM72D-M</strong> (protocol V1.1)</td><td>three phase, 100&nbsp;A direct</td><td class="mono">9600 baud, ID 1</td><td><strong>nine registers only</strong>: total power and energies &mdash; no voltages, no currents</td><td>this page</td></tr>
+    <tr><td><strong>SDM72DM-V2</strong></td><td>three phase, 100&nbsp;A direct</td><td class="mono">9600 baud, ID 1</td><td>the full SDM630-style map: per-phase V, I, P, PF, line voltages, neutral current</td><td>this page</td></tr>
+    <tr><td><strong>SDM630-Modbus</strong></td><td>three phase, direct or CT</td><td class="mono">9600 baud (check the display)</td><td>the full three-phase map, THD and demand on top</td><td><a href="/eastron-sdm630-modbus.html">SDM630 guide</a></td></tr>
+  </table>
+  <p><strong>On one RS-485 line all of them must run at the same baud rate</strong> &mdash; an SDM120 straight out of the box talks at 2400, the others at 9600, and a line set to 9600 sees the SDM120 as silent. Change the SDM120 first (on its display or with FC16 at 40029), give every meter its own ID, and the same poll windows read the single-phase meters at 30001 (wire 0) next to the three-phase ones. Only the SDM72D-M breaks the pattern: read 30001 on it first, and if it answers 0 or an exception, poll only its nine registers.</p>
 
   <h2>Changing Settings over Modbus</h2>
   <p>Holding registers, one parameter (two registers, Float32) per FC16 message: 40019 parity and stop bits (0 = none / 1 stop, 1 = even, 2 = odd, 3 = none / 2 stop), 40021 address, 40029 baud rate. On the SDM72 the protected settings need the password first, written to <strong>40025</strong> (default 1000). The resettable energy is cleared by writing <code>0003</code> to 461457 on the SDM72. A new address or baud rate applies to the next request &mdash; change the master straight after.</p>
