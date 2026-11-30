@@ -1,0 +1,1267 @@
+{
+  "version": 2,
+  "polls": [
+    {
+      "name": "Page 3: control mode, flags (772-774)",
+      "fc": 3,
+      "addr": 772,
+      "qty": 3,
+      "slaveId": 10,
+      "interval": 1000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 772,
+      "chartName": "Page 3: control mode, flags (772-774) [772]",
+      "logFile": "log_Page_3_control_mode_flags_772_774_.txt"
+    },
+    {
+      "name": "Page 4: engine, generator (1024-1058)",
+      "fc": 3,
+      "addr": 1024,
+      "qty": 35,
+      "slaveId": 10,
+      "interval": 1000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 1024,
+      "chartName": "Page 4: engine, generator (1024-1058) [1024]",
+      "logFile": "log_Page_4_engine_generator_1024_1058_.txt"
+    },
+    {
+      "name": "Page 4: bus (1090-1118)",
+      "fc": 3,
+      "addr": 1090,
+      "qty": 29,
+      "slaveId": 10,
+      "interval": 1000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 1090,
+      "chartName": "Page 4: bus (1090-1118) [1090]",
+      "logFile": "log_Page_4_bus_1090_1118_.txt"
+    },
+    {
+      "name": "Page 6: set and bus totals (1536-1606)",
+      "fc": 3,
+      "addr": 1536,
+      "qty": 71,
+      "slaveId": 10,
+      "interval": 1000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 1536,
+      "chartName": "Page 6: set and bus totals (1536-1606) [1536]",
+      "logFile": "log_Page_6_set_and_bus_totals_1536_1606_.txt"
+    },
+    {
+      "name": "Page 7: run time, kWh, starts (1798-1809)",
+      "fc": 3,
+      "addr": 1798,
+      "qty": 12,
+      "slaveId": 10,
+      "interval": 5000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 1798,
+      "chartName": "Page 7: run time, kWh, starts (1798-1809) [1798]",
+      "logFile": "log_Page_7_run_time_kWh_starts_1798_1809_.txt"
+    },
+    {
+      "name": "Page 137: run priority (35104)",
+      "fc": 3,
+      "addr": 35104,
+      "qty": 1,
+      "slaveId": 10,
+      "interval": 5000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 35104,
+      "chartName": "Page 137: run priority (35104) [35104]",
+      "logFile": "log_Page_137_run_priority_35104_.txt"
+    },
+    {
+      "name": "Page 137: power control mode, target (35162-35163)",
+      "fc": 3,
+      "addr": 35162,
+      "qty": 2,
+      "slaveId": 10,
+      "interval": 2000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 35162,
+      "chartName": "Page 137: power control mode, target (35162-35163) [35162]",
+      "logFile": "log_Page_137_power_control_mode_target_35162_35163_.txt"
+    },
+    {
+      "name": "Page 154: named alarms (39425-39441)",
+      "fc": 3,
+      "addr": 39425,
+      "qty": 17,
+      "slaveId": 10,
+      "interval": 2000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 39425,
+      "chartName": "Page 154: named alarms (39425-39441) [39425]",
+      "logFile": "log_Page_154_named_alarms_39425_39441_.txt"
+    }
+  ],
+  "activePoll": 0,
+  "condColors": {},
+  "scaling": {},
+  "valueNames": {},
+  "chartSeries": [],
+  "slaveBlocks": [],
+  "dashTheme": "modern",
+  "dashFx": true,
+  "dashBgColor": "#0d1117",
+  "dashPages": [
+    {
+      "id": 1,
+      "name": "DSE8610",
+      "elements": [
+        {
+          "id": 1,
+          "value": 0,
+          "type": "statictext",
+          "x": 20,
+          "y": 10,
+          "w": 840,
+          "h": 30,
+          "text": "Deep Sea DSE8610 MKII  ·  set G2 of 3 on one bus  ·  Modbus TCP 502, unit 10",
+          "fontSize": 20,
+          "bold": true,
+          "color": "#e6eef8"
+        },
+        {
+          "id": 2,
+          "value": 0,
+          "type": "gen",
+          "x": 20,
+          "y": 50,
+          "w": 150,
+          "h": 130,
+          "label": "G2 500 kVA",
+          "items": [
+            {
+              "role": "run",
+              "name": "Engine running",
+              "sourceType": "tag",
+              "tagName": "Gen_Run"
+            },
+            {
+              "role": "fault",
+              "name": "Shutdown / trip",
+              "sourceType": "tag",
+              "tagName": "Gen_Fault"
+            },
+            {
+              "role": "power",
+              "name": "kW (1536)",
+              "sourceType": "tag",
+              "tagName": "Gen_kW"
+            },
+            {
+              "role": "volt",
+              "name": "L1-N",
+              "sourceType": "tag",
+              "tagName": "Gen_V1"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "value": 0,
+          "type": "multistate",
+          "x": 180,
+          "y": 50,
+          "w": 160,
+          "h": 60,
+          "label": "Generator",
+          "states": "0=Off the bus:#9fb3cc,1=On the bus:#3fd28a",
+          "sourceType": "tag",
+          "tagName": "On_Bus"
+        },
+        {
+          "id": 4,
+          "value": 0,
+          "type": "multistate",
+          "x": 180,
+          "y": 120,
+          "w": 160,
+          "h": 60,
+          "label": "MSC link",
+          "states": "0=MSC OK:#3fd28a,1=Too few sets:#f0c040,2=MSC failure:#f85149",
+          "sourceType": "tag",
+          "tagName": "MSC_State"
+        },
+        {
+          "id": 5,
+          "value": 0,
+          "type": "meter3",
+          "x": 20,
+          "y": 190,
+          "w": 320,
+          "h": 145,
+          "label": "Generator",
+          "unitId": 10,
+          "nomV": 230,
+          "ratedA": 720,
+          "pUnit": "kW",
+          "vUnbal": 2,
+          "iUnbal": 10,
+          "lostPct": 50,
+          "showLL": false,
+          "showEnergy": false,
+          "view": "compact",
+          "phaseColors": "iec",
+          "flagTag": "",
+          "pts": {
+            "v1": {
+              "src": "tag",
+              "tagName": "Gen_V1"
+            },
+            "v2": {
+              "src": "tag",
+              "tagName": "Gen_V2"
+            },
+            "v3": {
+              "src": "tag",
+              "tagName": "Gen_V3"
+            },
+            "i1": {
+              "src": "tag",
+              "tagName": "Gen_I1"
+            },
+            "i2": {
+              "src": "tag",
+              "tagName": "Gen_I2"
+            },
+            "i3": {
+              "src": "tag",
+              "tagName": "Gen_I3"
+            },
+            "p1": {
+              "src": "tag",
+              "tagName": "Gen_P1"
+            },
+            "p2": {
+              "src": "tag",
+              "tagName": "Gen_P2"
+            },
+            "p3": {
+              "src": "tag",
+              "tagName": "Gen_P3"
+            },
+            "pt": {
+              "src": "tag",
+              "tagName": "Gen_kW"
+            },
+            "pft": {
+              "src": "tag",
+              "tagName": "Gen_PF"
+            },
+            "hz": {
+              "src": "tag",
+              "tagName": "Gen_Hz"
+            }
+          }
+        },
+        {
+          "id": 6,
+          "value": 0,
+          "type": "multistate",
+          "x": 360,
+          "y": 50,
+          "w": 160,
+          "h": 66,
+          "label": "Mode (772)",
+          "states": "0=Stop:#f85149,1=Auto:#3fd28a,2=Manual:#f0c040,3=Test on load:#f0c040,6=Test off load:#f0c040,7=Off:#9fb3cc",
+          "sourceType": "tag",
+          "tagName": "Control_Mode"
+        },
+        {
+          "id": 7,
+          "value": 0,
+          "type": "multistate",
+          "x": 530,
+          "y": 50,
+          "w": 160,
+          "h": 66,
+          "label": "Alarms (774)",
+          "states": "0=No alarm:#3fd28a,1024=Warning:#f0c040,2048=Electrical trip:#f85149,4096=Shutdown:#f85149",
+          "sourceType": "tag",
+          "tagName": "Flags"
+        },
+        {
+          "id": 8,
+          "value": 0,
+          "type": "multistate",
+          "x": 700,
+          "y": 50,
+          "w": 160,
+          "h": 66,
+          "label": "Sync (39437/41)",
+          "states": "0=No sync alarm:#3fd28a,1=Out of sync:#f0c040,2=Failure to sync:#f85149",
+          "sourceType": "tag",
+          "tagName": "Sync_State"
+        },
+        {
+          "id": 9,
+          "value": 0,
+          "type": "text",
+          "x": 360,
+          "y": 126,
+          "w": 125,
+          "h": 66,
+          "label": "Engine 1030",
+          "unit": "rpm",
+          "decimals": 0,
+          "fontSize": 22,
+          "color": "#00d4aa",
+          "sourceType": "tag",
+          "tagName": "Engine_rpm"
+        },
+        {
+          "id": 10,
+          "value": 0,
+          "type": "text",
+          "x": 495,
+          "y": 126,
+          "w": 125,
+          "h": 66,
+          "label": "Oil 1024",
+          "unit": "kPa",
+          "decimals": 0,
+          "fontSize": 22,
+          "color": "#00d4aa",
+          "sourceType": "tag",
+          "tagName": "Oil_kPa"
+        },
+        {
+          "id": 11,
+          "value": 0,
+          "type": "text",
+          "x": 630,
+          "y": 126,
+          "w": 125,
+          "h": 66,
+          "label": "Coolant 1025",
+          "unit": "°C",
+          "decimals": 0,
+          "fontSize": 22,
+          "color": "#00d4aa",
+          "sourceType": "tag",
+          "tagName": "Coolant_C"
+        },
+        {
+          "id": 12,
+          "value": 0,
+          "type": "text",
+          "x": 765,
+          "y": 126,
+          "w": 95,
+          "h": 66,
+          "label": "Battery",
+          "unit": "V",
+          "decimals": 1,
+          "fontSize": 22,
+          "color": "#00d4aa",
+          "sourceType": "tag",
+          "tagName": "Battery_V"
+        },
+        {
+          "id": 13,
+          "value": 0,
+          "type": "text",
+          "x": 360,
+          "y": 202,
+          "w": 125,
+          "h": 66,
+          "label": "Gen 1031",
+          "unit": "Hz",
+          "decimals": 2,
+          "fontSize": 22,
+          "color": "#00d4aa",
+          "sourceType": "tag",
+          "tagName": "Gen_Hz"
+        },
+        {
+          "id": 14,
+          "value": 0,
+          "type": "text",
+          "x": 495,
+          "y": 202,
+          "w": 125,
+          "h": 66,
+          "label": "Bus 1091",
+          "unit": "Hz",
+          "decimals": 2,
+          "fontSize": 22,
+          "color": "#00d4aa",
+          "sourceType": "tag",
+          "tagName": "Bus_Hz"
+        },
+        {
+          "id": 15,
+          "value": 0,
+          "type": "text",
+          "x": 630,
+          "y": 202,
+          "w": 125,
+          "h": 66,
+          "label": "Slip",
+          "unit": "Hz",
+          "decimals": 2,
+          "fontSize": 22,
+          "color": "#00d4aa",
+          "sourceType": "tag",
+          "tagName": "Slip_Hz"
+        },
+        {
+          "id": 16,
+          "value": 0,
+          "type": "text",
+          "x": 765,
+          "y": 202,
+          "w": 95,
+          "h": 66,
+          "label": "Gen-bus",
+          "unit": "V",
+          "decimals": 1,
+          "fontSize": 22,
+          "color": "#00d4aa",
+          "sourceType": "tag",
+          "tagName": "dV"
+        },
+        {
+          "id": 17,
+          "value": 0,
+          "type": "text",
+          "x": 360,
+          "y": 278,
+          "w": 125,
+          "h": 66,
+          "label": "Bus 1092",
+          "unit": "V",
+          "decimals": 1,
+          "fontSize": 22,
+          "color": "#00d4aa",
+          "sourceType": "tag",
+          "tagName": "Bus_V1"
+        },
+        {
+          "id": 18,
+          "value": 0,
+          "type": "text",
+          "x": 495,
+          "y": 278,
+          "w": 125,
+          "h": 66,
+          "label": "Bus 1584",
+          "unit": "kW",
+          "decimals": 0,
+          "fontSize": 22,
+          "color": "#00d4aa",
+          "sourceType": "tag",
+          "tagName": "Bus_kW"
+        },
+        {
+          "id": 19,
+          "value": 0,
+          "type": "text",
+          "x": 630,
+          "y": 278,
+          "w": 125,
+          "h": 66,
+          "label": "Share of bus",
+          "unit": "%",
+          "decimals": 1,
+          "fontSize": 22,
+          "color": "#00d4aa",
+          "sourceType": "tag",
+          "tagName": "Share_pct"
+        },
+        {
+          "id": 20,
+          "value": 0,
+          "type": "text",
+          "x": 765,
+          "y": 278,
+          "w": 95,
+          "h": 66,
+          "label": "Priority",
+          "unit": "",
+          "decimals": 0,
+          "fontSize": 22,
+          "color": "#00d4aa",
+          "sourceType": "tag",
+          "tagName": "Priority"
+        },
+        {
+          "id": 21,
+          "value": 0,
+          "type": "multitend",
+          "x": 20,
+          "y": 350,
+          "w": 840,
+          "h": 190,
+          "label": "Load sharing: this set and the whole bus (kW)",
+          "maxPoints": 1200,
+          "decimals": 0,
+          "sampleMs": 1000,
+          "yMin": 0,
+          "yMax": 800,
+          "items": [
+            {
+              "name": "This set (1536)",
+              "sourceType": "tag",
+              "tagName": "Gen_kW",
+              "color": "#f0c040",
+              "value": 0
+            },
+            {
+              "name": "Bus (1584)",
+              "sourceType": "tag",
+              "tagName": "Bus_kW",
+              "color": "#58a6ff",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "tags": [
+    {
+      "name": "Control_Mode",
+      "type": "register",
+      "slaveId": 10,
+      "regType": "holdingRegisters",
+      "address": 772,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "control mode: 0 stop, 1 auto, 2 manual, 3 test on load, 6 test off load, 7 off (page 3 offset 4 = 772)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Flags",
+      "type": "register",
+      "slaveId": 10,
+      "regType": "holdingRegisters",
+      "address": 774,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "flags: 13/16 shutdown, 12/16 electrical trip, 11/16 warning (page 3 offset 6 = 774)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Oil_kPa",
+      "type": "register",
+      "slaveId": 10,
+      "regType": "holdingRegisters",
+      "address": 1024,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "oil pressure kPa (page 4 offset 0 = 1024)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Coolant_C",
+      "type": "register",
+      "slaveId": 10,
+      "regType": "holdingRegisters",
+      "address": 1025,
+      "dataType": "int16",
+      "wordOrder": "big",
+      "description": "coolant temperature °C (page 4 offset 1 = 1025)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Fuel_pct",
+      "type": "register",
+      "slaveId": 10,
+      "regType": "holdingRegisters",
+      "address": 1027,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "fuel level % (page 4 offset 3 = 1027)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Battery_V",
+      "type": "register",
+      "slaveId": 10,
+      "regType": "holdingRegisters",
+      "address": 1029,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "battery V (page 4 offset 5 = 1029)",
+      "scale": 0.1,
+      "offset": 0
+    },
+    {
+      "name": "Engine_rpm",
+      "type": "register",
+      "slaveId": 10,
+      "regType": "holdingRegisters",
+      "address": 1030,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "engine speed rpm (page 4 offset 6 = 1030)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Gen_Hz",
+      "type": "register",
+      "slaveId": 10,
+      "regType": "holdingRegisters",
+      "address": 1031,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "generator frequency Hz (page 4 offset 7 = 1031)",
+      "scale": 0.1,
+      "offset": 0
+    },
+    {
+      "name": "Gen_V1",
+      "type": "register",
+      "slaveId": 10,
+      "regType": "holdingRegisters",
+      "address": 1032,
+      "dataType": "uint32",
+      "wordOrder": "big",
+      "description": "generator L1-N V (page 4 offset 8 = 1032)",
+      "scale": 0.1,
+      "offset": 0
+    },
+    {
+      "name": "Gen_V2",
+      "type": "register",
+      "slaveId": 10,
+      "regType": "holdingRegisters",
+      "address": 1034,
+      "dataType": "uint32",
+      "wordOrder": "big",
+      "description": "generator L2-N V (page 4 offset 10 = 1034)",
+      "scale": 0.1,
+      "offset": 0
+    },
+    {
+      "name": "Gen_V3",
+      "type": "register",
+      "slaveId": 10,
+      "regType": "holdingRegisters",
+      "address": 1036,
+      "dataType": "uint32",
+      "wordOrder": "big",
+      "description": "generator L3-N V (page 4 offset 12 = 1036)",
+      "scale": 0.1,
+      "offset": 0
+    },
+    {
+      "name": "Gen_I1",
+      "type": "register",
+      "slaveId": 10,
+      "regType": "holdingRegisters",
+      "address": 1044,
+      "dataType": "uint32",
+      "wordOrder": "big",
+      "description": "generator L1 A (page 4 offset 20 = 1044)",
+      "scale": 0.1,
+      "offset": 0
+    },
+    {
+      "name": "Gen_I2",
+      "type": "register",
+      "slaveId": 10,
+      "regType": "holdingRegisters",
+      "address": 1046,
+      "dataType": "uint32",
+      "wordOrder": "big",
+      "description": "generator L2 A (page 4 offset 22 = 1046)",
+      "scale": 0.1,
+      "offset": 0
+    },
+    {
+      "name": "Gen_I3",
+      "type": "register",
+      "slaveId": 10,
+      "regType": "holdingRegisters",
+      "address": 1048,
+      "dataType": "uint32",
+      "wordOrder": "big",
+      "description": "generator L3 A (page 4 offset 24 = 1048)",
+      "scale": 0.1,
+      "offset": 0
+    },
+    {
+      "name": "Gen_P1",
+      "type": "register",
+      "slaveId": 10,
+      "regType": "holdingRegisters",
+      "address": 1052,
+      "dataType": "int32",
+      "wordOrder": "big",
+      "description": "generator L1 kW (register W) (page 4 offset 28 = 1052)",
+      "scale": 0.001,
+      "offset": 0
+    },
+    {
+      "name": "Gen_P2",
+      "type": "register",
+      "slaveId": 10,
+      "regType": "holdingRegisters",
+      "address": 1054,
+      "dataType": "int32",
+      "wordOrder": "big",
+      "description": "generator L2 kW (page 4 offset 30 = 1054)",
+      "scale": 0.001,
+      "offset": 0
+    },
+    {
+      "name": "Gen_P3",
+      "type": "register",
+      "slaveId": 10,
+      "regType": "holdingRegisters",
+      "address": 1056,
+      "dataType": "int32",
+      "wordOrder": "big",
+      "description": "generator L3 kW (page 4 offset 32 = 1056)",
+      "scale": 0.001,
+      "offset": 0
+    },
+    {
+      "name": "Bus_Hz",
+      "type": "register",
+      "slaveId": 10,
+      "regType": "holdingRegisters",
+      "address": 1091,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "bus frequency Hz (page 4 offset 67 = 1091)",
+      "scale": 0.1,
+      "offset": 0
+    },
+    {
+      "name": "Bus_V1",
+      "type": "register",
+      "slaveId": 10,
+      "regType": "holdingRegisters",
+      "address": 1092,
+      "dataType": "uint32",
+      "wordOrder": "big",
+      "description": "bus L1-N V (page 4 offset 68 = 1092)",
+      "scale": 0.1,
+      "offset": 0
+    },
+    {
+      "name": "Bus_V12",
+      "type": "register",
+      "slaveId": 10,
+      "regType": "holdingRegisters",
+      "address": 1098,
+      "dataType": "uint32",
+      "wordOrder": "big",
+      "description": "bus L1-L2 V (page 4 offset 74 = 1098)",
+      "scale": 0.1,
+      "offset": 0
+    },
+    {
+      "name": "Gen_kW",
+      "type": "register",
+      "slaveId": 10,
+      "regType": "holdingRegisters",
+      "address": 1536,
+      "dataType": "int32",
+      "wordOrder": "big",
+      "description": "generator total kW (register W) (page 6 offset 0 = 1536)",
+      "scale": 0.001,
+      "offset": 0
+    },
+    {
+      "name": "Gen_kvar",
+      "type": "register",
+      "slaveId": 10,
+      "regType": "holdingRegisters",
+      "address": 1552,
+      "dataType": "int32",
+      "wordOrder": "big",
+      "description": "generator total kvar (register var) (page 6 offset 16 = 1552)",
+      "scale": 0.001,
+      "offset": 0
+    },
+    {
+      "name": "Gen_PF",
+      "type": "register",
+      "slaveId": 10,
+      "regType": "holdingRegisters",
+      "address": 1557,
+      "dataType": "int16",
+      "wordOrder": "big",
+      "description": "generator average power factor (page 6 offset 21 = 1557)",
+      "scale": 0.01,
+      "offset": 0
+    },
+    {
+      "name": "Load_pct",
+      "type": "register",
+      "slaveId": 10,
+      "regType": "holdingRegisters",
+      "address": 1558,
+      "dataType": "int16",
+      "wordOrder": "big",
+      "description": "generator % of full power (page 6 offset 22 = 1558)",
+      "scale": 0.1,
+      "offset": 0
+    },
+    {
+      "name": "Bus_kW",
+      "type": "register",
+      "slaveId": 10,
+      "regType": "holdingRegisters",
+      "address": 1584,
+      "dataType": "int32",
+      "wordOrder": "big",
+      "description": "bus total kW (register W) (page 6 offset 48 = 1584)",
+      "scale": 0.001,
+      "offset": 0
+    },
+    {
+      "name": "Bus_pct",
+      "type": "register",
+      "slaveId": 10,
+      "regType": "holdingRegisters",
+      "address": 1606,
+      "dataType": "int16",
+      "wordOrder": "big",
+      "description": "bus % of full power (page 6 offset 70 = 1606)",
+      "scale": 0.1,
+      "offset": 0
+    },
+    {
+      "name": "Run_s",
+      "type": "register",
+      "slaveId": 10,
+      "regType": "holdingRegisters",
+      "address": 1798,
+      "dataType": "uint32",
+      "wordOrder": "big",
+      "description": "engine run time s (page 7 offset 6 = 1798)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Gen_kWh",
+      "type": "register",
+      "slaveId": 10,
+      "regType": "holdingRegisters",
+      "address": 1800,
+      "dataType": "uint32",
+      "wordOrder": "big",
+      "description": "generator positive kWh (page 7 offset 8 = 1800)",
+      "scale": 0.1,
+      "offset": 0
+    },
+    {
+      "name": "Starts",
+      "type": "register",
+      "slaveId": 10,
+      "regType": "holdingRegisters",
+      "address": 1808,
+      "dataType": "uint32",
+      "wordOrder": "big",
+      "description": "number of starts (page 7 offset 16 = 1808)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Priority",
+      "type": "register",
+      "slaveId": 10,
+      "regType": "holdingRegisters",
+      "address": 35104,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "generating set run priority 1-16 (read/write in GenComm; read only here) (page 137 offset 32 = 35104)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Power_Mode",
+      "type": "register",
+      "slaveId": 10,
+      "regType": "holdingRegisters",
+      "address": 35162,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "power control mode: 0 constant power, 1 frequency-power, 2 voltage-power (page 137 offset 90 = 35162)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Power_Target",
+      "type": "register",
+      "slaveId": 10,
+      "regType": "holdingRegisters",
+      "address": 35163,
+      "dataType": "int16",
+      "wordOrder": "big",
+      "description": "current power target % (page 137 offset 91 = 35163)",
+      "scale": 0.1,
+      "offset": 0
+    },
+    {
+      "name": "NA_1",
+      "type": "register",
+      "slaveId": 10,
+      "regType": "holdingRegisters",
+      "address": 39425,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "named alarms: emergency stop, low oil pressure, high coolant, low coolant (4 bits each, 1 = not active) (page 154 offset 1 = 39425)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "NA_13",
+      "type": "register",
+      "slaveId": 10,
+      "regType": "holdingRegisters",
+      "address": 39437,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "named alarms: air flap closed, failure to sync, bus live, bus not live (page 154 offset 13 = 39437)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "NA_16",
+      "type": "register",
+      "slaveId": 10,
+      "regType": "holdingRegisters",
+      "address": 39440,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "named alarms: MSC failure, MSC too few sets, MSC alarms inhibited, MSC old version units (page 154 offset 16 = 39440)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "NA_17",
+      "type": "register",
+      "slaveId": 10,
+      "regType": "holdingRegisters",
+      "address": 39441,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "named alarms: mains reverse power, minimum sets not reached, insufficient capacity, out of sync (page 154 offset 17 = 39441)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Gen_Run",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "1 while the engine turns (rpm > 300)"
+    },
+    {
+      "name": "Shutdown",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "page 3 flag 13/16"
+    },
+    {
+      "name": "Trip",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "page 3 flag 12/16"
+    },
+    {
+      "name": "Warning",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "page 3 flag 11/16"
+    },
+    {
+      "name": "Gen_Fault",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "shutdown or electrical trip"
+    },
+    {
+      "name": "Fail_Sync",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "failure to sync, 4-bit code (154/13 bits 9-12)"
+    },
+    {
+      "name": "Bus_Live",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "bus live indication, 4-bit code (154/13 bits 5-8): 10 active"
+    },
+    {
+      "name": "MSC_Fail",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "MSC failure, 4-bit code (154/16 bits 13-16)"
+    },
+    {
+      "name": "Too_Few",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "MSC too few sets, 4-bit code (154/16 bits 9-12)"
+    },
+    {
+      "name": "Out_Sync",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "out of sync, 4-bit code (154/17 bits 1-4)"
+    },
+    {
+      "name": "MSC_State",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "0 MSC OK, 1 too few sets, 2 MSC failure"
+    },
+    {
+      "name": "Sync_State",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "0 no sync alarm, 1 out of sync, 2 failure to sync"
+    },
+    {
+      "name": "On_Bus",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "1 when the set carries load on a live bus (derived: kW > 5 and bus live)"
+    },
+    {
+      "name": "Slip_Hz",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "generator minus bus frequency Hz"
+    },
+    {
+      "name": "dV",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "generator minus bus L1-N voltage V"
+    },
+    {
+      "name": "Share_pct",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "this set as % of the bus load"
+    },
+    {
+      "name": "Run_h",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "engine run time hours"
+    }
+  ],
+  "script": "(* GenComm page 3 flags: bit n/16 is bit n-1 from the right *)\nShutdown := ((Flags - (Flags MOD 4096)) / 4096) MOD 2;\nTrip := ((Flags - (Flags MOD 2048)) / 2048) MOD 2;\nWarning := ((Flags - (Flags MOD 1024)) / 1024) MOD 2;\nIF Shutdown = 1 OR Trip = 1 THEN Gen_Fault := 1; ELSE Gen_Fault := 0; END_IF;\nIF Engine_rpm > 300 THEN Gen_Run := 1; ELSE Gen_Run := 0; END_IF;\n(* page 154: four 4-bit codes per register, 13/16-16/16 first *)\nFail_Sync := ((NA_13 - (NA_13 MOD 256)) / 256) MOD 16;\nBus_Live := ((NA_13 - (NA_13 MOD 16)) / 16) MOD 16;\nMSC_Fail := (NA_16 - (NA_16 MOD 4096)) / 4096;\nToo_Few := ((NA_16 - (NA_16 MOD 256)) / 256) MOD 16;\nOut_Sync := NA_17 MOD 16;\nIF MSC_Fail >= 2 AND MSC_Fail <= 5 THEN MSC_State := 2; ELSIF Too_Few >= 2 AND Too_Few <= 5 THEN MSC_State := 1; ELSE MSC_State := 0; END_IF;\nIF Fail_Sync >= 2 AND Fail_Sync <= 5 THEN Sync_State := 2; ELSIF Out_Sync >= 2 AND Out_Sync <= 5 THEN Sync_State := 1; ELSE Sync_State := 0; END_IF;\nIF Gen_kW > 5 AND Bus_Live = 10 THEN On_Bus := 1; ELSE On_Bus := 0; END_IF;\nSlip_Hz := Gen_Hz - Bus_Hz;\ndV := Gen_V1 - Bus_V1;\nIF Bus_kW > 1 THEN Share_pct := Gen_kW / Bus_kW * 100; ELSE Share_pct := 0; END_IF;\nRun_h := Run_s / 3600;\n",
+  "scriptInterval": "1000",
+  "historianLogging": {
+    "registers": [],
+    "tags": []
+  },
+  "saved": "2026-11-30T12:00:00.000Z"
+}

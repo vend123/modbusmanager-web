@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solis Inverter Modbus Registers: FC04 from 3004, 9600 8N1</title>
+<meta name="description" content="Solis (Ginlong) inverter Modbus RTU: Solis' Ver3.7 map, FC04 from 3004, addresses sent as listed, 9600 8N1, high word first, status 3043. Free workspace.">
+<meta name="keywords" content="Solis Modbus, Solis inverter Modbus registers, Solis Modbus RTU, Ginlong Solis Modbus, Solis RS485 Modbus, Solis Modbus 3004, Solis Modbus protocol, Solis input registers FC04, Solis inverter RS485 settings">
+<meta name="author" content="ModbusManager">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://modbusmanager.com/solis-inverter-modbus.html">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+<meta property="og:site_name" content="ModbusManager">
+<meta property="og:title" content="Solis Inverter Modbus Registers: FC04 from 3004, 9600 8N1">
+<meta property="og:description" content="Read a Solis grid-tied inverter over RS-485 Modbus RTU with Solis' own Ver3.7 register document: input registers with FC04, addresses sent exactly as listed (no minus one), 32-bit values high word first, the inverter status codes and a worked frame. Free ModbusManager workspace.">
+<meta property="og:url" content="https://modbusmanager.com/solis-inverter-modbus.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://modbusmanager.com/og-solis-inverter.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-11-29T00:00:00Z">
+<meta property="article:section" content="Guides">
+<meta property="article:tag" content="Solis">
+<meta property="article:tag" content="Modbus">
+<meta property="article:tag" content="Solar inverter">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Solis Inverter Modbus Registers: FC04 from 3004, 9600 8N1">
+<meta name="twitter:description" content="Read a Solis grid-tied inverter over RS-485 Modbus RTU with Solis' own Ver3.7 register document: input registers with FC04, addresses sent exactly as listed (no minus one), 32-bit values high word first, the inverter status codes and a worked frame. Free ModbusManager workspace.">
+<meta name="twitter:image" content="https://modbusmanager.com/og-solis-inverter.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Solis Inverter Modbus RTU: Input Registers from 3004, FC04, No Minus One",
+  "description": "Read a Solis grid-tied inverter over RS-485 Modbus RTU with Solis' own Ver3.7 register document: input registers with FC04, addresses sent exactly as listed (no minus one), 32-bit values high word first, the inverter status codes and a worked frame. Free ModbusManager workspace.",
+  "url": "https://modbusmanager.com/solis-inverter-modbus.html",
+  "image": "https://modbusmanager.com/og-solis-inverter.png",
+  "datePublished": "2026-11-29",
+  "author": {
+    "@type": "Organization",
+    "name": "ModbusManager",
+    "url": "https://modbusmanager.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ModbusManager",
+    "url": "https://modbusmanager.com"
+  },
+  "keywords": "Solis Modbus, Solis inverter Modbus registers, Solis Modbus RTU, Ginlong Solis Modbus, Solis RS485 Modbus, Solis Modbus 3004, Solis Modbus protocol, Solis input registers FC04, Solis inverter RS485 settings"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does Solis publish a Modbus register map?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Solis' service centre links \"RS485_MODBUS Communication Ver3.7\" for grid-tied inverters and a separate document for hybrid inverters, both on Solis' own file server. Ver3.7 applies to machines made after mid-2023."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I subtract 1 from Solis register addresses?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not with Ver3.7. Its table addresses are sent as they are: Solis' own example reads 2999 as 0x0BB7, and active power is 3004-3005. Older third-party maps numbered from 3001 and needed the minus one."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which function code reads a Solis inverter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FC04 (read input registers) for all live data. FC03 reads the holding registers, which reuse the same numbers for the clock and control settings, and FC06 / FC10 write."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the Solis RS-485 settings?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "9600 baud, 8 data bits, no parity, 1 stop bit, slave address 1-99. Keep more than 300 ms between read frames and at most 50 registers per read."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I read Solis daily and total yield?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Energy today is 3014 (U16, 0.1 kWh), total energy 3008-3009 (U32, 1 kWh, high word first), this month 3010-3011 and last month 3012-3013. All with FC04."
+      }
+    }
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+:root{--enclosure:#D8DAD5;--enclosure2:#E6E8E3;--plate:#F4F5F2;--ink:#16181A;--body:#3A3E40;--muted:#5F5E5A;--steel:#B9BDB6;--safety:#F2A900;--amber-ink:#9A6700;--run:#1E7A4F;--bad:#A32D2D}
+body{font-family:'Archivo',sans-serif;background:var(--enclosure);color:var(--ink);min-height:100vh}
+nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 2rem;border-bottom:2px solid var(--ink);position:sticky;top:0;background:var(--enclosure2);z-index:100}
+.logo{font-family:'Saira Condensed',sans-serif;font-size:1.25rem;font-weight:700;color:var(--ink);letter-spacing:0.05em;text-transform:uppercase;text-decoration:none}
+.logo span{color:var(--amber-ink)}
+.nav-links{display:flex;gap:1.1rem;list-style:none;font-family:'IBM Plex Mono',monospace;font-size:0.74rem;letter-spacing:0.04em;color:var(--muted);flex-wrap:wrap}
+.nav-links a{color:inherit;text-decoration:none;text-transform:uppercase;white-space:nowrap}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{background:var(--ink);color:var(--safety);padding:0.5rem 1.3rem;border-radius:2px;font-family:'Saira Condensed',sans-serif;font-size:0.95rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;text-decoration:none}
+.nav-cta:hover{color:#fff}
+.hazard{height:10px;background:repeating-linear-gradient(45deg,var(--safety) 0 14px,var(--ink) 14px 28px)}
+.article-wrap{max-width:860px;margin:0 auto;padding:3rem 2rem 5rem}
+.section{max-width:860px;margin:0 auto;padding:1rem 2rem 4.5rem}
+.sec-label{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.7rem}
+.sec-title{font-family:'Saira Condensed',sans-serif;font-size:2.2rem;font-weight:700;text-transform:uppercase;letter-spacing:0.02em;line-height:1.1;margin-bottom:1.4rem}
+@media(max-width:640px){.section{padding:0.5rem 1.2rem 3.5rem}.sec-title{font-size:1.7rem}}
+.breadcrumb{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;color:var(--muted);margin-bottom:2rem}
+.breadcrumb a{color:var(--muted);text-decoration:none}
+.breadcrumb a:hover{color:var(--ink)}
+h1{font-family:'Saira Condensed',sans-serif;font-size:2.6rem;font-weight:700;line-height:1.05;text-transform:uppercase;letter-spacing:0.01em;margin-bottom:1rem}
+h2{font-family:'Saira Condensed',sans-serif;font-size:1.5rem;font-weight:700;text-transform:uppercase;letter-spacing:0.03em;margin:2.5rem 0 0.8rem;padding-top:0.5rem;border-top:2px solid var(--ink)}
+h3{font-family:'Saira Condensed',sans-serif;font-size:1.1rem;font-weight:600;text-transform:uppercase;letter-spacing:0.03em;margin:1.5rem 0 0.5rem;color:var(--amber-ink)}
+p{font-size:0.93rem;color:var(--body);line-height:1.75;margin-bottom:1rem}
+ul{font-size:0.93rem;color:var(--body);line-height:1.75;margin:0 0 1rem 1.2rem;padding-left:0.6rem}
+li{margin-bottom:0.4rem}
+.lead{font-size:1.05rem;color:var(--ink);line-height:1.7;margin-bottom:2rem;border-left:3px solid var(--safety);padding-left:1rem}
+code{font-family:'IBM Plex Mono',monospace;font-size:0.82rem;background:#fff;border:1px solid var(--steel);padding:1px 5px;border-radius:2px}
+pre{font-family:'IBM Plex Mono',monospace;font-size:0.8rem;background:var(--ink);color:#E6E8E3;padding:1.2rem 1.4rem;border-radius:3px;overflow-x:auto;margin:1.2rem 0;line-height:1.6}
+pre .c{color:#888}
+pre .v{color:#F2A900}
+pre .k{color:#7ec8e3}
+table{width:100%;border-collapse:collapse;font-size:0.83rem;margin:1.2rem 0;background:var(--plate);border:2px solid var(--ink)}
+th{text-align:left;padding:0.65rem 0.9rem;border-bottom:2px solid var(--ink);background:var(--enclosure2);font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted)}
+td{padding:0.6rem 0.9rem;border-bottom:1px solid var(--steel);color:var(--body)}
+tr:hover td{background:#ECEEE9}
+td.mono{font-family:'IBM Plex Mono',monospace;font-size:0.78rem}
+td.formula{font-family:'IBM Plex Mono',monospace;font-size:0.78rem;color:var(--amber-ink)}
+.callout{background:var(--plate);border:1.5px solid var(--ink);border-left:4px solid var(--safety);padding:1rem 1.2rem;border-radius:2px;margin:1.5rem 0;font-size:0.88rem;color:var(--body);line-height:1.6}
+.callout strong{color:var(--ink)}
+.callout.tip{border-left-color:var(--run)}
+.callout.warn{border-left-color:var(--bad)}
+.step-num{display:inline-block;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:0.85rem;background:var(--ink);color:var(--safety);padding:2px 8px;border-radius:2px;margin-right:8px;letter-spacing:0.05em}
+.cta-box{background:var(--ink);color:var(--enclosure);padding:2rem 2.2rem;border-radius:3px;margin:3rem 0;display:flex;gap:2rem;align-items:center;flex-wrap:wrap}
+.cta-box h3{color:var(--safety);margin:0 0 0.4rem;font-size:1.2rem;border:none;padding:0}
+.cta-box p{color:#B9BDB6;font-size:0.85rem;margin:0}
+.cta-box a{background:var(--safety);color:var(--ink);padding:0.65rem 1.4rem;border-radius:2px;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:1rem;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.cta-box a:hover{background:#fff}
+.download-box{border:2px solid var(--ink);background:var(--enclosure2);padding:1.4rem 1.8rem;border-radius:3px;margin:2rem 0;display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.download-box h3{margin:0 0 0.3rem;font-size:1rem;border:none;padding:0;overflow-wrap:anywhere;font-family:'IBM Plex Mono',monospace;color:var(--ink)}
+.download-box p{margin:0;font-size:0.82rem;color:var(--muted);max-width:46ch}
+.download-box a{background:var(--ink);color:var(--enclosure);padding:0.6rem 1.3rem;border-radius:2px;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:0.95rem;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.download-box a:hover{background:var(--safety);color:var(--ink)}
+footer{border-top:2px solid var(--ink);padding:2rem 3rem;display:flex;justify-content:space-between;align-items:center;font-size:0.8rem;color:var(--muted);flex-wrap:wrap;gap:1rem;background:var(--enclosure2)}
+.footer-logo{font-family:'Saira Condensed',sans-serif;color:var(--ink);font-weight:700;text-transform:uppercase;letter-spacing:0.05em}
+footer a{color:var(--muted);text-decoration:none}
+footer a:hover{color:var(--ink)}
+@media(max-width:640px){nav .nav-links{display:none}.article-wrap{padding:2rem 1.2rem 4rem}h1{font-size:2rem}}
+
+@media(max-width:680px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}td,th{white-space:normal;word-break:break-word}}
+
+@media(max-width:680px){nav{padding:0.7rem 1rem;gap:0.6rem}.nav-cta{padding:0.4rem 0.7rem;font-size:0.75rem}nav>div>a:first-child{display:none}}
+
+
+.nav-burger{display:none;background:none;border:none;font-size:1.5rem;color:var(--ink,#16181A);cursor:pointer;padding:0 0.3rem;line-height:1}
+@media(max-width:768px){
+.nav-burger{display:block;margin-left:auto}
+nav .nav-links.open{display:flex!important;flex-direction:column;position:absolute;top:100%;left:0;right:0;box-sizing:border-box;background:var(--enclosure2,#e8e9e4);border-bottom:2px solid var(--ink,#16181A);padding:0.8rem 1.2rem;gap:0.9rem;z-index:150;box-shadow:0 8px 20px rgba(0,0,0,0.15)}
+}
+
+@media(max-width:768px){nav>div>a:first-child{display:none}.nav-cta{padding:0.4rem 0.7rem;font-size:0.75rem}.compare-table{min-width:0!important}}
+
+@media(max-width:768px){nav .nav-links.open a,nav .nav-links.open .nav-drop-label{white-space:normal!important;word-break:break-word}}
+
+@media(max-width:680px){pre,code{white-space:pre-wrap;word-break:break-word;max-width:100%;overflow-x:auto}}
+
+/* family slogan band, slim (2026-10-22) */
+.slogan-band.slim{background:var(--safety,#F2A900);border-bottom:2px solid var(--ink,#16181A);padding:0.5rem 1rem;text-align:center;color:var(--ink,#16181A);display:flex;gap:0.3rem 1rem;justify-content:center;align-items:baseline;flex-wrap:wrap}
+.slogan-band.slim .sb-main{font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:1.3rem;line-height:1.1;letter-spacing:0.05em;text-transform:uppercase}
+.slogan-band.slim .sb-sub{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;letter-spacing:0.05em;text-transform:uppercase}
+.slogan-band.slim a{color:var(--ink,#16181A);font-weight:700}
+@media(max-width:768px){.slogan-band.slim .sb-main{font-size:1.05rem}.slogan-band.slim .sb-sub{display:none}}
+</style>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-42Q8HEKC0X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    'ad_storage': 'denied',
+    'ad_user_data': 'denied',
+    'ad_personalization': 'denied',
+    'analytics_storage': 'denied'
+  });
+  try { if (localStorage.getItem('mm_consent') === 'granted') { gtag('consent', 'update', {'analytics_storage': 'granted'}); } } catch(e) {}
+  gtag('js', new Date());
+  gtag('config', 'G-42Q8HEKC0X');
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org","@type": "BreadcrumbList","itemListElement": [{"@type": "ListItem","position": 1,"name": "ModbusManager","item": "https://modbusmanager.com/"},{"@type": "ListItem","position": 2,"name": "Guides","item": "https://modbusmanager.com/modbus-device-guides.html"},{"@type": "ListItem","position": 3,"name": "Solis Inverter Modbus","item": "https://modbusmanager.com/solis-inverter-modbus.html"}]}
+</script>
+<style id="sf-css">
+footer.sf{display:block;text-align:left;padding:2.2rem 3rem 1.6rem;border-top:2px solid var(--ink,#16181A);background:var(--enclosure2,#E8EAE5);color:var(--muted,#5F5E5A);font-family:'Archivo',sans-serif;font-size:.92rem}
+footer.sf a{color:var(--muted,#5F5E5A);text-decoration:none}
+footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
+.sf-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.6rem 2rem;max-width:1100px}
+.sf-col{display:flex;flex-direction:column;gap:.45rem;min-width:0}
+.sf-h{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink,#16181A);font-weight:600;margin-bottom:.2rem}
+.sf-bot{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;align-items:baseline;justify-content:space-between;border-top:1px solid var(--steel,#B9BDB6);margin-top:1.8rem;padding-top:1rem;font-size:.85rem}
+.sf-logo{font-family:'Saira Condensed',sans-serif;color:var(--ink,#16181A);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+@media(max-width:768px){footer.sf{padding:1.8rem 1.2rem}.sf-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1100px){.sec-label,.eyebrow,.np-eyebrow,.np-specs span,.step-label,.def-label,.toc-label,.c-label,.q-k,.plan-label,.os-tag,.pro-tag,.ed,.sb-sub,.sb-sub a,.nd-head,.also-label,figcaption{font-size:11px!important}}
+.sf-swipe{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--amber-ink,#8A6200);text-align:right;margin:.3rem 0 .4rem}
+.sf-swipe[hidden]{display:none}
+</style>
+<style id="site-nav">
+/* site menu (tools/web-research/site-nav.js) */
+.nav-drop{position:relative;padding-bottom:0.6rem;margin-bottom:-0.6rem}
+.nav-drop-label{cursor:pointer;text-transform:uppercase;white-space:nowrap;color:inherit;display:inline-block}
+.nav-drop.nd-has>.nav-drop-label{color:var(--ink,#16181A);font-weight:600}
+.nav-drop-menu{position:absolute;top:100%;left:0;padding-top:0.6rem;display:none;z-index:200}
+.nav-drop:hover>.nav-drop-menu,.nav-drop:focus-within>.nav-drop-menu{display:block}
+.nd-box{display:flex;flex-direction:column;background:var(--enclosure2,#e8e9e4);border:1px solid var(--ink,#16181A);border-radius:3px;box-shadow:0 6px 20px rgba(0,0,0,0.18);padding:0.35rem 0;min-width:210px}
+.nav-drop-menu a,.nd-glabel{display:flex;align-items:center;gap:0.55rem;padding:0.45rem 1rem;white-space:nowrap;text-transform:none;font-family:'IBM Plex Mono',monospace;font-size:0.78rem;letter-spacing:0.02em;color:var(--ink,#16181A);text-decoration:none;background:none;border:none;text-align:left;cursor:pointer;width:100%;box-sizing:border-box}
+.nav-drop-menu a:hover,.nd-glabel:hover,.nd-group:hover>.nd-glabel,.nd-group.open>.nd-glabel{background:var(--safety,#F2A900);color:var(--ink,#16181A)}
+.nav-drop-menu .ni{display:inline-block;width:1.25rem;text-align:center;flex:none;font-size:0.9rem;line-height:1}
+.nav-drop-menu a.nd-sub{padding-left:2.1rem;font-size:0.75rem}
+.nav-drop-menu .nd-hot{color:#9A6700;font-weight:600}
+.nav-drop-menu a[aria-current="page"]{font-weight:700;box-shadow:inset 3px 0 0 var(--safety,#F2A900)}
+.nd-group.nd-has>.nd-glabel{font-weight:700}
+.nd-arrow{margin-left:auto;padding-left:1rem;font-size:0.7rem;color:var(--muted,#5F5E5A);display:inline-block;transform-origin:calc(50% + 0.5rem) 50%}
+.nd-group{position:relative}
+.nd-flyout{display:none;position:absolute;left:100%;top:-0.4rem;padding-left:0.25rem;z-index:210}
+.nd-group:hover>.nd-flyout,.nd-group:focus-within>.nd-flyout,.nd-group.open>.nd-flyout{display:block}
+.nd-head{font-family:'IBM Plex Mono',monospace;font-size:0.64rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted,#5F5E5A);padding:0.55rem 1rem 0.15rem;border-top:1px solid var(--steel,#B9BDB6);margin-top:0.25rem}
+.nd-box>.nd-head:first-child{border-top:none;margin-top:0}
+/* tablet (769-1100px): logo, six menu items and the button need ~840px; below that the menu
+   wrapped to two or three lines and the download button ran off the screen (2026-11-10).
+   769-900px gets the ☰ menu as on phones (the pages' own phone rules stop at 768px);
+   901-1100px keeps the row, tighter. The small text download link repeats the button,
+   so it goes in this range, as it already does on phones. */
+@media(min-width:769px) and (max-width:1100px){
+nav{gap:1rem!important;padding-left:1.2rem!important;padding-right:1.2rem!important}
+nav .nav-links{gap:1.1rem!important;letter-spacing:0.02em!important;white-space:nowrap}
+nav>div>a:not(.nav-cta){display:none!important}
+nav .nav-cta{white-space:nowrap;padding:0.45rem 0.9rem!important}
+}
+@media(min-width:769px) and (max-width:900px){
+nav .nav-burger{display:block!important;margin-left:auto}
+nav .nav-links{display:none!important}
+nav .nav-links.open{display:flex!important;flex-direction:column;position:absolute;top:100%;left:0;right:0;box-sizing:border-box;background:var(--enclosure2,#e8e9e4);border-bottom:2px solid var(--ink,#16181A);padding:0.8rem 1.2rem;gap:0.9rem;z-index:150;box-shadow:0 8px 20px rgba(0,0,0,0.15);white-space:normal;margin:0!important}
+}
+@media(max-width:900px){
+nav .nav-links.open{align-items:stretch;text-align:left}
+nav .nav-links.open .nav-drop{padding-bottom:0;margin-bottom:0}
+nav .nav-links.open .nav-drop-label{font-weight:700;color:var(--ink,#16181A)}
+nav .nav-links.open .nav-drop-menu{position:static;display:block;padding:0;margin:0.3rem 0 0.2rem}
+nav .nav-links.open .nd-box{border:none;box-shadow:none;background:none;padding:0;min-width:0}
+nav .nav-links.open .nav-drop-menu a,nav .nav-links.open .nd-glabel{padding:0.4rem 0;font-size:0.82rem;white-space:normal}
+nav .nav-links.open .nav-drop-menu a.nd-sub{padding-left:1.8rem}
+nav .nav-links.open .nd-flyout a[aria-current="page"]{padding-left:0.6rem}
+nav .nav-links.open .nd-flyout{position:static;padding:0 0 0.3rem 1.8rem;display:none}
+nav .nav-links.open .nd-group:hover>.nd-flyout,nav .nav-links.open .nd-group:focus-within>.nd-flyout{display:none}
+nav .nav-links.open .nd-group.open>.nd-flyout{display:block}
+nav .nav-links.open .nd-group.open>.nd-glabel,nav .nav-links.open .nd-group:hover>.nd-glabel{background:none}
+nav .nav-links.open .nd-group.open .nd-arrow{transform:rotate(90deg)}
+nav .nav-links.open .nd-head{padding:0.45rem 0 0.1rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="logo">Modbus<span>Manager</span></a>
+    <button class="nav-burger" aria-label="Menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+  <ul class="nav-links">
+    <li class="nav-drop">
+      <span class="nav-drop-label" tabindex="0">Features &#9662;</span>
+      <div class="nav-drop-menu"><div class="nd-box">
+        <a href="/modbus-scanner.html" class="nd-hot"><span class="ni">&#128269;&#65039;</span>Modbus Scanner</a>
+        <a href="/modbus-slave-simulator.html"><span class="ni">&#129514;&#65039;</span>Slave Simulator</a>
+        <a href="/modbus-rtu-over-tcp.html" class="nd-sub"><span class="ni">&#128257;&#65039;</span>RTU over TCP</a>
+        <a href="/modbus-tcp-security-tls.html" class="nd-sub"><span class="ni">&#128274;&#65039;</span>Modbus TCP Security (TLS)</a>
+        <a href="/modbus-hmi-dashboard.html"><span class="ni">&#128202;&#65039;</span>HMI Dashboard</a>
+        <a href="/modbus-hmi-runtime.html" class="nd-sub"><span class="ni">&#128421;&#65039;</span>HMI Runtime (OEM)</a>
+        <a href="/modbus-data-logger-software.html"><span class="ni">&#128200;&#65039;</span>Data Logger</a>
+        <a href="/modbus-rtu-rs485-data-logger.html" class="nd-sub"><span class="ni">&#128223;&#65039;</span>RTU / RS-485 Logging</a>
+        <a href="/modbus-logging-interval-deadband.html" class="nd-sub"><span class="ni">&#9201;&#65039;</span>Interval &amp; Deadband</a>
+        <a href="/modbus-to-csv-logging.html" class="nd-sub"><span class="ni">&#128196;&#65039;</span>CSV Export</a>
+        <a href="/modbus-alarm-software.html"><span class="ni">&#128276;&#65039;</span>Alarms</a>
+        <a href="/modbus-gateway-software.html"><span class="ni">&#128256;&#65039;</span>Gateway</a>
+        <a href="/modbus-to-mqtt.html" class="nd-sub"><span class="ni">&#128225;&#65039;</span>Modbus to MQTT</a>
+        <a href="/modbus-structured-text-scripting.html"><span class="ni">&#127991;&#65039;</span>Tags &amp; Structured Text</a>
+      </div></div>
+    </li>
+    <li class="nav-drop nd-has">
+      <span class="nav-drop-label" tabindex="0">Guides &#9662;</span>
+      <div class="nav-drop-menu"><div class="nd-box">
+        <a href="/modbus-device-guides.html"><span class="ni">&#128218;&#65039;</span>All guides</a>
+        <div class="nd-group nd-has">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#9728;&#65039;</span>Solar &amp; inverters<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/huawei-smartlogger-modbus.html">Huawei SmartLogger</a>
+            <a href="/huawei-sun2000-modbus.html">Huawei SUN2000</a>
+            <a href="/huawei-sun2000-home-assistant.html">SUN2000 &rarr; Home Assistant</a>
+            <a href="/sungrow-inverter-modbus.html">Sungrow Inverters</a>
+            <a href="/sunspec-modbus-sma-fronius-solaredge.html">SunSpec: SMA, Fronius, SolarEdge</a>
+            <a href="/fronius-gen24-modbus.html">Fronius GEN24 inverter</a>
+            <a href="/sma-sunny-tripower-modbus.html">SMA Sunny Tripower</a>
+            <a href="/solaredge-modbus.html">SolarEdge Inverters</a>
+            <a href="/victron-gx-modbus-tcp.html">Victron Cerbo GX</a>
+            <a href="/goodwe-et-hybrid-modbus.html">GoodWe ET Hybrid</a>
+            <a href="/solis-inverter-modbus.html" aria-current="page">Solis inverter</a>
+            <a href="/deye-sunsynk-growatt-modbus.html">Deye, Sunsynk &amp; Growatt</a>
+            <a href="/lufft-ws-weather-sensor-modbus.html">Lufft WS weather sensors</a>
+          </div></div>
+        </div>
+        <div class="nd-group">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#128268;&#65039;</span>EV charging<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/alfen-eve-modbus.html">Alfen Eve EV charger</a>
+          </div></div>
+        </div>
+        <div class="nd-group">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#9889;&#65039;</span>Energy meters<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/schneider-powerlogic-pm5000-modbus.html">Schneider PM5000</a>
+            <a href="/schneider-pm3200-modbus.html">Schneider PM3250</a>
+            <a href="/schneider-iem3000-modbus.html">Schneider iEM3250</a>
+            <a href="/chint-dtsu666-modbus.html">Chint DTSU666 energy meter</a>
+            <a href="/eastron-sdm630-modbus.html">Eastron SDM630</a>
+            <a href="/eastron-sdm120-modbus.html">Eastron SDM120</a>
+            <a href="/eastron-sdm230-sdm72-modbus.html">Eastron SDM230 / SDM72</a>
+            <a href="/carlo-gavazzi-em24-em340-modbus.html">Carlo Gavazzi EM340 / EM24</a>
+            <a href="/janitza-umg-96-pa-modbus.html">Janitza UMG 96-PA</a>
+            <a href="/siemens-pac3200-modbus.html">Siemens SENTRON PAC3200</a>
+            <a href="/socomec-diris-a40-modbus.html">Socomec DIRIS A-40</a>
+            <a href="/wattnode-modbus.html">WattNode</a>
+          </div></div>
+        </div>
+        <div class="nd-group">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#9832;&#65039;</span>Heat pumps &amp; HVAC<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/nibe-s-series-modbus.html">NIBE S-series heat pumps</a>
+            <a href="/coolmaster-vrf-modbus.html">CoolMasterNet VRF</a>
+            <a href="/grundfos-magna3-cim-modbus.html">Grundfos MAGNA3 (CIM)</a>
+            <a href="/carel-pco-modbus.html">Carel pCO (chiller / AHU)</a>
+          </div></div>
+        </div>
+        <div class="nd-group">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#9881;&#65039;</span>Drives &amp; EC fans<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/abb-acs580-modbus.html">ABB ACS580</a>
+            <a href="/abb-acs880-modbus.html">ABB ACS880</a>
+            <a href="/abb-ach580-modbus.html">ABB ACH580</a>
+            <a href="/danfoss-vlt-fc102-fc302-modbus.html">Danfoss FC 102 / FC 302</a>
+            <a href="/schneider-altivar-atv320-atv630-modbus.html">Schneider ATV320 / ATV630</a>
+            <a href="/siemens-sinamics-g120-modbus.html">Siemens SINAMICS G120</a>
+            <a href="/powerflex-525-modbus.html">PowerFlex 525</a>
+            <a href="/durapulse-gs20-modbus.html">DURApulse GS20</a>
+            <a href="/yaskawa-v1000-modbus.html">Yaskawa V1000</a>
+            <a href="/modbus-hmi-ebm-papst.html">ebm-papst EC Fan</a>
+            <a href="/modbus-vfd-speed-reference.html">VFD Speed Registers</a>
+          </div></div>
+        </div>
+        <div class="nd-group">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#127981;&#65039;</span>Siemens PLCs<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/modbus-hmi-siemens-s7-1200.html">Siemens S7-1200 HMI</a>
+            <a href="/siemens-s7-put-get.html">Siemens S7 PUT/GET</a>
+          </div></div>
+        </div>
+        <div class="nd-group">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#127899;&#65039;</span>Controllers<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/omron-e5cc-modbus.html">Omron E5CC temperature controller</a>
+            <a href="/danfoss-ak-cc-350-modbus.html">Danfoss AK-CC 350 case controller</a>
+            <a href="/danfoss-erc-21x-modbus.html">Danfoss ERC 21x refrigeration controller</a>
+            <a href="/deepsea-dse7320-modbus.html">Deep Sea DSE7320 generator</a>
+            <a href="/deepsea-dse8610-modbus.html">Deep Sea DSE8610 load share</a>
+            <a href="/woodward-easygen-3000-modbus.html">Woodward easYgen-3000 generator</a>
+          </div></div>
+        </div>
+        <a href="/register-map-service.html"><span class="ni">&#128203;&#65039;</span>Register Map from your PDF</a>
+        <a href="/workspace.html"><span class="ni">&#128190;&#65039;</span>Workspaces: open &amp; use</a>
+        <a href="/manual.html"><span class="ni">&#128214;&#65039;</span>Documentation</a>
+        <a href="/modbus-poll-alternative.html"><span class="ni">&#9878;&#65039;</span>vs Modbus Poll</a>
+      </div></div>
+    </li>
+    <li><a href="/#pro">Pro</a></li>
+    <li><a href="/#pricing">Pricing</a></li>
+    <li><a href="/#support">Support</a></li>
+    <li><a href="https://bacmanager.com">BACManager &#8599;</a></li>
+  </ul>
+  <div style="display:flex;gap:12px;align-items:center">
+    <a href="#download" data-dl="github.com/vend123/modbusmanager-downloads/releases/download/pro-v1.9.12/Modbus.Manager.Pro.Setup.1.9.12.exe" style="font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--amber-ink);text-decoration:none;letter-spacing:0.04em" onclick="gtag('event', 'trial_download', {'event_category': 'Download', 'event_label': 'ModbusManagerPro-Solis-NavText', 'product': 'pro', 'value': 1})">Pro trial ↓</a>
+    <a href="#download" data-dl="github.com/vend123/modbusmanager-downloads/releases/download/v1.4.16/Modbus.Manager.Setup.1.4.16.exe" class="nav-cta" onclick="gtag('event', 'trial_download', {'event_category': 'Download', 'event_label': 'ModbusManager-Solis-Nav', 'product': 'standard', 'value': 1})">Download free trial</a>
+  </div>
+</nav>
+<div class="slogan-band slim">
+  <span class="sb-main">Every device. One tool. Pay once.</span>
+  <span class="sb-sub">Modbus &middot; BACnet &middot; Siemens S7 &middot; one-time licence &middot; also from us: <a href="https://bacmanager.com">BACManager&nbsp;&#8599;</a></span>
+</div>
+<div class="hazard"></div>
+
+<div class="article-wrap">
+
+  <div class="breadcrumb">
+    <a href="/">ModbusManager</a> &rsaquo; Guides &rsaquo; Solis Inverter Modbus
+  </div>
+
+  <h1>Solis Inverter Modbus RTU: Input Registers from 3004, FC04, No Minus One</h1>
+
+  <p class="lead">Solis (Ginlong) grid-tied inverters talk Modbus RTU on RS-485, and Solis now publishes the register document for them: <em>RS485_MODBUS Communication Ver3.7</em>, linked from Solis' own service centre. For years the only copies were third-party ones numbered from 3001, so half of the maps around still say &ldquo;subtract one&rdquo;. In Ver3.7 the numbers in the table are the addresses you send. This guide covers the connection settings, the live data in the input registers (FC04), the status codes, and a worked frame with its CRC.</p>
+
+  <figure style="margin:1.8rem 0;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--ink)">
+    <img src="/solis-inverter-dashboard.png" width="1320" height="825" loading="lazy" decoding="async"
+         alt="ModbusManager Pro dashboard for a Solis three-phase grid-tied inverter: active power gauge 8.90 kW, inverter status Generating, inverter type 3-phase 5-25K, energy today 38.6 kWh, this month 1124 kWh, total 48217 kWh, DC1 580.2 V 8.4 A, DC2 565.8 V 7.6 A, phase A 231.2 V 12.8 A, inverter temperature 46.3 °C, grid 50.01 Hz, and a trend of total DC power 9.17 kW against active power 8.90 kW"
+         style="width:100%;height:auto;display:block">
+    <figcaption style="font-family:'IBM Plex Mono',monospace;font-size:.68rem;color:var(--steel);padding:.6rem .9rem;background:var(--ink)">
+      The free workspace below on a simulated Solis 10 kW three-phase inverter &mdash; FC04, addresses exactly as Solis lists them, 32-bit values high word first.
+    </figcaption>
+  </figure>
+
+  <h2>Connection Settings</h2>
+  <table>
+    <tr><th>Setting</th><th>Value (Solis Ver3.7, p. 4)</th></tr>
+    <tr><td>Physical</td><td>RS-485, two-wire, Modbus RTU</td></tr>
+    <tr><td>Baud rate</td><td class="mono">9600</td></tr>
+    <tr><td>Framing</td><td class="mono">8 data bits, no parity, 1 stop bit (8N1)</td></tr>
+    <tr><td>Slave address</td><td class="mono">1&ndash;99</td></tr>
+    <tr><td>Read pause</td><td>more than 300 ms between read frames, more than 700 ms between control frames (p. 5)</td></tr>
+    <tr><td>Frame size</td><td>recommended at most 100 data bytes = 50 registers per read (p. 5)</td></tr>
+  </table>
+  <p>The protocol does not state a factory address &mdash; check the address on the inverter's display before you poll. Two special addresses help on a first connection: <strong>0xFE, the &ldquo;general address&rdquo;</strong>, is answered by the inverter whatever its own address is (Solis' example 6.6 sends to FE and gets the reply from address 02) &mdash; use it with one inverter on the bus only. <strong>0xFF is broadcast</strong>: writes are executed and nobody replies. The document says it applies to machines manufactured after mid-2023.</p>
+  <div class="callout">
+    <strong>Which connector?</strong> The protocol document does not say which port carries RS-485 or whether a Wi-Fi / 4G data logging stick uses the same one. Check your model's installation manual before you wire, and do not plan to poll the inverter and run a stick on the same bus without confirming that it is supported.
+  </div>
+
+  <h2>The Three Rules</h2>
+
+  <h3>1. Send the address exactly as listed</h3>
+  <p>Solis' own example 6.2 reads &ldquo;Reg. Start Address 2999&rdquo; as <span class="mono">01 04 0B B7 00 02 C3 C9</span> &mdash; 0x0BB7 is 2999. Appendix 4 writes register 3069 as 0x0BFD and 3051 as 0x0BEB. So in Ver3.7 the document address <strong>is</strong> the wire address: no minus one. The table on p. 5 names the ranges 30001&ndash;39999 and 40001&ndash;49999; that is only the register-type notation, do not add 30000 or subtract one. Older third-party copies of earlier Solis protocols numbered the same data from 3001 (&ldquo;3005 active power&rdquo;) and needed the minus one; in Ver3.7 that register is 3004&ndash;3005.</p>
+
+  <h3>2. Live data are input registers: FC04</h3>
+  <p>Everything you monitor &mdash; power, energy, voltages, status &mdash; is in the input registers, read with <strong>function code 04</strong>. FC03 reads the holding registers, and they reuse the same numbers for something else: FC03 at 2999 is the clock's year (26), not the product model. FC06 and FC10 write.</p>
+
+  <h3>3. 32-bit values come high word first</h3>
+  <p>U32 and S32 occupy two registers, high word at the lower address, high byte first in each word (p. 4). Active power 8899 W at 3004&ndash;3005 arrives as <span class="mono">0000 22C3</span>. Use big-endian word order.</p>
+
+  <div class="callout tip">
+    <strong>Missing data read zero.</strong> A register inside the valid range that a model does not have reads 0x0000 without an exception (p. 5) &mdash; DC voltage 3 on a two-input inverter, or the gaps inside a block. An address outside the map, such as 2998, answers exception 02 (Solis' example 6.1: <span class="mono">01 84 02 C2 C1</span>).
+  </div>
+
+  <h2>Input Registers (FC04)</h2>
+  <p>From section 5.1 of Ver3.7. Address = what goes on the wire.</p>
+  <table>
+    <tr><th>Address</th><th>Value</th><th>Type</th><th>Scale</th><th>Unit</th></tr>
+    <tr><td class="mono">2999</td><td>Product model</td><td class="mono">U16</td><td class="formula">code</td><td>&mdash;</td></tr>
+    <tr><td class="mono">3000 / 3001</td><td>DSP version / HMI version</td><td class="mono">U16</td><td class="formula">hex</td><td>&mdash;</td></tr>
+    <tr><td class="mono">3003</td><td>DC input type (0 = 1 input, 1 = 2 inputs, &hellip;)</td><td class="mono">U16</td><td class="formula">code</td><td>&mdash;</td></tr>
+    <tr><td class="mono">3004&ndash;3005</td><td><strong>Active power</strong></td><td class="mono">S32</td><td class="formula">1</td><td>W</td></tr>
+    <tr><td class="mono">3006&ndash;3007</td><td>Total DC power</td><td class="mono">U32</td><td class="formula">1</td><td>W</td></tr>
+    <tr><td class="mono">3008&ndash;3009</td><td><strong>Total energy</strong></td><td class="mono">U32</td><td class="formula">1</td><td>kWh</td></tr>
+    <tr><td class="mono">3010&ndash;3011</td><td>Energy this month</td><td class="mono">U32</td><td class="formula">1</td><td>kWh</td></tr>
+    <tr><td class="mono">3012&ndash;3013</td><td>Energy last month</td><td class="mono">U32</td><td class="formula">1</td><td>kWh</td></tr>
+    <tr><td class="mono">3014</td><td><strong>Energy today</strong></td><td class="mono">U16</td><td class="formula">0.1</td><td>kWh</td></tr>
+    <tr><td class="mono">3015</td><td>Energy yesterday</td><td class="mono">U16</td><td class="formula">0.1</td><td>kWh</td></tr>
+    <tr><td class="mono">3021 / 3022</td><td>DC voltage 1 / DC current 1</td><td class="mono">U16</td><td class="formula">0.1</td><td>V / A</td></tr>
+    <tr><td class="mono">3023 / 3024</td><td>DC voltage 2 / DC current 2</td><td class="mono">U16</td><td class="formula">0.1</td><td>V / A</td></tr>
+    <tr><td class="mono">3025&ndash;3028</td><td>DC voltage / current 3 and 4</td><td class="mono">U16</td><td class="formula">0.1</td><td>V / A</td></tr>
+    <tr><td class="mono">3029</td><td>Alarm code data (refines 3043)</td><td class="mono">U16</td><td class="formula">code</td><td>&mdash;</td></tr>
+    <tr><td class="mono">3033 / 3034 / 3035</td><td>AB line or A phase / BC or B / CA or C voltage</td><td class="mono">U16</td><td class="formula">0.1</td><td>V</td></tr>
+    <tr><td class="mono">3036 / 3037 / 3038</td><td>A / B / C phase current</td><td class="mono">U16</td><td class="formula">0.1</td><td>A</td></tr>
+    <tr><td class="mono">3040</td><td>Standard working mode (0 none, 1 volt-watt, 2 volt-var, 3 fixed PF, 4 fixed Q, 5 power-PF, 6 Rule 21 volt-watt)</td><td class="mono">U16</td><td class="formula">code</td><td>&mdash;</td></tr>
+    <tr><td class="mono">3041</td><td>Inverter temperature (AC NTC, IGBT)</td><td class="mono">S16</td><td class="formula">0.1</td><td>&deg;C</td></tr>
+    <tr><td class="mono">3042</td><td>Grid frequency</td><td class="mono">U16</td><td class="formula">0.01</td><td>Hz</td></tr>
+    <tr><td class="mono">3043</td><td><strong>Inverter status</strong> (table below)</td><td class="mono">U16</td><td class="formula">code</td><td>&mdash;</td></tr>
+    <tr><td class="mono">3044&ndash;3045 / 3046&ndash;3047</td><td>Limited active / reactive power adjustment, rated output</td><td class="mono">S32</td><td class="formula">1</td><td>W / var</td></tr>
+    <tr><td class="mono">3049</td><td>Active power percentage (10000 = 100 %)</td><td class="mono">U16</td><td class="formula">0.01</td><td>%</td></tr>
+    <tr><td class="mono">3051</td><td>Power factor adjustment (800 = 0.8)</td><td class="mono">S16</td><td class="formula">0.001</td><td>&mdash;</td></tr>
+    <tr><td class="mono">3052</td><td>Reactive power percentage (10000 = 100 %)</td><td class="mono">S16</td><td class="formula">0.01</td><td>%</td></tr>
+    <tr><td class="mono">3055&ndash;3056</td><td>Reactive power</td><td class="mono">S32</td><td class="formula">1</td><td>var</td></tr>
+    <tr><td class="mono">3057&ndash;3058</td><td>Apparent power</td><td class="mono">S32</td><td class="formula">1</td><td>VA</td></tr>
+    <tr><td class="mono">3059</td><td>Real-time power factor</td><td class="mono">S16</td><td class="formula">0.01 (as listed)</td><td>&mdash;</td></tr>
+    <tr><td class="mono">3060&ndash;3063</td><td>Serial number, hex digits in reversed nibble order (example on p. 9)</td><td class="mono">U16</td><td class="formula">hex</td><td>&mdash;</td></tr>
+    <tr><td class="mono">3071</td><td>Working status bits (0 normal, 1 initial standby, 2 controlled shutdown, 3 fault shutdown, 4 standby, 5 derating, 6 power limit, 15 IGBT fault)</td><td class="mono">U16</td><td class="formula">bits</td><td>&mdash;</td></tr>
+    <tr><td class="mono">3072&ndash;3077</td><td>System time: year (0&ndash;99), month, day, hour, minute, second</td><td class="mono">U16</td><td class="formula">1</td><td>&mdash;</td></tr>
+    <tr><td class="mono">3089 / 3090</td><td>Power limit switch (0x55 off, 0xAA on) / reactive power switch (0x55 off, 0xA1 / 0xA2 on)</td><td class="mono">U16</td><td class="formula">code</td><td>&mdash;</td></tr>
+    <tr><td class="mono">3094</td><td>Limiting status bits (0 over-temperature, 1 over-frequency, 2 over-voltage, 3 reactive, 4 under-frequency, 5 soft run, 8 DRM, 9 power limit)</td><td class="mono">U16</td><td class="formula">bits</td><td>&mdash;</td></tr>
+    <tr><td class="mono">3095&ndash;3102</td><td>Fault codes 01&ndash;08 (bit tables in Appendix 3)</td><td class="mono">U16</td><td class="formula">bits</td><td>&mdash;</td></tr>
+    <tr><td class="mono">3103 / 3104</td><td>Warning message DSP / HMI</td><td class="mono">U16</td><td class="formula">code</td><td>&mdash;</td></tr>
+    <tr><td class="mono">3109</td><td>Factory-rated output power</td><td class="mono">U16</td><td class="formula">10</td><td>W</td></tr>
+    <tr><td class="mono">3300&ndash;3319, 3288&ndash;3297, 3336&ndash;3337</td><td>PV1&ndash;PV20, PV21&ndash;PV30, PV31&ndash;PV32 string current</td><td class="mono">S16</td><td class="formula">0.1</td><td>A</td></tr>
+    <tr><td class="mono">3471&ndash;3473</td><td>Fault codes 10&ndash;12</td><td class="mono">U16</td><td class="formula">bits</td><td>&mdash;</td></tr>
+    <tr><td class="mono">3499&ndash;3513</td><td>MPPT 1&ndash;15 voltage</td><td class="mono">U16</td><td class="formula">0.1</td><td>V</td></tr>
+    <tr><td class="mono">3529&ndash;3545</td><td>MPPT 1&ndash;16 current</td><td class="mono">S16</td><td class="formula">0.1</td><td>A</td></tr>
+    <tr><td class="mono">35000</td><td>Inverter type (0x1010 1-phase, <strong>0x1020 3-phase 5&ndash;25K</strong>, 0x1021 3-phase 25&ndash;136K, 0x1022 250K, 0x1123 MAX/PRO, &hellip;)</td><td class="mono">U16</td><td class="formula">code</td><td>&mdash;</td></tr>
+  </table>
+  <p>DC voltage / current 1&ndash;4 at 3021&ndash;3028 are marked &ldquo;applicable to non-string inverters&rdquo; (the 0.7&ndash;10K single-phase, 5&ndash;25K and 25&ndash;50K series); the larger string inverters fill the string currents from 3288 and the MPPT block from 3499. Keep each read at 50 registers or fewer.</p>
+
+  <h2>Inverter Status (3043)</h2>
+  <table>
+    <tr><th>3043</th><th>Decimal</th><th>Meaning</th><th>3029 refines it</th></tr>
+    <tr><td class="mono">0x0000</td><td class="mono">0</td><td>Waiting</td><td>0x0001 = Grid Off (controlled off), 0x0002 = Waiting 01</td></tr>
+    <tr><td class="mono">0x0001</td><td class="mono">1</td><td>Open run</td><td></td></tr>
+    <tr><td class="mono">0x0002</td><td class="mono">2</td><td>Soft run</td><td></td></tr>
+    <tr><td class="mono">0x0003</td><td class="mono">3</td><td><strong>Generating</strong></td><td>low byte: 01 over-temperature, 02 over-frequency, 04 overload, 08 reactive, 10 under-frequency, 20 ramp-up, 80 AC over-temperature limiting; high byte 01 DRM, 02 power limit</td></tr>
+    <tr><td class="mono">0x0004</td><td class="mono">4</td><td>Off-grid operation</td><td></td></tr>
+    <tr><td class="mono">0x1010&ndash;0x1013</td><td class="mono">4112&ndash;4115</td><td>Grid over / under voltage, over / under frequency</td><td>sub-level 01, 02 &hellip;</td></tr>
+    <tr><td class="mono">0x1015</td><td class="mono">4117</td><td>No grid</td><td></td></tr>
+    <tr><td class="mono">0xF0xx</td><td class="mono">61456&hellip;</td><td>Warnings (F010 surge, F011 fan, &hellip;)</td><td></td></tr>
+  </table>
+
+  <h2>Worked Frame: Active Power</h2>
+  <p>Read active power, 3004&ndash;3005, from slave 1:</p>
+  <table>
+    <tr><th>Direction</th><th>Bytes</th><th>Meaning</th></tr>
+    <tr><td>Request</td><td class="mono">01 04 0B BC 00 02 B2 0B</td><td>slave 1, FC04, address 0x0BBC = 3004, 2 registers, CRC 0x0BB2 sent low byte first</td></tr>
+    <tr><td>Response</td><td class="mono">01 04 04 00 00 22 C3 A3 75</td><td>4 data bytes: high word 0x0000, low word 0x22C3 &rarr; 8899 W</td></tr>
+  </table>
+  <p>If the first request is answered by <span class="mono">01 84 02</span>, the address is outside the map; if nothing answers, check the slave address, the A/B wires and 9600 8N1 &mdash; or try the general address 0xFE with only this inverter on the bus.</p>
+
+  <h2>Writable Registers (FC03 / FC06)</h2>
+  <table>
+    <tr><th>Address</th><th>Value</th><th>Values</th></tr>
+    <tr><td class="mono">2999&ndash;3004</td><td>Clock: year (0&ndash;99), month, day, hour, minute, second</td><td class="mono">R/W</td></tr>
+    <tr><td class="mono">3006</td><td>ON / OFF</td><td class="mono">0xBE on, 0xDE off</td></tr>
+    <tr><td class="mono">3051</td><td>Active power percentage (needs 3069 = 0xAA)</td><td class="mono">10000 = 100 %, 0&ndash;110 %</td></tr>
+    <tr><td class="mono">3050</td><td>Reactive power limitation (needs 3070 = 0xA1, mode 04)</td><td class="mono">10000 = 100 %, &plusmn;60 %</td></tr>
+    <tr><td class="mono">3053</td><td>Power factor (needs 3070 = 0xA2)</td><td class="mono">1000 = 1.000, 800 = 0.8</td></tr>
+    <tr><td class="mono">3068</td><td>Power-off saving bits for 3051 / 3050 / 3053</td><td class="mono">bits 0 / 2 / 3</td></tr>
+    <tr><td class="mono">3069 / 3070</td><td>Active / reactive power switch</td><td class="mono">0x55 off, 0xAA / 0xA1 / 0xA2 on</td></tr>
+    <tr><td class="mono">3080 / 3082</td><td>Active / reactive set-point (up to 320K)</td><td class="mono">10 W / 10 var</td></tr>
+  </table>
+  <div class="callout warn">
+    <strong>Write with care.</strong> 3069 and 3070 are saved to flash automatically and Solis says frequent configuration is not recommended &mdash; set the switch once, then write only the percentage when it changes. Export limits can be a condition of the grid connection; agree changes with the installer.
+  </div>
+
+  <h2>What the Document Gets Wrong</h2>
+  <ul>
+    <li><strong>Scales in the unit column:</strong> 3049 / 3051&ndash;3053 are listed as &ldquo;0.10 %&rdquo; and &ldquo;0.01&rdquo;, but the text and every example say 10000 = 100 % and 800 = 0.8. The examples are used here. 3059 (real-time PF) has no example; the listed 0.01 is kept, so check it against the display.</li>
+    <li><strong>Example labels:</strong> example 6.11 is labelled 3053 but its frame writes 0x0BEA = 3050; 6.12 and 6.13 repeat bytes from other examples in their breakdowns. The hex frames themselves are correct.</li>
+    <li><strong>Phase or line voltage:</strong> 3033&ndash;3035 are &ldquo;AB line voltage / A phase voltage&rdquo; &mdash; the document does not say which a given three-phase model sends. Around 230 V is phase, around 400 V is line.</li>
+    <li><strong>Register 35000</strong> sits in the FC04 table far from the rest of the map; read it on its own.</li>
+  </ul>
+
+  <h2>Common Mistakes</h2>
+  <ul>
+    <li><strong>Every value looks shifted by one register:</strong> an old 3001-based map was used, or the tool subtracted one. In Ver3.7 send 3004 for active power.</li>
+    <li><strong>&ldquo;Product model&rdquo; reads 26:</strong> FC03 was used &mdash; that is the clock's year. Live data are FC04.</li>
+    <li><strong>Total energy is a huge number:</strong> the two registers were combined low word first. Solis sends the high word first.</li>
+    <li><strong>Timeouts with several reads in a row:</strong> keep more than 300 ms between frames and no more than 50 registers per read.</li>
+    <li><strong>DC voltage 3 and 4 read 0:</strong> the model has two inputs (3003 = 1) &mdash; unimplemented registers read zero, not a fault.</li>
+    <li><strong>Address 0xFE on a shared bus:</strong> every inverter answers it at once. Use it with one inverter only.</li>
+  </ul>
+
+  <h2>Step-by-Step: Reading a Solis Inverter with ModbusManager</h2>
+  <ol>
+    <li>Wire the RS-485 A/B pair to a USB adapter, check the inverter's address on its display.</li>
+    <li>In ModbusManager choose RTU, the COM port, 9600 baud, no parity, 1 stop bit, the slave address.</li>
+    <li>Read FC04 from 3004, quantity 12: active power, DC power and the energy counters. Then FC04 from 3021, quantity 23, for the DC inputs, phases and status.</li>
+    <li>Make register tags (Pro) on the input registers with big-endian word order and the scale from the table &mdash; or open the workspace below.</li>
+  </ol>
+
+  <h2>Download a Ready-Made Workspace</h2>
+  <ul>
+    <li>Four FC04 polls at the addresses Solis lists: 3004&ndash;3015, 3021&ndash;3043, 3049&ndash;3094 and 35000, each 50 registers or fewer, every 2 / 5 / 30 s</li>
+    <li>28 register tags with the scale applied: active and DC power in kW, the energy counters, DC inputs, phase voltages and currents, temperature, frequency, status, power limit, reactive and apparent power, working and limiting status bits, inverter type</li>
+    <li>A dashboard: active power gauge, inverter status and type, energy today / this month / total, DC1 and DC2 voltage and current, phase A, temperature, grid frequency and a DC versus AC power trend</li>
+  </ul>
+  <div class="callout">
+    <strong>Read-only.</strong> Nothing is written &mdash; no ON/OFF, no power limit. 9600 8N1, slave address 1; change the address in the polls and tags if your inverter uses another. Tags and dashboard are ModbusManager Pro features; Standard opens the poll windows only.
+  </div>
+  <div class="download-box">
+    <div>
+      <h3>Solis_Inverter.json</h3>
+      <p>Solis grid-tied inverter workspace (Modbus RTU, FC04). Open via Workspace &rsaquo; Open in ModbusManager Pro, or from the in-app Device library.</p>
+    </div>
+    <a href="/Solis_Inverter.json" download>Download Workspace</a>
+  </div>
+
+  <div class="cta-box">
+    <div>
+      <h3>Try it with ModbusManager Pro</h3>
+      <p>Dashboards, alarms on the status codes, historian for yield and power, and MQTT to Home Assistant. Free 14-day trial. No credit card. Windows 10/11.</p>
+    </div>
+    <a href="#download" data-dl="github.com/vend123/modbusmanager-downloads/releases/download/pro-v1.9.12/Modbus.Manager.Pro.Setup.1.9.12.exe" onclick="gtag('event', 'trial_download', {'event_category': 'Download', 'event_label': 'ModbusManagerPro-Solis-Body', 'product': 'pro', 'value': 1})">Download Pro Trial</a>
+  </div>
+
+  <p>Other inverters: <a href="/goodwe-et-hybrid-modbus.html">GoodWe ET hybrid</a>, <a href="/sungrow-inverter-modbus.html">Sungrow</a>, <a href="/sunspec-modbus-sma-fronius-solaredge.html">SunSpec (SMA, Fronius, SolarEdge)</a>. All guides: <a href="/modbus-device-guides.html">Modbus device guides</a>.</p>
+
+  <h2>Frequently Asked Questions</h2>
+
+  <h3>Does Solis publish a Modbus register map?</h3>
+  <p>Yes. Solis' service centre links &ldquo;RS485_MODBUS Communication Ver3.7&rdquo; for grid-tied inverters and a separate document for hybrid inverters, both on Solis' own file server. Ver3.7 applies to machines made after mid-2023.</p>
+
+  <h3>Do I subtract 1 from Solis register addresses?</h3>
+  <p>Not with Ver3.7. Its table addresses are sent as they are: Solis' own example reads 2999 as 0x0BB7, and active power is 3004&ndash;3005. Older third-party maps numbered from 3001 and needed the minus one.</p>
+
+  <h3>Which function code reads a Solis inverter?</h3>
+  <p>FC04 (read input registers) for all live data. FC03 reads the holding registers, which reuse the same numbers for the clock and control settings, and FC06 / FC10 write.</p>
+
+  <h3>What are the Solis RS-485 settings?</h3>
+  <p>9600 baud, 8 data bits, no parity, 1 stop bit, slave address 1&ndash;99. Keep more than 300 ms between read frames and at most 50 registers per read.</p>
+
+  <h3>How do I read Solis daily and total yield?</h3>
+  <p>Energy today is 3014 (U16, 0.1 kWh), total energy 3008&ndash;3009 (U32, 1 kWh, high word first), this month 3010&ndash;3011 and last month 3012&ndash;3013. All with FC04.</p>
+
+  <h2>Sources</h2>
+  <p style="font-size:0.85rem">Solis (Ginlong), <em>RS485_MODBUS Communication Ver3.7</em> &mdash; &ldquo;ModbusRTU Communication Protocol for Grid-connected Inverters&rdquo;, revision V000B000D001 (16 June 2026), linked from the Solis Service Center article &ldquo;Modus table for grid and hybrid inverters&rdquo;, solis-service.solisinverters.com. Tested against a simulator built from this document, not against a physical inverter.</p>
+
+</div>
+
+<div class="hazard"></div>
+<!-- GATEWAY CROSS-LINK -->
+<section class="section">
+  <div class="sec-label">// beyond one inverter</div>
+  <h2 class="sec-title">The inverter plus everything else on site</h2>
+  <div style="max-width:820px;margin:0 auto;background:var(--plate);border:2px solid var(--ink);border-radius:3px;padding:1.5rem 1.8rem">
+    <p style="color:var(--body);line-height:1.75;margin:0 0 1.1rem">ModbusManager Pro reads the Solis next to meters, heat pumps and other inverters, and republishes the values as one Modbus TCP map or as MQTT topics with Home Assistant discovery.</p>
+    <a href="/modbus-gateway-software.html" style="font-family:'IBM Plex Mono',monospace;font-size:0.8rem;font-weight:600;color:var(--amber-ink);text-decoration:none;letter-spacing:0.04em;text-transform:uppercase">Modbus gateway software &rarr;</a>
+  </div>
+</section>
+<footer class="sf" id="support">
+  <div class="sf-cols">
+    <div class="sf-col"><div class="sf-h">Features</div>
+      <a href="/modbus-hmi-dashboard.html">HMI Dashboard</a>
+      <a href="/modbus-data-logger-software.html">Data Logger</a>
+      <a href="/modbus-rtu-rs485-data-logger.html">RTU logging</a>
+      <a href="/modbus-to-csv-logging.html">CSV export</a>
+      <a href="/modbus-alarm-software.html">Alarms</a>
+      <a href="/modbus-slave-simulator.html">Slave simulator</a>
+      <a href="/modbus-gateway-software.html">Gateway</a>
+      <a href="/modbus-to-mqtt.html">Modbus to MQTT</a>
+      <a href="/modbus-structured-text-scripting.html">Tags &amp; scripting</a>
+    </div>
+    <div class="sf-col"><div class="sf-h">Devices</div>
+      <a href="/eastron-sdm630-modbus.html">Energy meters</a>
+      <a href="/modbus-vfd-speed-reference.html">VFD drives</a>
+      <a href="/huawei-smartlogger-modbus.html">Solar / inverters</a>
+    </div>
+    <div class="sf-col"><div class="sf-h">Help</div>
+      <a href="/manual.html">Documentation</a>
+      <a href="/#install">Install notes</a>
+      <a href="/linux-mac.html">Linux / Pi / Mac waitlist</a>
+      <a href="mailto:support@modbusmanager.com">Support</a>
+    </div>
+    <div class="sf-col"><div class="sf-h">Company</div>
+      <a href="/">Home</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/license-terms.html">License terms</a>
+      <a href="https://bacmanager.com">BACManager (BACnet) &#8599;</a>
+    </div>
+  </div>
+  <div class="sf-bot"><span class="sf-logo">ModbusManager</span><span>Every device. One tool. Pay once.</span><span>&copy; 2026 E-Netter O&Uuml;</span><a href="mailto:support@modbusmanager.com">support@modbusmanager.com</a></div>
+<script id="sf-js">(function(){
+  function box(t){for(var e=t,i=0;e&&i<3;e=e.parentElement,i++){var o=getComputedStyle(e).overflowX;if(o==='auto'||o==='scroll')return e}return null}
+  function check(b){var h=b.previousElementSibling,wide=b.scrollWidth>b.clientWidth+4;
+    if(!h||!h.classList.contains('sf-swipe')){if(!wide)return;h=document.createElement('div');h.className='sf-swipe';h.textContent='Table continues \u2014 swipe sideways \u2192';b.parentNode.insertBefore(h,b);
+      b.addEventListener('scroll',function(){if(b.scrollLeft>20)h.hidden=true},{passive:true})}
+    if(!wide)h.hidden=true;else if(b.scrollLeft<=20)h.hidden=false}
+  function run(){var seen=[];document.querySelectorAll('table').forEach(function(t){var b=box(t);if(b&&seen.indexOf(b)<0){seen.push(b);check(b);if(window.ResizeObserver)new ResizeObserver(function(){check(b)}).observe(b)}})}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();</script>
+</footer>
+
+
+<!-- Cookie consent (Google Analytics) -->
+<style>
+#mm-consent{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:var(--ink,#16181A);color:#E6E8E3;border-top:3px solid var(--safety,#F2A900);padding:1rem 1.4rem;display:none;font-family:'Archivo',sans-serif;font-size:0.88rem;line-height:1.5}
+#mm-consent.show{display:flex;gap:1rem 1.4rem;align-items:center;flex-wrap:wrap;justify-content:center}
+#mm-consent p{margin:0;max-width:720px}
+#mm-consent a{color:var(--safety,#F2A900);text-decoration:underline}
+#mm-consent .mm-btns{display:flex;gap:.6rem;flex-shrink:0}
+#mm-consent button{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;padding:.6rem 1.1rem;border:2px solid var(--safety,#F2A900);border-radius:3px;cursor:pointer}
+#mm-consent .mm-accept{background:var(--safety,#F2A900);color:var(--ink,#16181A);font-weight:600}
+#mm-consent .mm-decline{background:transparent;color:var(--safety,#F2A900)}
+</style>
+<div id="mm-consent" role="dialog" aria-label="Cookie consent">
+  <p>We use Google Analytics cookies to see how the site is used. You can accept or decline &mdash; declining keeps analytics off. See our <a href="/privacy.html">Privacy Policy</a>.</p>
+  <div class="mm-btns">
+    <button class="mm-decline" type="button" onclick="mmConsent(false)">Decline</button>
+    <button class="mm-accept" type="button" onclick="mmConsent(true)">Accept</button>
+  </div>
+</div>
+<script>
+(function(){
+  function apply(g){ if(typeof gtag==='function'){ gtag('consent','update',{'analytics_storage': g?'granted':'denied'}); } }
+  window.mmConsent=function(ok){
+    try{ localStorage.setItem('mm_consent', ok?'granted':'denied'); }catch(e){}
+    apply(ok);
+    var b=document.getElementById('mm-consent'); if(b){ b.classList.remove('show'); }
+  };
+  function init(){
+    var c=null; try{ c=localStorage.getItem('mm_consent'); }catch(e){}
+    if(c==='granted'){ apply(true); }
+    else if(c==='denied'){ apply(false); }
+    else { var b=document.getElementById('mm-consent'); if(b){ b.classList.add('show'); } }
+  }
+  if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', init); } else { init(); }
+})();
+</script>
+
+<script src="/email-capture.js" defer></script>
+
+<script>
+/* Download buttons (2026-10-26): the installer is fetched on a click, not
+   through the link's href, so crawlers that follow every link no longer count
+   as downloads on GitHub. data-dl is the address without https://.
+   Each click is also counted in our own Google Sheet (Apps Script), cookie
+   consent or not: site, product, version, page, referrer, language, time
+   zone. No cookies, no IP address. The download never waits for it.
+   A workspace (.json or .zip on this site) is counted as product "Workspace" with
+   the file name as its version, a manual (.pdf) as product "Manual"; both
+   download as before. */
+function dlCount(product, version) {
+  try {
+    navigator.sendBeacon('https://script.google.com/macros/s/AKfycbyx9RacY_l5KDK0RBBmLk41uKv3McyR_UJmCTWqnRqklh6fYgeXvYecddcQDGzRx5-F/exec', JSON.stringify({
+      site: location.hostname, product: product, version: version,
+      page: location.pathname, referrer: document.referrer, lang: navigator.language,
+      tz: (window.Intl && Intl.DateTimeFormat().resolvedOptions().timeZone) || ''
+    }));
+  } catch (err) {}
+}
+document.addEventListener('click', function (e) {
+  if (!e.target.closest) return;
+  var w = e.target.closest('a[href$=".json"], a[href$=".zip"], a[href$=".zap15_1"]');
+  if (w) { dlCount('Workspace', (w.getAttribute('href').match(/([^\/]+)\.(?:json|zip|zap15_1)$/) || [])[1] || ''); return; }
+  var m = e.target.closest('a[href$=".pdf"]');
+  if (m) { dlCount('Manual', (m.getAttribute('href').match(/([^\/]+)\.pdf$/) || [])[1] || ''); return; }
+  var a = e.target.closest('a[data-dl]');
+  if (!a || e.defaultPrevented) return;
+  e.preventDefault();
+  var dl = a.getAttribute('data-dl');
+  dlCount(/bacmanager/i.test(dl) ? 'BACManager' : (/Pro\.Setup|pro-v/i.test(dl) ? 'ModbusManager Pro' : 'ModbusManager Standard'),
+    (dl.match(/(\d+(?:\.\d+)+)\.exe$/) || [])[1] || '');
+  window.location.href = 'https://' + dl;
+});
+</script>
+<script src="/open-in-app.js" defer></script>
+<script src="/count.js" defer></script>
+</body>
+</html>

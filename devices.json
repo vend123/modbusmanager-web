@@ -39,6 +39,15 @@
       "page": "schneider-pm3200-modbus.html"
     },
     {
+      "id": "chint-dtsu666",
+      "name": "Chint DTSU666 three-phase meter",
+      "cat": "meters",
+      "proto": "Modbus RTU",
+      "desc": "Grid meter of PV systems: 3-phase V, I, P, PF, import / export energy, CT and PT ratio",
+      "ws": "Chint_DTSU666.json",
+      "page": "chint-dtsu666-modbus.html"
+    },
+    {
       "id": "eastron-sdm230-sdm72",
       "name": "Eastron SDM230 + SDM72DM-V2",
       "cat": "meters",
@@ -73,6 +82,24 @@
       "desc": "Power analyser: three-phase values, THD of voltage and current, energy",
       "ws": "Socomec_DIRIS_A40.json",
       "page": "socomec-diris-a40-modbus.html"
+    },
+    {
+      "id": "siemens-pac3200",
+      "name": "Siemens SENTRON PAC3200",
+      "cat": "meters",
+      "proto": "Modbus TCP",
+      "desc": "3-phase values, THD, unbalance, demand, tariff energy from Double registers",
+      "ws": "Siemens_PAC3200_workspace.json",
+      "page": "siemens-pac3200-modbus.html"
+    },
+    {
+      "id": "schneider-iem3000",
+      "name": "Schneider iEM3000 (iEM3255)",
+      "cat": "meters",
+      "proto": "Modbus RTU",
+      "desc": "Acti9 DIN-rail meter: 3-phase values, PF decoded, Int64 and Float32 energy",
+      "ws": "Schneider_iEM3000.json",
+      "page": "schneider-iem3000-modbus.html"
     },
     {
       "id": "abb-acs580",
@@ -174,6 +201,33 @@
       "page": "sunspec-modbus-sma-fronius-solaredge.html"
     },
     {
+      "id": "solaredge",
+      "name": "SolarEdge inverter + meter",
+      "cat": "solar",
+      "proto": "Modbus TCP",
+      "desc": "SunSpec 103 with scale factors, energy meter 203, house load and energy flow",
+      "ws": "SolarEdge_Inverter.json",
+      "page": "solaredge-modbus.html"
+    },
+    {
+      "id": "fronius-gen24",
+      "name": "Fronius GEN24 hybrid + Smart Meter",
+      "cat": "solar",
+      "proto": "Modbus TCP",
+      "desc": "SunSpec float models: PV, battery SOC and power, grid meter at unit 200, house load",
+      "ws": "Fronius_GEN24.json",
+      "page": "fronius-gen24-modbus.html"
+    },
+    {
+      "id": "sma-sunny-tripower",
+      "name": "SMA Sunny Tripower",
+      "cat": "solar",
+      "proto": "Modbus TCP",
+      "desc": "Unit 3, 32-bit SMA registers with NaN handling: AC, six DC inputs, insulation, grid relay, yield",
+      "ws": "SMA_Sunny_Tripower.json",
+      "page": "sma-sunny-tripower-modbus.html"
+    },
+    {
       "id": "deye-hybrid",
       "name": "Deye / Sunsynk / Growatt hybrid",
       "cat": "solar",
@@ -199,6 +253,15 @@
       "desc": "Hybrid inverter at address 247: PV strings, battery and SOC, energy flow, work mode",
       "ws": "GoodWe_ET_Hybrid.json",
       "page": "goodwe-et-hybrid-modbus.html"
+    },
+    {
+      "id": "solis-inverter",
+      "name": "Solis string inverter",
+      "cat": "solar",
+      "proto": "Modbus RTU",
+      "desc": "AC and DC power, energy today / month / total, both MPPTs, state and temperature (FC04 3000 map)",
+      "ws": "Solis_Inverter.json",
+      "page": "solis-inverter-modbus.html"
     },
     {
       "id": "lufft-ws",
@@ -264,6 +327,15 @@
       "page": "danfoss-ak-cc-350-modbus.html"
     },
     {
+      "id": "danfoss-erc214",
+      "name": "Danfoss ERC 214 refrigeration controller",
+      "cat": "hvac",
+      "proto": "Modbus RTU",
+      "desc": "Cold room: air and evaporator temperature, set point, compressor, defrost, fan and alarm relay",
+      "ws": "Danfoss_ERC214.json",
+      "page": "danfoss-erc-21x-modbus.html"
+    },
+    {
       "id": "ebmpapst-ec",
       "name": "ebm-papst EC fans (16 on one bus)",
       "cat": "hvac",
@@ -298,6 +370,24 @@
       "desc": "Generator controller: engine, generator and mains values, control mode, alarms, run hours",
       "ws": "DeepSea_DSE7320.json",
       "page": "deepsea-dse7320-modbus.html"
+    },
+    {
+      "id": "deepsea-dse8610",
+      "name": "Deep Sea DSE8610 MKII (load share)",
+      "cat": "plc",
+      "proto": "Modbus TCP",
+      "desc": "Sets on a common bus: bus values, load share, sync slip, priority, 8xxx alarms",
+      "ws": "DeepSea_DSE8610.json",
+      "page": "deepsea-dse8610-modbus.html"
+    },
+    {
+      "id": "woodward-easygen3000",
+      "name": "Woodward easYgen-3000 (genset)",
+      "cat": "plc",
+      "proto": "Modbus RTU",
+      "desc": "Protocol 5010: mains / generator values with exponents, control mode, breakers, alarm classes, J1939 engine",
+      "ws": "Woodward_easYgen3000.json",
+      "page": "woodward-easygen-3000-modbus.html"
     },
     {
       "id": "sun2000-ha",

@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fronius GEN24 Modbus TCP: SunSpec Registers, Meter Unit 200</title>
+<meta name="description" content="Fronius GEN24 Modbus TCP: SunSpec float map, register minus one (W 40092 = address 40091), Smart Meter on unit 200, battery SOC in model 124. Free workspace.">
+<meta name="keywords" content="Fronius Modbus, Fronius GEN24 Modbus, Fronius GEN24 Modbus TCP, Fronius SunSpec, SunSpec Fronius, Fronius Symo GEN24 Modbus registers, Fronius Primo GEN24 Modbus, Fronius Smart Meter Modbus, Fronius Modbus unit 200, Fronius battery SOC Modbus, Fronius Modbus register map">
+<meta name="author" content="ModbusManager">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://modbusmanager.com/fronius-gen24-modbus.html">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+<meta property="og:site_name" content="ModbusManager">
+<meta property="og:title" content="Fronius GEN24 Modbus TCP: SunSpec Registers, Meter Unit 200">
+<meta property="og:description" content="Read a Fronius Primo / Symo GEN24 Plus over Modbus TCP with Fronius' own register maps: SunSpec float (the factory setting), every register one less on the wire, inverter on unit 1 and the Smart Meter on unit 200, PV strings and battery in models 160 and 124 that keep integer scale factors. Free ModbusManager workspace.">
+<meta property="og:url" content="https://modbusmanager.com/fronius-gen24-modbus.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://modbusmanager.com/og-fronius-gen24.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-11-30T00:00:00Z">
+<meta property="article:section" content="Guides">
+<meta property="article:tag" content="Fronius">
+<meta property="article:tag" content="Modbus">
+<meta property="article:tag" content="Solar inverter">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fronius GEN24 Modbus TCP: SunSpec Registers, Meter Unit 200">
+<meta name="twitter:description" content="Read a Fronius Primo / Symo GEN24 Plus over Modbus TCP with Fronius' own register maps: SunSpec float (the factory setting), every register one less on the wire, inverter on unit 1 and the Smart Meter on unit 200, PV strings and battery in models 160 and 124 that keep integer scale factors. Free ModbusManager workspace.">
+<meta name="twitter:image" content="https://modbusmanager.com/og-fronius-gen24.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Fronius GEN24 Modbus TCP: SunSpec Float, Register Minus One, Smart Meter on Unit 200",
+  "description": "Read a Fronius Primo / Symo GEN24 Plus over Modbus TCP with Fronius' own register maps: SunSpec float (the factory setting), every register one less on the wire, inverter on unit 1 and the Smart Meter on unit 200, PV strings and battery in models 160 and 124 that keep integer scale factors. Free ModbusManager workspace.",
+  "url": "https://modbusmanager.com/fronius-gen24-modbus.html",
+  "image": "https://modbusmanager.com/og-fronius-gen24.png",
+  "datePublished": "2026-11-30",
+  "author": {
+    "@type": "Organization",
+    "name": "ModbusManager",
+    "url": "https://modbusmanager.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ModbusManager",
+    "url": "https://modbusmanager.com"
+  },
+  "keywords": "Fronius Modbus, Fronius GEN24 Modbus, Fronius GEN24 Modbus TCP, Fronius SunSpec, SunSpec Fronius, Fronius Symo GEN24 Modbus registers, Fronius Primo GEN24 Modbus, Fronius Smart Meter Modbus, Fronius Modbus unit 200, Fronius battery SOC Modbus, Fronius Modbus register map"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does Fronius publish a Modbus register map for GEN24?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The \"Fronius GEN24 - Modbus TCP and RTU\" operating instructions on manuals.fronius.com link gen24-modbus-api-external-docs.zip, which holds Excel register maps for the inverter (float and int+SF, with and without a battery) and for the Fronius Smart Meter."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I subtract 1 from Fronius register numbers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Fronius tables count registers from 1, and the manual says to read register 40001 with address 40000 (0x9C40). AC power, register 40092 in the float map, is address 40091 on the wire."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which unit ID does the Fronius Smart Meter use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "200 by default. The inverter answers on unit 1 and passes requests for unit 200 to the Smart Meter on its Modbus RTU port. A second meter is 201, a third 202. The offset can be changed in Communication > Modbus."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Float or int+SF on a Fronius GEN24?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Float (models 113 and 213) is the factory setting and needs no scale factors for power, energy and voltage. Int+SF (103 and 203) moves every register. Either way the MPPT model 160 and the battery model 124 stay integer with scale factors."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I read the Fronius battery state of charge?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Model 124, ChaState: register 40362 (address 40361) times 10 to the power of ChaState_SF at register 40376, which reads -2 - so 6340 means 63.40 %. ChaSt at register 40365 says charging (4), discharging (3) or holding (6). These are the addresses with two MPPT and a battery; walk the SunSpec chain if yours differ."
+      }
+    }
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+:root{--enclosure:#D8DAD5;--enclosure2:#E6E8E3;--plate:#F4F5F2;--ink:#16181A;--body:#3A3E40;--muted:#5F5E5A;--steel:#B9BDB6;--safety:#F2A900;--amber-ink:#9A6700;--run:#1E7A4F;--bad:#A32D2D}
+body{font-family:'Archivo',sans-serif;background:var(--enclosure);color:var(--ink);min-height:100vh}
+nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 2rem;border-bottom:2px solid var(--ink);position:sticky;top:0;background:var(--enclosure2);z-index:100}
+.logo{font-family:'Saira Condensed',sans-serif;font-size:1.25rem;font-weight:700;color:var(--ink);letter-spacing:0.05em;text-transform:uppercase;text-decoration:none}
+.logo span{color:var(--amber-ink)}
+.nav-links{display:flex;gap:1.1rem;list-style:none;font-family:'IBM Plex Mono',monospace;font-size:0.74rem;letter-spacing:0.04em;color:var(--muted);flex-wrap:wrap}
+.nav-links a{color:inherit;text-decoration:none;text-transform:uppercase;white-space:nowrap}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{background:var(--ink);color:var(--safety);padding:0.5rem 1.3rem;border-radius:2px;font-family:'Saira Condensed',sans-serif;font-size:0.95rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;text-decoration:none}
+.nav-cta:hover{color:#fff}
+.hazard{height:10px;background:repeating-linear-gradient(45deg,var(--safety) 0 14px,var(--ink) 14px 28px)}
+.article-wrap{max-width:860px;margin:0 auto;padding:3rem 2rem 5rem}
+.section{max-width:860px;margin:0 auto;padding:1rem 2rem 4.5rem}
+.sec-label{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.7rem}
+.sec-title{font-family:'Saira Condensed',sans-serif;font-size:2.2rem;font-weight:700;text-transform:uppercase;letter-spacing:0.02em;line-height:1.1;margin-bottom:1.4rem}
+@media(max-width:640px){.section{padding:0.5rem 1.2rem 3.5rem}.sec-title{font-size:1.7rem}}
+.breadcrumb{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;color:var(--muted);margin-bottom:2rem}
+.breadcrumb a{color:var(--muted);text-decoration:none}
+.breadcrumb a:hover{color:var(--ink)}
+h1{font-family:'Saira Condensed',sans-serif;font-size:2.6rem;font-weight:700;line-height:1.05;text-transform:uppercase;letter-spacing:0.01em;margin-bottom:1rem}
+h2{font-family:'Saira Condensed',sans-serif;font-size:1.5rem;font-weight:700;text-transform:uppercase;letter-spacing:0.03em;margin:2.5rem 0 0.8rem;padding-top:0.5rem;border-top:2px solid var(--ink)}
+h3{font-family:'Saira Condensed',sans-serif;font-size:1.1rem;font-weight:600;text-transform:uppercase;letter-spacing:0.03em;margin:1.5rem 0 0.5rem;color:var(--amber-ink)}
+p{font-size:0.93rem;color:var(--body);line-height:1.75;margin-bottom:1rem}
+ul{font-size:0.93rem;color:var(--body);line-height:1.75;margin:0 0 1rem 1.2rem;padding-left:0.6rem}
+li{margin-bottom:0.4rem}
+.lead{font-size:1.05rem;color:var(--ink);line-height:1.7;margin-bottom:2rem;border-left:3px solid var(--safety);padding-left:1rem}
+code{font-family:'IBM Plex Mono',monospace;font-size:0.82rem;background:#fff;border:1px solid var(--steel);padding:1px 5px;border-radius:2px}
+pre{font-family:'IBM Plex Mono',monospace;font-size:0.8rem;background:var(--ink);color:#E6E8E3;padding:1.2rem 1.4rem;border-radius:3px;overflow-x:auto;margin:1.2rem 0;line-height:1.6}
+pre .c{color:#888}
+pre .v{color:#F2A900}
+pre .k{color:#7ec8e3}
+table{width:100%;border-collapse:collapse;font-size:0.83rem;margin:1.2rem 0;background:var(--plate);border:2px solid var(--ink)}
+th{text-align:left;padding:0.65rem 0.9rem;border-bottom:2px solid var(--ink);background:var(--enclosure2);font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted)}
+td{padding:0.6rem 0.9rem;border-bottom:1px solid var(--steel);color:var(--body)}
+tr:hover td{background:#ECEEE9}
+td.mono{font-family:'IBM Plex Mono',monospace;font-size:0.78rem}
+td.formula{font-family:'IBM Plex Mono',monospace;font-size:0.78rem;color:var(--amber-ink)}
+.callout{background:var(--plate);border:1.5px solid var(--ink);border-left:4px solid var(--safety);padding:1rem 1.2rem;border-radius:2px;margin:1.5rem 0;font-size:0.88rem;color:var(--body);line-height:1.6}
+.callout strong{color:var(--ink)}
+.callout.tip{border-left-color:var(--run)}
+.callout.warn{border-left-color:var(--bad)}
+.step-num{display:inline-block;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:0.85rem;background:var(--ink);color:var(--safety);padding:2px 8px;border-radius:2px;margin-right:8px;letter-spacing:0.05em}
+.cta-box{background:var(--ink);color:var(--enclosure);padding:2rem 2.2rem;border-radius:3px;margin:3rem 0;display:flex;gap:2rem;align-items:center;flex-wrap:wrap}
+.cta-box h3{color:var(--safety);margin:0 0 0.4rem;font-size:1.2rem;border:none;padding:0}
+.cta-box p{color:#B9BDB6;font-size:0.85rem;margin:0}
+.cta-box a{background:var(--safety);color:var(--ink);padding:0.65rem 1.4rem;border-radius:2px;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:1rem;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.cta-box a:hover{background:#fff}
+.download-box{border:2px solid var(--ink);background:var(--enclosure2);padding:1.4rem 1.8rem;border-radius:3px;margin:2rem 0;display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.download-box h3{margin:0 0 0.3rem;font-size:1rem;border:none;padding:0;overflow-wrap:anywhere;font-family:'IBM Plex Mono',monospace;color:var(--ink)}
+.download-box p{margin:0;font-size:0.82rem;color:var(--muted);max-width:46ch}
+.download-box a{background:var(--ink);color:var(--enclosure);padding:0.6rem 1.3rem;border-radius:2px;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:0.95rem;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.download-box a:hover{background:var(--safety);color:var(--ink)}
+footer{border-top:2px solid var(--ink);padding:2rem 3rem;display:flex;justify-content:space-between;align-items:center;font-size:0.8rem;color:var(--muted);flex-wrap:wrap;gap:1rem;background:var(--enclosure2)}
+.footer-logo{font-family:'Saira Condensed',sans-serif;color:var(--ink);font-weight:700;text-transform:uppercase;letter-spacing:0.05em}
+footer a{color:var(--muted);text-decoration:none}
+footer a:hover{color:var(--ink)}
+@media(max-width:640px){nav .nav-links{display:none}.article-wrap{padding:2rem 1.2rem 4rem}h1{font-size:2rem}}
+
+@media(max-width:680px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}td,th{white-space:normal;word-break:break-word}}
+
+@media(max-width:680px){nav{padding:0.7rem 1rem;gap:0.6rem}.nav-cta{padding:0.4rem 0.7rem;font-size:0.75rem}nav>div>a:first-child{display:none}}
+
+
+.nav-burger{display:none;background:none;border:none;font-size:1.5rem;color:var(--ink,#16181A);cursor:pointer;padding:0 0.3rem;line-height:1}
+@media(max-width:768px){
+.nav-burger{display:block;margin-left:auto}
+nav .nav-links.open{display:flex!important;flex-direction:column;position:absolute;top:100%;left:0;right:0;box-sizing:border-box;background:var(--enclosure2,#e8e9e4);border-bottom:2px solid var(--ink,#16181A);padding:0.8rem 1.2rem;gap:0.9rem;z-index:150;box-shadow:0 8px 20px rgba(0,0,0,0.15)}
+}
+
+@media(max-width:768px){nav>div>a:first-child{display:none}.nav-cta{padding:0.4rem 0.7rem;font-size:0.75rem}.compare-table{min-width:0!important}}
+
+@media(max-width:768px){nav .nav-links.open a,nav .nav-links.open .nav-drop-label{white-space:normal!important;word-break:break-word}}
+
+@media(max-width:680px){pre,code{white-space:pre-wrap;word-break:break-word;max-width:100%;overflow-x:auto}}
+
+/* family slogan band, slim (2026-10-22) */
+.slogan-band.slim{background:var(--safety,#F2A900);border-bottom:2px solid var(--ink,#16181A);padding:0.5rem 1rem;text-align:center;color:var(--ink,#16181A);display:flex;gap:0.3rem 1rem;justify-content:center;align-items:baseline;flex-wrap:wrap}
+.slogan-band.slim .sb-main{font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:1.3rem;line-height:1.1;letter-spacing:0.05em;text-transform:uppercase}
+.slogan-band.slim .sb-sub{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;letter-spacing:0.05em;text-transform:uppercase}
+.slogan-band.slim a{color:var(--ink,#16181A);font-weight:700}
+@media(max-width:768px){.slogan-band.slim .sb-main{font-size:1.05rem}.slogan-band.slim .sb-sub{display:none}}
+</style>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-42Q8HEKC0X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    'ad_storage': 'denied',
+    'ad_user_data': 'denied',
+    'ad_personalization': 'denied',
+    'analytics_storage': 'denied'
+  });
+  try { if (localStorage.getItem('mm_consent') === 'granted') { gtag('consent', 'update', {'analytics_storage': 'granted'}); } } catch(e) {}
+  gtag('js', new Date());
+  gtag('config', 'G-42Q8HEKC0X');
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org","@type": "BreadcrumbList","itemListElement": [{"@type": "ListItem","position": 1,"name": "ModbusManager","item": "https://modbusmanager.com/"},{"@type": "ListItem","position": 2,"name": "Guides","item": "https://modbusmanager.com/modbus-device-guides.html"},{"@type": "ListItem","position": 3,"name": "Fronius GEN24 Modbus","item": "https://modbusmanager.com/fronius-gen24-modbus.html"}]}
+</script>
+<style id="sf-css">
+footer.sf{display:block;text-align:left;padding:2.2rem 3rem 1.6rem;border-top:2px solid var(--ink,#16181A);background:var(--enclosure2,#E8EAE5);color:var(--muted,#5F5E5A);font-family:'Archivo',sans-serif;font-size:.92rem}
+footer.sf a{color:var(--muted,#5F5E5A);text-decoration:none}
+footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
+.sf-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.6rem 2rem;max-width:1100px}
+.sf-col{display:flex;flex-direction:column;gap:.45rem;min-width:0}
+.sf-h{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink,#16181A);font-weight:600;margin-bottom:.2rem}
+.sf-bot{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;align-items:baseline;justify-content:space-between;border-top:1px solid var(--steel,#B9BDB6);margin-top:1.8rem;padding-top:1rem;font-size:.85rem}
+.sf-logo{font-family:'Saira Condensed',sans-serif;color:var(--ink,#16181A);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+@media(max-width:768px){footer.sf{padding:1.8rem 1.2rem}.sf-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1100px){.sec-label,.eyebrow,.np-eyebrow,.np-specs span,.step-label,.def-label,.toc-label,.c-label,.q-k,.plan-label,.os-tag,.pro-tag,.ed,.sb-sub,.sb-sub a,.nd-head,.also-label,figcaption{font-size:11px!important}}
+.sf-swipe{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--amber-ink,#8A6200);text-align:right;margin:.3rem 0 .4rem}
+.sf-swipe[hidden]{display:none}
+</style>
+<style id="site-nav">
+/* site menu (tools/web-research/site-nav.js) */
+.nav-drop{position:relative;padding-bottom:0.6rem;margin-bottom:-0.6rem}
+.nav-drop-label{cursor:pointer;text-transform:uppercase;white-space:nowrap;color:inherit;display:inline-block}
+.nav-drop.nd-has>.nav-drop-label{color:var(--ink,#16181A);font-weight:600}
+.nav-drop-menu{position:absolute;top:100%;left:0;padding-top:0.6rem;display:none;z-index:200}
+.nav-drop:hover>.nav-drop-menu,.nav-drop:focus-within>.nav-drop-menu{display:block}
+.nd-box{display:flex;flex-direction:column;background:var(--enclosure2,#e8e9e4);border:1px solid var(--ink,#16181A);border-radius:3px;box-shadow:0 6px 20px rgba(0,0,0,0.18);padding:0.35rem 0;min-width:210px}
+.nav-drop-menu a,.nd-glabel{display:flex;align-items:center;gap:0.55rem;padding:0.45rem 1rem;white-space:nowrap;text-transform:none;font-family:'IBM Plex Mono',monospace;font-size:0.78rem;letter-spacing:0.02em;color:var(--ink,#16181A);text-decoration:none;background:none;border:none;text-align:left;cursor:pointer;width:100%;box-sizing:border-box}
+.nav-drop-menu a:hover,.nd-glabel:hover,.nd-group:hover>.nd-glabel,.nd-group.open>.nd-glabel{background:var(--safety,#F2A900);color:var(--ink,#16181A)}
+.nav-drop-menu .ni{display:inline-block;width:1.25rem;text-align:center;flex:none;font-size:0.9rem;line-height:1}
+.nav-drop-menu a.nd-sub{padding-left:2.1rem;font-size:0.75rem}
+.nav-drop-menu .nd-hot{color:#9A6700;font-weight:600}
+.nav-drop-menu a[aria-current="page"]{font-weight:700;box-shadow:inset 3px 0 0 var(--safety,#F2A900)}
+.nd-group.nd-has>.nd-glabel{font-weight:700}
+.nd-arrow{margin-left:auto;padding-left:1rem;font-size:0.7rem;color:var(--muted,#5F5E5A);display:inline-block;transform-origin:calc(50% + 0.5rem) 50%}
+.nd-group{position:relative}
+.nd-flyout{display:none;position:absolute;left:100%;top:-0.4rem;padding-left:0.25rem;z-index:210}
+.nd-group:hover>.nd-flyout,.nd-group:focus-within>.nd-flyout,.nd-group.open>.nd-flyout{display:block}
+.nd-head{font-family:'IBM Plex Mono',monospace;font-size:0.64rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted,#5F5E5A);padding:0.55rem 1rem 0.15rem;border-top:1px solid var(--steel,#B9BDB6);margin-top:0.25rem}
+.nd-box>.nd-head:first-child{border-top:none;margin-top:0}
+/* tablet (769-1100px): logo, six menu items and the button need ~840px; below that the menu
+   wrapped to two or three lines and the download button ran off the screen (2026-11-10).
+   769-900px gets the ☰ menu as on phones (the pages' own phone rules stop at 768px);
+   901-1100px keeps the row, tighter. The small text download link repeats the button,
+   so it goes in this range, as it already does on phones. */
+@media(min-width:769px) and (max-width:1100px){
+nav{gap:1rem!important;padding-left:1.2rem!important;padding-right:1.2rem!important}
+nav .nav-links{gap:1.1rem!important;letter-spacing:0.02em!important;white-space:nowrap}
+nav>div>a:not(.nav-cta){display:none!important}
+nav .nav-cta{white-space:nowrap;padding:0.45rem 0.9rem!important}
+}
+@media(min-width:769px) and (max-width:900px){
+nav .nav-burger{display:block!important;margin-left:auto}
+nav .nav-links{display:none!important}
+nav .nav-links.open{display:flex!important;flex-direction:column;position:absolute;top:100%;left:0;right:0;box-sizing:border-box;background:var(--enclosure2,#e8e9e4);border-bottom:2px solid var(--ink,#16181A);padding:0.8rem 1.2rem;gap:0.9rem;z-index:150;box-shadow:0 8px 20px rgba(0,0,0,0.15);white-space:normal;margin:0!important}
+}
+@media(max-width:900px){
+nav .nav-links.open{align-items:stretch;text-align:left}
+nav .nav-links.open .nav-drop{padding-bottom:0;margin-bottom:0}
+nav .nav-links.open .nav-drop-label{font-weight:700;color:var(--ink,#16181A)}
+nav .nav-links.open .nav-drop-menu{position:static;display:block;padding:0;margin:0.3rem 0 0.2rem}
+nav .nav-links.open .nd-box{border:none;box-shadow:none;background:none;padding:0;min-width:0}
+nav .nav-links.open .nav-drop-menu a,nav .nav-links.open .nd-glabel{padding:0.4rem 0;font-size:0.82rem;white-space:normal}
+nav .nav-links.open .nav-drop-menu a.nd-sub{padding-left:1.8rem}
+nav .nav-links.open .nd-flyout a[aria-current="page"]{padding-left:0.6rem}
+nav .nav-links.open .nd-flyout{position:static;padding:0 0 0.3rem 1.8rem;display:none}
+nav .nav-links.open .nd-group:hover>.nd-flyout,nav .nav-links.open .nd-group:focus-within>.nd-flyout{display:none}
+nav .nav-links.open .nd-group.open>.nd-flyout{display:block}
+nav .nav-links.open .nd-group.open>.nd-glabel,nav .nav-links.open .nd-group:hover>.nd-glabel{background:none}
+nav .nav-links.open .nd-group.open .nd-arrow{transform:rotate(90deg)}
+nav .nav-links.open .nd-head{padding:0.45rem 0 0.1rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="logo">Modbus<span>Manager</span></a>
+    <button class="nav-burger" aria-label="Menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+  <ul class="nav-links">
+    <li class="nav-drop">
+      <span class="nav-drop-label" tabindex="0">Features &#9662;</span>
+      <div class="nav-drop-menu"><div class="nd-box">
+        <a href="/modbus-scanner.html" class="nd-hot"><span class="ni">&#128269;&#65039;</span>Modbus Scanner</a>
+        <a href="/modbus-slave-simulator.html"><span class="ni">&#129514;&#65039;</span>Slave Simulator</a>
+        <a href="/modbus-rtu-over-tcp.html" class="nd-sub"><span class="ni">&#128257;&#65039;</span>RTU over TCP</a>
+        <a href="/modbus-tcp-security-tls.html" class="nd-sub"><span class="ni">&#128274;&#65039;</span>Modbus TCP Security (TLS)</a>
+        <a href="/modbus-hmi-dashboard.html"><span class="ni">&#128202;&#65039;</span>HMI Dashboard</a>
+        <a href="/modbus-hmi-runtime.html" class="nd-sub"><span class="ni">&#128421;&#65039;</span>HMI Runtime (OEM)</a>
+        <a href="/modbus-data-logger-software.html"><span class="ni">&#128200;&#65039;</span>Data Logger</a>
+        <a href="/modbus-rtu-rs485-data-logger.html" class="nd-sub"><span class="ni">&#128223;&#65039;</span>RTU / RS-485 Logging</a>
+        <a href="/modbus-logging-interval-deadband.html" class="nd-sub"><span class="ni">&#9201;&#65039;</span>Interval &amp; Deadband</a>
+        <a href="/modbus-to-csv-logging.html" class="nd-sub"><span class="ni">&#128196;&#65039;</span>CSV Export</a>
+        <a href="/modbus-alarm-software.html"><span class="ni">&#128276;&#65039;</span>Alarms</a>
+        <a href="/modbus-gateway-software.html"><span class="ni">&#128256;&#65039;</span>Gateway</a>
+        <a href="/modbus-to-mqtt.html" class="nd-sub"><span class="ni">&#128225;&#65039;</span>Modbus to MQTT</a>
+        <a href="/modbus-structured-text-scripting.html"><span class="ni">&#127991;&#65039;</span>Tags &amp; Structured Text</a>
+      </div></div>
+    </li>
+    <li class="nav-drop nd-has">
+      <span class="nav-drop-label" tabindex="0">Guides &#9662;</span>
+      <div class="nav-drop-menu"><div class="nd-box">
+        <a href="/modbus-device-guides.html"><span class="ni">&#128218;&#65039;</span>All guides</a>
+        <div class="nd-group nd-has">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#9728;&#65039;</span>Solar &amp; inverters<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/huawei-smartlogger-modbus.html">Huawei SmartLogger</a>
+            <a href="/huawei-sun2000-modbus.html">Huawei SUN2000</a>
+            <a href="/huawei-sun2000-home-assistant.html">SUN2000 &rarr; Home Assistant</a>
+            <a href="/sungrow-inverter-modbus.html">Sungrow Inverters</a>
+            <a href="/sunspec-modbus-sma-fronius-solaredge.html">SunSpec: SMA, Fronius, SolarEdge</a>
+            <a href="/fronius-gen24-modbus.html" aria-current="page">Fronius GEN24 inverter</a>
+            <a href="/sma-sunny-tripower-modbus.html">SMA Sunny Tripower</a>
+            <a href="/solaredge-modbus.html">SolarEdge Inverters</a>
+            <a href="/victron-gx-modbus-tcp.html">Victron Cerbo GX</a>
+            <a href="/goodwe-et-hybrid-modbus.html">GoodWe ET Hybrid</a>
+            <a href="/solis-inverter-modbus.html">Solis inverter</a>
+            <a href="/deye-sunsynk-growatt-modbus.html">Deye, Sunsynk &amp; Growatt</a>
+            <a href="/lufft-ws-weather-sensor-modbus.html">Lufft WS weather sensors</a>
+          </div></div>
+        </div>
+        <div class="nd-group">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#128268;&#65039;</span>EV charging<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/alfen-eve-modbus.html">Alfen Eve EV charger</a>
+          </div></div>
+        </div>
+        <div class="nd-group">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#9889;&#65039;</span>Energy meters<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/schneider-powerlogic-pm5000-modbus.html">Schneider PM5000</a>
+            <a href="/schneider-pm3200-modbus.html">Schneider PM3250</a>
+            <a href="/schneider-iem3000-modbus.html">Schneider iEM3250</a>
+            <a href="/chint-dtsu666-modbus.html">Chint DTSU666 energy meter</a>
+            <a href="/eastron-sdm630-modbus.html">Eastron SDM630</a>
+            <a href="/eastron-sdm120-modbus.html">Eastron SDM120</a>
+            <a href="/eastron-sdm230-sdm72-modbus.html">Eastron SDM230 / SDM72</a>
+            <a href="/carlo-gavazzi-em24-em340-modbus.html">Carlo Gavazzi EM340 / EM24</a>
+            <a href="/janitza-umg-96-pa-modbus.html">Janitza UMG 96-PA</a>
+            <a href="/siemens-pac3200-modbus.html">Siemens SENTRON PAC3200</a>
+            <a href="/socomec-diris-a40-modbus.html">Socomec DIRIS A-40</a>
+            <a href="/wattnode-modbus.html">WattNode</a>
+          </div></div>
+        </div>
+        <div class="nd-group">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#9832;&#65039;</span>Heat pumps &amp; HVAC<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/nibe-s-series-modbus.html">NIBE S-series heat pumps</a>
+            <a href="/coolmaster-vrf-modbus.html">CoolMasterNet VRF</a>
+            <a href="/grundfos-magna3-cim-modbus.html">Grundfos MAGNA3 (CIM)</a>
+            <a href="/carel-pco-modbus.html">Carel pCO (chiller / AHU)</a>
+          </div></div>
+        </div>
+        <div class="nd-group">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#9881;&#65039;</span>Drives &amp; EC fans<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/abb-acs580-modbus.html">ABB ACS580</a>
+            <a href="/abb-acs880-modbus.html">ABB ACS880</a>
+            <a href="/abb-ach580-modbus.html">ABB ACH580</a>
+            <a href="/danfoss-vlt-fc102-fc302-modbus.html">Danfoss FC 102 / FC 302</a>
+            <a href="/schneider-altivar-atv320-atv630-modbus.html">Schneider ATV320 / ATV630</a>
+            <a href="/siemens-sinamics-g120-modbus.html">Siemens SINAMICS G120</a>
+            <a href="/powerflex-525-modbus.html">PowerFlex 525</a>
+            <a href="/durapulse-gs20-modbus.html">DURApulse GS20</a>
+            <a href="/yaskawa-v1000-modbus.html">Yaskawa V1000</a>
+            <a href="/modbus-hmi-ebm-papst.html">ebm-papst EC Fan</a>
+            <a href="/modbus-vfd-speed-reference.html">VFD Speed Registers</a>
+          </div></div>
+        </div>
+        <div class="nd-group">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#127981;&#65039;</span>Siemens PLCs<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/modbus-hmi-siemens-s7-1200.html">Siemens S7-1200 HMI</a>
+            <a href="/siemens-s7-put-get.html">Siemens S7 PUT/GET</a>
+          </div></div>
+        </div>
+        <div class="nd-group">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#127899;&#65039;</span>Controllers<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/omron-e5cc-modbus.html">Omron E5CC temperature controller</a>
+            <a href="/danfoss-ak-cc-350-modbus.html">Danfoss AK-CC 350 case controller</a>
+            <a href="/danfoss-erc-21x-modbus.html">Danfoss ERC 21x refrigeration controller</a>
+            <a href="/deepsea-dse7320-modbus.html">Deep Sea DSE7320 generator</a>
+            <a href="/deepsea-dse8610-modbus.html">Deep Sea DSE8610 load share</a>
+            <a href="/woodward-easygen-3000-modbus.html">Woodward easYgen-3000 generator</a>
+          </div></div>
+        </div>
+        <a href="/register-map-service.html"><span class="ni">&#128203;&#65039;</span>Register Map from your PDF</a>
+        <a href="/workspace.html"><span class="ni">&#128190;&#65039;</span>Workspaces: open &amp; use</a>
+        <a href="/manual.html"><span class="ni">&#128214;&#65039;</span>Documentation</a>
+        <a href="/modbus-poll-alternative.html"><span class="ni">&#9878;&#65039;</span>vs Modbus Poll</a>
+      </div></div>
+    </li>
+    <li><a href="/#pro">Pro</a></li>
+    <li><a href="/#pricing">Pricing</a></li>
+    <li><a href="/#support">Support</a></li>
+    <li><a href="https://bacmanager.com">BACManager &#8599;</a></li>
+  </ul>
+  <div style="display:flex;gap:12px;align-items:center">
+    <a href="#download" data-dl="github.com/vend123/modbusmanager-downloads/releases/download/pro-v1.9.12/Modbus.Manager.Pro.Setup.1.9.12.exe" style="font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--amber-ink);text-decoration:none;letter-spacing:0.04em" onclick="gtag('event', 'trial_download', {'event_category': 'Download', 'event_label': 'ModbusManagerPro-Fronius GEN24-NavText', 'product': 'pro', 'value': 1})">Pro trial ↓</a>
+    <a href="#download" data-dl="github.com/vend123/modbusmanager-downloads/releases/download/v1.4.16/Modbus.Manager.Setup.1.4.16.exe" class="nav-cta" onclick="gtag('event', 'trial_download', {'event_category': 'Download', 'event_label': 'ModbusManager-Fronius GEN24-Nav', 'product': 'standard', 'value': 1})">Download free trial</a>
+  </div>
+</nav>
+<div class="slogan-band slim">
+  <span class="sb-main">Every device. One tool. Pay once.</span>
+  <span class="sb-sub">Modbus &middot; BACnet &middot; Siemens S7 &middot; one-time licence &middot; also from us: <a href="https://bacmanager.com">BACManager&nbsp;&#8599;</a></span>
+</div>
+<div class="hazard"></div>
+
+<div class="article-wrap">
+
+  <div class="breadcrumb">
+    <a href="/">ModbusManager</a> &rsaquo; Guides &rsaquo; Fronius GEN24 Modbus
+  </div>
+
+  <h1>Fronius GEN24 Modbus TCP: SunSpec Float, Register Minus One, Smart Meter on Unit 200</h1>
+
+  <p class="lead">Fronius Primo GEN24 and Symo GEN24 inverters (and the GEN24 Plus with a battery) speak SunSpec over Modbus TCP, and Fronius publishes the register maps as Excel files next to its &ldquo;Fronius GEN24 &ndash; Modbus TCP and RTU&rdquo; operating instructions. Three things trip people up: every register number in those maps is one higher than the address you send, the Smart Meter sits behind the inverter on unit 200, and the PV inputs and the battery stay integer-with-scale-factor even when the inverter is set to &ldquo;float&rdquo;. This guide covers the settings, the registers for power, energy, PV strings, battery and grid meter, and a worked frame.</p>
+
+  <figure style="margin:1.8rem 0;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--ink)">
+    <img src="/fronius-gen24-dashboard.png" width="1320" height="825" loading="lazy" decoding="async"
+         alt="ModbusManager Pro dashboard for a Fronius Symo GEN24 Plus with a battery and a Smart Meter: energy flow with PV 7.2 kW, battery charging 2.5 kW at 63.4 % state of charge, 2.7 kW fed into the grid and a house load of 1.85 kW, inverter AC power 4559 W, meter -2709 W, inverter state MPPT, battery Charging, MPPT 1 612.4 V, MPPT 2 547.8 V, minimum reserve 10 %, 50.01 Hz, cabinet 41.3 °C, lifetime 18452 kWh, and a trend of PV, battery, grid and house power"
+         style="width:100%;height:auto;display:block">
+    <figcaption style="font-family:'IBM Plex Mono',monospace;font-size:.68rem;color:var(--steel);padding:.6rem .9rem;background:var(--ink)">
+      The free workspace below on a simulated Symo GEN24 10.0 Plus &mdash; SunSpec float, inverter on unit 1, Smart Meter on unit 200, every address one less than Fronius' register number.
+    </figcaption>
+  </figure>
+
+  <h2>Connection Settings</h2>
+  <p>On the inverter's web interface open <strong>Communication &rsaquo; Modbus</strong> and switch on the TCP server. The settings, as the operating instructions list them:</p>
+  <table>
+    <tr><th>Setting</th><th>Value</th></tr>
+    <tr><td>Transport</td><td>Modbus TCP, Ethernet or Wi-Fi of the inverter (RTU server on M0 / M1 also possible)</td></tr>
+    <tr><td>Modbus port</td><td class="mono">502 or 1502</td></tr>
+    <tr><td>Inverter unit ID</td><td class="mono">1 &mdash; &ldquo;always 0x01&rdquo; over TCP</td></tr>
+    <tr><td>Meter address offset</td><td class="mono">200 (factory) &mdash; Smart Meter 1 = unit 200, meter 2 = 201 &hellip; meter 5 = 204</td></tr>
+    <tr><td>SunSpec Model Type</td><td><strong>float</strong> (inverter 111 / 112 / 113, meter 211 / 212 / 213) or int + SF (101 / 102 / 103, 201 / 202 / 203)</td></tr>
+    <tr><td>Allow Control</td><td>off for monitoring; needed for power limits, cos &phi; and battery control</td></tr>
+    <tr><td>Timing</td><td>requests one after another (at most 2 in parallel), timeout at least 1 s</td></tr>
+  </table>
+  <p>Fronius calls float &ldquo;the default set inverter model&rdquo;, and this page uses it. The two model types have <strong>different register numbers</strong> for almost everything, so pick one, check it on the inverter, and use the matching map.</p>
+  <div class="callout">
+    <strong>Restrict Control</strong> limits writes to one client IP address. Reading works without it. If a second program (an energy manager, a wallbox, Home Assistant) already polls the inverter, keep your requests sequential and not faster than you need &mdash; Fronius warns that requests in millisecond intervals lead to long response times.
+  </div>
+
+  <h2>The Three Rules</h2>
+
+  <h3>1. Send the register number minus one</h3>
+  <p>Fronius tables count registers from 1. The manual is explicit: &ldquo;To read register 40001, use address 40000 (0x9C40).&rdquo; Its own example reads the manufacturer string from register 40005 with address 0x9C44 = 40004: <span class="mono">01 03 9C 44 00 04 2A 4C</span>, answer &ldquo;Fronius&rdquo;. So AC power, register 40092 in the float map, goes on the wire as <strong>40091</strong>. Every address on this page and in the workspace is the wire address; the tables give both.</p>
+
+  <h3>2. The meter is unit 200, the inverter unit 1</h3>
+  <p>The Smart Meter is wired to the inverter's Modbus RTU port; over TCP you reach it through the inverter's IP address with <strong>unit ID 200</strong>. The meter has its own complete SunSpec map from 40001 &mdash; same &ldquo;SunS&rdquo;, its own common model, meter model 213. Asking unit 1 for meter data gives you the inverter's registers at the same numbers; asking a unit with no meter behind it gives exception 11 (gateway target device failed to respond).</p>
+
+  <h3>3. Float is not float everywhere</h3>
+  <p>With float set, the inverter model 113 and the meter model 213 are 32-bit IEEE floats, high word first, no scale factor. But the <strong>MPPT model 160</strong> (PV inputs and battery power) and the <strong>storage model 124</strong> (state of charge) are integer + scale factor in both modes. Fronius auto-scales them: &ldquo;Scale factors (also possible when selecting &lsquo;Float&rsquo;!) are not static&rdquo;. Read the value and its scale factor in the same poll, every time.</p>
+
+  <h2>Find the Models: the SunSpec Chain</h2>
+  <p>Fronius warns that register addresses &ldquo;do not remain constant&rdquo;: the MPPT model has one block per DC input plus two for a battery, and every model after it moves. Read <span class="mono">40000</span> (two registers, &ldquo;SunS&rdquo;), then walk: model ID at the next address, length L after it, next model at ID + L + 2, until ID 0xFFFF. With two MPPT and a battery, float, the chain is:</p>
+  <table>
+    <tr><th>Register (Fronius)</th><th>Address (wire)</th><th>Model</th><th>Length</th></tr>
+    <tr><td class="mono">40001</td><td class="mono">40000</td><td>&ldquo;SunS&rdquo; 0x5375 0x6E53</td><td class="mono">2</td></tr>
+    <tr><td class="mono">40003</td><td class="mono">40002</td><td>1 Common (Mn, Md, Vr, SN)</td><td class="mono">65</td></tr>
+    <tr><td class="mono">40070</td><td class="mono">40069</td><td><strong>113</strong> Inverter, three-phase, float (111 on single-phase)</td><td class="mono">60</td></tr>
+    <tr><td class="mono">40132</td><td class="mono">40131</td><td>120 Nameplate (DERTyp 82 = PV + storage, WRtg)</td><td class="mono">26</td></tr>
+    <tr><td class="mono">40160</td><td class="mono">40159</td><td>121 Basic settings</td><td class="mono">30</td></tr>
+    <tr><td class="mono">40192</td><td class="mono">40191</td><td>122 Extended status</td><td class="mono">44</td></tr>
+    <tr><td class="mono">40238</td><td class="mono">40237</td><td>123 Immediate controls</td><td class="mono">24</td></tr>
+    <tr><td class="mono">40264</td><td class="mono">40263</td><td><strong>160</strong> Multiple MPPT (4 modules: MPPT 1, MPPT 2, battery charge, battery discharge)</td><td class="mono">88</td></tr>
+    <tr><td class="mono">40354</td><td class="mono">40353</td><td><strong>124</strong> Basic storage control</td><td class="mono">24</td></tr>
+    <tr><td class="mono">40380</td><td class="mono">40379</td><td>End block 0xFFFF</td><td class="mono">0</td></tr>
+  </table>
+  <p>The manual gives the end block of a float inverter as 40313 &mdash; that is the layout without a battery. With storage the end moves to 40380, so trust the chain, not one fixed number.</p>
+
+  <h2>Inverter Registers (Unit 1, Model 113 Float)</h2>
+  <table>
+    <tr><th>Register</th><th>Address</th><th>Value</th><th>Type</th><th>Unit</th></tr>
+    <tr><td class="mono">40072</td><td class="mono">40071</td><td>Total AC current (phases A / B / C at 40074 / 76 / 78)</td><td class="mono">float32</td><td>A</td></tr>
+    <tr><td class="mono">40080 / 82 / 84</td><td class="mono">40079 / 81 / 83</td><td>Line voltage AB / BC / CA</td><td class="mono">float32</td><td>V</td></tr>
+    <tr><td class="mono">40086 / 88 / 90</td><td class="mono">40085 / 87 / 89</td><td>Phase voltage AN / BN / CN</td><td class="mono">float32</td><td>V</td></tr>
+    <tr><td class="mono">40092</td><td class="mono">40091</td><td><strong>AC power</strong> (W)</td><td class="mono">float32</td><td>W</td></tr>
+    <tr><td class="mono">40094</td><td class="mono">40093</td><td>Frequency</td><td class="mono">float32</td><td>Hz</td></tr>
+    <tr><td class="mono">40096 / 98 / 100</td><td class="mono">40095 / 97 / 99</td><td>Apparent power / reactive power / power factor</td><td class="mono">float32</td><td>VA / var / &mdash;</td></tr>
+    <tr><td class="mono">40102</td><td class="mono">40101</td><td><strong>Lifetime AC energy</strong> (WH)</td><td class="mono">float32</td><td>Wh</td></tr>
+    <tr><td class="mono">40104 / 40106</td><td class="mono">40103 / 40105</td><td>DC current / voltage &mdash; not supported with several DC inputs (NaN), see model 160</td><td class="mono">float32</td><td>A / V</td></tr>
+    <tr><td class="mono">40108</td><td class="mono">40107</td><td>DC power, both PV inputs together</td><td class="mono">float32</td><td>W</td></tr>
+    <tr><td class="mono">40110</td><td class="mono">40109</td><td>Cabinet temperature (heat sink, transformer, other: not supported)</td><td class="mono">float32</td><td>&deg;C</td></tr>
+    <tr><td class="mono">40118</td><td class="mono">40117</td><td><strong>Operating state St</strong> (table below)</td><td class="mono">enum16</td><td>&mdash;</td></tr>
+    <tr><td class="mono">40120&ndash;40127</td><td class="mono">40119&ndash;40126</td><td>Event flags Evt1, Evt2, EvtVnd1, EvtVnd2</td><td class="mono">bitfield32</td><td>&mdash;</td></tr>
+    <tr><td class="mono">40135 / 40136</td><td class="mono">40134 / 40135</td><td>Rated power WRtg &times; 10<sup>WRtg_SF</sup> (nameplate 120)</td><td class="mono">uint16 + SF</td><td>W</td></tr>
+    <tr><td class="mono">40243</td><td class="mono">40242</td><td>Power limit WMaxLimPct (model 123, writable, SF at 40261)</td><td class="mono">uint16 + SF</td><td>% of WMax</td></tr>
+  </table>
+  <p>Watch the order: the inverter lists <strong>line-to-line voltages first</strong> (40080) and phase voltages after (40086); the meter does it the other way round. A float32 energy counter has a 24-bit mantissa, so above 16.8 MWh the lifetime value moves in 2 Wh steps &mdash; fine for kWh, not for Wh-exact billing.</p>
+
+  <h2>Operating State (St, Register 40118)</h2>
+  <table>
+    <tr><th>St</th><th>Name</th><th>Meaning (Fronius)</th></tr>
+    <tr><td class="mono">1</td><td>OFF</td><td>Inverter is off</td></tr>
+    <tr><td class="mono">2</td><td>SLEEPING</td><td>Auto shutdown (night)</td></tr>
+    <tr><td class="mono">3</td><td>STARTING</td><td>Inverter starting</td></tr>
+    <tr><td class="mono">4</td><td><strong>MPPT</strong></td><td>Inverter working normally</td></tr>
+    <tr><td class="mono">5</td><td>THROTTLED</td><td>Power reduction active</td></tr>
+    <tr><td class="mono">6</td><td>SHUTTING_DOWN</td><td>Inverter shutting down</td></tr>
+    <tr><td class="mono">7</td><td>FAULT</td><td>One or more faults present, see the event registers</td></tr>
+    <tr><td class="mono">8</td><td>STANDBY</td><td>Standby</td></tr>
+  </table>
+
+  <h2>PV Strings and Battery Power (Model 160)</h2>
+  <p>Integer registers, value = raw &times; 10<sup>SF</sup>. The four scale factors sit at the start of the model; each module is 20 registers long.</p>
+  <table>
+    <tr><th>Register</th><th>Address</th><th>Value</th><th>Type</th></tr>
+    <tr><td class="mono">40267 / 40268</td><td class="mono">40266 / 40267</td><td><strong>DCV_SF / DCW_SF</strong> (DCA_SF 40266, DCWH_SF 40269)</td><td class="mono">sunssf</td></tr>
+    <tr><td class="mono">40272</td><td class="mono">40271</td><td>Number of modules N (2 MPPT + 2 battery = 4)</td><td class="mono">uint16</td></tr>
+    <tr><td class="mono">40284 / 40285</td><td class="mono">40283 / 40284</td><td>Module 1 &ldquo;MPPT 1&rdquo;: DC voltage / <strong>DC power</strong></td><td class="mono">uint16</td></tr>
+    <tr><td class="mono">40304 / 40305</td><td class="mono">40303 / 40304</td><td>Module 2 &ldquo;MPPT 2&rdquo;: DC voltage / DC power</td><td class="mono">uint16</td></tr>
+    <tr><td class="mono">40325</td><td class="mono">40324</td><td>Module 3 &ldquo;StCha 3&rdquo;: <strong>battery charging power</strong> &mdash; 0 while discharging</td><td class="mono">uint16</td></tr>
+    <tr><td class="mono">40345</td><td class="mono">40344</td><td>Module 4 &ldquo;StDisCha 4&rdquo;: <strong>battery discharging power</strong> &mdash; 0 while charging</td><td class="mono">uint16</td></tr>
+    <tr><td class="mono">+1 / +9 / +12</td><td class="mono"></td><td>In each module: name string (8 registers), DC current, lifetime energy (acc32, Wh)</td><td class="mono"></td></tr>
+  </table>
+  <p>Battery power with one sign is <span class="mono">(module 4 &minus; module 3) &times; 10<sup>DCW_SF</sup></span>: positive discharging, negative charging. With DCW_SF = &minus;1, a raw 48500 in module 1 is 4850 W.</p>
+
+  <h2>Battery State of Charge (Model 124)</h2>
+  <table>
+    <tr><th>Register</th><th>Address</th><th>Value</th><th>Type</th></tr>
+    <tr><td class="mono">40356</td><td class="mono">40355</td><td>WChaMax &mdash; reference for maximum charge and discharge power</td><td class="mono">uint16 + SF (40372)</td></tr>
+    <tr><td class="mono">40361</td><td class="mono">40360</td><td>MinRsvPct &mdash; minimum reserve (writable)</td><td class="mono">uint16 + SF (40375)</td></tr>
+    <tr><td class="mono">40362</td><td class="mono">40361</td><td><strong>ChaState &mdash; state of charge</strong></td><td class="mono">uint16 + SF (40376)</td></tr>
+    <tr><td class="mono">40365</td><td class="mono">40364</td><td><strong>ChaSt</strong>: 1 off, 2 empty, 3 discharging, 4 charging, 5 full, 6 holding, 7 testing (calibration / service charge)</td><td class="mono">enum16</td></tr>
+    <tr><td class="mono">40366 / 40367</td><td class="mono">40365 / 40366</td><td>OutWRte / InWRte &mdash; discharge / charge rate in % of WChaMax (writable)</td><td class="mono">int16 + SF (40379)</td></tr>
+    <tr><td class="mono">40376</td><td class="mono">40375</td><td>ChaState_SF (the map lists &minus;2)</td><td class="mono">sunssf</td></tr>
+  </table>
+  <p>A raw ChaState of 6340 with SF &minus;2 is 63.40 %. StorAval and the battery voltage InBatV are marked not supported.</p>
+
+  <h2>Smart Meter Registers (Unit 200, Model 213 Float)</h2>
+  <table>
+    <tr><th>Register</th><th>Address</th><th>Value</th><th>Type</th></tr>
+    <tr><td class="mono">40070</td><td class="mono">40069</td><td>Meter model: 211 single-phase, 212 split-phase, <strong>213 three-phase WYE</strong>, 214 delta</td><td class="mono">uint16</td></tr>
+    <tr><td class="mono">40072</td><td class="mono">40071</td><td>Total current (phases 40074 / 76 / 78)</td><td class="mono">float32</td></tr>
+    <tr><td class="mono">40082 / 84 / 86</td><td class="mono">40081 / 83 / 85</td><td>Phase voltage AN / BN / CN (average 40080)</td><td class="mono">float32</td></tr>
+    <tr><td class="mono">40090 / 92 / 94</td><td class="mono">40089 / 91 / 93</td><td>Line voltage AB / BC / CA (average 40088)</td><td class="mono">float32</td></tr>
+    <tr><td class="mono">40096</td><td class="mono">40095</td><td>Frequency</td><td class="mono">float32</td></tr>
+    <tr><td class="mono">40098</td><td class="mono">40097</td><td><strong>Total real power</strong> (phases 40100 / 102 / 104)</td><td class="mono">float32</td></tr>
+    <tr><td class="mono">40106 / 40114 / 40122</td><td class="mono">40105 / 40113 / 40121</td><td>Apparent / reactive power / power factor (each followed by phases)</td><td class="mono">float32</td></tr>
+    <tr><td class="mono">40130</td><td class="mono">40129</td><td><strong>Total energy exported</strong> (Wh)</td><td class="mono">float32</td></tr>
+    <tr><td class="mono">40138</td><td class="mono">40137</td><td><strong>Total energy imported</strong> (Wh)</td><td class="mono">float32</td></tr>
+  </table>
+  <p>The sign depends on where the meter is installed. At the grid point (location 0), Fronius' table says positive power is <strong>consuming from the grid</strong> and negative is <strong>feeding in</strong>; imported energy is consumption, exported energy is production. A meter at the load (location 1) has the opposite sign. With the meter at the grid, the house load is simply inverter AC power + meter power.</p>
+
+  <h2>Worked Frames</h2>
+  <p>Read AC power, register 40092 = address 40091 (0x9C9B), two registers, from the inverter (unit 1):</p>
+  <table>
+    <tr><th>Direction</th><th>Bytes</th><th>Meaning</th></tr>
+    <tr><td>Request</td><td class="mono">00 01 00 00 00 06 01 03 9C 9B 00 02</td><td>MBAP (transaction 1, protocol 0, 6 bytes follow), unit 1, FC03, address 40091, 2 registers</td></tr>
+    <tr><td>Response</td><td class="mono">00 01 00 00 00 07 01 03 04 45 8E 78 00</td><td>4 data bytes, float32 high word first: 0x458E7800 = 4559.0 W</td></tr>
+  </table>
+  <p>The same from the Smart Meter: unit <span class="mono">C8</span> (200), address 40097 = <span class="mono">9C A1</span>. A reply of <span class="mono">C5 29 50 00</span> is &minus;2709.0 W &mdash; 2.7 kW going out to the grid.</p>
+  <p>Exception 02 means the address is not in the map (a model moved, or int+SF numbers were used on a float inverter); exception 11 means nothing answers on that unit ID behind the inverter.</p>
+
+  <h2>Not Implemented Values</h2>
+  <p>Fronius cannot fill every SunSpec point and uses the SunSpec &ldquo;not implemented&rdquo; markers: float32 <span class="mono">0x7FC00000</span> (NaN), uint16 and enum16 <span class="mono">0xFFFF</span>, int16 and scale factors <span class="mono">0x8000</span>, bitfield32 <span class="mono">0xFFFFFFFF</span>, strings all <span class="mono">0x0000</span>. A DC voltage of NaN in model 113 or 65535 in a battery register is not a fault &mdash; the point is not supported on this inverter.</p>
+
+  <h2>Writing: Power Limit and Battery</h2>
+  <p>Writes need <strong>Allow Control</strong> on. Fronius' example writes 5000 (50.00 %, SF &minus;2) to WMaxLimPct, address 40242 / register 40243, with FC16: <span class="mono">10 9D 32 00 01 02 13 88</span>. In models 123 and 124 a write with control switched off returns an exception (the manual does not name the code); an invalid value returns exception 03; a write to a register that is not supported is ignored without any exception. Battery windows are set with StorCtl_Mod, InWRte and OutWRte against WChaMax, and they change the battery status shown in Solar.web.</p>
+  <div class="callout warn">
+    <strong>Write with care.</strong> Power limits and battery windows can override the export limit and energy-management settings agreed with the installer and the grid operator. The workspace below is read-only.
+  </div>
+
+  <h2>What the Documents Get Wrong</h2>
+  <ul>
+    <li><strong>End block:</strong> the manual says 40313 for float, the storage map ends at 40380. The difference is the battery blocks; the chain tells you which applies.</li>
+    <li><strong>Write example label:</strong> the manual calls register 40242 &ldquo;WmaxLimPct&rdquo;, but in the map WMaxLimPct is register 40243. The bytes 9D 32 are address 40242, so the frame is right and the label is the wire address.</li>
+    <li><strong>Exception code with control off</strong> is not named; treat any exception on a write to models 123 / 124 as &ldquo;check Allow Control&rdquo; first.</li>
+  </ul>
+
+  <h2>Common Mistakes</h2>
+  <ul>
+    <li><strong>Every value is one register off:</strong> the register number from the Excel map was sent as the address. Subtract one: W 40092 &rarr; 40091.</li>
+    <li><strong>Grid power reads like inverter power:</strong> the request went to unit 1. The Smart Meter is unit 200.</li>
+    <li><strong>Exception 02 on a register from a forum post:</strong> the post used int+SF numbers (W at 40084) on a float inverter, or the other way round. Check the SunSpec Model Type setting.</li>
+    <li><strong>Battery or PV values ten times too big:</strong> model 160 / 124 read without the scale factor. They are integers even with float set.</li>
+    <li><strong>DC voltage is NaN:</strong> the inverter has two MPPT, so model 113 leaves DCA / DCV empty. Read model 160.</li>
+    <li><strong>Addresses after model 160 are different on your inverter:</strong> one MPPT, or no battery, changes the number of modules. Walk the chain from 40000.</li>
+    <li><strong>Slow or missing replies:</strong> too many clients or requests in parallel. Poll in blocks, one after another, timeout 1 s or more.</li>
+  </ul>
+
+  <h2>Step-by-Step: Reading a Fronius GEN24 with ModbusManager</h2>
+  <ol>
+    <li>In the inverter's web interface, Communication &rsaquo; Modbus: TCP server on, port 502, SunSpec Model Type <strong>float</strong>, meter address offset 200.</li>
+    <li>In ModbusManager choose Modbus TCP, the inverter's IP address, port 502.</li>
+    <li>Read FC03 from 40000, quantity 2, unit 1: the answer is &ldquo;SunS&rdquo;. Then FC03 from 40069, quantity 2: 113 and 60.</li>
+    <li>Read FC03 from 40071, quantity 47, unit 1 for the inverter values; from 40265 (80 registers) for the PV inputs and battery power; from 40355 (24) for the battery; and FC03 from 40071, quantity 68, <strong>unit 200</strong> for the meter.</li>
+    <li>Make float32 tags (big-endian word order) on the 113 / 213 values and integer tags with their scale factors on 160 / 124 (Pro) &mdash; or open the workspace below.</li>
+  </ol>
+
+  <h2>Download a Ready-Made Workspace</h2>
+  <ul>
+    <li>Five FC03 polls at the wire addresses: inverter 40071&ndash;40117, model 160 40265&ndash;40344, model 124 40355&ndash;40378, Smart Meter (unit 200) 40071&ndash;40138, and the SunS / common block every 10 s</li>
+    <li>29 register tags (float32 for models 113 and 213, integers with their scale factors for 160 and 124) and a script that applies the scale factors every cycle and computes PV total, battery power and house load</li>
+    <li>A dashboard: energy flow with PV, battery, state of charge, grid and house, AC and meter power, inverter state and battery status, MPPT voltages, minimum reserve, frequency, cabinet temperature, lifetime energy, and a PV / battery / grid / house trend</li>
+  </ul>
+  <div class="callout">
+    <strong>Read-only.</strong> Nothing is written &mdash; no power limit, no battery window. Set the inverter's IP address in the connection; the addresses assume float, two MPPT and a battery (model 124 at 40354). Tags and dashboard are ModbusManager Pro features; Standard opens the poll windows only.
+  </div>
+  <div class="download-box">
+    <div>
+      <h3>Fronius_GEN24.json</h3>
+      <p>Fronius GEN24 Plus + Smart Meter workspace (Modbus TCP, SunSpec float). Open via Workspace &rsaquo; Open in ModbusManager Pro, or from the in-app Device library.</p>
+    </div>
+    <a href="/Fronius_GEN24.json" download>Download Workspace</a>
+  </div>
+
+  <div class="cta-box">
+    <div>
+      <h3>Try it with ModbusManager Pro</h3>
+      <p>Dashboards, alarms on the operating state, historian for yield and battery, and MQTT to Home Assistant. Free 14-day trial. No credit card. Windows 10/11.</p>
+    </div>
+    <a href="#download" data-dl="github.com/vend123/modbusmanager-downloads/releases/download/pro-v1.9.12/Modbus.Manager.Pro.Setup.1.9.12.exe" onclick="gtag('event', 'trial_download', {'event_category': 'Download', 'event_label': 'ModbusManagerPro-FroniusGEN24-Body', 'product': 'pro', 'value': 1})">Download Pro Trial</a>
+  </div>
+
+  <p>Other inverters: <a href="/sunspec-modbus-sma-fronius-solaredge.html">SunSpec (SMA, Fronius, SolarEdge)</a>, <a href="/huawei-sun2000-modbus.html">Huawei SUN2000</a>, <a href="/sungrow-inverter-modbus.html">Sungrow</a>, <a href="/goodwe-et-hybrid-modbus.html">GoodWe ET hybrid</a>. All guides: <a href="/modbus-device-guides.html">Modbus device guides</a>.</p>
+
+  <h2>Frequently Asked Questions</h2>
+
+  <h3>Does Fronius publish a Modbus register map for GEN24?</h3>
+  <p>Yes. The &ldquo;Fronius GEN24 &ndash; Modbus TCP and RTU&rdquo; operating instructions on manuals.fronius.com link gen24-modbus-api-external-docs.zip, which holds Excel register maps for the inverter (float and int+SF, with and without a battery) and for the Fronius Smart Meter.</p>
+
+  <h3>Do I subtract 1 from Fronius register numbers?</h3>
+  <p>Yes. Fronius tables count registers from 1, and the manual says to read register 40001 with address 40000 (0x9C40). AC power, register 40092 in the float map, is address 40091 on the wire.</p>
+
+  <h3>Which unit ID does the Fronius Smart Meter use?</h3>
+  <p>200 by default. The inverter answers on unit 1 and passes requests for unit 200 to the Smart Meter on its Modbus RTU port. A second meter is 201, a third 202. The offset can be changed in Communication &rsaquo; Modbus.</p>
+
+  <h3>Float or int+SF on a Fronius GEN24?</h3>
+  <p>Float (models 113 and 213) is the factory setting and needs no scale factors for power, energy and voltage. Int+SF (103 and 203) moves every register. Either way the MPPT model 160 and the battery model 124 stay integer with scale factors.</p>
+
+  <h3>How do I read the Fronius battery state of charge?</h3>
+  <p>Model 124, ChaState: register 40362 (address 40361) times 10 to the power of ChaState_SF at register 40376, which reads &minus;2 &mdash; so 6340 means 63.40 %. ChaSt at register 40365 says charging (4), discharging (3) or holding (6). These are the addresses with two MPPT and a battery; walk the SunSpec chain if yours differ.</p>
+
+  <h2>Sources</h2>
+  <p style="font-size:0.85rem">Fronius International, <em>Fronius GEN24 &ndash; Modbus TCP and RTU</em>, operating instructions, manuals.fronius.com (edition 034-28092026); register maps <em>Gen24_Primo_Symo_Inverter_Register_Map_Float_storage</em> and <em>Smart_Meter_Register_Map_Float</em> from gen24-modbus-api-external-docs.zip, linked from the instructions. Tested against a simulator built from these documents, not against a physical inverter.</p>
+
+</div>
+
+<div class="hazard"></div>
+<!-- GATEWAY CROSS-LINK -->
+<section class="section">
+  <div class="sec-label">// inverter, battery and meter</div>
+  <h2 class="sec-title">The whole PV system on one screen</h2>
+  <div style="max-width:820px;margin:0 auto;background:var(--plate);border:2px solid var(--ink);border-radius:3px;padding:1.5rem 1.8rem">
+    <p style="color:var(--body);line-height:1.75;margin:0 0 1.1rem">ModbusManager Pro reads the GEN24 and its Smart Meter beside heat pumps, wallboxes and other inverters, applies the SunSpec scale factors once, and republishes clean values as one Modbus TCP map or as MQTT topics with Home Assistant discovery.</p>
+    <a href="/modbus-gateway-software.html" style="font-family:'IBM Plex Mono',monospace;font-size:0.8rem;font-weight:600;color:var(--amber-ink);text-decoration:none;letter-spacing:0.04em;text-transform:uppercase">Modbus gateway software &rarr;</a>
+  </div>
+</section>
+<footer class="sf" id="support">
+  <div class="sf-cols">
+    <div class="sf-col"><div class="sf-h">Features</div>
+      <a href="/modbus-hmi-dashboard.html">HMI Dashboard</a>
+      <a href="/modbus-data-logger-software.html">Data Logger</a>
+      <a href="/modbus-rtu-rs485-data-logger.html">RTU logging</a>
+      <a href="/modbus-to-csv-logging.html">CSV export</a>
+      <a href="/modbus-alarm-software.html">Alarms</a>
+      <a href="/modbus-slave-simulator.html">Slave simulator</a>
+      <a href="/modbus-gateway-software.html">Gateway</a>
+      <a href="/modbus-to-mqtt.html">Modbus to MQTT</a>
+      <a href="/modbus-structured-text-scripting.html">Tags &amp; scripting</a>
+    </div>
+    <div class="sf-col"><div class="sf-h">Devices</div>
+      <a href="/eastron-sdm630-modbus.html">Energy meters</a>
+      <a href="/modbus-vfd-speed-reference.html">VFD drives</a>
+      <a href="/huawei-smartlogger-modbus.html">Solar / inverters</a>
+    </div>
+    <div class="sf-col"><div class="sf-h">Help</div>
+      <a href="/manual.html">Documentation</a>
+      <a href="/#install">Install notes</a>
+      <a href="/linux-mac.html">Linux / Pi / Mac waitlist</a>
+      <a href="mailto:support@modbusmanager.com">Support</a>
+    </div>
+    <div class="sf-col"><div class="sf-h">Company</div>
+      <a href="/">Home</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/license-terms.html">License terms</a>
+      <a href="https://bacmanager.com">BACManager (BACnet) &#8599;</a>
+    </div>
+  </div>
+  <div class="sf-bot"><span class="sf-logo">ModbusManager</span><span>Every device. One tool. Pay once.</span><span>&copy; 2026 E-Netter O&Uuml;</span><a href="mailto:support@modbusmanager.com">support@modbusmanager.com</a></div>
+<script id="sf-js">(function(){
+  function box(t){for(var e=t,i=0;e&&i<3;e=e.parentElement,i++){var o=getComputedStyle(e).overflowX;if(o==='auto'||o==='scroll')return e}return null}
+  function check(b){var h=b.previousElementSibling,wide=b.scrollWidth>b.clientWidth+4;
+    if(!h||!h.classList.contains('sf-swipe')){if(!wide)return;h=document.createElement('div');h.className='sf-swipe';h.textContent='Table continues \u2014 swipe sideways \u2192';b.parentNode.insertBefore(h,b);
+      b.addEventListener('scroll',function(){if(b.scrollLeft>20)h.hidden=true},{passive:true})}
+    if(!wide)h.hidden=true;else if(b.scrollLeft<=20)h.hidden=false}
+  function run(){var seen=[];document.querySelectorAll('table').forEach(function(t){var b=box(t);if(b&&seen.indexOf(b)<0){seen.push(b);check(b);if(window.ResizeObserver)new ResizeObserver(function(){check(b)}).observe(b)}})}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();</script>
+</footer>
+
+
+<!-- Cookie consent (Google Analytics) -->
+<style>
+#mm-consent{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:var(--ink,#16181A);color:#E6E8E3;border-top:3px solid var(--safety,#F2A900);padding:1rem 1.4rem;display:none;font-family:'Archivo',sans-serif;font-size:0.88rem;line-height:1.5}
+#mm-consent.show{display:flex;gap:1rem 1.4rem;align-items:center;flex-wrap:wrap;justify-content:center}
+#mm-consent p{margin:0;max-width:720px}
+#mm-consent a{color:var(--safety,#F2A900);text-decoration:underline}
+#mm-consent .mm-btns{display:flex;gap:.6rem;flex-shrink:0}
+#mm-consent button{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;padding:.6rem 1.1rem;border:2px solid var(--safety,#F2A900);border-radius:3px;cursor:pointer}
+#mm-consent .mm-accept{background:var(--safety,#F2A900);color:var(--ink,#16181A);font-weight:600}
+#mm-consent .mm-decline{background:transparent;color:var(--safety,#F2A900)}
+</style>
+<div id="mm-consent" role="dialog" aria-label="Cookie consent">
+  <p>We use Google Analytics cookies to see how the site is used. You can accept or decline &mdash; declining keeps analytics off. See our <a href="/privacy.html">Privacy Policy</a>.</p>
+  <div class="mm-btns">
+    <button class="mm-decline" type="button" onclick="mmConsent(false)">Decline</button>
+    <button class="mm-accept" type="button" onclick="mmConsent(true)">Accept</button>
+  </div>
+</div>
+<script>
+(function(){
+  function apply(g){ if(typeof gtag==='function'){ gtag('consent','update',{'analytics_storage': g?'granted':'denied'}); } }
+  window.mmConsent=function(ok){
+    try{ localStorage.setItem('mm_consent', ok?'granted':'denied'); }catch(e){}
+    apply(ok);
+    var b=document.getElementById('mm-consent'); if(b){ b.classList.remove('show'); }
+  };
+  function init(){
+    var c=null; try{ c=localStorage.getItem('mm_consent'); }catch(e){}
+    if(c==='granted'){ apply(true); }
+    else if(c==='denied'){ apply(false); }
+    else { var b=document.getElementById('mm-consent'); if(b){ b.classList.add('show'); } }
+  }
+  if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', init); } else { init(); }
+})();
+</script>
+
+<script src="/email-capture.js" defer></script>
+
+<script>
+/* Download buttons (2026-10-26): the installer is fetched on a click, not
+   through the link's href, so crawlers that follow every link no longer count
+   as downloads on GitHub. data-dl is the address without https://.
+   Each click is also counted in our own Google Sheet (Apps Script), cookie
+   consent or not: site, product, version, page, referrer, language, time
+   zone. No cookies, no IP address. The download never waits for it.
+   A workspace (.json or .zip on this site) is counted as product "Workspace" with
+   the file name as its version, a manual (.pdf) as product "Manual"; both
+   download as before. */
+function dlCount(product, version) {
+  try {
+    navigator.sendBeacon('https://script.google.com/macros/s/AKfycbyx9RacY_l5KDK0RBBmLk41uKv3McyR_UJmCTWqnRqklh6fYgeXvYecddcQDGzRx5-F/exec', JSON.stringify({
+      site: location.hostname, product: product, version: version,
+      page: location.pathname, referrer: document.referrer, lang: navigator.language,
+      tz: (window.Intl && Intl.DateTimeFormat().resolvedOptions().timeZone) || ''
+    }));
+  } catch (err) {}
+}
+document.addEventListener('click', function (e) {
+  if (!e.target.closest) return;
+  var w = e.target.closest('a[href$=".json"], a[href$=".zip"], a[href$=".zap15_1"]');
+  if (w) { dlCount('Workspace', (w.getAttribute('href').match(/([^\/]+)\.(?:json|zip|zap15_1)$/) || [])[1] || ''); return; }
+  var m = e.target.closest('a[href$=".pdf"]');
+  if (m) { dlCount('Manual', (m.getAttribute('href').match(/([^\/]+)\.pdf$/) || [])[1] || ''); return; }
+  var a = e.target.closest('a[data-dl]');
+  if (!a || e.defaultPrevented) return;
+  e.preventDefault();
+  var dl = a.getAttribute('data-dl');
+  dlCount(/bacmanager/i.test(dl) ? 'BACManager' : (/Pro\.Setup|pro-v/i.test(dl) ? 'ModbusManager Pro' : 'ModbusManager Standard'),
+    (dl.match(/(\d+(?:\.\d+)+)\.exe$/) || [])[1] || '');
+  window.location.href = 'https://' + dl;
+});
+</script>
+<script src="/open-in-app.js" defer></script>
+<script src="/count.js" defer></script>
+</body>
+</html>

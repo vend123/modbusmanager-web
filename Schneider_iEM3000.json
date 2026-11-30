@@ -1,0 +1,1141 @@
+{
+  "version": 2,
+  "polls": [
+    {
+      "name": "iEM3000 currents I1-I3 (3000-3005)",
+      "fc": 3,
+      "addr": 2999,
+      "qty": 6,
+      "slaveId": 1,
+      "interval": 1000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 2999,
+      "chartName": "iEM3000 currents I1-I3 (3000-3005) [2999]",
+      "logFile": "log_iEM3000_currents_I1_I3_3000_3005_.txt"
+    },
+    {
+      "name": "iEM3000 voltages L-L, L-N (3020-3033)",
+      "fc": 3,
+      "addr": 3019,
+      "qty": 14,
+      "slaveId": 1,
+      "interval": 1000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 3019,
+      "chartName": "iEM3000 voltages L-L, L-N (3020-3033) [3019]",
+      "logFile": "log_iEM3000_voltages_L_L_L_N_3020_3033_.txt"
+    },
+    {
+      "name": "iEM3000 active power P1-P3, total (3054-3061)",
+      "fc": 3,
+      "addr": 3053,
+      "qty": 8,
+      "slaveId": 1,
+      "interval": 1000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 3053,
+      "chartName": "iEM3000 active power P1-P3, total (3054-3061) [3053]",
+      "logFile": "log_iEM3000_active_power_P1_P3_total_3054_3061_.txt"
+    },
+    {
+      "name": "iEM3000 reactive total (3068), iEM3x55 only",
+      "fc": 3,
+      "addr": 3067,
+      "qty": 2,
+      "slaveId": 1,
+      "interval": 1000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 3067,
+      "chartName": "iEM3000 reactive total (3068), iEM3x55 only [3067]",
+      "logFile": "log_iEM3000_reactive_total_3068_iEM3x55_only.txt"
+    },
+    {
+      "name": "iEM3000 apparent total (3076), iEM3x55 only",
+      "fc": 3,
+      "addr": 3075,
+      "qty": 2,
+      "slaveId": 1,
+      "interval": 1000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 3075,
+      "chartName": "iEM3000 apparent total (3076), iEM3x55 only [3075]",
+      "logFile": "log_iEM3000_apparent_total_3076_iEM3x55_only.txt"
+    },
+    {
+      "name": "iEM3000 power factor total (3084)",
+      "fc": 3,
+      "addr": 3083,
+      "qty": 2,
+      "slaveId": 1,
+      "interval": 1000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 3083,
+      "chartName": "iEM3000 power factor total (3084) [3083]",
+      "logFile": "log_iEM3000_power_factor_total_3084_.txt"
+    },
+    {
+      "name": "iEM3000 frequency (3110)",
+      "fc": 3,
+      "addr": 3109,
+      "qty": 2,
+      "slaveId": 1,
+      "interval": 1000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 3109,
+      "chartName": "iEM3000 frequency (3110) [3109]",
+      "logFile": "log_iEM3000_frequency_3110_.txt"
+    },
+    {
+      "name": "iEM3000 energy import Int64 Wh (3204-3207)",
+      "fc": 3,
+      "addr": 3203,
+      "qty": 4,
+      "slaveId": 1,
+      "interval": 2000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 3203,
+      "chartName": "iEM3000 energy import Int64 Wh (3204-3207) [3203]",
+      "logFile": "log_iEM3000_energy_import_Int64_Wh_3204_3207_.txt"
+    },
+    {
+      "name": "iEM3000 energy export Int64 Wh (3208-3211), iEM3x55 only",
+      "fc": 3,
+      "addr": 3207,
+      "qty": 4,
+      "slaveId": 1,
+      "interval": 2000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 3207,
+      "chartName": "iEM3000 energy export Int64 Wh (3208-3211), iEM3x55 only [3207]",
+      "logFile": "log_iEM3000_energy_export_Int64_Wh_3208_3211_iEM3x55_only.txt"
+    },
+    {
+      "name": "iEM3000 energy import Float32 kWh (45100)",
+      "fc": 3,
+      "addr": 45099,
+      "qty": 2,
+      "slaveId": 1,
+      "interval": 2000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 45099,
+      "chartName": "iEM3000 energy import Float32 kWh (45100) [45099]",
+      "logFile": "log_iEM3000_energy_import_Float32_kWh_45100_.txt"
+    },
+    {
+      "name": "iEM3000 diagnostics (45000)",
+      "fc": 3,
+      "addr": 44999,
+      "qty": 1,
+      "slaveId": 1,
+      "interval": 5000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 44999,
+      "chartName": "iEM3000 diagnostics (45000) [44999]",
+      "logFile": "log_iEM3000_diagnostics_45000_.txt"
+    },
+    {
+      "name": "iEM3000 power system (2014-2017)",
+      "fc": 3,
+      "addr": 2013,
+      "qty": 4,
+      "slaveId": 1,
+      "interval": 10000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 2013,
+      "chartName": "iEM3000 power system (2014-2017) [2013]",
+      "logFile": "log_iEM3000_power_system_2014_2017_.txt"
+    },
+    {
+      "name": "iEM3000 CTs (2029-2031), iEM3250/3255 only",
+      "fc": 3,
+      "addr": 2028,
+      "qty": 3,
+      "slaveId": 1,
+      "interval": 10000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 2028,
+      "chartName": "iEM3000 CTs (2029-2031), iEM3250/3255 only [2028]",
+      "logFile": "log_iEM3000_CTs_2029_2031_iEM3250_3255_only.txt"
+    }
+  ],
+  "activePoll": 0,
+  "condColors": {},
+  "scaling": {},
+  "valueNames": {},
+  "chartSeries": [],
+  "slaveBlocks": [],
+  "dashTheme": "modern",
+  "dashFx": true,
+  "dashBgColor": "#0d1117",
+  "dashPages": [
+    {
+      "id": 1,
+      "name": "iEM3255",
+      "elements": [
+        {
+          "id": 1,
+          "value": 0,
+          "type": "statictext",
+          "x": 20,
+          "y": 10,
+          "w": 840,
+          "h": 30,
+          "text": "Sub-distribution board  ·  Schneider iEM3255  ·  Modbus RTU, unit 1, read-only",
+          "fontSize": 20,
+          "bold": true,
+          "color": "#e6eef8"
+        },
+        {
+          "id": 2,
+          "value": 0,
+          "type": "meter3",
+          "x": 20,
+          "y": 50,
+          "w": 330,
+          "h": 270,
+          "label": "iEM3255 · ID 1",
+          "unitId": 1,
+          "nomV": 230,
+          "ratedA": 100,
+          "pUnit": "kW",
+          "vUnbal": 2,
+          "iUnbal": 10,
+          "lostPct": 50,
+          "showLL": true,
+          "showEnergy": true,
+          "view": "full",
+          "phaseColors": "iec",
+          "flagTag": "",
+          "tpl": "pm5000",
+          "pts": {
+            "v1": {
+              "src": "tag",
+              "tagName": "V1N"
+            },
+            "v2": {
+              "src": "tag",
+              "tagName": "V2N"
+            },
+            "v3": {
+              "src": "tag",
+              "tagName": "V3N"
+            },
+            "i1": {
+              "src": "tag",
+              "tagName": "I1"
+            },
+            "i2": {
+              "src": "tag",
+              "tagName": "I2"
+            },
+            "i3": {
+              "src": "tag",
+              "tagName": "I3"
+            },
+            "p1": {
+              "src": "tag",
+              "tagName": "P1"
+            },
+            "p2": {
+              "src": "tag",
+              "tagName": "P2"
+            },
+            "p3": {
+              "src": "tag",
+              "tagName": "P3"
+            },
+            "pt": {
+              "src": "tag",
+              "tagName": "P_total"
+            },
+            "pft": {
+              "src": "tag",
+              "tagName": "PF_total"
+            },
+            "hz": {
+              "src": "tag",
+              "tagName": "Frequency"
+            },
+            "v12": {
+              "src": "tag",
+              "tagName": "V12"
+            },
+            "v23": {
+              "src": "tag",
+              "tagName": "V23"
+            },
+            "v31": {
+              "src": "tag",
+              "tagName": "V31"
+            },
+            "eimp": {
+              "src": "tag",
+              "tagName": "E_imp_kWh"
+            },
+            "eexp": {
+              "src": "tag",
+              "tagName": "E_exp_kWh"
+            }
+          }
+        },
+        {
+          "id": 3,
+          "value": 0,
+          "type": "text",
+          "x": 370,
+          "y": 50,
+          "w": 240,
+          "h": 66,
+          "label": "Energy import · Int64 3204",
+          "unit": "kWh",
+          "decimals": 3,
+          "fontSize": 24,
+          "color": "#00d4aa",
+          "sourceType": "tag",
+          "tagName": "E_imp_kWh"
+        },
+        {
+          "id": 4,
+          "value": 0,
+          "type": "text",
+          "x": 620,
+          "y": 50,
+          "w": 240,
+          "h": 66,
+          "label": "Same · Float32 45100 (kWh)",
+          "unit": "kWh",
+          "decimals": 3,
+          "fontSize": 24,
+          "color": "#f0c040",
+          "sourceType": "tag",
+          "tagName": "E_imp_f32_kWh"
+        },
+        {
+          "id": 5,
+          "value": 0,
+          "type": "text",
+          "x": 370,
+          "y": 126,
+          "w": 155,
+          "h": 66,
+          "label": "PF total (3084 decoded)",
+          "unit": "",
+          "decimals": 3,
+          "fontSize": 24,
+          "color": "#00d4aa",
+          "sourceType": "tag",
+          "tagName": "PF_total"
+        },
+        {
+          "id": 6,
+          "value": 0,
+          "type": "text",
+          "x": 537,
+          "y": 126,
+          "w": 155,
+          "h": 66,
+          "label": "PF total raw 3084",
+          "unit": "",
+          "decimals": 3,
+          "fontSize": 24,
+          "color": "#9fb3cc",
+          "sourceType": "tag",
+          "tagName": "PF_total_4q"
+        },
+        {
+          "id": 7,
+          "value": 0,
+          "type": "text",
+          "x": 705,
+          "y": 126,
+          "w": 155,
+          "h": 66,
+          "label": "Export · Int64 3208",
+          "unit": "kWh",
+          "decimals": 3,
+          "fontSize": 24,
+          "color": "#9fb3cc",
+          "sourceType": "tag",
+          "tagName": "E_exp_kWh"
+        },
+        {
+          "id": 8,
+          "value": 0,
+          "type": "text",
+          "x": 370,
+          "y": 202,
+          "w": 155,
+          "h": 66,
+          "label": "Reactive total 3068",
+          "unit": "kVAR",
+          "decimals": 2,
+          "fontSize": 24,
+          "color": "#00d4aa",
+          "sourceType": "tag",
+          "tagName": "Q_total"
+        },
+        {
+          "id": 9,
+          "value": 0,
+          "type": "text",
+          "x": 537,
+          "y": 202,
+          "w": 155,
+          "h": 66,
+          "label": "Apparent total 3076",
+          "unit": "kVA",
+          "decimals": 2,
+          "fontSize": 24,
+          "color": "#00d4aa",
+          "sourceType": "tag",
+          "tagName": "S_total"
+        },
+        {
+          "id": 10,
+          "value": 0,
+          "type": "multistate",
+          "x": 705,
+          "y": 202,
+          "w": 155,
+          "h": 66,
+          "label": "Power system 2016",
+          "states": "0=1PH2W L-N:#9fb3cc,1=1PH2W L-L:#9fb3cc,2=1PH3W:#9fb3cc,3=3PH3W:#9fb3cc,11=3PH4W:#3fd28a,13=1PH4W multi:#9fb3cc",
+          "sourceType": "tag",
+          "tagName": "Power_system"
+        },
+        {
+          "id": 11,
+          "value": 0,
+          "type": "text",
+          "x": 370,
+          "y": 278,
+          "w": 155,
+          "h": 66,
+          "label": "CT primary 2030",
+          "unit": "A",
+          "decimals": 0,
+          "fontSize": 24,
+          "color": "#00d4aa",
+          "sourceType": "tag",
+          "tagName": "CT_primary"
+        },
+        {
+          "id": 12,
+          "value": 0,
+          "type": "text",
+          "x": 537,
+          "y": 278,
+          "w": 155,
+          "h": 66,
+          "label": "CT secondary 2031",
+          "unit": "A",
+          "decimals": 0,
+          "fontSize": 24,
+          "color": "#00d4aa",
+          "sourceType": "tag",
+          "tagName": "CT_secondary"
+        },
+        {
+          "id": 13,
+          "value": 0,
+          "type": "multistate",
+          "x": 705,
+          "y": 278,
+          "w": 155,
+          "h": 66,
+          "label": "Diagnostics 45000",
+          "states": "0=No code:#3fd28a,1=101 EEPROM:#f85149,2=102 calibration:#f85149,4=201 frequency:#f0c040,8=202 wiring:#f0c040,16=203 phase seq.:#f0c040,32=204 neg. energy:#f0c040,64=205 clock reset:#f0c040,128=206 pulse:#f0c040,256=207 clock:#f0c040",
+          "sourceType": "tag",
+          "tagName": "Diag_status"
+        },
+        {
+          "id": 14,
+          "value": 0,
+          "type": "multitend",
+          "x": 20,
+          "y": 360,
+          "w": 840,
+          "h": 180,
+          "label": "Active power total and per phase (kW)",
+          "maxPoints": 1200,
+          "decimals": 2,
+          "sampleMs": 1000,
+          "items": [
+            {
+              "name": "Total active power 3060",
+              "sourceType": "tag",
+              "tagName": "P_total",
+              "color": "#00d4aa",
+              "value": 0
+            },
+            {
+              "name": "P1 3054",
+              "sourceType": "tag",
+              "tagName": "P1",
+              "color": "#b5733f",
+              "value": 0
+            },
+            {
+              "name": "P2 3056",
+              "sourceType": "tag",
+              "tagName": "P2",
+              "color": "#c9d1d9",
+              "value": 0
+            },
+            {
+              "name": "P3 3058",
+              "sourceType": "tag",
+              "tagName": "P3",
+              "color": "#808080",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "tags": [
+    {
+      "name": "I1",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 2999,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "description": "A (register 3000, wire 2999)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "I2",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 3001,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "description": "A (register 3002, wire 3001)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "I3",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 3003,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "description": "A (register 3004, wire 3003)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "V12",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 3019,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "description": "V (register 3020, wire 3019)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "V23",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 3021,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "description": "V (register 3022, wire 3021)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "V31",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 3023,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "description": "V (register 3024, wire 3023)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "V_LL_avg",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 3025,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "description": "V (register 3026, wire 3025)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "V1N",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 3027,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "description": "V (register 3028, wire 3027)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "V2N",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 3029,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "description": "V (register 3030, wire 3029)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "V3N",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 3031,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "description": "V (register 3032, wire 3031)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "P1",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 3053,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "description": "kW (register 3054, wire 3053)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "P2",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 3055,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "description": "kW (register 3056, wire 3055)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "P3",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 3057,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "description": "kW (register 3058, wire 3057)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "P_total",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 3059,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "description": "kW (register 3060, wire 3059)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Q_total",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 3067,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "description": "kVAR, not on iEM3150/3250/3350 (register 3068, wire 3067)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "S_total",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 3075,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "description": "kVA, not on iEM3150/3250/3350 (register 3076, wire 3075)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "PF_total_4q",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 3083,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "description": "PF total, -2..+2 four-quadrant (register 3084, wire 3083)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Frequency",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 3109,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "description": "Hz (register 3110, wire 3109)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "E_imp_w0",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 3203,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "Int64 Wh active energy import, highest word (register 3204, wire 3203)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "E_imp_w1",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 3204,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "Int64 Wh import, word 2 (register 3205, wire 3204)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "E_imp_w2",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 3205,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "Int64 Wh import, word 3 (register 3206, wire 3205)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "E_imp_w3",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 3206,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "Int64 Wh import, lowest word (register 3207, wire 3206)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "E_exp_w0",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 3207,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "Int64 Wh active energy export, highest word (register 3208, wire 3207)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "E_exp_w1",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 3208,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "Int64 Wh export, word 2 (register 3209, wire 3208)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "E_exp_w2",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 3209,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "Int64 Wh export, word 3 (register 3210, wire 3209)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "E_exp_w3",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 3210,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "Int64 Wh export, lowest word (register 3211, wire 3210)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "E_imp_f32_kWh",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 45099,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "description": "kWh active energy import as Float32 (register 45100, wire 45099)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Diag_status",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 44999,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "diagnostics bitmap, bit0 = code 101 ... bit8 = code 207, 0 = none (register 45000, wire 44999)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Phases",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 2013,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "number of phases (register 2014, wire 2013)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Wires",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 2014,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "number of wires (register 2015, wire 2014)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Power_system",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 2015,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "0 1PH2W L-N, 1 1PH2W L-L, 2 1PH3W, 3 3PH3W, 11 3PH4W, 13 1PH4W multi L-N (register 2016, wire 2015)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Nominal_Hz",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 2016,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "Hz (register 2017, wire 2016)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "CT_count",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 2028,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "number of CTs, iEM3250/3255 (register 2029, wire 2028)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "CT_primary",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 2029,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "A, iEM3250/3255 (register 2030, wire 2029)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "CT_secondary",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 2030,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "A, iEM3250/3255 (register 2031, wire 2030)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "PF_total",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "power factor, from PF_total_4q by the script"
+    },
+    {
+      "name": "E_imp_kWh",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "kWh from the Int64 register 3204 (exact)"
+    },
+    {
+      "name": "E_exp_kWh",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "kWh from the Int64 register 3208 (exact)"
+    }
+  ],
+  "script": "(* Schneider iEM3000: Total Power Factor 3084 is the -2..+2 register.    *)\n(* Above 1 or below -1 the power factor is leading: 2 - x or -2 - x.      *)\n(* (DOCA0005EN-16, power factor register format, p. 124)                  *)\nIF PF_total_4q > 1 THEN PF_total := 2 - PF_total_4q;\nELSIF PF_total_4q < -1 THEN PF_total := -2 - PF_total_4q;\nELSE PF_total := PF_total_4q; END_IF;\n(* Energy: Int64 Wh in four registers, highest word first (3204-3207,    *)\n(* 3208-3211). ModbusManager has no Int64 type, so the words are combined *)\n(* here. The Float32 copy at 45100 is already in kWh.                     *)\nE_imp_kWh := (((E_imp_w0 * 65536.0 + E_imp_w1) * 65536.0 + E_imp_w2) * 65536.0 + E_imp_w3) / 1000.0;\nE_exp_kWh := (((E_exp_w0 * 65536.0 + E_exp_w1) * 65536.0 + E_exp_w2) * 65536.0 + E_exp_w3) / 1000.0;\n",
+  "scriptInterval": "1000",
+  "historianLogging": {
+    "registers": [],
+    "tags": []
+  },
+  "saved": "2026-11-29T12:00:00.000Z"
+}

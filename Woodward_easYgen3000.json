@@ -1,0 +1,1266 @@
+{
+  "version": 2,
+  "polls": [
+    {
+      "name": "5010: ID, scaling, generator, mains, engine, status (50000-50114)",
+      "fc": 3,
+      "addr": 50000,
+      "qty": 115,
+      "slaveId": 1,
+      "interval": 1000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 50000,
+      "chartName": "5010: ID, scaling, generator, mains, engine, status (50000-50114) [50000]",
+      "logFile": "log_5010_ID_scaling_generator_mains_engine_status_50000_50114_.txt"
+    },
+    {
+      "name": "5010: latched alarms (50115-50135)",
+      "fc": 3,
+      "addr": 50115,
+      "qty": 21,
+      "slaveId": 1,
+      "interval": 2000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 50115,
+      "chartName": "5010: latched alarms (50115-50135) [50115]",
+      "logFile": "log_5010_latched_alarms_50115_50135_.txt"
+    },
+    {
+      "name": "J1939 engine values (50201-50216)",
+      "fc": 3,
+      "addr": 50201,
+      "qty": 16,
+      "slaveId": 1,
+      "interval": 2000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 50201,
+      "chartName": "J1939 engine values (50201-50216) [50201]",
+      "logFile": "log_J1939_engine_values_50201_50216_.txt"
+    },
+    {
+      "name": "32-bit generator, energy, hours (50322-50371)",
+      "fc": 3,
+      "addr": 50322,
+      "qty": 50,
+      "slaveId": 1,
+      "interval": 1000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 50322,
+      "chartName": "32-bit generator, energy, hours (50322-50371) [50322]",
+      "logFile": "log_32_bit_generator_energy_hours_50322_50371_.txt"
+    },
+    {
+      "name": "32-bit mains (50384-50411)",
+      "fc": 3,
+      "addr": 50384,
+      "qty": 28,
+      "slaveId": 1,
+      "interval": 2000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 50384,
+      "chartName": "32-bit mains (50384-50411) [50384]",
+      "logFile": "log_32_bit_mains_50384_50411_.txt"
+    },
+    {
+      "name": "J1939 engine hours (50444-50445)",
+      "fc": 3,
+      "addr": 50444,
+      "qty": 2,
+      "slaveId": 1,
+      "interval": 10000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 50444,
+      "chartName": "J1939 engine hours (50444-50445) [50444]",
+      "logFile": "log_J1939_engine_hours_50444_50445_.txt"
+    }
+  ],
+  "activePoll": 0,
+  "condColors": {},
+  "scaling": {},
+  "valueNames": {},
+  "chartSeries": [],
+  "slaveBlocks": [],
+  "dashTheme": "modern",
+  "dashFx": true,
+  "dashBgColor": "#0d1117",
+  "dashPages": [
+    {
+      "id": 1,
+      "name": "easYgen-3000",
+      "elements": [
+        {
+          "id": 1,
+          "value": 0,
+          "type": "statictext",
+          "x": 20,
+          "y": 10,
+          "w": 840,
+          "h": 30,
+          "text": "Woodward easYgen-3000  ·  data protocol 5010: 450001 = wire 50000  ·  RTU 19200 8N1, ID 1",
+          "fontSize": 19,
+          "bold": true,
+          "color": "#e6eef8"
+        },
+        {
+          "id": 2,
+          "value": 0,
+          "type": "gen",
+          "x": 20,
+          "y": 50,
+          "w": 150,
+          "h": 130,
+          "label": "G1 250 kVA",
+          "items": [
+            {
+              "role": "run",
+              "name": "Engine running",
+              "sourceType": "tag",
+              "tagName": "Gen_Run"
+            },
+            {
+              "role": "fault",
+              "name": "Shutdown class C-F",
+              "sourceType": "tag",
+              "tagName": "Shutdown"
+            },
+            {
+              "role": "power",
+              "name": "kW (50322)",
+              "sourceType": "tag",
+              "tagName": "Gen_kW"
+            },
+            {
+              "role": "volt",
+              "name": "L1-N",
+              "sourceType": "tag",
+              "tagName": "Gen_V1"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "value": 0,
+          "type": "ats",
+          "x": 180,
+          "y": 50,
+          "w": 160,
+          "h": 130,
+          "label": "MCB / GCB",
+          "items": [
+            {
+              "role": "pos1",
+              "name": "MCB closed",
+              "sourceType": "tag",
+              "tagName": "MCB_Closed"
+            },
+            {
+              "role": "pos2",
+              "name": "GCB closed",
+              "sourceType": "tag",
+              "tagName": "GCB_Closed"
+            },
+            {
+              "role": "av1",
+              "name": "Mains available",
+              "sourceType": "tag",
+              "tagName": "Mains_OK"
+            },
+            {
+              "role": "av2",
+              "name": "Generator available",
+              "sourceType": "tag",
+              "tagName": "Gen_Avail"
+            },
+            {
+              "role": "auto",
+              "name": "AUTO",
+              "sourceType": "tag",
+              "tagName": "Auto"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "value": 0,
+          "type": "meter3",
+          "x": 20,
+          "y": 190,
+          "w": 320,
+          "h": 145,
+          "label": "Generator (32-bit block)",
+          "unitId": 1,
+          "nomV": 230,
+          "ratedA": 360,
+          "pUnit": "kW",
+          "vUnbal": 2,
+          "iUnbal": 10,
+          "lostPct": 50,
+          "showLL": false,
+          "showEnergy": false,
+          "view": "compact",
+          "phaseColors": "iec",
+          "flagTag": "",
+          "pts": {
+            "v1": {
+              "src": "tag",
+              "tagName": "Gen_V1"
+            },
+            "v2": {
+              "src": "tag",
+              "tagName": "Gen_V2"
+            },
+            "v3": {
+              "src": "tag",
+              "tagName": "Gen_V3"
+            },
+            "i1": {
+              "src": "tag",
+              "tagName": "Gen_I1"
+            },
+            "i2": {
+              "src": "tag",
+              "tagName": "Gen_I2"
+            },
+            "i3": {
+              "src": "tag",
+              "tagName": "Gen_I3"
+            },
+            "p1": {
+              "src": "tag",
+              "tagName": "Gen_P1"
+            },
+            "p2": {
+              "src": "tag",
+              "tagName": "Gen_P2"
+            },
+            "p3": {
+              "src": "tag",
+              "tagName": "Gen_P3"
+            },
+            "pt": {
+              "src": "tag",
+              "tagName": "Gen_kW"
+            },
+            "pft": {
+              "src": "tag",
+              "tagName": "Gen_PF"
+            },
+            "hz": {
+              "src": "tag",
+              "tagName": "Gen_Hz"
+            }
+          }
+        },
+        {
+          "id": 5,
+          "value": 0,
+          "type": "multistate",
+          "x": 360,
+          "y": 50,
+          "w": 170,
+          "h": 66,
+          "label": "Control mode (50099)",
+          "states": "1=AUTO:#3fd28a,2=STOP:#f85149,4=MANUAL:#f0c040",
+          "sourceType": "tag",
+          "tagName": "Mode"
+        },
+        {
+          "id": 6,
+          "value": 0,
+          "type": "multistate",
+          "x": 540,
+          "y": 50,
+          "w": 320,
+          "h": 66,
+          "label": "State display (50100)",
+          "states": "0=No message:#9fb3cc,13200=Aux. services prerun:#58a6ff,13201=Aux. services postrun:#58a6ff,13202=Critical mode:#f0c040,13203=Stop engine:#9fb3cc,13204=Cool down:#58a6ff,13205=Mains settling:#58a6ff,13206=Start:#58a6ff,13207=Start pause:#f0c040,13208=Preglow:#58a6ff,13209=GCB dead bus close:#58a6ff,13210=MCB dead bus close:#58a6ff,13211=Emergency run:#f0c040,13213=Ignition:#58a6ff,13214=Crank protect:#9fb3cc,13215=Emergency/Critical:#f0c040,13216=Idle run:#58a6ff,13250=Gen. stable time:#58a6ff,13251=In operation:#3fd28a,13252=Power limited prerun:#58a6ff,13253=AUTO mode ready:#3fd28a,13254=Ramp to rated:#58a6ff,13255=GCB open:#58a6ff,13256=Unloading generator:#58a6ff,13257=MCB open:#58a6ff,13258=Loading generator:#58a6ff,13259=Synchronization GCB:#58a6ff,13260=Synchronization MCB:#58a6ff,13261=GCB -> MCB delay:#58a6ff,13262=MCB -> GCB delay:#58a6ff,13263=Start w/o load:#58a6ff,13264=Unloading mains:#58a6ff",
+          "sourceType": "tag",
+          "tagName": "State"
+        },
+        {
+          "id": 7,
+          "value": 0,
+          "type": "text",
+          "x": 360,
+          "y": 126,
+          "w": 125,
+          "h": 66,
+          "label": "Speed 50051",
+          "unit": "rpm",
+          "decimals": 0,
+          "fontSize": 22,
+          "color": "#00d4aa",
+          "sourceType": "tag",
+          "tagName": "Speed_rpm"
+        },
+        {
+          "id": 8,
+          "value": 0,
+          "type": "text",
+          "x": 495,
+          "y": 126,
+          "w": 125,
+          "h": 66,
+          "label": "Coolant J1939",
+          "unit": "°C",
+          "decimals": 0,
+          "fontSize": 22,
+          "color": "#00d4aa",
+          "sourceType": "tag",
+          "tagName": "Coolant_C"
+        },
+        {
+          "id": 9,
+          "value": 0,
+          "type": "text",
+          "x": 630,
+          "y": 126,
+          "w": 125,
+          "h": 66,
+          "label": "Oil J1939",
+          "unit": "kPa",
+          "decimals": 0,
+          "fontSize": 22,
+          "color": "#00d4aa",
+          "sourceType": "tag",
+          "tagName": "Oil_kPa"
+        },
+        {
+          "id": 10,
+          "value": 0,
+          "type": "text",
+          "x": 765,
+          "y": 126,
+          "w": 95,
+          "h": 66,
+          "label": "Battery 50052",
+          "unit": "V",
+          "decimals": 1,
+          "fontSize": 22,
+          "color": "#00d4aa",
+          "sourceType": "tag",
+          "tagName": "Battery_V"
+        },
+        {
+          "id": 11,
+          "value": 0,
+          "type": "text",
+          "x": 360,
+          "y": 202,
+          "w": 125,
+          "h": 66,
+          "label": "Gen 50009",
+          "unit": "Hz",
+          "decimals": 2,
+          "fontSize": 22,
+          "color": "#00d4aa",
+          "sourceType": "tag",
+          "tagName": "Gen_Hz"
+        },
+        {
+          "id": 12,
+          "value": 0,
+          "type": "text",
+          "x": 495,
+          "y": 202,
+          "w": 125,
+          "h": 66,
+          "label": "Gen PF 50012",
+          "unit": "",
+          "decimals": 3,
+          "fontSize": 22,
+          "color": "#00d4aa",
+          "sourceType": "tag",
+          "tagName": "Gen_PF"
+        },
+        {
+          "id": 13,
+          "value": 0,
+          "type": "text",
+          "x": 630,
+          "y": 202,
+          "w": 125,
+          "h": 66,
+          "label": "Mains L1-N",
+          "unit": "V",
+          "decimals": 1,
+          "fontSize": 22,
+          "color": "#00d4aa",
+          "sourceType": "tag",
+          "tagName": "Mains_V1"
+        },
+        {
+          "id": 14,
+          "value": 0,
+          "type": "text",
+          "x": 765,
+          "y": 202,
+          "w": 95,
+          "h": 66,
+          "label": "Fuel J1939",
+          "unit": "L/h",
+          "decimals": 1,
+          "fontSize": 22,
+          "color": "#00d4aa",
+          "sourceType": "tag",
+          "tagName": "Fuel_Lh"
+        },
+        {
+          "id": 15,
+          "value": 0,
+          "type": "text",
+          "x": 360,
+          "y": 278,
+          "w": 170,
+          "h": 66,
+          "label": "Run hours 50370",
+          "unit": "h",
+          "decimals": 1,
+          "fontSize": 22,
+          "color": "#00d4aa",
+          "sourceType": "tag",
+          "tagName": "Run_Hours"
+        },
+        {
+          "id": 16,
+          "value": 0,
+          "type": "text",
+          "x": 540,
+          "y": 278,
+          "w": 160,
+          "h": 66,
+          "label": "Energy 50366",
+          "unit": "MWh",
+          "decimals": 2,
+          "fontSize": 22,
+          "color": "#00d4aa",
+          "sourceType": "tag",
+          "tagName": "Gen_MWh"
+        },
+        {
+          "id": 17,
+          "value": 0,
+          "type": "multistate",
+          "x": 710,
+          "y": 278,
+          "w": 150,
+          "h": 66,
+          "label": "Alarm classes (50114)",
+          "states": "0=No alarm:#3fd28a,1=Warning A/B:#f0c040,2=Shutdown C-F:#f85149",
+          "sourceType": "tag",
+          "tagName": "Alarm_Level"
+        },
+        {
+          "id": 18,
+          "value": 0,
+          "type": "multitend",
+          "x": 20,
+          "y": 350,
+          "w": 840,
+          "h": 190,
+          "label": "Generator and mains power (kW, 32-bit block)",
+          "maxPoints": 1200,
+          "decimals": 1,
+          "sampleMs": 1000,
+          "yMin": 0,
+          "yMax": 250,
+          "items": [
+            {
+              "name": "Generator kW (50322)",
+              "sourceType": "tag",
+              "tagName": "Gen_kW",
+              "color": "#f0c040",
+              "value": 0
+            },
+            {
+              "name": "Mains kW (50384)",
+              "sourceType": "tag",
+              "tagName": "Mains_kW",
+              "color": "#58a6ff",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "tags": [
+    {
+      "name": "Protocol_ID",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 50000,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "data protocol, always 5010 for this map (5003 = the other telegram) (450001 = wire 50000)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Exp_Power",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 50001,
+      "dataType": "int16",
+      "wordOrder": "big",
+      "description": "power exponent 10^x W of the 16-bit values (parameter 3181, factory 3 = kW) (450002 = wire 50001)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Gen_kW_16",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 50010,
+      "dataType": "int16",
+      "wordOrder": "big",
+      "description": "generator power, 16-bit, x 10^Exp_Power W (kW at the factory exponent 3) (450011 = wire 50010)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Gen_Hz",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 50009,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "generator frequency Hz (450010 = wire 50009)",
+      "scale": 0.01,
+      "offset": 0
+    },
+    {
+      "name": "Gen_PF",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 50012,
+      "dataType": "int16",
+      "wordOrder": "big",
+      "description": "generator power factor (450013 = wire 50012)",
+      "scale": 0.001,
+      "offset": 0
+    },
+    {
+      "name": "Bus_Hz",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 50022,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "busbar 1 frequency Hz (450023 = wire 50022)",
+      "scale": 0.01,
+      "offset": 0
+    },
+    {
+      "name": "Mains_Hz",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 50030,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "mains frequency Hz (450031 = wire 50030)",
+      "scale": 0.01,
+      "offset": 0
+    },
+    {
+      "name": "Mains_PF",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 50033,
+      "dataType": "int16",
+      "wordOrder": "big",
+      "description": "mains power factor (450034 = wire 50033)",
+      "scale": 0.001,
+      "offset": 0
+    },
+    {
+      "name": "Speed_rpm",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 50051,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "engine pickup speed rpm (450052 = wire 50051)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Battery_V",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 50052,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "battery voltage V (450053 = wire 50052)",
+      "scale": 0.1,
+      "offset": 0
+    },
+    {
+      "name": "Start_Requests",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 50054,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "engine, number of start requests (parameter 2540) (450055 = wire 50054)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Maint_Hours",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 50055,
+      "dataType": "int16",
+      "wordOrder": "big",
+      "description": "hours until next maintenance (parameter 2558) (450056 = wire 50055)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Maint_Days",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 50094,
+      "dataType": "int16",
+      "wordOrder": "big",
+      "description": "days until next maintenance (parameter 2556) (450095 = wire 50094)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Control_Mode",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 50099,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "control mode, mask 000Fh: 1 AUTO, 2 STOP, 4 MANUAL (450100 = wire 50099)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "State",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 50100,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "state display: message ID 13200-13264 (operation manual) (450101 = wire 50100)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "GAP_Bits1",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 50102,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "GAPControlBits1: 0020h start requested, 0008h engine released, 0200h cool down (450103 = wire 50102)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "GAP_Bits2",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 50103,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "GAPControlBits2: 8000h crank, 0800h emergency mode, 0008h mains parallel (450104 = wire 50103)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "GAP_Bits3",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 50104,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "GAPControlBits3: 0800h GCB closed, 0400h MCB closed (450105 = wire 50104)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Alarm_Classes",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 50114,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "alarm class latched: bit 0 A ... bit 5 F (450115 = wire 50114)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Alarms_Engine",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 50120,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "alarms 1 latched: 8000h overspeed 1, 0008h start fail ... (450121 = wire 50120)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Alarms_Gen",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 50126,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "alarms generator latched: 8000h overfrequency 1 ... (450127 = wire 50126)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "J1939_rpm",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 50201,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "J1939 engine speed SPN 190 rpm (450202 = wire 50201)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Coolant_C",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 50202,
+      "dataType": "int16",
+      "wordOrder": "big",
+      "description": "J1939 coolant temperature SPN 110 °C (32767 = missing) (450203 = wire 50202)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Oil_Temp_C",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 50204,
+      "dataType": "int16",
+      "wordOrder": "big",
+      "description": "J1939 oil temperature SPN 175 °C (450205 = wire 50204)",
+      "scale": 0.1,
+      "offset": 0
+    },
+    {
+      "name": "Oil_kPa",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 50205,
+      "dataType": "int16",
+      "wordOrder": "big",
+      "description": "J1939 oil pressure SPN 100 kPa (32767 = missing) (450206 = wire 50205)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Fuel_Lh",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 50206,
+      "dataType": "int16",
+      "wordOrder": "big",
+      "description": "J1939 fuel rate SPN 183 L/h (450207 = wire 50206)",
+      "scale": 0.1,
+      "offset": 0
+    },
+    {
+      "name": "Gen_kW",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 50322,
+      "dataType": "int32",
+      "wordOrder": "big",
+      "description": "total generator power kW (register W) (450323 = wire 50322)",
+      "scale": 0.001,
+      "offset": 0
+    },
+    {
+      "name": "Gen_kvar",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 50324,
+      "dataType": "int32",
+      "wordOrder": "big",
+      "description": "total generator reactive power kvar (register var) (450325 = wire 50324)",
+      "scale": 0.001,
+      "offset": 0
+    },
+    {
+      "name": "Gen_kVA",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 50326,
+      "dataType": "int32",
+      "wordOrder": "big",
+      "description": "total generator apparent power kVA (register VA) (450327 = wire 50326)",
+      "scale": 0.001,
+      "offset": 0
+    },
+    {
+      "name": "Gen_I1",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 50336,
+      "dataType": "uint32",
+      "wordOrder": "big",
+      "description": "generator current 1 A (450337 = wire 50336)",
+      "scale": 0.001,
+      "offset": 0
+    },
+    {
+      "name": "Gen_I2",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 50338,
+      "dataType": "uint32",
+      "wordOrder": "big",
+      "description": "generator current 2 A (450339 = wire 50338)",
+      "scale": 0.001,
+      "offset": 0
+    },
+    {
+      "name": "Gen_I3",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 50340,
+      "dataType": "uint32",
+      "wordOrder": "big",
+      "description": "generator current 3 A (450341 = wire 50340)",
+      "scale": 0.001,
+      "offset": 0
+    },
+    {
+      "name": "Gen_V12",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 50346,
+      "dataType": "uint32",
+      "wordOrder": "big",
+      "description": "generator L1-L2 V (450347 = wire 50346)",
+      "scale": 0.1,
+      "offset": 0
+    },
+    {
+      "name": "Gen_V23",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 50348,
+      "dataType": "uint32",
+      "wordOrder": "big",
+      "description": "generator L2-L3 V (450349 = wire 50348)",
+      "scale": 0.1,
+      "offset": 0
+    },
+    {
+      "name": "Gen_V31",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 50350,
+      "dataType": "uint32",
+      "wordOrder": "big",
+      "description": "generator L3-L1 V (450351 = wire 50350)",
+      "scale": 0.1,
+      "offset": 0
+    },
+    {
+      "name": "Gen_V1",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 50352,
+      "dataType": "uint32",
+      "wordOrder": "big",
+      "description": "generator L1-N V (450353 = wire 50352)",
+      "scale": 0.1,
+      "offset": 0
+    },
+    {
+      "name": "Gen_V2",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 50354,
+      "dataType": "uint32",
+      "wordOrder": "big",
+      "description": "generator L2-N V (450355 = wire 50354)",
+      "scale": 0.1,
+      "offset": 0
+    },
+    {
+      "name": "Gen_V3",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 50356,
+      "dataType": "uint32",
+      "wordOrder": "big",
+      "description": "generator L3-N V (450357 = wire 50356)",
+      "scale": 0.1,
+      "offset": 0
+    },
+    {
+      "name": "Gen_P1",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 50358,
+      "dataType": "int32",
+      "wordOrder": "big",
+      "description": "generator active power 1-N kW (register W) (450359 = wire 50358)",
+      "scale": 0.001,
+      "offset": 0
+    },
+    {
+      "name": "Gen_P2",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 50360,
+      "dataType": "int32",
+      "wordOrder": "big",
+      "description": "generator active power 2-N kW (450361 = wire 50360)",
+      "scale": 0.001,
+      "offset": 0
+    },
+    {
+      "name": "Gen_P3",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 50362,
+      "dataType": "int32",
+      "wordOrder": "big",
+      "description": "generator active power 3-N kW (450363 = wire 50362)",
+      "scale": 0.001,
+      "offset": 0
+    },
+    {
+      "name": "Gen_MWh",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 50366,
+      "dataType": "uint32",
+      "wordOrder": "big",
+      "description": "generator real energy MWh (450367 = wire 50366)",
+      "scale": 0.01,
+      "offset": 0
+    },
+    {
+      "name": "Run_Hours",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 50370,
+      "dataType": "uint32",
+      "wordOrder": "big",
+      "description": "generator hours of operation h (450371 = wire 50370)",
+      "scale": 0.01,
+      "offset": 0
+    },
+    {
+      "name": "Mains_kW",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 50384,
+      "dataType": "int32",
+      "wordOrder": "big",
+      "description": "total mains power kW (register W) (450385 = wire 50384)",
+      "scale": 0.001,
+      "offset": 0
+    },
+    {
+      "name": "Mains_I1",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 50394,
+      "dataType": "uint32",
+      "wordOrder": "big",
+      "description": "mains current L1 A (450395 = wire 50394)",
+      "scale": 0.001,
+      "offset": 0
+    },
+    {
+      "name": "Mains_V12",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 50400,
+      "dataType": "uint32",
+      "wordOrder": "big",
+      "description": "mains L1-L2 V (450401 = wire 50400)",
+      "scale": 0.1,
+      "offset": 0
+    },
+    {
+      "name": "Mains_V1",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 50406,
+      "dataType": "uint32",
+      "wordOrder": "big",
+      "description": "mains L1-N V (450407 = wire 50406)",
+      "scale": 0.1,
+      "offset": 0
+    },
+    {
+      "name": "Engine_Hours_J1939",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 50444,
+      "dataType": "uint32",
+      "wordOrder": "big",
+      "description": "total engine hours from the ECU h (4294967295 = missing) (450445 = wire 50444)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Mode",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "control mode, low 4 bits: 1 AUTO, 2 STOP, 4 MANUAL"
+    },
+    {
+      "name": "Auto",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "1 in AUTO"
+    },
+    {
+      "name": "GCB_Closed",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "GAPControlBits3 0800h"
+    },
+    {
+      "name": "MCB_Closed",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "GAPControlBits3 0400h"
+    },
+    {
+      "name": "Gen_Run",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "1 while the engine turns (rpm > 300)"
+    },
+    {
+      "name": "Warning",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "latched alarm class A or B"
+    },
+    {
+      "name": "Shutdown",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "latched alarm class C, D, E or F"
+    },
+    {
+      "name": "Alarm_Level",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "0 none, 1 warning (A/B), 2 shutdown class (C-F)"
+    },
+    {
+      "name": "Mains_OK",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "1 when mains voltage is there"
+    },
+    {
+      "name": "Gen_Avail",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "1 when the generator voltage is there"
+    }
+  ],
+  "script": "(* 5010: control mode in the low 4 bits; breaker and alarm bits by mask *)\nMode := Control_Mode MOD 16;\nIF Mode = 1 THEN Auto := 1; ELSE Auto := 0; END_IF;\nGCB_Closed := ((GAP_Bits3 - (GAP_Bits3 MOD 2048)) / 2048) MOD 2;\nMCB_Closed := ((GAP_Bits3 - (GAP_Bits3 MOD 1024)) / 1024) MOD 2;\nIF Speed_rpm > 300 THEN Gen_Run := 1; ELSE Gen_Run := 0; END_IF;\nIF (Alarm_Classes MOD 4) > 0 THEN Warning := 1; ELSE Warning := 0; END_IF;\nIF (Alarm_Classes MOD 64) >= 4 THEN Shutdown := 1; ELSE Shutdown := 0; END_IF;\nIF Shutdown = 1 THEN Alarm_Level := 2; ELSIF Warning = 1 THEN Alarm_Level := 1; ELSE Alarm_Level := 0; END_IF;\nIF Mains_V1 > 180 THEN Mains_OK := 1; ELSE Mains_OK := 0; END_IF;\nIF Gen_V1 > 180 THEN Gen_Avail := 1; ELSE Gen_Avail := 0; END_IF;\n",
+  "scriptInterval": "1000",
+  "historianLogging": {
+    "registers": [],
+    "tags": []
+  },
+  "saved": "2026-11-30T12:00:00.000Z"
+}

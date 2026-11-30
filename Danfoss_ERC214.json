@@ -1,0 +1,918 @@
+{
+  "version": 2,
+  "polls": [
+    {
+      "name": "r00 Setpoint, r01 Differential (PNU 100-101)",
+      "fc": 3,
+      "addr": 99,
+      "qty": 2,
+      "slaveId": 1,
+      "interval": 5000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 99,
+      "chartName": "r00 Setpoint, r01 Differential (PNU 100-101) [99]",
+      "logFile": "log_r00_Setpoint_r01_Differential_PNU_100_101_.txt"
+    },
+    {
+      "name": "r12 Main switch (PNU 117)",
+      "fc": 3,
+      "addr": 116,
+      "qty": 1,
+      "slaveId": 1,
+      "interval": 5000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 116,
+      "chartName": "r12 Main switch (PNU 117) [116]",
+      "logFile": "log_r12_Main_switch_PNU_117_.txt"
+    },
+    {
+      "name": "d01-d04 Defrost settings (PNU 1000-1003)",
+      "fc": 3,
+      "addr": 999,
+      "qty": 4,
+      "slaveId": 1,
+      "interval": 10000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 999,
+      "chartName": "d01-d04 Defrost settings (PNU 1000-1003) [999]",
+      "logFile": "log_d01_d04_Defrost_settings_PNU_1000_1003_.txt"
+    },
+    {
+      "name": "u09 S5 evaporator (PNU 1011)",
+      "fc": 3,
+      "addr": 1010,
+      "qty": 1,
+      "slaveId": 1,
+      "interval": 2000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 1010,
+      "chartName": "u09 S5 evaporator (PNU 1011) [1010]",
+      "logFile": "log_u09_S5_evaporator_PNU_1011_.txt"
+    },
+    {
+      "name": "u10 DI1, u80 firmware (PNU 2002-2003)",
+      "fc": 3,
+      "addr": 2001,
+      "qty": 2,
+      "slaveId": 1,
+      "interval": 10000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 2001,
+      "chartName": "u10 DI1, u80 firmware (PNU 2002-2003) [2001]",
+      "logFile": "log_u10_DI1_u80_firmware_PNU_2002_2003_.txt"
+    },
+    {
+      "name": "u00 Controller status (PNU 2007)",
+      "fc": 3,
+      "addr": 2006,
+      "qty": 1,
+      "slaveId": 1,
+      "interval": 2000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 2006,
+      "chartName": "u00 Controller status (PNU 2007) [2006]",
+      "logFile": "log_u00_Controller_status_PNU_2007_.txt"
+    },
+    {
+      "name": "u02 Reference (PNU 2501)",
+      "fc": 3,
+      "addr": 2500,
+      "qty": 1,
+      "slaveId": 1,
+      "interval": 2000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 2500,
+      "chartName": "u02 Reference (PNU 2501) [2500]",
+      "logFile": "log_u02_Reference_PNU_2501_.txt"
+    },
+    {
+      "name": "u58-u60 Relays (PNU 2510-2512)",
+      "fc": 3,
+      "addr": 2509,
+      "qty": 3,
+      "slaveId": 1,
+      "interval": 2000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 2509,
+      "chartName": "u58-u60 Relays (PNU 2510-2512) [2509]",
+      "logFile": "log_u58_u60_Relays_PNU_2510_2512_.txt"
+    },
+    {
+      "name": "u01 Sair (PNU 2530)",
+      "fc": 3,
+      "addr": 2529,
+      "qty": 1,
+      "slaveId": 1,
+      "interval": 2000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 2529,
+      "chartName": "u01 Sair (PNU 2530) [2529]",
+      "logFile": "log_u01_Sair_PNU_2530_.txt"
+    },
+    {
+      "name": "u62-u63 Alarm, light relay (PNU 2583-2584)",
+      "fc": 3,
+      "addr": 2582,
+      "qty": 2,
+      "slaveId": 1,
+      "interval": 2000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 2582,
+      "chartName": "u62-u63 Alarm, light relay (PNU 2583-2584) [2582]",
+      "logFile": "log_u62_u63_Alarm_light_relay_PNU_2583_2584_.txt"
+    },
+    {
+      "name": "A13-A14 Alarm limits (PNU 10019-10020)",
+      "fc": 3,
+      "addr": 10018,
+      "qty": 2,
+      "slaveId": 1,
+      "interval": 10000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 10018,
+      "chartName": "A13-A14 Alarm limits (PNU 10019-10020) [10018]",
+      "logFile": "log_A13_A14_Alarm_limits_PNU_10019_10020_.txt"
+    }
+  ],
+  "activePoll": 0,
+  "condColors": {},
+  "scaling": {},
+  "valueNames": {},
+  "chartSeries": [],
+  "slaveBlocks": [],
+  "dashTheme": "modern",
+  "dashFx": true,
+  "dashBgColor": "#0d1117",
+  "dashPages": [
+    {
+      "id": 1,
+      "name": "ERC 214",
+      "elements": [
+        {
+          "id": 1,
+          "value": 0,
+          "type": "statictext",
+          "x": 20,
+          "y": 10,
+          "w": 840,
+          "h": 30,
+          "text": "Danfoss ERC 214  ·  Modbus RTU via TTL/RS485, address o03  ·  PNU X = wire X - 1, °C x 0.01",
+          "fontSize": 19,
+          "bold": true,
+          "color": "#e6eef8"
+        },
+        {
+          "id": 2,
+          "value": 0,
+          "type": "displaycase",
+          "x": 20,
+          "y": 50,
+          "w": 320,
+          "h": 130,
+          "label": "Cold room 1 (AP4)",
+          "hiAlarm": 8,
+          "loAlarm": -30,
+          "alarmDelay": 30,
+          "defrostHold": 30,
+          "items": [
+            {
+              "role": "temp",
+              "name": "Sair u01",
+              "sourceType": "tag",
+              "tagName": "Air_Temp"
+            },
+            {
+              "role": "sp",
+              "name": "Setpoint r00",
+              "sourceType": "tag",
+              "tagName": "Setpoint"
+            },
+            {
+              "role": "defrost",
+              "name": "Defrost relay u60",
+              "sourceType": "tag",
+              "tagName": "Defrost_Relay"
+            },
+            {
+              "role": "cool",
+              "name": "Compressor u58",
+              "sourceType": "tag",
+              "tagName": "Comp_Relay"
+            },
+            {
+              "role": "alarm",
+              "name": "Alarm relay u62",
+              "sourceType": "tag",
+              "tagName": "Alarm_Relay"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "value": 0,
+          "type": "multistate",
+          "x": 20,
+          "y": 192,
+          "w": 320,
+          "h": 66,
+          "label": "Compressor u58 (PNU 2510)",
+          "states": "0=Off:#9fb3cc,1=Cooling:#58a6ff",
+          "sourceType": "tag",
+          "tagName": "Comp_Relay"
+        },
+        {
+          "id": 4,
+          "value": 0,
+          "type": "multistate",
+          "x": 20,
+          "y": 268,
+          "w": 320,
+          "h": 56,
+          "label": "Defrost relay u60 (PNU 2512)",
+          "states": "0=No defrost:#3fd28a,1=Defrost:#58a6ff",
+          "sourceType": "tag",
+          "tagName": "Defrost_Relay"
+        },
+        {
+          "id": 5,
+          "value": 0,
+          "type": "multistate",
+          "x": 360,
+          "y": 50,
+          "w": 340,
+          "h": 66,
+          "label": "Controller status u00 (PNU 2007)",
+          "states": "0=S0 Cooling:#3fd28a,2=S2 Min ON time:#3fd28a,3=S3 Min OFF time:#9fb3cc,4=S4 Drip-off:#58a6ff,10=S10 Stopped by main switch:#f85149,11=S11 Stopped by thermostat:#9fb3cc,14=S14 Defrost:#58a6ff,15=S15 Fan delay:#58a6ff,17=S17 Door open:#f0c040,20=S20 Emergency cooling:#f85149,25=S25 Manual control:#f0c040,30=S30 Pull-down:#58a6ff,32=S32 Output delay:#9fb3cc",
+          "sourceType": "tag",
+          "tagName": "Ctrl_Status"
+        },
+        {
+          "id": 6,
+          "value": 0,
+          "type": "multistate",
+          "x": 710,
+          "y": 50,
+          "w": 150,
+          "h": 66,
+          "label": "r12 main switch",
+          "states": "2=ON:#3fd28a,1=OFF:#f85149,0=Service:#f0c040",
+          "sourceType": "tag",
+          "tagName": "Main_Switch"
+        },
+        {
+          "id": 7,
+          "value": 0,
+          "type": "text",
+          "x": 360,
+          "y": 126,
+          "w": 160,
+          "h": 66,
+          "label": "Sair u01",
+          "unit": "°C",
+          "decimals": 1,
+          "fontSize": 24,
+          "color": "#00d4aa",
+          "sourceType": "tag",
+          "tagName": "Air_Temp"
+        },
+        {
+          "id": 8,
+          "value": 0,
+          "type": "text",
+          "x": 530,
+          "y": 126,
+          "w": 160,
+          "h": 66,
+          "label": "Reference u02",
+          "unit": "°C",
+          "decimals": 1,
+          "fontSize": 24,
+          "color": "#00d4aa",
+          "sourceType": "tag",
+          "tagName": "Reference"
+        },
+        {
+          "id": 9,
+          "value": 0,
+          "type": "text",
+          "x": 700,
+          "y": 126,
+          "w": 160,
+          "h": 66,
+          "label": "S5 evaporator u09",
+          "unit": "°C",
+          "decimals": 1,
+          "fontSize": 24,
+          "color": "#00d4aa",
+          "sourceType": "tag",
+          "tagName": "S5_Evap"
+        },
+        {
+          "id": 10,
+          "value": 0,
+          "type": "text",
+          "x": 360,
+          "y": 202,
+          "w": 160,
+          "h": 66,
+          "label": "Differential r01",
+          "unit": "K",
+          "decimals": 1,
+          "fontSize": 24,
+          "color": "#00d4aa",
+          "sourceType": "tag",
+          "tagName": "Differential"
+        },
+        {
+          "id": 11,
+          "value": 0,
+          "type": "text",
+          "x": 530,
+          "y": 202,
+          "w": 160,
+          "h": 66,
+          "label": "High limit A13",
+          "unit": "°C",
+          "decimals": 1,
+          "fontSize": 24,
+          "color": "#00d4aa",
+          "sourceType": "tag",
+          "tagName": "High_Limit"
+        },
+        {
+          "id": 12,
+          "value": 0,
+          "type": "text",
+          "x": 700,
+          "y": 202,
+          "w": 160,
+          "h": 66,
+          "label": "Low limit A14",
+          "unit": "°C",
+          "decimals": 1,
+          "fontSize": 24,
+          "color": "#00d4aa",
+          "sourceType": "tag",
+          "tagName": "Low_Limit"
+        },
+        {
+          "id": 13,
+          "value": 0,
+          "type": "multistate",
+          "x": 360,
+          "y": 278,
+          "w": 160,
+          "h": 56,
+          "label": "Fan u59",
+          "states": "0=Off:#9fb3cc,1=Running:#3fd28a",
+          "sourceType": "tag",
+          "tagName": "Fan_Relay"
+        },
+        {
+          "id": 14,
+          "value": 0,
+          "type": "multistate",
+          "x": 530,
+          "y": 278,
+          "w": 160,
+          "h": 56,
+          "label": "Alarm relay u62",
+          "states": "0=OK:#3fd28a,1=ALARM:#f85149",
+          "sourceType": "tag",
+          "tagName": "Alarm_Relay"
+        },
+        {
+          "id": 15,
+          "value": 0,
+          "type": "multistate",
+          "x": 700,
+          "y": 278,
+          "w": 160,
+          "h": 56,
+          "label": "DI1 input u10",
+          "states": "0=Off:#9fb3cc,1=On:#58a6ff",
+          "sourceType": "tag",
+          "tagName": "DI1_Input"
+        },
+        {
+          "id": 16,
+          "value": 0,
+          "type": "text",
+          "x": 20,
+          "y": 334,
+          "w": 160,
+          "h": 60,
+          "label": "Defrost every d03",
+          "unit": "h",
+          "decimals": 0,
+          "fontSize": 24,
+          "color": "#00d4aa",
+          "sourceType": "tag",
+          "tagName": "Defrost_Interval"
+        },
+        {
+          "id": 17,
+          "value": 0,
+          "type": "text",
+          "x": 190,
+          "y": 334,
+          "w": 150,
+          "h": 60,
+          "label": "Max defrost d04",
+          "unit": "min",
+          "decimals": 0,
+          "fontSize": 24,
+          "color": "#00d4aa",
+          "sourceType": "tag",
+          "tagName": "Defrost_Max_Time"
+        },
+        {
+          "id": 18,
+          "value": 0,
+          "type": "text",
+          "x": 360,
+          "y": 344,
+          "w": 160,
+          "h": 56,
+          "label": "Defrost stop d02",
+          "unit": "°C",
+          "decimals": 1,
+          "fontSize": 24,
+          "color": "#00d4aa",
+          "sourceType": "tag",
+          "tagName": "Defrost_Stop"
+        },
+        {
+          "id": 19,
+          "value": 0,
+          "type": "multistate",
+          "x": 530,
+          "y": 344,
+          "w": 160,
+          "h": 56,
+          "label": "Defrost type d01",
+          "states": "0=None:#9fb3cc,1=Natural:#58a6ff,2=Electric:#58a6ff,3=Hot gas:#58a6ff",
+          "sourceType": "tag",
+          "tagName": "Defrost_Type"
+        },
+        {
+          "id": 20,
+          "value": 0,
+          "type": "text",
+          "x": 700,
+          "y": 344,
+          "w": 160,
+          "h": 56,
+          "label": "Firmware u80",
+          "unit": "",
+          "decimals": 2,
+          "fontSize": 24,
+          "color": "#00d4aa",
+          "sourceType": "tag",
+          "tagName": "Firmware"
+        },
+        {
+          "id": 21,
+          "value": 0,
+          "type": "multitend",
+          "x": 20,
+          "y": 408,
+          "w": 840,
+          "h": 132,
+          "label": "Sair, set point and evaporator (°C)",
+          "maxPoints": 1200,
+          "decimals": 1,
+          "sampleMs": 2000,
+          "yMin": -10,
+          "yMax": 10,
+          "items": [
+            {
+              "name": "Sair u01",
+              "sourceType": "tag",
+              "tagName": "Air_Temp",
+              "color": "#58a6ff",
+              "value": 0
+            },
+            {
+              "name": "Setpoint r00",
+              "sourceType": "tag",
+              "tagName": "Setpoint",
+              "color": "#3fd28a",
+              "value": 0
+            },
+            {
+              "name": "S5 evaporator u09",
+              "sourceType": "tag",
+              "tagName": "S5_Evap",
+              "color": "#f0c040",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "tags": [
+    {
+      "name": "Setpoint",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 99,
+      "dataType": "int16",
+      "wordOrder": "big",
+      "description": "r00 set point °C = compressor cut-out (PNU 100, wire 99)",
+      "scale": 0.01,
+      "offset": 0
+    },
+    {
+      "name": "Differential",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 100,
+      "dataType": "int16",
+      "wordOrder": "big",
+      "description": "r01 differential K, cut-in = r00 + r01 (PNU 101, wire 100)",
+      "scale": 0.01,
+      "offset": 0
+    },
+    {
+      "name": "Main_Switch",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 116,
+      "dataType": "int16",
+      "wordOrder": "big",
+      "description": "r12 main switch 0..2, factory 2 (display ON); 0 service / 1 off inferred (PNU 117, wire 116)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Defrost_Type",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 999,
+      "dataType": "int16",
+      "wordOrder": "big",
+      "description": "d01 defrost type: 0 none, 1 natural, 2 electric, 3 hot gas (PNU 1000, wire 999)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Defrost_Stop",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 1000,
+      "dataType": "int16",
+      "wordOrder": "big",
+      "description": "d02 defrost stop temperature °C (PNU 1001, wire 1000)",
+      "scale": 0.01,
+      "offset": 0
+    },
+    {
+      "name": "Defrost_Interval",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 1001,
+      "dataType": "int16",
+      "wordOrder": "big",
+      "description": "d03 defrost interval h (PNU 1002, wire 1001)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Defrost_Max_Time",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 1002,
+      "dataType": "int16",
+      "wordOrder": "big",
+      "description": "d04 max defrost time min (PNU 1003, wire 1002)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "S5_Evap",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 1010,
+      "dataType": "int16",
+      "wordOrder": "big",
+      "description": "u09 Sdef S5 evaporator °C (PNU 1011, wire 1010)",
+      "scale": 0.01,
+      "offset": 0
+    },
+    {
+      "name": "DI1_Input",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 2001,
+      "dataType": "int16",
+      "wordOrder": "big",
+      "description": "u10 DI1 input (PNU 2002, wire 2001)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Firmware",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 2002,
+      "dataType": "int16",
+      "wordOrder": "big",
+      "description": "u80 firmware version (PNU 2003, wire 2002)",
+      "scale": 0.01,
+      "offset": 0
+    },
+    {
+      "name": "Ctrl_Status",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 2006,
+      "dataType": "int16",
+      "wordOrder": "big",
+      "description": "u00 controller status: 0 cooling, 11 stopped by thermostat, 14 defrost ... (PNU 2007, wire 2006)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Reference",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 2500,
+      "dataType": "int16",
+      "wordOrder": "big",
+      "description": "u02 present regulation reference °C (PNU 2501, wire 2500)",
+      "scale": 0.01,
+      "offset": 0
+    },
+    {
+      "name": "Comp_Relay",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 2509,
+      "dataType": "int16",
+      "wordOrder": "big",
+      "description": "u58 compressor relay (PNU 2510, wire 2509)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Fan_Relay",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 2510,
+      "dataType": "int16",
+      "wordOrder": "big",
+      "description": "u59 fan relay (PNU 2511, wire 2510)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Defrost_Relay",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 2511,
+      "dataType": "int16",
+      "wordOrder": "big",
+      "description": "u60 defrost relay (PNU 2512, wire 2511)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Air_Temp",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 2529,
+      "dataType": "int16",
+      "wordOrder": "big",
+      "description": "u01 Sair control air temperature °C (PNU 2530, wire 2529)",
+      "scale": 0.01,
+      "offset": 0
+    },
+    {
+      "name": "Alarm_Relay",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 2582,
+      "dataType": "int16",
+      "wordOrder": "big",
+      "description": "u62 alarm relay (PNU 2583, wire 2582)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Light_Relay",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 2583,
+      "dataType": "int16",
+      "wordOrder": "big",
+      "description": "u63 light relay (PNU 2584, wire 2583)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "High_Limit",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 10018,
+      "dataType": "int16",
+      "wordOrder": "big",
+      "description": "A13 high temperature alarm limit °C (PNU 10019, wire 10018)",
+      "scale": 0.01,
+      "offset": 0
+    },
+    {
+      "name": "Low_Limit",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 10019,
+      "dataType": "int16",
+      "wordOrder": "big",
+      "description": "A14 low temperature alarm limit °C (PNU 10020, wire 10019)",
+      "scale": 0.01,
+      "offset": 0
+    }
+  ],
+  "script": "",
+  "scriptInterval": "1000",
+  "historianLogging": {
+    "registers": [],
+    "tags": []
+  },
+  "saved": "2026-11-29T12:00:00.000Z"
+}
