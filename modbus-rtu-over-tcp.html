@@ -235,11 +235,6 @@ nav .nav-links.open{display:flex!important;flex-direction:column;position:absolu
 .nd-group:hover>.nd-flyout,.nd-group:focus-within>.nd-flyout,.nd-group.open>.nd-flyout{display:block}
 .nd-head{font-family:'IBM Plex Mono',monospace;font-size:0.64rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted,#5F5E5A);padding:0.55rem 1rem 0.15rem;border-top:1px solid var(--steel,#B9BDB6);margin-top:0.25rem}
 .nd-box>.nd-head:first-child{border-top:none;margin-top:0}
-.nav-search a{text-decoration:none;display:inline-flex;align-items:center;line-height:1}
-.nav-search .ns-i{display:block}
-.nav-search a:hover .ns-i,.nav-search a[aria-current="page"] .ns-i{color:var(--amber-ink,#9A6700)}
-.nav-search .ns-l{display:none}
-nav .nav-links.open .nav-search .ns-l{display:inline;margin-left:0.45rem;font-size:0.82rem}
 /* tablet (769-1100px): logo, six menu items and the button need ~840px; below that the menu
    wrapped to two or three lines and the download button ran off the screen (2026-11-10).
    769-900px gets the ☰ menu as on phones (the pages' own phone rules stop at 768px);
@@ -272,6 +267,11 @@ nav .nav-links.open .nd-group.open>.nd-glabel,nav .nav-links.open .nd-group:hove
 nav .nav-links.open .nd-group.open .nd-arrow{transform:rotate(90deg)}
 nav .nav-links.open .nd-head{padding:0.45rem 0 0.1rem}
 }
+.nav-search a{text-decoration:none;display:inline-flex;align-items:center;line-height:1}
+.nav-search .ns-i{display:block}
+.nav-search a:hover .ns-i,.nav-search a[aria-current="page"] .ns-i{color:var(--amber-ink,#9A6700)}
+.nav-search .ns-l{display:none}
+nav .nav-links.open .nav-search .ns-l{display:inline;margin-left:0.45rem;font-size:0.82rem}
 </style>
 <style id="sf-css">
 footer.sf{display:block;text-align:left;padding:2.2rem 3rem 1.6rem;border-top:2px solid var(--ink,#16181A);background:var(--enclosure2,#E8EAE5);color:var(--muted,#5F5E5A);font-family:'Archivo',sans-serif;font-size:.92rem}
