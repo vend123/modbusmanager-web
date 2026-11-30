@@ -10,6 +10,8 @@
    devices and features people look for and do not find here. */
 (function () {
   'use strict';
+  // the menu loads it on every page, the search page once more: one copy runs
+  if (window.__siteSearch) return;
   var COUNT_URL = 'https://script.google.com/macros/s/AKfycbyx9RacY_l5KDK0RBBmLk41uKv3McyR_UJmCTWqnRqklh6fYgeXvYecddcQDGzRx5-F/exec';
   var BM = /bacmanager/i.test(location.hostname) || document.documentElement.getAttribute('data-site') === 'bm';
   var STOP = { the: 1, a: 1, an: 1, of: 1, for: 1, to: 1, and: 1, or: 1, with: 1, how: 1, in: 1, on: 1, my: 1, is: 1 };
@@ -35,7 +37,12 @@
   }
   function tokens(q) { return norm(q).split(' ').filter(function (t) { return t && !STOP[t]; }); }
 
-  var IDX = null;
+  var IDX = null, idxP = null;
+  // the index, fetched once, when the search page opens or a search box is first used
+  function loadIdx() {
+    if (!idxP) idxP = fetch('/search-index.json').then(function (r) { return r.json(); }).then(function (list) { IDX = prep(list.pages || list); return IDX; });
+    return idxP;
+  }
   function prep(list) {
     return list.map(function (e) {
       var f = {};
@@ -91,9 +98,12 @@
     if (/bot|crawl|spider|slurp|lighthouse|headless|preview/i.test(nav.userAgent || '') && !window.__searchCountAnyHost) return false;
     return window.__searchCountAnyHost || /^(www\.)?(modbusmanager|bacmanager)\.com$/i.test(location.hostname || '');
   }
-  function countSearch(q, n) {
-    var clean = String(q || '').replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80)
+  function cleanQ(q) {
+    return String(q || '').replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80)
       .replace(/^[=+\-@\s]+/, '');                     // a spreadsheet must not read it as a formula
+  }
+  function countSearch(q, n) {
+    var clean = cleanQ(q);
     var key = norm(clean);
     if (key.length < 2 || sent[key]) return;
     if (/\S+@\S+\.\S+/.test(clean)) return;           // an e-mail address is not a search
@@ -144,7 +154,9 @@
     var inp = document.getElementById('srQ');
     if (!inp) return;
     var timer = null, last = { n: 0 };
-    var q0 = ''; try { q0 = new URLSearchParams(location.search).get('q') || ''; } catch (e) {}
+    var q0 = '', c0 = false; try { var sp = new URLSearchParams(location.search); q0 = sp.get('q') || ''; c0 = sp.get('c') === '1'; } catch (e) {}
+    // a search box already counted these words before it brought the visitor here (&c=1)
+    if (q0 && c0) sent[norm(cleanQ(q0))] = 1;
     function run(fromTyping) {
       var q = inp.value;
       // typed before the index arrived: it runs when the index is there (it showed
@@ -169,8 +181,7 @@
       var a = e.target.closest && e.target.closest('#srResults a');
       if (a && IDX && inp.value.trim()) { clearTimeout(timer); countSearch(inp.value, last.n); }
     });
-    fetch('/search-index.json').then(function (r) { return r.json(); }).then(function (list) {
-      IDX = prep(list.pages || list);
+    loadIdx().then(function () {
       if (q0) { inp.value = q0; run(false); }
       else if (inp.value) run(true);
     }).catch(function () {
@@ -178,6 +189,65 @@
     });
     try { inp.focus(); } catch (e) {}
   }
+  // ── the search box in the menu and on the guides hub (2026-11-30) ──
+  // Results as you type (the best six), arrows and Enter to open one; Enter with
+  // nothing found goes to the search page with its "what we can do" box. Counted
+  // like the search page: when the typing stops, or at Enter / a click.
+  function initBoxes() {
+    [].forEach.call(document.querySelectorAll('input.ns-in'), function (inp) {
+      var form = inp.form, drop = form && form.querySelector('.ns-drop');
+      if (!form || !drop) return;
+      var timer = null, last = { all: [] }, sel = -1, counted = false;
+      function allUrl(q) { return '/search.html?q=' + encodeURIComponent(q) + (counted ? '&c=1' : ''); }
+      function paint() {
+        var q = inp.value.trim();
+        if (!q || !IDX) { drop.hidden = true; drop.innerHTML = ''; return; }
+        last = search(q); sel = -1;
+        var top = last.all.slice(0, 6);
+        drop.innerHTML = (top.length ? top.map(function (x, i) { var e = x.p.e;
+            return '<a class="nd-r" role="option" href="' + esc(e.u) + '"><span class="nd-t">' + esc(e.n || e.t) + '</span><span class="nd-u">' + esc(e.u) + '</span></a>'; }).join('')
+          : '<div class="nd-none">No page for &ldquo;' + esc(q) + '&rdquo; yet &mdash; Enter shows what we can do</div>') +
+          '<a class="nd-all" href="' + esc(allUrl(q)) + '">' + (top.length ? 'All results for &ldquo;' + esc(q) + '&rdquo; &rarr;' : 'What we can do &rarr;') + '</a>';
+        drop.hidden = false;
+      }
+      function mark() { [].forEach.call(drop.querySelectorAll('.nd-r'), function (a, i) { a.classList.toggle('on', i === sel); }); }
+      function countNow() { clearTimeout(timer); if (inp.value.trim()) { countSearch(inp.value, last.all.length); counted = true; } }
+      inp.addEventListener('focus', function () { loadIdx().then(paint, function () {}); });
+      inp.addEventListener('input', function () {
+        counted = false;
+        loadIdx().then(paint, function () {});
+        clearTimeout(timer);
+        if (inp.value.trim()) timer = setTimeout(function () { if (IDX) { countSearch(inp.value, search(inp.value).all.length); counted = true; } }, 1500);
+      });
+      inp.addEventListener('keydown', function (e) {
+        var n = drop.querySelectorAll('.nd-r').length;
+        if (e.key === 'ArrowDown' && n) { e.preventDefault(); sel = (sel + 1) % n; mark(); }
+        else if (e.key === 'ArrowUp' && n) { e.preventDefault(); sel = (sel - 1 + n) % n; mark(); }
+        else if (e.key === 'Escape') drop.hidden = true;
+      });
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var q = inp.value.trim(), pickI = sel;
+        if (!q) return;
+        loadIdx().then(function () {
+          last = search(q);
+          countNow();
+          var pick = last.all[pickI >= 0 ? pickI : 0];
+          location.href = pick ? pick.p.e.u : allUrl(q);
+        }, function () { location.href = '/search.html?q=' + encodeURIComponent(q); });
+      });
+      // a click on a result counts first (the page is gone after it)
+      drop.addEventListener('mousedown', function (e) {
+        var a = e.target.closest && e.target.closest('a');
+        if (!a) return;
+        countNow();
+        if (a.classList.contains('nd-all')) a.href = allUrl(inp.value.trim());
+      });
+      inp.addEventListener('blur', function () { setTimeout(function () { drop.hidden = true; }, 200); });
+    });
+  }
+
   window.__siteSearch = { search: function (q) { return search(q); }, tokens: tokens, norm: norm };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  function start() { init(); initBoxes(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
