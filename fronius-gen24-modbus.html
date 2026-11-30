@@ -247,6 +247,11 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
 .nd-group:hover>.nd-flyout,.nd-group:focus-within>.nd-flyout,.nd-group.open>.nd-flyout{display:block}
 .nd-head{font-family:'IBM Plex Mono',monospace;font-size:0.64rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted,#5F5E5A);padding:0.55rem 1rem 0.15rem;border-top:1px solid var(--steel,#B9BDB6);margin-top:0.25rem}
 .nd-box>.nd-head:first-child{border-top:none;margin-top:0}
+.nav-search a{text-decoration:none;display:inline-flex;align-items:center;line-height:1}
+.nav-search .ns-i{display:block}
+.nav-search a:hover .ns-i,.nav-search a[aria-current="page"] .ns-i{color:var(--amber-ink,#9A6700)}
+.nav-search .ns-l{display:none}
+nav .nav-links.open .nav-search .ns-l{display:inline;margin-left:0.45rem;font-size:0.82rem}
 /* tablet (769-1100px): logo, six menu items and the button need ~840px; below that the menu
    wrapped to two or three lines and the download button ran off the screen (2026-11-10).
    769-900px gets the ☰ menu as on phones (the pages' own phone rules stop at 768px);
@@ -404,6 +409,7 @@ nav .nav-links.open .nd-head{padding:0.45rem 0 0.1rem}
     <li><a href="/#pricing">Pricing</a></li>
     <li><a href="/#support">Support</a></li>
     <li><a href="https://bacmanager.com">BACManager &#8599;</a></li>
+    <li class="nav-search"><a href="/search.html" title="Search this site" aria-label="Search this site"><svg class="ns-i" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.6 15.6L21 21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><span class="ns-l">Search</span></a></li>
   </ul>
   <div style="display:flex;gap:12px;align-items:center">
     <a href="#download" data-dl="github.com/vend123/modbusmanager-downloads/releases/download/pro-v1.9.12/Modbus.Manager.Pro.Setup.1.9.12.exe" style="font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--amber-ink);text-decoration:none;letter-spacing:0.04em" onclick="gtag('event', 'trial_download', {'event_category': 'Download', 'event_label': 'ModbusManagerPro-Fronius GEN24-NavText', 'product': 'pro', 'value': 1})">Pro trial ↓</a>
