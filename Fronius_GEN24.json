@@ -513,7 +513,8 @@
       "wordOrder": "big",
       "description": "model 113 St: 1 off, 2 sleeping, 3 starting, 4 MPPT, 5 throttled, 6 shutting down, 7 fault, 8 standby (unit 1, register 40118 = address 40117)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0xFFFF"
     },
     {
       "name": "DCV_SF",
@@ -525,7 +526,8 @@
       "wordOrder": "big",
       "description": "model 160 DCV_SF (auto-scaled) (unit 1, register 40267 = address 40266)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0x8000"
     },
     {
       "name": "DCW_SF",
@@ -537,7 +539,8 @@
       "wordOrder": "big",
       "description": "model 160 DCW_SF (auto-scaled) (unit 1, register 40268 = address 40267)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0x8000"
     },
     {
       "name": "PV1_V_raw",
@@ -549,7 +552,8 @@
       "wordOrder": "big",
       "description": "model 160 module 1 (MPPT 1) DCV, x 10^DCV_SF (unit 1, register 40284 = address 40283)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0xFFFF"
     },
     {
       "name": "PV1_W_raw",
@@ -561,7 +565,8 @@
       "wordOrder": "big",
       "description": "model 160 module 1 (MPPT 1) DCW, x 10^DCW_SF (unit 1, register 40285 = address 40284)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0xFFFF"
     },
     {
       "name": "PV2_V_raw",
@@ -573,7 +578,8 @@
       "wordOrder": "big",
       "description": "model 160 module 2 (MPPT 2) DCV (unit 1, register 40304 = address 40303)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0xFFFF"
     },
     {
       "name": "PV2_W_raw",
@@ -585,7 +591,8 @@
       "wordOrder": "big",
       "description": "model 160 module 2 (MPPT 2) DCW (unit 1, register 40305 = address 40304)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0xFFFF"
     },
     {
       "name": "Chg_W_raw",
@@ -597,7 +604,8 @@
       "wordOrder": "big",
       "description": "model 160 module 3 (StCha 3) DCW, battery charging; 0 while discharging (unit 1, register 40325 = address 40324)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0xFFFF"
     },
     {
       "name": "Dis_W_raw",
@@ -609,7 +617,8 @@
       "wordOrder": "big",
       "description": "model 160 module 4 (StDisCha 4) DCW, battery discharging; 0 while charging (unit 1, register 40345 = address 40344)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0xFFFF"
     },
     {
       "name": "MinRsv_raw",
@@ -621,7 +630,8 @@
       "wordOrder": "big",
       "description": "model 124 MinRsvPct, x 10^MinRsvPct_SF (unit 1, register 40361 = address 40360)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0xFFFF"
     },
     {
       "name": "SOC_raw",
@@ -633,7 +643,8 @@
       "wordOrder": "big",
       "description": "model 124 ChaState, x 10^ChaState_SF (unit 1, register 40362 = address 40361)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0xFFFF"
     },
     {
       "name": "Bat_St",
@@ -645,7 +656,8 @@
       "wordOrder": "big",
       "description": "model 124 ChaSt: 1 off, 2 empty, 3 discharging, 4 charging, 5 full, 6 holding, 7 testing (unit 1, register 40365 = address 40364)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0xFFFF"
     },
     {
       "name": "MinRsv_SF",
@@ -657,7 +669,8 @@
       "wordOrder": "big",
       "description": "model 124 MinRsvPct_SF (unit 1, register 40375 = address 40374)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0x8000"
     },
     {
       "name": "SOC_SF",
@@ -669,7 +682,8 @@
       "wordOrder": "big",
       "description": "model 124 ChaState_SF (unit 1, register 40376 = address 40375)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0x8000"
     },
     {
       "name": "Grid_V_AN",

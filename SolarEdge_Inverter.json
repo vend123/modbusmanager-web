@@ -385,7 +385,8 @@
       "wordOrder": "big",
       "description": "C_SunSpec_DID: 101 single, 102 split, 103 three phase (40069)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0xFFFF"
     },
     {
       "name": "AphA_raw",
@@ -397,7 +398,8 @@
       "wordOrder": "big",
       "description": "I_AC_CurrentA, phase A current (40072)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0xFFFF"
     },
     {
       "name": "A_SF",
@@ -409,7 +411,8 @@
       "wordOrder": "big",
       "description": "I_AC_Current_SF (40075)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0x8000"
     },
     {
       "name": "VAB_raw",
@@ -421,7 +424,8 @@
       "wordOrder": "big",
       "description": "I_AC_VoltageAB, line voltage AB (40076)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0xFFFF"
     },
     {
       "name": "V_SF",
@@ -433,7 +437,8 @@
       "wordOrder": "big",
       "description": "I_AC_Voltage_SF (40082)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0x8000"
     },
     {
       "name": "W_raw",
@@ -445,7 +450,8 @@
       "wordOrder": "big",
       "description": "I_AC_Power, W (40083)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0x8000"
     },
     {
       "name": "W_SF",
@@ -457,7 +463,8 @@
       "wordOrder": "big",
       "description": "I_AC_Power_SF (40084)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0x8000"
     },
     {
       "name": "Hz_raw",
@@ -469,7 +476,8 @@
       "wordOrder": "big",
       "description": "I_AC_Frequency (40085)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0xFFFF"
     },
     {
       "name": "Hz_SF",
@@ -481,7 +489,8 @@
       "wordOrder": "big",
       "description": "I_AC_Frequency_SF (40086)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0x8000"
     },
     {
       "name": "WH_raw",
@@ -505,7 +514,8 @@
       "wordOrder": "big",
       "description": "I_AC_Energy_WH_SF (40095)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0x8000"
     },
     {
       "name": "DCV_raw",
@@ -517,7 +527,8 @@
       "wordOrder": "big",
       "description": "I_DC_Voltage (40098)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0xFFFF"
     },
     {
       "name": "DCV_SF",
@@ -529,7 +540,8 @@
       "wordOrder": "big",
       "description": "I_DC_Voltage_SF (40099)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0x8000"
     },
     {
       "name": "DCW_raw",
@@ -541,7 +553,8 @@
       "wordOrder": "big",
       "description": "I_DC_Power, W (40100)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0x8000"
     },
     {
       "name": "DCW_SF",
@@ -553,7 +566,8 @@
       "wordOrder": "big",
       "description": "I_DC_Power_SF (40101)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0x8000"
     },
     {
       "name": "TmpSnk_raw",
@@ -565,7 +579,8 @@
       "wordOrder": "big",
       "description": "I_Temp_Sink, heat sink (40103)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0x8000"
     },
     {
       "name": "Tmp_SF",
@@ -577,7 +592,8 @@
       "wordOrder": "big",
       "description": "I_Temp_SF (40106)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0x8000"
     },
     {
       "name": "St",
@@ -589,7 +605,8 @@
       "wordOrder": "big",
       "description": "I_Status: 1 off, 2 sleeping, 3 starting, 4 MPPT, 5 throttled, 6 shutting down, 7 fault, 8 standby (40107)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0xFFFF"
     },
     {
       "name": "St_Vendor",
@@ -601,7 +618,8 @@
       "wordOrder": "big",
       "description": "I_Status_Vendor, vendor error code (40108)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0xFFFF"
     },
     {
       "name": "Meter_ID",
@@ -613,7 +631,8 @@
       "wordOrder": "big",
       "description": "meter 1 C_SunSpec_DID: 201-204 (40188)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0xFFFF"
     },
     {
       "name": "M_W_raw",
@@ -625,7 +644,8 @@
       "wordOrder": "big",
       "description": "meter 1 M_AC_Power, total real power W (sign per IEEE 1459-2000) (40206)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0x8000"
     },
     {
       "name": "M_W_SF",
@@ -637,7 +657,8 @@
       "wordOrder": "big",
       "description": "meter 1 M_AC_Power_SF (40210)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0x8000"
     },
     {
       "name": "M_Exp_raw",
@@ -673,7 +694,8 @@
       "wordOrder": "big",
       "description": "meter 1 M_Energy_W_SF (40242)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0x8000"
     },
     {
       "name": "AC_W",

@@ -331,9 +331,9 @@
           "w": 240,
           "h": 66,
           "label": "Alarms (774 flags)",
-          "states": "0=No alarm:#3fd28a,1024=Warning:#f0c040,2048=Electrical trip:#f85149,4096=Shutdown:#f85149",
+          "states": "0=No alarm:#3fd28a,1=Warning:#f0c040,2=Electrical trip:#f85149,3=Shutdown:#f85149",
           "sourceType": "tag",
-          "tagName": "Flags"
+          "tagName": "Alarm_Level"
         },
         {
           "id": 7,
@@ -540,7 +540,8 @@
       "wordOrder": "big",
       "description": "control mode: 0 stop, 1 auto, 2 manual, 3 test on load, 6 test off load, 7 off (page 3 offset 4 = 772)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0xFFFF, 0xFFFE, 0xFFFD, 0xFFFC, 0xFFFB"
     },
     {
       "name": "Flags",
@@ -552,7 +553,8 @@
       "wordOrder": "big",
       "description": "flags: 13/16 shutdown, 12/16 electrical trip, 11/16 warning (page 3 offset 6 = 774)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0xFFFF, 0xFFFE, 0xFFFD, 0xFFFC, 0xFFFB"
     },
     {
       "name": "Oil_kPa",
@@ -564,7 +566,8 @@
       "wordOrder": "big",
       "description": "oil pressure kPa (page 4 offset 0 = 1024)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0xFFFF, 0xFFFE, 0xFFFD, 0xFFFC, 0xFFFB"
     },
     {
       "name": "Coolant_C",
@@ -576,7 +579,8 @@
       "wordOrder": "big",
       "description": "coolant temperature °C (page 4 offset 1 = 1025)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0x7FFF, 0x7FFE, 0x7FFD, 0x7FFC, 0x7FFB"
     },
     {
       "name": "Fuel_pct",
@@ -588,7 +592,8 @@
       "wordOrder": "big",
       "description": "fuel level % (page 4 offset 3 = 1027)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0xFFFF, 0xFFFE, 0xFFFD, 0xFFFC, 0xFFFB"
     },
     {
       "name": "Battery_V",
@@ -600,7 +605,8 @@
       "wordOrder": "big",
       "description": "battery V (page 4 offset 5 = 1029)",
       "scale": 0.1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0xFFFF, 0xFFFE, 0xFFFD, 0xFFFC, 0xFFFB"
     },
     {
       "name": "Engine_rpm",
@@ -612,7 +618,8 @@
       "wordOrder": "big",
       "description": "engine speed rpm (page 4 offset 6 = 1030)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0xFFFF, 0xFFFE, 0xFFFD, 0xFFFC, 0xFFFB"
     },
     {
       "name": "Gen_Hz",
@@ -624,7 +631,8 @@
       "wordOrder": "big",
       "description": "generator frequency Hz (page 4 offset 7 = 1031)",
       "scale": 0.1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0xFFFF, 0xFFFE, 0xFFFD, 0xFFFC, 0xFFFB"
     },
     {
       "name": "Gen_V1",
@@ -636,7 +644,8 @@
       "wordOrder": "big",
       "description": "generator L1-N V (page 4 offset 8 = 1032)",
       "scale": 0.1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0xFFFFFFFF, 0xFFFFFFFE, 0xFFFFFFFD, 0xFFFFFFFC, 0xFFFFFFFB"
     },
     {
       "name": "Gen_V2",
@@ -648,7 +657,8 @@
       "wordOrder": "big",
       "description": "generator L2-N V (page 4 offset 10 = 1034)",
       "scale": 0.1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0xFFFFFFFF, 0xFFFFFFFE, 0xFFFFFFFD, 0xFFFFFFFC, 0xFFFFFFFB"
     },
     {
       "name": "Gen_V3",
@@ -660,7 +670,8 @@
       "wordOrder": "big",
       "description": "generator L3-N V (page 4 offset 12 = 1036)",
       "scale": 0.1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0xFFFFFFFF, 0xFFFFFFFE, 0xFFFFFFFD, 0xFFFFFFFC, 0xFFFFFFFB"
     },
     {
       "name": "Gen_V12",
@@ -672,7 +683,8 @@
       "wordOrder": "big",
       "description": "generator L1-L2 V (page 4 offset 14 = 1038)",
       "scale": 0.1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0xFFFFFFFF, 0xFFFFFFFE, 0xFFFFFFFD, 0xFFFFFFFC, 0xFFFFFFFB"
     },
     {
       "name": "Gen_V23",
@@ -684,7 +696,8 @@
       "wordOrder": "big",
       "description": "generator L2-L3 V (page 4 offset 16 = 1040)",
       "scale": 0.1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0xFFFFFFFF, 0xFFFFFFFE, 0xFFFFFFFD, 0xFFFFFFFC, 0xFFFFFFFB"
     },
     {
       "name": "Gen_V31",
@@ -696,7 +709,8 @@
       "wordOrder": "big",
       "description": "generator L3-L1 V (page 4 offset 18 = 1042)",
       "scale": 0.1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0xFFFFFFFF, 0xFFFFFFFE, 0xFFFFFFFD, 0xFFFFFFFC, 0xFFFFFFFB"
     },
     {
       "name": "Gen_I1",
@@ -708,7 +722,8 @@
       "wordOrder": "big",
       "description": "generator L1 A (page 4 offset 20 = 1044)",
       "scale": 0.1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0xFFFFFFFF, 0xFFFFFFFE, 0xFFFFFFFD, 0xFFFFFFFC, 0xFFFFFFFB"
     },
     {
       "name": "Gen_I2",
@@ -720,7 +735,8 @@
       "wordOrder": "big",
       "description": "generator L2 A (page 4 offset 22 = 1046)",
       "scale": 0.1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0xFFFFFFFF, 0xFFFFFFFE, 0xFFFFFFFD, 0xFFFFFFFC, 0xFFFFFFFB"
     },
     {
       "name": "Gen_I3",
@@ -732,7 +748,8 @@
       "wordOrder": "big",
       "description": "generator L3 A (page 4 offset 24 = 1048)",
       "scale": 0.1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0xFFFFFFFF, 0xFFFFFFFE, 0xFFFFFFFD, 0xFFFFFFFC, 0xFFFFFFFB"
     },
     {
       "name": "Gen_P1",
@@ -744,7 +761,8 @@
       "wordOrder": "big",
       "description": "generator L1 kW (register W) (page 4 offset 28 = 1052)",
       "scale": 0.001,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0x7FFFFFFF, 0x7FFFFFFE, 0x7FFFFFFD, 0x7FFFFFFC, 0x7FFFFFFB"
     },
     {
       "name": "Gen_P2",
@@ -756,7 +774,8 @@
       "wordOrder": "big",
       "description": "generator L2 kW (page 4 offset 30 = 1054)",
       "scale": 0.001,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0x7FFFFFFF, 0x7FFFFFFE, 0x7FFFFFFD, 0x7FFFFFFC, 0x7FFFFFFB"
     },
     {
       "name": "Gen_P3",
@@ -768,7 +787,8 @@
       "wordOrder": "big",
       "description": "generator L3 kW (page 4 offset 32 = 1056)",
       "scale": 0.001,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0x7FFFFFFF, 0x7FFFFFFE, 0x7FFFFFFD, 0x7FFFFFFC, 0x7FFFFFFB"
     },
     {
       "name": "Mains_Hz",
@@ -780,7 +800,8 @@
       "wordOrder": "big",
       "description": "mains frequency Hz (page 4 offset 35 = 1059)",
       "scale": 0.1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0xFFFF, 0xFFFE, 0xFFFD, 0xFFFC, 0xFFFB"
     },
     {
       "name": "Mains_V1",
@@ -792,7 +813,8 @@
       "wordOrder": "big",
       "description": "mains L1-N V (page 4 offset 36 = 1060)",
       "scale": 0.1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0xFFFFFFFF, 0xFFFFFFFE, 0xFFFFFFFD, 0xFFFFFFFC, 0xFFFFFFFB"
     },
     {
       "name": "Gen_kW",
@@ -804,7 +826,8 @@
       "wordOrder": "big",
       "description": "generator total kW (register W) (page 6 offset 0 = 1536)",
       "scale": 0.001,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0x7FFFFFFF, 0x7FFFFFFE, 0x7FFFFFFD, 0x7FFFFFFC, 0x7FFFFFFB"
     },
     {
       "name": "Gen_PF",
@@ -816,7 +839,8 @@
       "wordOrder": "big",
       "description": "average power factor (page 6 offset 21 = 1557)",
       "scale": 0.01,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0x7FFF, 0x7FFE, 0x7FFD, 0x7FFC, 0x7FFB"
     },
     {
       "name": "Load_pct",
@@ -828,7 +852,8 @@
       "wordOrder": "big",
       "description": "% of full power (page 6 offset 22 = 1558)",
       "scale": 0.1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0x7FFF, 0x7FFE, 0x7FFD, 0x7FFC, 0x7FFB"
     },
     {
       "name": "Run_s",
@@ -840,7 +865,8 @@
       "wordOrder": "big",
       "description": "engine run time s (page 7 offset 6 = 1798)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0xFFFFFFFF, 0xFFFFFFFE, 0xFFFFFFFD, 0xFFFFFFFC, 0xFFFFFFFB"
     },
     {
       "name": "Gen_kWh",
@@ -852,7 +878,8 @@
       "wordOrder": "big",
       "description": "generator positive kWh (page 7 offset 8 = 1800)",
       "scale": 0.1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0xFFFFFFFF, 0xFFFFFFFE, 0xFFFFFFFD, 0xFFFFFFFC, 0xFFFFFFFB"
     },
     {
       "name": "Starts",
@@ -864,7 +891,8 @@
       "wordOrder": "big",
       "description": "number of starts (page 7 offset 16 = 1808)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0xFFFFFFFF, 0xFFFFFFFE, 0xFFFFFFFD, 0xFFFFFFFC, 0xFFFFFFFB"
     },
     {
       "name": "Alarms_1",
@@ -876,7 +904,8 @@
       "wordOrder": "big",
       "description": "named alarms: emergency stop, low oil pressure, high coolant, low coolant (4 bits each, 1 = not active) (page 154 offset 1 = 39425)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0xFFFF, 0xFFFE, 0xFFFD, 0xFFFC, 0xFFFB"
     },
     {
       "name": "Gen_Run",
@@ -998,9 +1027,20 @@
       "wordOrder": "big",
       "value": 0,
       "description": "engine run time hours"
+    },
+    {
+      "name": "Alarm_Level",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "most severe alarm: 0 none, 1 warning, 2 electrical trip, 3 shutdown"
     }
   ],
-  "script": "(* GenComm page 3 flags: bit n/16 is bit n-1 from the right *)\nShutdown := ((Flags - (Flags MOD 4096)) / 4096) MOD 2;\nTrip := ((Flags - (Flags MOD 2048)) / 2048) MOD 2;\nWarning := ((Flags - (Flags MOD 1024)) / 1024) MOD 2;\nIF Shutdown = 1 OR Trip = 1 THEN Gen_Fault := 1; ELSE Gen_Fault := 0; END_IF;\nIF Engine_rpm > 300 THEN Gen_Run := 1; ELSE Gen_Run := 0; END_IF;\nIF Mains_V1 > 180 THEN Mains_OK := 1; ELSE Mains_OK := 0; END_IF;\nIF Gen_V1 > 180 THEN Gen_Avail := 1; ELSE Gen_Avail := 0; END_IF;\nIF Gen_kW > 1 THEN On_Gen := 1; ELSE On_Gen := 0; END_IF;\nIF On_Gen = 0 AND Mains_OK = 1 THEN On_Mains := 1; ELSE On_Mains := 0; END_IF;\nIF Control_Mode = 1 THEN Auto := 1; ELSE Auto := 0; END_IF;\nRun_h := Run_s / 3600;\n",
+  "script": "(* GenComm page 3 flags: bit n/16 is bit n-1 from the right *)\nShutdown := ((Flags - (Flags MOD 4096)) / 4096) MOD 2;\nTrip := ((Flags - (Flags MOD 2048)) / 2048) MOD 2;\nWarning := ((Flags - (Flags MOD 1024)) / 1024) MOD 2;\nIF Shutdown = 1 OR Trip = 1 THEN Gen_Fault := 1; ELSE Gen_Fault := 0; END_IF;\nIF Engine_rpm > 300 THEN Gen_Run := 1; ELSE Gen_Run := 0; END_IF;\nIF Mains_V1 > 180 THEN Mains_OK := 1; ELSE Mains_OK := 0; END_IF;\nIF Gen_V1 > 180 THEN Gen_Avail := 1; ELSE Gen_Avail := 0; END_IF;\nIF Gen_kW > 1 THEN On_Gen := 1; ELSE On_Gen := 0; END_IF;\nIF On_Gen = 0 AND Mains_OK = 1 THEN On_Mains := 1; ELSE On_Mains := 0; END_IF;\nIF Control_Mode = 1 THEN Auto := 1; ELSE Auto := 0; END_IF;\nRun_h := Run_s / 3600;\n(* the most severe flag wins: a shutdown with a warning is a shutdown *)\nAlarm_Level := 0;\nIF Warning = 1 THEN Alarm_Level := 1; END_IF;\nIF Trip = 1 THEN Alarm_Level := 2; END_IF;\nIF Shutdown = 1 THEN Alarm_Level := 3; END_IF;\n",
   "scriptInterval": "1000",
   "historianLogging": {
     "registers": [],

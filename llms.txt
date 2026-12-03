@@ -1,55 +1,104 @@
 # ModbusManager
 
-> Professional Modbus master and slave tool for Windows 10/11. One-time license, no subscription, 14-day free trial.
+> Modbus master, slave simulator, HMI dashboard and gateway for Windows 10/11. Modbus RTU, ASCII and TCP, plus Siemens S7 PUT/GET and MQTT. One-time licence: Standard $49, Pro $119, 14-day free trial with every feature, no subscription, offline, no telemetry.
 
-ModbusManager is a native Windows desktop application for testing, monitoring and simulating Modbus devices over RTU (RS-232/RS-485), ASCII and TCP/IP. Unlike competing tools, it includes a built-in Slave Mode at no extra cost — competitors such as Modbus Poll and Modbus Slave sell these as separate applications.
+ModbusManager is a native Windows desktop application from E-Netter OÜ (Estonia). It reads and writes Modbus devices as a master, simulates Modbus slaves on the same PC, and — in Pro — turns the values into tags, dashboards, history, alarms and a gateway. The site also publishes register-map guides for more than 50 devices, each checked against the vendor's documents and with a free ready-made workspace file.
 
-## Key facts
+## Editions and licence
 
-- Version: 1.3.0 (2026)
-- Platform: Windows 10/11 (64-bit), native .exe installer
-- License: one-time payment $119, perpetual, machine-locked
-- Trial: 14 days, full functionality
-- Website: https://modbusmanager.com
-- Download: https://github.com/vend123/modscan/releases/latest
+- Standard, $49 one-time: Modbus RTU, ASCII and TCP master; RTU over TCP / UDP; Modbus TCP Security (TLS); slave simulator (TCP and RTU, up to 247 slave IDs); slave and address scan; Serial Monitor and Test Center; 32/64-bit and float formats; workspaces.
+- Pro, $119 one-time: everything in Standard plus auto-detect of baud rate, parity and slave IDs, tags and Structured Text scripting, drag-and-drop HMI dashboard (Classic and Modern themes, device elements such as drives, meters, generators, chillers), Historian with CSV export, alarms with e-mail / Telegram / webhook notifications, Modbus gateway (one register map for a PLC), MQTT output with Home Assistant discovery, Siemens S7 PUT/GET tags and an S7 server.
+- Runtime, $39 per machine: a dashboard designed in Pro, run full screen on OEM machines (kiosk mode, no editor).
+- Licence: perpetual, one machine, 12 months of free updates, 30-day money-back guarantee. Volume pricing from 5 seats.
+- Trial: 14 days, all Pro features, no credit card.
+- Languages: English, German, Spanish, French, Portuguese, Ukrainian (Russian in Standard), Chinese, Polish, Estonian.
+- Platform: Windows 10/11, 64-bit. Linux, Raspberry Pi and Mac: waitlist only.
+- Sister product for BACnet buildings: [BACManager](https://bacmanager.com/) (BACnet/IP, MS/TP, BACnet/SC and Modbus in one tool).
+
+## Start here
+
+- [Home, download and pricing](https://modbusmanager.com/): what the tool does, the free trial and the editions
+- [User manual](https://modbusmanager.com/manual.html): every tab of the current version, with PDF
+- [Workspaces](https://modbusmanager.com/workspace.html): the .json file with poll windows, tags, dashboard and script; how to open a ready one
+- [Modbus device guides](https://modbusmanager.com/modbus-device-guides.html): index of all device register-map guides
+- [Register map from your PDF](https://modbusmanager.com/register-map-service.html): send a vendor manual, get a checked register map and a workspace ($19)
+- [Modbus Poll alternative](https://modbusmanager.com/modbus-poll-alternative.html): price and feature comparison with Modbus Poll and Modbus Slave
 
 ## Features
 
-- Modbus RTU master (RS-232 / RS-485 serial)
-- Modbus ASCII master
-- Modbus TCP/IP master
-- RTU over TCP, ASCII over TCP, RTU over UDP, ASCII over UDP, TCP-SEC
-- Built-in Modbus TCP and RTU slave server (up to 247 slave IDs simultaneously)
-- Register simulation per register: Counter up/down, Sine wave, Random, Ramp
-- Real-time register monitoring: Coils, Discrete Inputs, Holding Registers, Input Registers
-- Multiple poll windows with configurable poll rate (min 100ms)
-- Live chart of register values
-- Write registers: FC05, FC06, FC15, FC16, FC22, FC23
-- Serial Monitor — raw TX/RX byte inspection
-- Test Center — manually send any Modbus function code (FC01–FC23, FC08, FC11, FC17, FC43)
-- Slave Scan — discover active slave IDs on a bus
-- Address Scan — find responding register addresses in a device
-- Workspace save and load (.mmw files)
-- Auto-reconnect after dropped connection
-- 11 UI languages: English, Estonian, Chinese, Russian, French, Spanish, Portuguese, Arabic, Hindi, Bengali, Urdu
-- 100% offline, no telemetry, no cloud
+- [Modbus scanner](https://modbusmanager.com/modbus-scanner.html): find unknown devices, slave IDs, serial settings and register ranges
+- [Modbus slave simulator](https://modbusmanager.com/modbus-slave-simulator.html): simulate slave devices over TCP and RTU with sine, ramp, counter, random and PID values
+- [Modbus RTU over TCP](https://modbusmanager.com/modbus-rtu-over-tcp.html): RTU over TCP vs Modbus TCP, and which a serial device server needs
+- [Modbus TCP Security (TLS)](https://modbusmanager.com/modbus-tcp-security-tls.html): Modbus over TLS on port 802 with X.509 certificates
+- [HMI dashboard](https://modbusmanager.com/modbus-hmi-dashboard.html): drag-and-drop gauges, trends, lamps and device elements
+- [HMI Runtime for OEM machines](https://modbusmanager.com/modbus-hmi-runtime.html): $39 per machine, kiosk mode
+- [Tags and Structured Text](https://modbusmanager.com/modbus-structured-text-scripting.html): compute values a device does not report
+- [Data logger](https://modbusmanager.com/modbus-data-logger-software.html): log registers and tags to a local database, trends and CSV
+- [RS-485 data logging](https://modbusmanager.com/modbus-rtu-rs485-data-logger.html): realistic polling intervals and frame timing on RTU lines
+- [Logging interval and deadband](https://modbusmanager.com/modbus-logging-interval-deadband.html): how to choose them
+- [Modbus to CSV](https://modbusmanager.com/modbus-to-csv-logging.html): CSV export and opening it correctly in Excel
+- [Alarms](https://modbusmanager.com/modbus-alarm-software.html): warning and critical limits, hysteresis, acknowledge, history, notifications
+- [Modbus gateway](https://modbusmanager.com/modbus-gateway-software.html): many RTU and TCP devices served as one register map to a PLC
+- [Modbus to MQTT](https://modbusmanager.com/modbus-to-mqtt.html): one retained topic per value, Home Assistant discovery, writes over /set
+- [Siemens S7 PUT/GET](https://modbusmanager.com/siemens-s7-put-get.html): read and write S7-1200 / S7-1500 data blocks from a PC, S7-Modbus gateway
+- [HMI for Siemens S7-1200 over Modbus TCP](https://modbusmanager.com/modbus-hmi-siemens-s7-1200.html): demo project with SCL code
+- [VFD speed reference registers](https://modbusmanager.com/modbus-vfd-speed-reference.html): the setpoint and control word of common drives compared
 
-## Comparison with competitors
+## Device guides: solar inverters and energy storage
 
-| Feature | ModbusManager | Modbus Poll | QModMaster |
-|---|---|---|---|
-| Price | $119 one-time | $129 one-time | Free |
-| Built-in Slave Mode | Yes (included) | No (separate app $129) | No |
-| Register simulation | Yes | No | No |
-| Multilingual UI | Yes (11 languages) | No | No |
-| Auto-reconnect | Yes | No | No |
-| Serial Monitor | Yes | No | No |
-| Actively maintained | Yes (2026) | Yes (2026) | No (2022) |
+- [Huawei SmartLogger3000](https://modbusmanager.com/huawei-smartlogger-modbus.html): inverter address formula, key registers, 24-inverter workspace
+- [Huawei SUN2000](https://modbusmanager.com/huawei-sun2000-modbus.html): registers over TCP, SDongle and RS-485
+- [Huawei SUN2000 to Home Assistant](https://modbusmanager.com/huawei-sun2000-home-assistant.html): Modbus TCP to MQTT with discovery, no cloud
+- [Sungrow SG and SH](https://modbusmanager.com/sungrow-inverter-modbus.html): addresses minus one, FC04 vs FC03, low word first
+- [SunSpec: SMA, Fronius, SolarEdge](https://modbusmanager.com/sunspec-modbus-sma-fronius-solaredge.html): the SunS marker, model 103, scale factors
+- [Fronius GEN24](https://modbusmanager.com/fronius-gen24-modbus.html): SunSpec float map, Smart Meter on unit 200, battery model 124
+- [SMA Sunny Tripower](https://modbusmanager.com/sma-sunny-tripower-modbus.html): unit ID 3, 32-bit registers, NaN values
+- [SolarEdge](https://modbusmanager.com/solaredge-modbus.html): port 1502, SunSpec at 40069, meter at 40188
+- [GoodWe ET / EH hybrid](https://modbusmanager.com/goodwe-et-hybrid-modbus.html): address 247, the 35100 block
+- [Solis](https://modbusmanager.com/solis-inverter-modbus.html): FC04 from 3004, 9600 8N1
+- [Deye, Sunsynk and Growatt hybrid](https://modbusmanager.com/deye-sunsynk-growatt-modbus.html): battery SOC, grid and load power, signs
+- [Victron Cerbo GX](https://modbusmanager.com/victron-gx-modbus-tcp.html): unit IDs 100 and 227, scale factors
+- [Lufft WS weather sensors](https://modbusmanager.com/lufft-ws-weather-sensor-modbus.html): UMB to Modbus, 65535 = not fitted
+- [Alfen Eve EV charger](https://modbusmanager.com/alfen-eve-modbus.html): unit 200 station / 1 socket, FLOAT32, max current rewritten within 60 s
 
-## User Manual
+## Device guides: energy meters
 
-Full documentation: https://vend123.github.io/modscan/docs
+- [Eastron SDM630 / SDM630MCT](https://modbusmanager.com/eastron-sdm630-modbus.html), [SDM120](https://modbusmanager.com/eastron-sdm120-modbus.html), [SDM230 and SDM72](https://modbusmanager.com/eastron-sdm230-sdm72-modbus.html): FLOAT32 input registers
+- [Schneider PowerLogic PM5000](https://modbusmanager.com/schneider-powerlogic-pm5000-modbus.html): PM5300, PM5320, PM5350, PM5500
+- [Schneider PM3200](https://modbusmanager.com/schneider-pm3200-modbus.html) and [iEM3000](https://modbusmanager.com/schneider-iem3000-modbus.html): register = address + 1, Int64 vs Float32 energy
+- [Siemens SENTRON PAC3200](https://modbusmanager.com/siemens-pac3200-modbus.html): offsets, energy as Double
+- [Janitza UMG 96-PA](https://modbusmanager.com/janitza-umg-96-pa-modbus.html): the 19000 Float32 block, little-endian copy at +32768
+- [Socomec DIRIS A-40](https://modbusmanager.com/socomec-diris-a40-modbus.html): two scalings, THD
+- [Carlo Gavazzi EM340 / EM24](https://modbusmanager.com/carlo-gavazzi-em24-em340-modbus.html): INT32 low word first
+- [Chint DTSU666](https://modbusmanager.com/chint-dtsu666-modbus.html): 0.1 V floats, CT ratio
+- [WattNode](https://modbusmanager.com/wattnode-modbus.html): the CT rating step before any reading
 
-## Support
+## Device guides: drives and EC fans
 
-Email: support@modbusmanager.com
+- [ABB ACS580](https://modbusmanager.com/abb-acs580-modbus.html), [ACS880](https://modbusmanager.com/abb-acs880-modbus.html), [ACH580](https://modbusmanager.com/abb-ach580-modbus.html): ABB Drives profile control word, references
+- [Danfoss VLT FC 102 / FC 302](https://modbusmanager.com/danfoss-vlt-fc102-fc302-modbus.html): register = 10 x parameter, CTW 50000
+- [Yaskawa V1000 / GA500](https://modbusmanager.com/yaskawa-v1000-modbus.html): MEMOBUS, slave 31, why FC06 is rejected
+- [Siemens SINAMICS G120](https://modbusmanager.com/siemens-sinamics-g120-modbus.html): STW1 40100, ZSW1 40110
+- [Schneider Altivar ATV320 / ATV630](https://modbusmanager.com/schneider-altivar-atv320-atv630-modbus.html): scanner, ETA, CMD
+- [PowerFlex 525](https://modbusmanager.com/powerflex-525-modbus.html): why reads land one register off
+- [DURApulse GS20](https://modbusmanager.com/durapulse-gs20-modbus.html): parameter number to register formula
+- [ebm-papst EC fans](https://modbusmanager.com/modbus-hmi-ebm-papst.html): a bank of fans on one dashboard, 16-fan demo
+
+## Device guides: HVAC, refrigeration, pumps and controllers
+
+- [Carel pCO](https://modbusmanager.com/carel-pco-modbus.html): Carel variables to Modbus addresses, the threshold
+- [NIBE S-series heat pumps](https://modbusmanager.com/nibe-s-series-modbus.html): S1155 / S1255, degree minutes
+- [CoolMasterNet VRF](https://modbusmanager.com/coolmaster-vrf-modbus.html): virtual addresses, unit ID 80
+- [Grundfos MAGNA3 with CIM 200 / 500](https://modbusmanager.com/grundfos-magna3-cim-modbus.html): register X = wire X-1, remote access bit
+- [Danfoss AK-CC 350](https://modbusmanager.com/danfoss-ak-cc-350-modbus.html) and [ERC 21x](https://modbusmanager.com/danfoss-erc-21x-modbus.html): refrigeration controllers, PNU minus one
+- [Omron E5CC](https://modbusmanager.com/omron-e5cc-modbus.html): temperature controller, decimal point monitor
+- [Deep Sea DSE7320](https://modbusmanager.com/deepsea-dse7320-modbus.html): GenComm, address = page x 256 + offset, sentinels, control keys
+- [Deep Sea DSE8610](https://modbusmanager.com/deepsea-dse8610-modbus.html): bus, load share and sync alarms
+- [Woodward easYgen-3000](https://modbusmanager.com/woodward-easygen-3000-modbus.html): data protocol 5010 at 450001
+
+## Optional
+
+- [Linux, Raspberry Pi and Mac waitlist](https://modbusmanager.com/linux-mac.html)
+- [Licence terms](https://modbusmanager.com/license-terms.html)
+- [Privacy policy](https://modbusmanager.com/privacy.html): the software is offline and collects no telemetry
+- Support: support@modbusmanager.com

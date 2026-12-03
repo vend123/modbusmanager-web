@@ -318,7 +318,8 @@
       "offset": 0,
       "_pollAt": 1792308458388,
       "_readAt": 1792308458388,
-      "_pollGap": 2010.0150185033303
+      "_pollGap": 2010.0150185033303,
+      "noValue": "0xFFFF"
     },
     {
       "name": "A_SF",
@@ -333,7 +334,8 @@
       "offset": 0,
       "_pollAt": 1792308458388,
       "_readAt": 1792308458388,
-      "_pollGap": 2010.0150185033303
+      "_pollGap": 2010.0150185033303,
+      "noValue": "0x8000"
     },
     {
       "name": "PPVphAB_raw",
@@ -348,7 +350,8 @@
       "offset": 0,
       "_pollAt": 1792308458388,
       "_readAt": 1792308458388,
-      "_pollGap": 2010.0150185033303
+      "_pollGap": 2010.0150185033303,
+      "noValue": "0xFFFF"
     },
     {
       "name": "V_SF",
@@ -363,7 +366,8 @@
       "offset": 0,
       "_pollAt": 1792308458388,
       "_readAt": 1792308458388,
-      "_pollGap": 2010.0150185033303
+      "_pollGap": 2010.0150185033303,
+      "noValue": "0x8000"
     },
     {
       "name": "W_raw",
@@ -378,7 +382,8 @@
       "offset": 0,
       "_pollAt": 1792308458388,
       "_readAt": 1792308458388,
-      "_pollGap": 2010.0150185033303
+      "_pollGap": 2010.0150185033303,
+      "noValue": "0x8000"
     },
     {
       "name": "W_SF",
@@ -393,7 +398,8 @@
       "offset": 0,
       "_pollAt": 1792308458388,
       "_readAt": 1792308458388,
-      "_pollGap": 2010.0150185033303
+      "_pollGap": 2010.0150185033303,
+      "noValue": "0x8000"
     },
     {
       "name": "Hz_raw",
@@ -408,7 +414,8 @@
       "offset": 0,
       "_pollAt": 1792308458388,
       "_readAt": 1792308458388,
-      "_pollGap": 2010.0150185033303
+      "_pollGap": 2010.0150185033303,
+      "noValue": "0xFFFF"
     },
     {
       "name": "Hz_SF",
@@ -423,7 +430,8 @@
       "offset": 0,
       "_pollAt": 1792308458388,
       "_readAt": 1792308458388,
-      "_pollGap": 2010.0150185033303
+      "_pollGap": 2010.0150185033303,
+      "noValue": "0x8000"
     },
     {
       "name": "PF_raw",
@@ -438,7 +446,8 @@
       "offset": 0,
       "_pollAt": 1792308458388,
       "_readAt": 1792308458388,
-      "_pollGap": 2010.0150185033303
+      "_pollGap": 2010.0150185033303,
+      "noValue": "0x8000"
     },
     {
       "name": "PF_SF",
@@ -453,7 +462,8 @@
       "offset": 0,
       "_pollAt": 1792308458388,
       "_readAt": 1792308458388,
-      "_pollGap": 2010.0150185033303
+      "_pollGap": 2010.0150185033303,
+      "noValue": "0x8000"
     },
     {
       "name": "WH_raw",
@@ -468,7 +478,8 @@
       "offset": 0,
       "_pollAt": 1792308458388,
       "_readAt": 1792308458388,
-      "_pollGap": 2010.0150185033303
+      "_pollGap": 2010.0150185033303,
+      "noValue": "0xFFFFFFFF"
     },
     {
       "name": "WH_SF",
@@ -483,7 +494,8 @@
       "offset": 0,
       "_pollAt": 1792308458388,
       "_readAt": 1792308458388,
-      "_pollGap": 2010.0150185033303
+      "_pollGap": 2010.0150185033303,
+      "noValue": "0x8000"
     },
     {
       "name": "DCV_raw",
@@ -498,7 +510,8 @@
       "offset": 0,
       "_pollAt": 1792308458388,
       "_readAt": 1792308458388,
-      "_pollGap": 2010.0150185033303
+      "_pollGap": 2010.0150185033303,
+      "noValue": "0xFFFF"
     },
     {
       "name": "DCV_SF",
@@ -513,7 +526,8 @@
       "offset": 0,
       "_pollAt": 1792308458388,
       "_readAt": 1792308458388,
-      "_pollGap": 2010.0150185033303
+      "_pollGap": 2010.0150185033303,
+      "noValue": "0x8000"
     },
     {
       "name": "DCW_raw",
@@ -528,7 +542,8 @@
       "offset": 0,
       "_pollAt": 1792308458388,
       "_readAt": 1792308458388,
-      "_pollGap": 2010.0150185033303
+      "_pollGap": 2010.0150185033303,
+      "noValue": "0x8000"
     },
     {
       "name": "DCW_SF",
@@ -543,7 +558,8 @@
       "offset": 0,
       "_pollAt": 1792308458388,
       "_readAt": 1792308458388,
-      "_pollGap": 2010.0150185033303
+      "_pollGap": 2010.0150185033303,
+      "noValue": "0x8000"
     },
     {
       "name": "TmpSnk_raw",
@@ -558,7 +574,8 @@
       "offset": 0,
       "_pollAt": 1792308458388,
       "_readAt": 1792308458388,
-      "_pollGap": 2010.0150185033303
+      "_pollGap": 2010.0150185033303,
+      "noValue": "0x8000"
     },
     {
       "name": "Tmp_SF",
@@ -573,7 +590,8 @@
       "offset": 0,
       "_pollAt": 1792308458388,
       "_readAt": 1792308458388,
-      "_pollGap": 2010.0150185033303
+      "_pollGap": 2010.0150185033303,
+      "noValue": "0x8000"
     },
     {
       "name": "St",
@@ -588,7 +606,8 @@
       "offset": 0,
       "_pollAt": 1792308458388,
       "_readAt": 1792308458388,
-      "_pollGap": 2010.0150185033303
+      "_pollGap": 2010.0150185033303,
+      "noValue": "0xFFFF"
     },
     {
       "name": "AC_Power",
@@ -602,7 +621,8 @@
       "_read": true,
       "description": "kW = W_raw x 10^W_SF / 1000 (script)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0x8000"
     },
     {
       "name": "AC_Current",
@@ -616,7 +636,8 @@
       "_read": true,
       "description": "A (script)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0x8000"
     },
     {
       "name": "Voltage_AB",
@@ -630,7 +651,8 @@
       "_read": true,
       "description": "V (script)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0x8000"
     },
     {
       "name": "Frequency",
@@ -644,7 +666,8 @@
       "_read": true,
       "description": "Hz (script)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0x8000"
     },
     {
       "name": "Power_Factor",
@@ -658,7 +681,8 @@
       "_read": true,
       "description": "% (script)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0x8000"
     },
     {
       "name": "Energy_Total",
@@ -672,7 +696,8 @@
       "_read": true,
       "description": "kWh (script)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0x8000"
     },
     {
       "name": "DC_Voltage",
@@ -686,7 +711,8 @@
       "_read": true,
       "description": "V (script)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0x8000"
     },
     {
       "name": "DC_Power",
@@ -700,7 +726,8 @@
       "_read": true,
       "description": "kW (script)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0x8000"
     },
     {
       "name": "Heatsink_Temp",
@@ -714,7 +741,8 @@
       "_read": true,
       "description": "C (script)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0x8000"
     }
   ],
   "script": "(* SunSpec: value = raw x 10^SF. A scale factor can change with firmware\n   or at runtime (Fronius auto-scales), so it is read every cycle, not assumed. *)\n(* SolarEdge fills the heat sink temperature (TmpSnk), not TmpCab, and the phase\n   voltages only on split-phase grids, so this reads line voltage AB. *)\nAC_Power := W_raw * Math.pow(10, W_SF) / 1000;\nAC_Current := A_raw * Math.pow(10, A_SF);\nVoltage_AB := PPVphAB_raw * Math.pow(10, V_SF);\nFrequency := Hz_raw * Math.pow(10, Hz_SF);\nPower_Factor := PF_raw * Math.pow(10, PF_SF);\nEnergy_Total := WH_raw * Math.pow(10, WH_SF) / 1000;\nDC_Voltage := DCV_raw * Math.pow(10, DCV_SF);\nDC_Power := DCW_raw * Math.pow(10, DCW_SF) / 1000;\nHeatsink_Temp := TmpSnk_raw * Math.pow(10, Tmp_SF);\n",

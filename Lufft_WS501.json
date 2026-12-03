@@ -278,7 +278,8 @@
       "wordOrder": "big",
       "description": "device status (Reg. Addr. 1 = Reg. No. 2)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0xFFFF"
     },
     {
       "name": "RH",
@@ -290,7 +291,8 @@
       "wordOrder": "big",
       "description": "relative humidity act. % (Reg. Addr. 10 = Reg. No. 11)",
       "scale": 0.1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0xFFFF"
     },
     {
       "name": "Pressure_hPa",
@@ -302,7 +304,8 @@
       "wordOrder": "big",
       "description": "relative air pressure act. hPa (Reg. Addr. 14 = Reg. No. 15)",
       "scale": 0.1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0xFFFF"
     },
     {
       "name": "Wind_Dir",
@@ -314,7 +317,8 @@
       "wordOrder": "big",
       "description": "wind direction act. ° (Reg. Addr. 18 = Reg. No. 19)",
       "scale": 0.1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0xFFFF"
     },
     {
       "name": "Precip_Type",
@@ -326,7 +330,8 @@
       "wordOrder": "big",
       "description": "precipitation type: 0 none, 60 rain, 70 snow; 65535 = no sensor (Reg. Addr. 25 = Reg. No. 26)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0xFFFF"
     },
     {
       "name": "Radiation",
@@ -338,7 +343,8 @@
       "wordOrder": "big",
       "description": "global radiation act. W/m² (Reg. Addr. 27 = Reg. No. 28)",
       "scale": 0.1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0xFFFF"
     },
     {
       "name": "Air_Temp",
@@ -350,7 +356,8 @@
       "wordOrder": "big",
       "description": "air temperature act. °C (Reg. Addr. 31 = Reg. No. 32)",
       "scale": 0.1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0x7FFF"
     },
     {
       "name": "Dew_Point",
@@ -362,7 +369,8 @@
       "wordOrder": "big",
       "description": "dew point act. °C (Reg. Addr. 35 = Reg. No. 36)",
       "scale": 0.1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0x7FFF"
     },
     {
       "name": "Wind_Chill",
@@ -374,7 +382,8 @@
       "wordOrder": "big",
       "description": "wind chill °C (Reg. Addr. 39 = Reg. No. 40)",
       "scale": 0.1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0x7FFF"
     },
     {
       "name": "Wind_Speed",
@@ -386,7 +395,8 @@
       "wordOrder": "big",
       "description": "wind speed act. m/s (Reg. Addr. 42 = Reg. No. 43)",
       "scale": 0.1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0xFFFF"
     },
     {
       "name": "Wind_Max",
@@ -398,7 +408,8 @@
       "wordOrder": "big",
       "description": "wind speed max m/s (gust over the averaging interval) (Reg. Addr. 44 = Reg. No. 45)",
       "scale": 0.1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0xFFFF"
     },
     {
       "name": "Precip_mmh",
@@ -410,7 +421,8 @@
       "wordOrder": "big",
       "description": "precipitation intensity mm/h; 65535 = no sensor (Reg. Addr. 50 = Reg. No. 51)",
       "scale": 0.01,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0xFFFF"
     },
     {
       "name": "Rain_Sensor",

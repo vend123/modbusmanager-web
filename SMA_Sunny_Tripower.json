@@ -644,7 +644,8 @@
       "wordOrder": "big",
       "description": "device type, 9339 = STP50-US-40 (30053)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0xFFFFFFFF"
     },
     {
       "name": "Serial_No",
@@ -656,7 +657,8 @@
       "wordOrder": "big",
       "description": "serial number (30057)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0xFFFFFFFF"
     },
     {
       "name": "Condition",
@@ -668,7 +670,8 @@
       "wordOrder": "big",
       "description": "condition: 35 Fault, 303 Off, 307 Ok, 455 Warning (30201)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0xFFFFFFFF"
     },
     {
       "name": "Grid_Relay",
@@ -680,7 +683,8 @@
       "wordOrder": "big",
       "description": "grid relay: 51 closed, 311 open (30217)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0xFFFFFFFF"
     },
     {
       "name": "Derating",
@@ -692,7 +696,8 @@
       "wordOrder": "big",
       "description": "derating: 884 not active, 557 temperature, 1705 frequency, 3520 voltage (30219)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0xFFFFFFFF"
     },
     {
       "name": "Insulation_MOhm",
@@ -704,7 +709,8 @@
       "wordOrder": "big",
       "description": "insulation resistance, Ohm in the register, MOhm here (30225)",
       "scale": 0.000001,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0xFFFFFFFF"
     },
     {
       "name": "Limit_W",
@@ -716,7 +722,8 @@
       "wordOrder": "big",
       "description": "set active power limit W (30233)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0xFFFFFFFF"
     },
     {
       "name": "E_Total_kWh",
@@ -728,7 +735,8 @@
       "wordOrder": "big",
       "description": "total yield kWh (U32 copy of the U64 Wh counter 30513) (30531)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0xFFFFFFFF"
     },
     {
       "name": "DC1_V",
@@ -740,7 +748,8 @@
       "wordOrder": "big",
       "description": "DC voltage, input 1 in list order (FIX2) (30771)",
       "scale": 0.01,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0x80000000"
     },
     {
       "name": "DC1_W",
@@ -752,7 +761,8 @@
       "wordOrder": "big",
       "description": "DC power, input 1 (30773)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0x80000000"
     },
     {
       "name": "AC_W_raw",
@@ -764,7 +774,8 @@
       "wordOrder": "big",
       "description": "AC active power W, S32, NaN 0x80000000 when not feeding (30775)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0x80000000"
     },
     {
       "name": "L1_V",
@@ -776,7 +787,8 @@
       "wordOrder": "big",
       "description": "grid voltage L1-N (FIX2) (30783)",
       "scale": 0.01,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0xFFFFFFFF"
     },
     {
       "name": "L2_V",
@@ -788,7 +800,8 @@
       "wordOrder": "big",
       "description": "grid voltage L2-N (FIX2) (30785)",
       "scale": 0.01,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0xFFFFFFFF"
     },
     {
       "name": "L3_V",
@@ -800,7 +813,8 @@
       "wordOrder": "big",
       "description": "grid voltage L3-N (FIX2) (30787)",
       "scale": 0.01,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0xFFFFFFFF"
     },
     {
       "name": "Grid_Hz",
@@ -812,7 +826,8 @@
       "wordOrder": "big",
       "description": "grid frequency (FIX2) (30803)",
       "scale": 0.01,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0xFFFFFFFF"
     },
     {
       "name": "VAr_raw",
@@ -824,7 +839,8 @@
       "wordOrder": "big",
       "description": "reactive power VAr (30805)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0x80000000"
     },
     {
       "name": "PF",
@@ -836,7 +852,8 @@
       "wordOrder": "big",
       "description": "displacement power factor (FIX3) (30949)",
       "scale": 0.001,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0xFFFFFFFF"
     },
     {
       "name": "Temp_C",
@@ -848,7 +865,8 @@
       "wordOrder": "big",
       "description": "internal temperature °C (TEMP, one decimal) (30953)",
       "scale": 0.1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0x80000000"
     },
     {
       "name": "DC2_V",
@@ -860,7 +878,8 @@
       "wordOrder": "big",
       "description": "DC voltage, input 2 (30959)",
       "scale": 0.01,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0x80000000"
     },
     {
       "name": "DC2_W",
@@ -872,7 +891,8 @@
       "wordOrder": "big",
       "description": "DC power, input 2 (30961)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0x80000000"
     },
     {
       "name": "DC3_W",
@@ -884,7 +904,8 @@
       "wordOrder": "big",
       "description": "DC power, input 3 (30967)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0x80000000"
     },
     {
       "name": "DC4_W",
@@ -896,7 +917,8 @@
       "wordOrder": "big",
       "description": "DC power, input 4 (30973)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0x80000000"
     },
     {
       "name": "DC_Link_V",
@@ -908,7 +930,8 @@
       "wordOrder": "big",
       "description": "intermediate circuit voltage (FIX2) (30975)",
       "scale": 0.01,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0x80000000"
     },
     {
       "name": "L1_A",
@@ -920,7 +943,8 @@
       "wordOrder": "big",
       "description": "grid current L1 (FIX3) (30977)",
       "scale": 0.001,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0x80000000"
     },
     {
       "name": "L2_A",
@@ -932,7 +956,8 @@
       "wordOrder": "big",
       "description": "grid current L2 (FIX3) (30979)",
       "scale": 0.001,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0x80000000"
     },
     {
       "name": "L3_A",
@@ -944,7 +969,8 @@
       "wordOrder": "big",
       "description": "grid current L3 (FIX3) (30981)",
       "scale": 0.001,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0x80000000"
     },
     {
       "name": "DC5_W",
@@ -956,7 +982,8 @@
       "wordOrder": "big",
       "description": "DC power, input 5 (31213)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0x80000000"
     },
     {
       "name": "DC6_W",
@@ -968,7 +995,8 @@
       "wordOrder": "big",
       "description": "DC power, input 6 (31219)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0x80000000"
     },
     {
       "name": "Op_Status",
@@ -980,7 +1008,8 @@
       "wordOrder": "big",
       "description": "operating status: 295 MPP, 381 Stop, 1393 waiting for PV voltage ... (40029)",
       "scale": 1,
-      "offset": 0
+      "offset": 0,
+      "noValue": "0xFFFFFFFF"
     },
     {
       "name": "AC_W",
