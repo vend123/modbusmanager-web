@@ -137,7 +137,7 @@ nav .nav-links.open{display:flex!important;flex-direction:column;position:absolu
 
 @media(max-width:680px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:nowrap;max-width:100%}}
 
-@media(max-width:768px){nav>div>a:first-child{display:none}.nav-cta{padding:0.4rem 0.7rem;font-size:0.75rem}.compare-table{min-width:0!important}}
+@media(max-width:768px){nav>div>a:first-child:not(.nav-cta){display:none}.nav-cta{padding:0.4rem 0.7rem;font-size:0.75rem}.compare-table{min-width:0!important}}
 
 @media(max-width:768px){nav .nav-links.open a,nav .nav-links.open .nav-drop-label{white-space:normal!important;word-break:break-word}}
 
@@ -617,7 +617,7 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
   </ul>
   <div style="display:flex;gap:12px;align-items:center">
     <a href="#download" data-dl="github.com/vend123/modbusmanager-downloads/releases/download/v1.4.17/Modbus.Manager.Setup.1.4.17.exe" style="font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--muted);text-decoration:none;letter-spacing:0.04em" onclick="gtag('event', 'trial_download', {'event_category': 'Download', 'event_label': 'ModbusManager-Nav', 'product': 'standard', 'value': 1})">Standard trial ↓</a>
-    <a href="#download" data-dl="github.com/vend123/modbusmanager-downloads/releases/download/pro-v1.9.13/Modbus.Manager.Pro.Setup.1.9.13.exe" class="nav-cta" onclick="gtag('event', 'trial_download', {'event_category': 'Download', 'event_label': 'ModbusManagerPro-Nav', 'product': 'pro', 'value': 1})">Download free trial</a>
+    <a href="#download" data-dl="github.com/vend123/modbusmanager-downloads/releases/download/pro-v1.9.13/Modbus.Manager.Pro.Setup.1.9.13.exe" class="nav-cta" onclick="gtag('event', 'trial_download', {'event_category': 'Download', 'event_label': 'ModbusManagerPro-Nav', 'product': 'pro', 'value': 1})">Download free Pro trial</a>
   </div>
 </nav>
 <div class="slogan-band">
