@@ -439,7 +439,7 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
   </ul>
   <div style="display:flex;gap:12px;align-items:center">
     <a href="#download" data-dl="github.com/vend123/modbusmanager-downloads/releases/download/pro-v1.9.13/Modbus.Manager.Pro.Setup.1.9.13.exe" style="font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--amber-ink);text-decoration:none;letter-spacing:0.04em" onclick="gtag('event', 'trial_download', {'event_category': 'Download', 'event_label': 'ModbusManagerPro-ModbusMQTT-NavText', 'product': 'pro', 'value': 1})">Pro trial ↓</a>
-    <a href="#download" data-dl="github.com/vend123/modbusmanager-downloads/releases/download/v1.4.17/Modbus.Manager.Setup.1.4.17.exe" class="nav-cta" onclick="gtag('event', 'trial_download', {'event_category': 'Download', 'event_label': 'ModbusManager-ModbusMQTT-Nav', 'product': 'standard', 'value': 1})">Download free trial</a>
+    <a href="#download" data-dl="github.com/vend123/modbusmanager-downloads/releases/download/pro-v1.9.13/Modbus.Manager.Pro.Setup.1.9.13.exe" class="nav-cta" onclick="gtag('event', 'trial_download', {'event_category': 'Download', 'event_label': 'ModbusManagerPro-ModbusMQTT-Nav', 'product': 'pro', 'value': 1})">Download free trial</a>
   </div>
 </nav>
 <div class="slogan-band slim">
@@ -457,6 +457,17 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
   <h1>Modbus to MQTT Gateway for Windows &mdash; RTU and TCP, No Code</h1>
 
   <p class="lead">Read Modbus RTU and Modbus TCP devices and publish every value you choose to an MQTT broker &mdash; Mosquitto, Home Assistant, Node-RED or a cloud broker. Each register becomes its own retained topic in engineering units, and with Home Assistant discovery switched on the values appear in Home Assistant by themselves, with units and device classes. No Python, no Node-RED flow, no ESP32 to flash: ModbusManager Pro's gateway does it from a Windows PC, and the same rows can still feed a PLC over Modbus TCP.</p>
+  <a href="https://youtu.be/5YWKIarhUvg" target="_blank" rel="noopener" onclick="gtag('event', 'tutorial_video_click', {'event_category': 'Video', 'event_label': 'MQTT-Guide'})" style="display:flex;flex-wrap:wrap;align-items:center;gap:0 0.9rem;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate);max-width:560px;margin-top:1.4rem">
+    <div style="position:relative;flex-shrink:0;width:160px;aspect-ratio:16/9;background:#000">
+      <img src="https://i.ytimg.com/vi/5YWKIarhUvg/hqdefault.jpg" alt="ModbusManager Pro gateway rows publishing an Eastron SDM630 over MQTT: voltages, currents and power as FLOAT32 input registers with destination MQTT, and a panel showing the topics the broker receives" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
+        <div style="width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:1.5px solid #fff">
+          <div style="width:0;height:0;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:10px solid #fff;margin-left:2px"></div>
+        </div>
+      </div>
+    </div>
+    <div style="flex:1 1 220px;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink);padding:0.6rem 0.8rem">&#9654; Watch it in about two minutes &mdash; an SDM630 on RS-485 published over MQTT with Home Assistant discovery, a value written and read back, and offline on stop</div>
+  </a>
 
   <figure style="margin:1.8rem 0;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--ink)">
     <img src="/modbus-mqtt-mapping.png" width="1100" height="455" loading="lazy" decoding="async"
