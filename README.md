@@ -19,8 +19,8 @@ function code 06 (holding register). The demo uses the highlighted rows.
 
 | Addr (dec) | Param | Value                         | Access     | Notes                         |
 |------------|-------|-------------------------------|------------|-------------------------------|
-| 53249      | D001  | **Speed setpoint**            | FC06 write | 0-65535 = 0-100% of max speed |
-| 53264      | D010  | **Actual speed**              | FC04 read  | 0-65535 = 0-100%; 0xFFF0 cap  |
+| 53249      | D001  | **Speed setpoint**            | FC06 write | 64000 = max speed (speed ctrl)|
+| 53264      | D010  | **Actual speed**              | FC04 read  | n/nMax x 64000; 0xFFF0 cap    |
 | 53265      | D011  | **Motor status** (0 = OK)     | FC04 read  | fault bitfield - see below    |
 | 53266      | D012  | Warning                       | FC04 read  | warning bitfield (precursors) |
 | 53267      | D013  | DC-link voltage               | FC04 read  | -                             |
@@ -58,8 +58,14 @@ as a fault (lamp red).
 Modbus RTU, 19200 baud, 8 data bits, even parity, 1 stop bit (8E1).
 Up to 247 fans on one RS-485 bus. The demo uses slave addresses 1-16.
 
-NOTE: the setpoint (D001) is stored in EEPROM (limited write cycles). Write it
-only when it changes, never continuously.
+Speed scale (MODBUS parameter spec V6.2): D010 = n / nMax x 64000, so % of
+maximum speed = raw / 640 (D010 shows up to 1.02 x nMax, 0xFFF0). D001 in speed
+control: 64000 = nMax; in open-loop control 65536 = 100 % modulation.
+
+D001 takes effect only when the set value source D101 = 1 (RS485).
+
+NOTE: with Store set value D103 = 1, every write of D001 is also stored in
+EEPROM (limited write cycles). Write it only when it changes, never continuously.
 
 > The table above lists the parameters the demo uses, in our own words. It is not
 > a substitute for the manufacturer documentation. For the complete and

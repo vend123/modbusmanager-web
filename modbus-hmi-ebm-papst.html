@@ -40,7 +40,7 @@
   "description": "Monitor and control a bank of ebm-papst EC fans over Modbus RTU on one ModbusManager Pro dashboard. Free 16-fan demo workspace you can download and run on the built-in simulator or real fans.",
   "url": "https://modbusmanager.com/modbus-hmi-ebm-papst.html",
   "datePublished": "2026-06-19",
-  "dateModified": "2026-11-03",
+  "dateModified": "2026-12-05",
   "author": {"@type": "Organization", "name": "ModbusManager", "url": "https://modbusmanager.com"},
   "publisher": {"@type": "Organization", "name": "ModbusManager", "url": "https://modbusmanager.com"},
   "about": {
@@ -59,7 +59,7 @@
     {"@type":"Question","name":"Do I need real ebm-papst fans to try the demo?","acceptedAnswer":{"@type":"Answer","text":"No. The demo workspace includes 16 simulated slave devices, so you can run the whole 16-fan dashboard on one PC with no hardware. Swap in real fans over RS-485 when you are ready."}},
     {"@type":"Question","name":"Which ebm-papst fans does this work with?","acceptedAnswer":{"@type":"Answer","text":"Any ebm-papst EC fan with the integrated Modbus RTU interface - the common 84, 112, 150 and 200 mm EC and RadiCal ranges. The demo follows the ebm-papst MODBUS parameter layout (D-registers)."}},
     {"@type":"Question","name":"Modbus RTU or TCP?","acceptedAnswer":{"@type":"Answer","text":"ebm-papst EC fans use Modbus RTU, typically 19200 baud, 8 data bits, even parity, 1 stop bit, over RS-485. Connect a USB-to-RS485 adapter. ModbusManager Pro also supports Modbus TCP if the fans sit behind an RTU-to-TCP gateway."}},
-    {"@type":"Question","name":"Can I control fan speed, not just monitor it?","acceptedAnswer":{"@type":"Answer","text":"Yes. Write the speed setpoint holding register (D001) with function code 06. The feedback values - actual speed, motor status, power, temperature - are read-only input registers read with function code 04."}},
+    {"@type":"Question","name":"Can I control fan speed, not just monitor it?","acceptedAnswer":{"@type":"Answer","text":"Yes. Write the speed setpoint holding register (D001) with function code 06; it takes effect when the set value source D101 is 1 (RS485), and in speed control 64000 is the maximum speed. The feedback values - actual speed, motor status, power, temperature - are read-only input registers read with function code 04."}},
     {"@type":"Question","name":"How many fans can I show on one dashboard?","acceptedAnswer":{"@type":"Answer","text":"The demo shows 16, but a Modbus RTU bus addresses up to 247 devices and ModbusManager Pro can poll and display many fans on a single dashboard page."}},
     {"@type":"Question","name":"Does this only work with ebm-papst?","acceptedAnswer":{"@type":"Answer","text":"No. ModbusManager Pro is vendor-neutral. Mix ebm-papst fans with energy meters, VFDs, inverters and PLCs from any manufacturer on one screen."}},
     {"@type":"Question","name":"What does ModbusManager Pro cost?","acceptedAnswer":{"@type":"Answer","text":"A one-time 119 USD perpetual license for one machine, with 12 months of free updates and a 14-day free trial - no credit card required."}}
@@ -570,14 +570,14 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
       <tr><th>Addr</th><th>Value</th><th>Access</th><th>Range / scale</th><th>Unit</th></tr>
     </thead>
     <tbody>
-      <tr><td class="mono">53264 (D010)</td><td>Actual speed</td><td>FC04 read</td><td>0&ndash;65535 = 0&ndash;100%</td><td>%</td></tr>
+      <tr><td class="mono">53264 (D010)</td><td>Actual speed</td><td>FC04 read</td><td>n / nMax &times; 64000 (64000 = max speed)</td><td>%</td></tr>
       <tr><td class="mono">53265 (D011)</td><td>Motor status (0 = OK)</td><td>FC04 read</td><td>bitfield</td><td>&mdash;</td></tr>
       <tr><td class="mono">53269 (D015)</td><td>Module temperature</td><td>FC04 read</td><td>signed</td><td>&deg;C</td></tr>
       <tr><td class="mono">53287 (D027)</td><td>Current power</td><td>FC04 read</td><td>&divide;1</td><td>W</td></tr>
-      <tr class="hl"><td class="mono">53249 (D001)</td><td>Speed setpoint</td><td>FC06 write</td><td>0&ndash;65535 = 0&ndash;100%</td><td>%</td></tr>
+      <tr class="hl"><td class="mono">53249 (D001)</td><td>Speed setpoint</td><td>FC06 write</td><td>speed control: 64000 = max speed; open loop: 65536 = 100%</td><td>%</td></tr>
     </tbody>
   </table>
-  <div style="margin-top:1rem;font-size:0.85rem;color:var(--muted);font-family:'IBM Plex Mono',monospace">Bus: Modbus RTU, 19200 baud, 8E1, up to 247 fans. The setpoint is stored in EEPROM &mdash; write it on change, not continuously. Full map and steps are in the README inside the zip.</div>
+  <div style="margin-top:1rem;font-size:0.85rem;color:var(--muted);font-family:'IBM Plex Mono',monospace">Bus: Modbus RTU, 19200 baud, 8E1, up to 247 fans. Speed: 64000 is the fan&rsquo;s maximum speed (D010 shows up to 1.02 &times; max, 0xFFF0), so a percentage is the raw value &divide; 640 &mdash; not &divide; 655.35, which reads about 2.3% low. D001 takes effect only when the set value source D101 = 1 (RS485). With Store set value D103 = 1 every write of D001 is also stored for the next power-up &mdash; write it on change, not continuously. Full map and steps are in the README inside the zip.</div>
   <div style="margin-top:0.6rem;font-size:0.85rem;color:var(--muted);font-family:'IBM Plex Mono',monospace">Power: D027 is the power in W from MODBUS parameter spec V6.00 on &mdash; the version that raised the telegram limit from 23 to 80 bytes, so a fan that answers the demo&rsquo;s 24-register read has it. D021 is not watts but relative: P = D021 / 65535 &times; (D1A0 &times; 0.02 V) &times; (D1A1 &times; 0.002 A), where D1A0 and D1A1 are holding registers (FC03).</div>
 </section>
 
@@ -607,7 +607,7 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
     <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Do I need real ebm-papst fans to try the demo?<span class="icon">+</span></div><div class="faq-a">No. The workspace includes sixteen simulated slave devices, so you can run the whole 16-fan dashboard on one PC with no hardware. Swap in real fans over RS-485 when you are ready.</div></div>
     <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Which ebm-papst fans does this work with?<span class="icon">+</span></div><div class="faq-a">Any ebm-papst EC fan with the integrated Modbus RTU interface &mdash; the common 84, 112, 150 and 200 mm EC and RadiCal ranges. The demo follows the ebm-papst MODBUS parameter layout (D-registers).</div></div>
     <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Modbus RTU or TCP?<span class="icon">+</span></div><div class="faq-a">ebm-papst EC fans use Modbus RTU, typically 19200 baud, 8 data bits, even parity, 1 stop bit, over RS-485. Connect a USB-to-RS485 adapter. Pro also supports Modbus TCP if the fans sit behind an RTU-to-TCP gateway.</div></div>
-    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Can I control fan speed, not just monitor it?<span class="icon">+</span></div><div class="faq-a">Yes. Write the speed setpoint holding register (D001) with function code 06. The feedback values &mdash; actual speed, motor status, power, temperature &mdash; are read-only input registers read with FC04.</div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Can I control fan speed, not just monitor it?<span class="icon">+</span></div><div class="faq-a">Yes. Write the speed setpoint holding register (D001) with function code 06; it takes effect when the set value source D101 is 1 (RS485), and in speed control 64000 is the maximum speed. The feedback values &mdash; actual speed, motor status, power, temperature &mdash; are read-only input registers read with FC04.</div></div>
     <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">How many fans can I show on one dashboard?<span class="icon">+</span></div><div class="faq-a">The demo shows 16, but a Modbus RTU bus addresses up to 247 devices and Pro can poll and display many fans on a single dashboard page.</div></div>
     <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Does this only work with ebm-papst?<span class="icon">+</span></div><div class="faq-a">No. ModbusManager Pro is vendor-neutral &mdash; mix ebm-papst fans with meters, VFDs, inverters and PLCs from any maker on one screen.</div></div>
     <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">What does ModbusManager Pro cost?<span class="icon">+</span></div><div class="faq-a">A one-time 119 USD perpetual license for one machine, with 12 months of free updates and a 14-day free trial &mdash; no credit card required.</div></div>
