@@ -435,7 +435,7 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
   <table>
     <tr><th>Data</th><th>When collected</th><th>Purpose</th></tr>
     <tr><td><strong>Email address</strong></td><td>When you purchase a license</td><td>Sending license key and order confirmation</td></tr>
-    <tr><td><strong>Email address</strong> (optional)</td><td>When you voluntarily submit it after starting a trial download</td><td>Sending a one-time trial-expiry reminder plus optional resource emails (workspace files, manual). Consent-based; unsubscribe anytime</td></tr>
+    <tr><td><strong>Email address</strong> (optional), with the page you came from</td><td>When you voluntarily submit it after starting a trial download</td><td>A welcome e-mail with workspace files and the manual, a reminder before the 14-day trial ends, one when it has ended and one last follow-up a week later. Consent-based; unsubscribe anytime</td></tr>
     <tr><td><strong>Email address</strong> (optional)</td><td>When you join the Linux / Raspberry Pi / macOS waitlist</td><td>One e-mail when a build for the platform you ticked is ready. Consent-based; ask for removal anytime</td></tr>
     <tr><td><strong>Device manual, email address and device details</strong></td><td>When you order the register map service</td><td>Making your register map and sending it to you. The manual you upload is used only for your order</td></tr>
     <tr><td><strong>Text of a device manual</strong> (Pro: &ldquo;Workspace from a manual&rdquo;)</td><td>Only when you choose a PDF manual in the app and press Read</td><td>Making a register map of that device. The app reads the PDF on your computer and sends only the text of the pages about Modbus, the file name, a fingerprint of the file (SHA-256), the device name you typed, the wish you wrote for the workspace (if any) and the Machine ID; with a Pro licence also the licence key, of which our server keeps only a fingerprint. The PDF itself is not sent. The text is read by AI (Anthropic, see section 5); the register map it makes is kept so the same manual is not read twice. The page text is not kept</td></tr>
@@ -466,7 +466,7 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
     <li><strong>Legitimate interests</strong> &mdash; providing customer support and preventing fraud</li>
     <li><strong>Legal obligation</strong> &mdash; retaining financial records as required by law</li>
     <li><strong>Contract performance</strong> &mdash; reading a device manual you ask the app to read</li>
-    <li><strong>Consent</strong> &mdash; the answer you send from the app’s licence page (sent only when you press Send)</li>
+    <li><strong>Consent</strong> &mdash; the answer you send from the app’s licence page (sent only when you press Send); the trial e-mails (only when you tick the box)</li>
   </ul>
 
   <h2>5. Third-Party Services</h2>
@@ -500,12 +500,12 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
     </tr>
     <tr>
       <td><strong>Google Apps Script / Sheets</strong></td>
-      <td>Download, visit and search count (see section 2); the Linux / Raspberry Pi / macOS waitlist; trial reminders; register map service orders (the uploaded manual is stored in Google Drive); manuals read in the app: the register maps, the read counts and the trial e-mail addresses</td>
+      <td>Download, visit and search count (see section 2); the Linux / Raspberry Pi / macOS waitlist; trial reminder sign-ups; register map service orders (the uploaded manual is stored in Google Drive); manuals read in the app: the register maps, the read counts, the trial e-mail addresses and the AI packs bought (Machine ID, e-mail, transaction)</td>
       <td><a href="https://policies.google.com/privacy" target="_blank">policies.google.com/privacy</a></td>
     </tr>
     <tr>
       <td><strong>Brevo</strong></td>
-      <td>Sending license key e-mails, the trial e-mails (welcome and trial-expiry reminder), register map order confirmations and the code for reading a manual during a trial; the licence-page answers to us</td>
+      <td>Sending license key e-mails, the trial e-mails (welcome and reminders) and register map order confirmations, the code for reading a manual during a trial and the AI pack confirmation; the licence-page answers to us</td>
       <td><a href="https://www.brevo.com/legal/privacypolicy/" target="_blank">brevo.com/legal/privacypolicy</a></td>
     </tr>
     <tr>
@@ -521,6 +521,7 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
   <ul>
     <li><strong>Order and license records</strong> &mdash; 7 years (required by Estonian accounting law)</li>
     <li><strong>Support emails</strong> &mdash; 2 years after the last communication</li>
+    <li><strong>Trial e-mail addresses</strong> &mdash; until you unsubscribe; after that the address is kept only so that no further e-mail is sent to it</li>
     <li><strong>Waitlist e-mail addresses</strong> &mdash; until the build for your platform is announced, then deleted</li>
     <li><strong>Machine ID</strong> &mdash; for the duration of your license</li>
     <li><strong>Licence-page answers</strong> &mdash; 2 years, like support e-mails</li>
