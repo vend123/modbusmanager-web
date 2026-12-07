@@ -22,6 +22,7 @@ ModbusManager is a native Windows desktop application from E-Netter OÜ (Estonia
 - [Workspaces](https://modbusmanager.com/workspace.html): the .json file with poll windows, tags, dashboard and script; how to open a ready one
 - [Modbus device guides](https://modbusmanager.com/modbus-device-guides.html): index of all device register-map guides
 - [Register map from your PDF](https://modbusmanager.com/register-map-service.html): send a vendor manual, get a checked register map and a workspace ($19)
+- [AI pack: +5 manual reads](https://modbusmanager.com/ai-pack.html): five more AI manual reads for ModbusManager Pro on one computer ($19, never expire)
 - [Modbus Poll alternative](https://modbusmanager.com/modbus-poll-alternative.html): price and feature comparison with Modbus Poll and Modbus Slave
 
 ## Features
