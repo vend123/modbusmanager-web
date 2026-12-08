@@ -147,7 +147,7 @@
           "max": 1500,
           "step": 50,
           "powerUnit": "kW",
-          "fbTimeout": 10,
+          "fbTimeout": 20,
           "startVal": 1,
           "stopVal": 0,
           "resetVal": 1,
