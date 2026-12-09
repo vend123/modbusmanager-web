@@ -179,6 +179,12 @@
               "name": "Setpoint",
               "sourceType": "tag",
               "tagName": "VA1_SP"
+            },
+            {
+              "role": "offline",
+              "name": "Offline",
+              "sourceType": "tag",
+              "tagName": "VA1_Offline"
             }
           ],
           "sourceType": "tag",
@@ -243,6 +249,12 @@
               "name": "Setpoint",
               "sourceType": "tag",
               "tagName": "VA2_SP"
+            },
+            {
+              "role": "offline",
+              "name": "Offline",
+              "sourceType": "tag",
+              "tagName": "VA2_Offline"
             }
           ],
           "sourceType": "tag",
@@ -307,6 +319,12 @@
               "name": "Setpoint",
               "sourceType": "tag",
               "tagName": "VA3_SP"
+            },
+            {
+              "role": "offline",
+              "name": "Offline",
+              "sourceType": "tag",
+              "tagName": "VA3_Offline"
             }
           ],
           "sourceType": "tag",
@@ -371,6 +389,12 @@
               "name": "Setpoint",
               "sourceType": "tag",
               "tagName": "VA4_SP"
+            },
+            {
+              "role": "offline",
+              "name": "Offline",
+              "sourceType": "tag",
+              "tagName": "VA4_Offline"
             }
           ],
           "sourceType": "tag",
