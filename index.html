@@ -741,7 +741,7 @@ document.addEventListener('keydown', function(e){
     <div class="feat"><div class="feat-icon">🔎</div><h3>Slave &amp; Address Scan</h3><p>Automatically scan for active slave IDs on a network or scan all register addresses in a device — essential when working with unknown hardware.</p></div>
     <div class="feat"><div class="feat-icon">🔍</div><h3>Serial Monitor</h3><p>See every raw byte on the line in real time. Inspect TX/RX traffic, spot protocol errors and debug communication issues without extra tools.</p></div>
     <div class="feat"><div class="feat-icon">🔄</div><h3>Auto-reconnect</h3><p>Automatically reconnects after a dropped connection — no manual intervention needed. Keeps long-running monitoring sessions alive without babysitting.</p></div>
-    <div class="feat"><div class="feat-icon">🌐</div><h3>Multilingual UI</h3><p>Full interface available in 11 languages including Chinese, Russian, Arabic and more. Switch without reinstalling.</p></div>
+    <div class="feat"><div class="feat-icon">🌐</div><h3>Multilingual UI</h3><p>Full interface in 9 languages: English, German, Spanish, French, Portuguese, Ukrainian, Chinese, Polish and Estonian. Switch from the toolbar, no reinstall.</p></div>
     <div class="feat"><div class="feat-icon">🌓</div><h3>Light &amp; dark themes</h3><p>Switch between a clean light workspace and a low-glare dark mode in one click — comfortable on a bright factory floor or in a dim control room. Your choice is remembered.</p></div>
     <div class="feat"><div class="feat-icon">🧪</div><h3>Test Center</h3><p>Build and send custom Modbus requests by hand, inspect raw responses, and verify device behaviour quickly during commissioning and debugging.</p></div>
     <div class="feat"><div class="feat-icon">🔒</div><h3>100% offline</h3><p>No cloud, no telemetry, no internet connection required. Your industrial data stays on your machine, always.</p></div>
@@ -1918,7 +1918,7 @@ document.addEventListener('keydown', function(e){
 <section class="section" id="pro">
   <div class="sec-label">// standard vs pro</div>
   <h2 class="sec-title">Choose your edition</h2>
-  <p class="sec-sub">Both editions include the full Modbus master &amp; slave toolset. Pro adds the <a href="/modbus-hmi-dashboard.html" style="color:var(--amber-ink)">Dashboard HMI</a> — gauges, trends and a fullscreen runtime mode, and a <a href="/modbus-gateway-software.html" style="color:var(--amber-ink)">Modbus gateway</a> that merges several devices into one register map for a PLC.</p>
+  <p class="sec-sub">Both editions include the full Modbus master &amp; slave toolset. Pro adds the <a href="/modbus-hmi-dashboard.html" style="color:var(--amber-ink)">Dashboard HMI</a> — gauges, trends and a fullscreen runtime mode — plus the Historian, alarms, a <a href="/modbus-gateway-software.html" style="color:var(--amber-ink)">Modbus gateway</a> that merges several devices into one register map for a PLC, MQTT and Siemens S7.</p>
   <div class="table-scroll"><table class="compare-table">
     <thead>
       <tr>
@@ -1932,13 +1932,20 @@ document.addEventListener('keydown', function(e){
       <tr><td>Built-in Slave Mode &amp; register simulation</td><td class="yes">✓</td><td class="hl yes">✓</td></tr>
       <tr><td>Serial Monitor, Test Center, Slave &amp; Address Scan</td><td class="yes">✓</td><td class="hl yes">✓</td></tr>
       <tr><td>Charts, scaling, conditional colors, workspaces</td><td class="yes">✓</td><td class="hl yes">✓</td></tr>
-      <tr><td>Auto-reconnect &amp; 11-language UI</td><td class="yes">✓</td><td class="hl yes">✓</td></tr>
+      <tr><td>Auto-reconnect &amp; 9-language UI</td><td class="yes">✓</td><td class="hl yes">✓</td></tr>
       <tr><td>Device templates (quick start for common devices)</td><td class="yes">✓</td><td class="hl yes">✓</td></tr>
       <tr><td>Native 16/32-bit &amp; Float32 tag decoding</td><td class="no">✗</td><td class="hl yes">✓</td></tr>
       <tr><td>Drag-and-drop Dashboard HMI canvas</td><td class="no">✗</td><td class="hl yes">✓</td></tr>
       <tr><td>Gauges, lamps, bars, trends, tanks, valves &amp; more</td><td class="no">✗</td><td class="hl yes">✓</td></tr>
       <tr><td>Fullscreen runtime mode (operator view)</td><td class="no">✗</td><td class="hl yes">✓</td></tr>
       <tr><td>Snap-to-grid, undo/redo, z-order, PNG export</td><td class="no">✗</td><td class="hl yes">✓</td></tr>
+      <tr><td><a href="/modbus-data-logger-software.html" style="color:var(--amber-ink)">Historian</a>: logging, trends, CSV export</td><td class="no">✗</td><td class="hl yes">✓</td></tr>
+      <tr><td><a href="/modbus-alarm-software.html" style="color:var(--amber-ink)">Alarms</a> with e-mail, Telegram &amp; webhook</td><td class="no">✗</td><td class="hl yes">✓</td></tr>
+      <tr><td><a href="/modbus-gateway-software.html" style="color:var(--amber-ink)">Modbus gateway</a>: many devices into one map for a PLC</td><td class="no">✗</td><td class="hl yes">✓</td></tr>
+      <tr><td><a href="/modbus-to-mqtt.html" style="color:var(--amber-ink)">MQTT</a> &amp; Home Assistant discovery</td><td class="no">✗</td><td class="hl yes">✓</td></tr>
+      <tr><td><a href="/siemens-s7-put-get.html" style="color:var(--amber-ink)">Siemens S7</a> (PUT/GET) tags</td><td class="no">✗</td><td class="hl yes">✓</td></tr>
+      <tr><td><a href="/workspace.html" style="color:var(--amber-ink)">Device library</a>: ready workspaces with dashboards</td><td class="no">✗</td><td class="hl yes">✓</td></tr>
+      <tr><td><a href="/ai-pack.html" style="color:var(--amber-ink)">Workspace from a device PDF manual</a> (AI)</td><td class="no">✗</td><td class="hl yes">✓</td></tr>
       <tr><td>Price (one-time, perpetual)</td><td style="color:#9A6700">$49</td><td class="hl" style="color:#9A6700">$119</td></tr>
       <tr><td></td>
         <td><button onclick="openPaddleCheckout('standard')" class="btn-buy btn-buy-ghost" style="cursor:pointer;width:100%">Buy Standard — $49</button></td>
@@ -1952,7 +1959,7 @@ document.addEventListener('keydown', function(e){
 <section class="section" id="compare">
   <div class="sec-label">// comparison</div>
   <h2 class="sec-title">How we compare</h2>
-  <p class="sec-sub">A modern alternative to legacy Modbus tools.</p>
+  <p class="sec-sub">A modern alternative to legacy Modbus tools. Competitor columns as their own sites describe them (December 2026).</p>
   <div class="table-scroll"><table class="compare-table">
     <thead>
       <tr>
@@ -1975,11 +1982,20 @@ document.addEventListener('keydown', function(e){
       <tr><td>32/64-bit float formats</td><td class="hl yes">✓</td><td class="yes">✓</td><td class="no">✗</td></tr>
       <tr><td>Auto-reconnect</td><td class="hl yes">✓</td><td class="no">✗</td><td class="no">✗</td></tr>
       <tr><td>Register filter</td><td class="hl yes">✓</td><td class="no">✗</td><td class="no">✗</td></tr>
-      <tr><td>Multilingual UI (11 lang)</td><td class="hl yes">✓</td><td class="no">✗</td><td class="no">✗</td></tr>
+      <tr><td>Multilingual UI (9 languages)</td><td class="hl yes">✓</td><td class="no">✗</td><td class="no">✗</td></tr>
       <tr><td>Workspace save / load</td><td class="hl yes">✓</td><td class="yes">✓</td><td class="no">✗</td></tr>
-      <tr><td>Built-in Slave Mode</td><td class="hl yes">✓ included</td><td style="color:#9A6700">⚠ separate app</td><td class="no">✗</td></tr>
+      <tr><td>Built-in Slave Mode</td><td class="hl yes">✓ included</td><td style="color:#9A6700">⚠ separate app, $129</td><td class="no">✗</td></tr>
       <tr><td>Register simulation</td><td class="hl yes">✓</td><td class="no">✗</td><td class="no">✗</td></tr>
       <tr><td>Dashboard HMI (gauges, trends, runtime)</td><td class="hl yes">✓ Pro</td><td class="no">✗</td><td class="no">✗</td></tr>
+      <tr><td>Real-time charts</td><td class="hl yes">✓</td><td class="yes">✓</td><td class="no">✗</td></tr>
+      <tr><td><a href="/modbus-data-logger-software.html">Historian</a>: logging, trends, CSV export</td><td class="hl yes">✓ Pro</td><td style="color:#9A6700">⚠ log to file / Excel</td><td class="no">✗</td></tr>
+      <tr><td><a href="/modbus-alarm-software.html">Alarms</a> with e-mail, Telegram &amp; webhook</td><td class="hl yes">✓ Pro</td><td class="no">✗</td><td class="no">✗</td></tr>
+      <tr><td><a href="/modbus-gateway-software.html">Gateway</a>: many devices into one map for a PLC</td><td class="hl yes">✓ Pro</td><td class="no">✗</td><td class="no">✗</td></tr>
+      <tr><td><a href="/modbus-to-mqtt.html">MQTT</a> &amp; Home Assistant discovery</td><td class="hl yes">✓ Pro</td><td class="no">✗</td><td class="no">✗</td></tr>
+      <tr><td><a href="/siemens-s7-put-get.html">Siemens S7</a> (PUT/GET) tags</td><td class="hl yes">✓ Pro</td><td class="no">✗</td><td class="no">✗</td></tr>
+      <tr><td><a href="/workspace.html">Device library</a>: ready workspaces with dashboards</td><td class="hl yes">✓ Pro</td><td class="no">✗</td><td class="no">✗</td></tr>
+      <tr><td><a href="/ai-pack.html">Workspace from a device PDF manual</a> (AI)</td><td class="hl yes">✓ Pro</td><td class="no">✗</td><td class="no">✗</td></tr>
+      <tr><td><a href="/modbus-hmi-runtime.html">Runtime licence</a> for machines you ship</td><td class="hl yes">✓ $39 / machine</td><td class="no">✗</td><td class="no">✗</td></tr>
       <tr><td>Actively maintained</td><td class="hl yes">✓ 2026</td><td class="yes">✓ 2026</td><td style="color:#9A6700">⚠ 2022</td></tr>
       <tr><td>Price</td><td class="hl" style="color:#9A6700">from $49 one-time</td><td style="color:#5F5E5A">$129 one-time</td><td class="yes">Free</td></tr>
     </tbody>
@@ -2028,12 +2044,15 @@ document.addEventListener('keydown', function(e){
     <div class="price-card featured">
       <div class="plan-label hl-green">Pro</div>
       <div class="plan-amount">$119 <span>one-time</span></div>
-      <div class="plan-note">Everything in Standard, plus the Dashboard HMI. 1 machine, Windows 10/11.</div>
+      <div class="plan-note">Everything in Standard, plus the Dashboard HMI, Historian, alarms and the gateway. 1 machine, Windows 10/11.</div>
       <ul class="plan-list">
         <li>Everything in Standard</li>
         <li>Drag-and-drop Dashboard HMI</li>
         <li>Gauges, lamps, trends, tanks &amp; more</li>
         <li>Fullscreen runtime mode</li>
+        <li>Historian, alarms with e-mail &amp; Telegram</li>
+        <li>Gateway, MQTT &amp; Home Assistant, Siemens S7</li>
+        <li>Device library &amp; workspace from a PDF manual</li>
         <li>12 months free updates</li>
       </ul>
       <button onclick="openPaddleCheckout('pro')" class="btn-buy btn-buy-green" style="cursor:pointer;border:none;width:100%">Buy Pro — $119</button>
@@ -2041,7 +2060,7 @@ document.addEventListener('keydown', function(e){
     </div>
     <div class="price-card">
       <div class="plan-label">Team / Site license</div>
-      <div class="plan-amount">Volume <span>pricing</span></div>
+      <div class="plan-amount">Volume</div>
       <div class="plan-note">Standard or Pro for teams of 5 or more. Invoice and PO supported.</div>
       <ul class="plan-list">
         <li>Everything in Standard or Pro</li>
