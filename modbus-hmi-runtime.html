@@ -105,6 +105,14 @@
       },
       {
         "@type": "Question",
+        "name": "Can Runtime run in an ordinary window instead of full screen?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Choose \"Ordinary window\" under Window when you export the package. The dashboard then opens in a window that moves and resizes like any other, closes with X or Alt+F4 without the PIN, and opens again where it was left. F11 and Esc switch full screen on and off. There is still no editor or menu, and the service PIN works as in the kiosk. Use it on a PC that also runs other programs; keep the locked full screen for a panel by the machine."
+        }
+      },
+      {
+        "@type": "Question",
         "name": "What if the panel PC has a different screen resolution?",
         "acceptedAnswer": {
           "@type": "Answer",
@@ -604,7 +612,7 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
     <div class="step">
       <div class="step-label">Step 2</div>
       <div class="step-title">Export the package</div>
-      <div class="step-text">On the dashboard toolbar press 📦, name the machine or line, set a 4&ndash;8 digit service PIN and choose whether it starts with Windows. You get one <code>.mmrt</code> file.</div>
+      <div class="step-text">On the dashboard toolbar press 📦, name the machine or line, set a 4&ndash;8 digit service PIN, choose whether it starts with Windows and whether it runs full screen or in an ordinary window. You get one <code>.mmrt</code> file.</div>
     </div>
     <div class="step">
       <div class="step-label">Step 3</div>
@@ -633,6 +641,27 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
     <div class="widget-card"><div class="widget-icon">👆</div><div class="widget-name">Made for touch</div><div class="widget-desc">Always dark, with finger-sized page tabs and buttons. A dashboard with one page shows no page bar at all.</div></div>
     <div class="widget-card"><div class="widget-icon">🔁</div><div class="widget-name">Everything Pro draws</div><div class="widget-desc">Classic or Modern theme, live trends, alarms, writes from buttons and setpoints &mdash; the package carries the dashboard exactly as you built it.</div></div>
   </div>
+</section>
+
+<div class="divider-line"></div>
+
+<!-- ═══════════════════════════════════════════════════════════ WINDOW (3.83) -->
+<section class="section" id="window">
+  <div class="sec-label">// on a shared PC</div>
+  <h2 class="sec-title">Or in an ordinary window</h2>
+  <p class="sec-sub">Not every machine has a panel PC of its own. For a control-room desk or an engineering laptop that also runs other programs, choose <strong>Window: Ordinary window</strong> in the package.</p>
+  <figure style="max-width:900px;margin:0 auto">
+    <img src="/runtime-window.jpg" width="1200" height="796" loading="lazy" alt="ModbusManager Runtime in an ordinary window: the PS-02 pump station dashboard with title bar, minimise, maximise and close, no menu and no editor" style="width:100%;height:auto;border:1px solid var(--line, #c9c4b8);border-radius:4px;display:block">
+    <figcaption style="text-align:center;color:var(--muted);font-size:0.85rem;margin-top:0.6rem">The same package, in a window: title bar and close button, no menu, no editor.</figcaption>
+  </figure>
+  <table class="compare-table" id="rt-win" style="margin-top:1.6rem">
+    <thead><tr><th>Window</th><th class="hl">What the operator gets</th></tr></thead>
+    <tbody>
+      <tr><td>Full screen, locked</td><td class="hl">The kiosk, and the default: nothing but the dashboard until someone enters the service PIN.</td></tr>
+      <tr><td>Ordinary window</td><td class="hl">Moves and resizes like any other window. X or Alt+F4 closes it without the PIN. F11 and Esc switch full screen on and off. It opens again where it was left: maximised the first time, and again if its monitor has been unplugged. Still no editor or menu; Ctrl+Shift+F12 and the PIN lead to service as in the kiosk.</td></tr>
+    </tbody>
+  </table>
+  <style>#rt-win td{white-space:normal}#rt-win td:first-child{min-width:10rem}</style>
 </section>
 
 <div class="divider-line"></div>
@@ -719,6 +748,10 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
     <div class="faq-item">
       <div class="faq-q" onclick="toggleFaq(this)">How do I get out of the kiosk?<span class="icon">+</span></div>
       <div class="faq-a">Ctrl+Shift+F12 (Fn+Ctrl+Shift+F12 on many laptops), or hold the top-right corner of the screen for 5 seconds, then enter the package&rsquo;s service PIN.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Can Runtime run in an ordinary window instead of full screen?<span class="icon">+</span></div>
+      <div class="faq-a">Yes. Choose &ldquo;Ordinary window&rdquo; under Window when you export the package. The dashboard then opens in a window that moves and resizes like any other, closes with X or Alt+F4 without the PIN, and opens again where it was left. F11 and Esc switch full screen on and off. There is still no editor or menu, and the service PIN works as in the kiosk. Use it on a PC that also runs other programs; keep the locked full screen for a panel by the machine.</div>
     </div>
     <div class="faq-item">
       <div class="faq-q" onclick="toggleFaq(this)">What if the panel PC has a different screen resolution?<span class="icon">+</span></div>
