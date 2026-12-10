@@ -446,6 +446,17 @@ nav .nav-links.open .nav-search .ns-l{display:inline;margin-left:0.45rem;font-si
   <h1>Solis Inverter Modbus RTU: Input Registers from 3004, FC04, No Minus One</h1>
 
   <p class="lead">Solis (Ginlong) grid-tied inverters talk Modbus RTU on RS-485, and Solis now publishes the register document for them: <em>RS485_MODBUS Communication Ver3.7</em>, linked from Solis' own service centre. For years the only copies were third-party ones numbered from 3001, so half of the maps around still say &ldquo;subtract one&rdquo;. In Ver3.7 the numbers in the table are the addresses you send. This guide covers the connection settings, the live data in the input registers (FC04), the status codes, and a worked frame with its CRC.</p>
+  <a href="https://youtu.be/3u5k4Ip_5_8" target="_blank" rel="noopener" onclick="gtag('event', 'tutorial_video_click', {'event_category': 'Video', 'event_label': 'Solis-Guide'})" style="display:flex;flex-wrap:wrap;align-items:center;gap:0 0.9rem;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate);max-width:560px;margin-top:1.4rem">
+    <div style="position:relative;flex-shrink:0;width:160px;aspect-ratio:16/9;background:#000">
+      <img src="https://i.ytimg.com/vi/3u5k4Ip_5_8/hqdefault.jpg" alt="Solis three-phase inverter over Modbus RTU in ModbusManager Pro: power, both strings, the grid side, energy and the status as text on the dashboard" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
+        <div style="width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:1.5px solid #fff">
+          <div style="width:0;height:0;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:10px solid #fff;margin-left:2px"></div>
+        </div>
+      </div>
+    </div>
+    <div style="flex:1 1 220px;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink);padding:0.6rem 0.8rem">&#9654; Watch it in under three minutes &mdash; address 254 for the first contact, FC04 for live data, signed 32-bit power, and the status as text</div>
+  </a>
 
   <figure style="margin:1.8rem 0;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--ink)">
     <img src="/solis-inverter-dashboard.png" width="1320" height="825" loading="lazy" decoding="async"
