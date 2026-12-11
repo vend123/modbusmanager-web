@@ -86,13 +86,13 @@
   </url>
   <url>
     <loc>https://modbusmanager.com/huawei-smartlogger-modbus.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://modbusmanager.com/huawei-sun2000-modbus.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -104,7 +104,7 @@
   </url>
   <url>
     <loc>https://modbusmanager.com/sungrow-inverter-modbus.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -381,7 +381,7 @@
   <url><loc>https://modbusmanager.com/modbus-scanner.html</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://modbusmanager.com/modbus-slave-simulator.html</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://modbusmanager.com/modbus-rtu-rs485-data-logger.html</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://modbusmanager.com/modbus-to-csv-logging.html</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://modbusmanager.com/modbus-to-csv-logging.html</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://modbusmanager.com/modbus-logging-interval-deadband.html</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url>
     <loc>https://modbusmanager.com/modbus-vfd-speed-reference.html</loc>

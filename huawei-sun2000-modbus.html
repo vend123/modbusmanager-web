@@ -158,6 +158,13 @@ td.formula{font-family:'IBM Plex Mono',monospace;font-size:0.78rem;color:var(--a
 .cta-box p{color:#B9BDB6;font-size:0.85rem;margin:0}
 .cta-box a{background:var(--safety);color:var(--ink);padding:0.65rem 1.4rem;border-radius:2px;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:1rem;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
 .cta-box a:hover{background:#fff}
+.cta-strip{background:var(--plate);border:1.5px solid var(--ink);border-left:4px solid var(--safety);padding:1rem 1.2rem;border-radius:2px;margin:1.8rem 0;display:flex;gap:0.8rem 1rem;align-items:center;flex-wrap:wrap}
+.cta-strip p{margin:0;flex:1 1 320px;font-size:0.9rem;color:var(--body);line-height:1.55}
+.cta-strip p strong{color:var(--ink)}
+.cta-strip a{white-space:nowrap;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:0.95rem;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;padding:0.5rem 1rem;border-radius:2px;border:1.5px solid var(--ink);color:var(--ink);background:transparent}
+.cta-strip .acts{display:flex;gap:0.6rem;flex-wrap:wrap}
+.cta-strip a.go{background:var(--safety)}
+.cta-strip a:hover{background:#fff}
 .download-box{border:2px solid var(--ink);background:var(--enclosure2);padding:1.4rem 1.8rem;border-radius:3px;margin:2rem 0;display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap;justify-content:space-between}
 .download-box h3{margin:0 0 0.3rem;font-size:1rem;border:none;padding:0;overflow-wrap:anywhere;font-family:'IBM Plex Mono',monospace;color:var(--ink)}
 .download-box p{margin:0;font-size:0.82rem;color:var(--muted);max-width:46ch}
@@ -585,6 +592,14 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
     <tr><td class="mono">32008 / 09 / 10</td><td>Alarm 1 / 2 / 3 (one bit per alarm)</td><td class="mono">Bitfield16</td><td class="formula">&mdash;</td><td>&mdash;</td></tr>
   </table>
 
+  <div class="cta-strip">
+    <p><strong>Skip the typing.</strong> The key SUN2000 registers are already in a free, ready-made workspace &mdash; addresses, data types and scaling set, with a dashboard. Open it in ModbusManager Pro: free 14-day trial, no credit card.</p>
+    <div class="acts">
+      <a href="#workspace">Free workspace &darr;</a>
+      <a class="go" href="#download" data-dl="github.com/vend123/modbusmanager-downloads/releases/download/pro-v1.10.1/Modbus.Manager.Pro.Setup.1.10.1.exe" onclick="gtag('event', 'trial_download', {'event_category': 'Download', 'event_label': 'ModbusManagerPro-SUN2000-Mid', 'product': 'pro', 'value': 1})">Download Pro trial</a>
+    </div>
+  </div>
+
   <h2>Device Status Values (32089)</h2>
   <table>
     <tr><th>Value (hex)</th><th>Decimal</th><th>Meaning</th></tr>
@@ -673,7 +688,7 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
   <p><span class="step-num">3</span> <strong>Make scaled tags</strong> (Pro) &mdash; a register tag per value with the data type from the tables (I32, U16&hellip;) and <strong>Scale</strong> = 1 &divide; gain: 0.001 for 32080, 0.01 for 32114, 0.1 for 32087. The tag then reads in kW, kWh and &deg;C everywhere &mdash; dashboard, trends, alarms, historian &mdash; with no script.</p>
   <p><span class="step-num">4</span> <strong>Build the overview</strong> &mdash; gauge, value cards, a status lamp on 32089 and a trend, then save the workspace. Or start from the one below.</p>
 
-  <h2>Download a Ready-Made Workspace</h2>
+  <h2 id="workspace">Download a Ready-Made Workspace</h2>
 
   <p>The workspace in the screenshot above, ready to point at your inverter:</p>
   <ul>

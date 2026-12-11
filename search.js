@@ -26,7 +26,8 @@
     genset: ['generator'], generator: ['genset'], ha: ['home', 'assistant'],
     scan: ['scanner'], scanner: ['scan'], simulator: ['slave', 'simulate'], slave: ['simulator'],
     gateway: ['gateway', 'bridge'], bridge: ['gateway'], log: ['logger', 'historian'], logger: ['log', 'historian'],
-    trend: ['trend', 'historian'], alarm: ['alarms'], hmi: ['dashboard', 'runtime'], dashboard: ['hmi']
+    trend: ['trend', 'historian'], alarm: ['alarms'], hmi: ['dashboard', 'runtime'], dashboard: ['hmi'],
+    script: ['scripting', 'structured'], editor: ['scripting', 'structured'], st: ['structured', 'scripting']
   };
   var W = { n: 10, t: 6, u: 6, h1: 5, k: 4, d: 3, x: 1 };
 
@@ -92,6 +93,15 @@
 
   // ── counting what was searched ──
   var sent = {};
+  // Counted when the typing has stopped this long. 1.5 s was too short: a slow typist left
+  // SCR, SCRI, SCRIPT EDI, SCRIPT EDIT and SCRIPT EDITOR as five rows (2026-12-11). Only the
+  // newest words wait; words still waiting when the page is left are sent then.
+  var IDLE_MS = 5000, waitFn = null, waitT = null;
+  function countLater(fn) { clearTimeout(waitT); waitFn = fn; waitT = setTimeout(countWaiting, IDLE_MS); }
+  function countWaiting() { clearTimeout(waitT); var f = waitFn; waitFn = null; if (f) f(); }
+  function countDrop() { clearTimeout(waitT); waitFn = null; }
+  window.addEventListener('pagehide', countWaiting);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') countWaiting(); });
   function live() {
     var nav = window.navigator || {};
     if (nav.webdriver && !window.__searchCountAnyHost) return false;
@@ -153,7 +163,7 @@
   function init() {
     var inp = document.getElementById('srQ');
     if (!inp) return;
-    var timer = null, last = { n: 0 };
+    var last = { n: 0 };
     var q0 = '', c0 = false; try { var sp = new URLSearchParams(location.search); q0 = sp.get('q') || ''; c0 = sp.get('c') === '1'; } catch (e) {}
     // a search box already counted these words before it brought the visitor here (&c=1)
     if (q0 && c0) sent[norm(cleanQ(q0))] = 1;
@@ -164,22 +174,24 @@
       if (!IDX) return;
       last = render(q) || { n: 0 };
       try { history.replaceState(null, '', q.trim() ? '?q=' + encodeURIComponent(q.trim()) : location.pathname); } catch (e) {}
-      clearTimeout(timer);
       // counted when the typing stops, not at every letter
-      if (q.trim()) timer = setTimeout(function () { countSearch(q, last.n); }, fromTyping ? 1500 : 0);
+      var n = last.n;
+      if (!q.trim()) countDrop();
+      else if (fromTyping) countLater(function () { countSearch(q, n); });
+      else { countDrop(); countSearch(q, n); }
     }
     inp.addEventListener('input', function () { run(true); });
     inp.addEventListener('keydown', function (e) {
       if (e.key === 'Enter') {
         e.preventDefault();
         if (!IDX) return;
-        clearTimeout(timer); countSearch(inp.value, last.n);
+        countDrop(); countSearch(inp.value, last.n);
         if (last.first) location.href = last.first;
       }
     });
     document.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('#srResults a');
-      if (a && IDX && inp.value.trim()) { clearTimeout(timer); countSearch(inp.value, last.n); }
+      if (a && IDX && inp.value.trim()) { countDrop(); countSearch(inp.value, last.n); }
     });
     loadIdx().then(function () {
       if (q0) { inp.value = q0; run(false); }
@@ -192,12 +204,12 @@
   // ── the search box in the menu and on the guides hub (2026-11-30) ──
   // Results as you type (the best six), arrows and Enter to open one; Enter with
   // nothing found goes to the search page with its "what we can do" box. Counted
-  // like the search page: when the typing stops, or at Enter / a click.
+  // like the search page: when the typing stops (IDLE_MS), or at Enter / a click.
   function initBoxes() {
     [].forEach.call(document.querySelectorAll('input.ns-in'), function (inp) {
       var form = inp.form, drop = form && form.querySelector('.ns-drop');
       if (!form || !drop) return;
-      var timer = null, last = { all: [] }, sel = -1, counted = false;
+      var last = { all: [] }, sel = -1, counted = false;
       function allUrl(q) { return '/search.html?q=' + encodeURIComponent(q) + (counted ? '&c=1' : ''); }
       function paint() {
         var q = inp.value.trim();
@@ -211,13 +223,14 @@
         drop.hidden = false;
       }
       function mark() { [].forEach.call(drop.querySelectorAll('.nd-r'), function (a, i) { a.classList.toggle('on', i === sel); }); }
-      function countNow() { clearTimeout(timer); if (inp.value.trim()) { countSearch(inp.value, last.all.length); counted = true; } }
+      function countNow() { countDrop(); if (inp.value.trim()) { countSearch(inp.value, last.all.length); counted = true; } }
       inp.addEventListener('focus', function () { loadIdx().then(paint, function () {}); });
       inp.addEventListener('input', function () {
         counted = false;
         loadIdx().then(paint, function () {});
-        clearTimeout(timer);
-        if (inp.value.trim()) timer = setTimeout(function () { if (IDX) { countSearch(inp.value, search(inp.value).all.length); counted = true; } }, 1500);
+        var q = inp.value;
+        if (!q.trim()) countDrop();
+        else countLater(function () { if (IDX) { countSearch(q, search(q).all.length); counted = true; } });
       });
       inp.addEventListener('keydown', function (e) {
         var n = drop.querySelectorAll('.nd-r').length;

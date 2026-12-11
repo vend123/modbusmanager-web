@@ -62,6 +62,14 @@
     "mainEntity": [
       {
         "@type": "Question",
+        "name": "Which tools log Modbus data and export it to CSV?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Three kinds: a Modbus master program with a logging function, a dedicated data logger or historian, or a script you write yourself (for example Python with pymodbus and its csv module). ModbusManager Pro is the first two in one Windows program: it polls Modbus RTU, ASCII and TCP devices, keeps the scaled values in a local Historian and exports the series and time range you pick to CSV - one row per sample with local time, UTC, scaled and raw values, and semicolons with decimal commas for a European Excel when you need them. No account or cloud; free for 14 days."
+        }
+      },
+      {
+        "@type": "Question",
         "name": "Why does Excel open my Modbus CSV as a single column?",
         "acceptedAnswer": {
           "@type": "Answer",
@@ -695,6 +703,7 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
   <div class="sec-label">// frequently asked questions</div>
   <h2 class="sec-title">Modbus CSV export &mdash; FAQ</h2>
   <div class="faq-list">
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Which tools log Modbus data and export it to CSV?<span class="icon">+</span></div><div class="faq-a">Three kinds: a Modbus master program with a logging function, a dedicated data logger or historian, or a script you write yourself (for example Python with pymodbus and its csv module). ModbusManager Pro is the first two in one Windows program: it polls Modbus RTU, ASCII and TCP devices, keeps the scaled values in a local Historian and exports the series and time range you pick to CSV &mdash; one row per sample with local time, UTC, scaled and raw values, and semicolons with decimal commas for a European Excel when you need them. No account or cloud; free for 14 days.</div></div>
     <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Why does Excel open my Modbus CSV as a single column?<span class="icon">+</span></div><div class="faq-a">Excel does not read the delimiter from the file. On Windows it uses the list separator from your regional settings &mdash; a comma in the US and UK, a semicolon in most of continental Europe where the comma is the decimal separator. A comma-separated file therefore stays in one column on a European machine. Use <strong>Data &rarr; From Text/CSV</strong> instead of double-clicking: it asks for the delimiter and decimal separator and previews the result.</div></div>
     <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Can I export only part of the logged history?<span class="icon">+</span></div><div class="faq-a">Yes. Pick the series and the time range you want and export that. For a commissioning report a targeted window is usually more useful than the whole database, and the file stays small enough to email.</div></div>
     <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Should I export one column per signal or one row per reading?<span class="icon">+</span></div><div class="faq-a">One column per signal (wide) is easier for a person to read and to chart. One row per reading (long) is better for pivot tables, for loading into another system, and when signals are logged at different intervals or with a deadband &mdash; in those cases the wide layout fills with blanks because the timestamps no longer line up.</div></div>

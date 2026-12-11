@@ -158,6 +158,13 @@ td.formula{font-family:'IBM Plex Mono',monospace;font-size:0.78rem;color:var(--a
 .cta-box p{color:#B9BDB6;font-size:0.85rem;margin:0}
 .cta-box a{background:var(--safety);color:var(--ink);padding:0.65rem 1.4rem;border-radius:2px;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:1rem;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
 .cta-box a:hover{background:#fff}
+.cta-strip{background:var(--plate);border:1.5px solid var(--ink);border-left:4px solid var(--safety);padding:1rem 1.2rem;border-radius:2px;margin:1.8rem 0;display:flex;gap:0.8rem 1rem;align-items:center;flex-wrap:wrap}
+.cta-strip p{margin:0;flex:1 1 320px;font-size:0.9rem;color:var(--body);line-height:1.55}
+.cta-strip p strong{color:var(--ink)}
+.cta-strip a{white-space:nowrap;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:0.95rem;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;padding:0.5rem 1rem;border-radius:2px;border:1.5px solid var(--ink);color:var(--ink);background:transparent}
+.cta-strip .acts{display:flex;gap:0.6rem;flex-wrap:wrap}
+.cta-strip a.go{background:var(--safety)}
+.cta-strip a:hover{background:#fff}
 .download-box{border:2px solid var(--ink);background:var(--enclosure2);padding:1.4rem 1.8rem;border-radius:3px;margin:2rem 0;display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap;justify-content:space-between}
 .download-box h3{margin:0 0 0.3rem;font-size:1rem;border:none;padding:0;overflow-wrap:anywhere;font-family:'IBM Plex Mono',monospace;color:var(--ink)}
 .download-box p{margin:0;font-size:0.82rem;color:var(--muted);max-width:46ch}
@@ -554,6 +561,14 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
   </table>
   <p>5025&ndash;5030, 5037 and 5050&ndash;5070 are reserved. Read the defined ranges and split a request at a reserved gap if your inverter refuses it. A few common device type codes: SG10RT <code>0x2433</code>, SG5.0RS <code>0x2606</code>, SG50CX <code>0x2C02</code>, SG110CX <code>0x2C06</code>, SG250HX <code>0x2C0C</code>.</p>
 
+  <div class="cta-strip">
+    <p><strong>Skip the typing.</strong> All 19 SG registers are already in a free, ready-made workspace &mdash; addresses, data types and scaling set, with a dashboard. Open it in ModbusManager Pro: free 14-day trial, no credit card.</p>
+    <div class="acts">
+      <a href="#workspace">Free workspace &darr;</a>
+      <a class="go" href="#download" data-dl="github.com/vend123/modbusmanager-downloads/releases/download/pro-v1.10.1/Modbus.Manager.Pro.Setup.1.10.1.exe" onclick="gtag('event', 'trial_download', {'event_category': 'Download', 'event_label': 'ModbusManagerPro-Sungrow-Mid', 'product': 'pro', 'value': 1})">Download Pro trial</a>
+    </div>
+  </div>
+
   <h2>Work State Values (doc 5038)</h2>
   <table>
     <tr><th>Value</th><th>Decimal</th><th>Meaning</th></tr>
@@ -627,7 +642,7 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
   <p><span class="step-num">3</span> <strong>Make scaled tags</strong> (Pro) &mdash; register tags on the input registers at the wire address, data type U16/U32/S16, <strong>word order little</strong> for the 32-bit values, and <strong>Scale</strong> as in the table: 0.1 for daily yield and voltages, 0.001 on 5031 to get kW. The values then read in engineering units in the dashboard, trends, alarms and historian.</p>
   <p><span class="step-num">4</span> <strong>Build the overview</strong> &mdash; or start from the workspace below.</p>
 
-  <h2>Download a Ready-Made Workspace</h2>
+  <h2 id="workspace">Download a Ready-Made Workspace</h2>
   <ul>
     <li>Two FC04 poll windows: documented 5000&ndash;5049 and 5113&ndash;5148</li>
     <li>19 register tags with the wire address, data type, low-word-first order and Scale already set &mdash; active and DC power in kW, daily, monthly and total yield, MPPT voltages and currents, phase values, power factor, frequency, temperature and work state</li>

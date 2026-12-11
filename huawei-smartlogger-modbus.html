@@ -140,6 +140,13 @@ td.formula{font-family:'IBM Plex Mono',monospace;font-size:0.78rem;color:var(--a
 .cta-box p{color:#B9BDB6;font-size:0.85rem;margin:0}
 .cta-box a{background:var(--safety);color:var(--ink);padding:0.65rem 1.4rem;border-radius:2px;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:1rem;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
 .cta-box a:hover{background:#fff}
+.cta-strip{background:var(--plate);border:1.5px solid var(--ink);border-left:4px solid var(--safety);padding:1rem 1.2rem;border-radius:2px;margin:1.8rem 0;display:flex;gap:0.8rem 1rem;align-items:center;flex-wrap:wrap}
+.cta-strip p{margin:0;flex:1 1 320px;font-size:0.9rem;color:var(--body);line-height:1.55}
+.cta-strip p strong{color:var(--ink)}
+.cta-strip a{white-space:nowrap;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:0.95rem;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;padding:0.5rem 1rem;border-radius:2px;border:1.5px solid var(--ink);color:var(--ink);background:transparent}
+.cta-strip .acts{display:flex;gap:0.6rem;flex-wrap:wrap}
+.cta-strip a.go{background:var(--safety)}
+.cta-strip a:hover{background:#fff}
 .download-box{border:2px solid var(--ink);background:var(--enclosure2);padding:1.4rem 1.8rem;border-radius:3px;margin:2rem 0;display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap;justify-content:space-between}
 .download-box h3{margin:0 0 0.3rem;font-size:1rem;border:none;padding:0;overflow-wrap:anywhere;font-family:'IBM Plex Mono',monospace;color:var(--ink)}
 .download-box p{margin:0;font-size:0.82rem;color:var(--muted);max-width:46ch}
@@ -534,6 +541,14 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
     <strong>32-bit pairs:</strong> Active power, reactive power, total input power, and the fault codes each span two consecutive 16-bit registers (hi-word first, then lo-word — big-endian). Combine them before applying the gain: <code>value = (hi &lt;&lt; 16 | lo) / 1000</code>. Active and reactive power are signed I32, so treat the combined value as two's complement; total input power is unsigned U32.
   </div>
 
+  <div class="cta-strip">
+    <p><strong>Skip the typing.</strong> These SmartLogger registers are already in a free, ready-made workspace &mdash; addresses, data types and scaling set, with a dashboard. Open it in ModbusManager Pro: free 14-day trial, no credit card.</p>
+    <div class="acts">
+      <a href="#workspace">Free workspace &darr;</a>
+      <a class="go" href="#download" data-dl="github.com/vend123/modbusmanager-downloads/releases/download/pro-v1.10.1/Modbus.Manager.Pro.Setup.1.10.1.exe" onclick="gtag('event', 'trial_download', {'event_category': 'Download', 'event_label': 'ModbusManagerPro-SmartLogger-Mid', 'product': 'pro', 'value': 1})">Download Pro trial</a>
+    </div>
+  </div>
+
   <h2>Inverter Status Values</h2>
 
   <p>The status register (offset +9) returns an enum. The underlying values come from the SUN2000's own Modbus protocol, but the SmartLogger adds two states of its own (per Table 2-7, "Scope" column):</p>
@@ -605,7 +620,7 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
   <a href="/modbus-data-logger-software.html">Modbus data logger software</a> for how logging
   intervals, deadband and timestamps work.</p>
 
-  <h2>Download a Ready-Made Workspace</h2>
+  <h2 id="workspace">Download a Ready-Made Workspace</h2>
 
   <p>Rather than building all 24 poll windows, tags and dashboard elements by hand, you can start from a complete example workspace. It contains:</p>
 
