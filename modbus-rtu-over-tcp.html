@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Modbus RTU over TCP vs Modbus TCP: Which Your Converter Needs</title>
+<title>Modbus RTU to TCP: RTU over TCP vs Modbus TCP Converters</title>
 <meta name="description" content="RTU over TCP sends the serial frame with its CRC; Modbus TCP adds an MBAP header. How to tell which your serial device server needs, and how to test it.">
 <meta name="keywords" content="Modbus RTU over TCP, Modbus RTU over TCP vs Modbus TCP, Modbus TCP vs RTU over TCP, Modbus ASCII over TCP, Modbus RTU over UDP, serial device server Modbus, RS485 to Ethernet Modbus, transparent mode Modbus, Modbus RTU over TCP software">
 <meta name="author" content="ModbusManager">
@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
 <meta property="og:site_name" content="ModbusManager">
-<meta property="og:title" content="Modbus RTU over TCP vs Modbus TCP: Which Your Converter Needs">
+<meta property="og:title" content="Modbus RTU to TCP: RTU over TCP vs Modbus TCP Converters">
 <meta property="og:description" content="Modbus RTU over TCP sends the serial frame and its CRC unchanged; Modbus TCP adds a 7-byte MBAP header. The wrong one gets no answer. How to tell which a converter needs and test it from Windows.">
 <meta property="og:url" content="https://modbusmanager.com/modbus-rtu-over-tcp.html">
 <meta property="og:type" content="article">
@@ -32,7 +32,7 @@
 <meta property="article:tag" content="Serial device server">
 
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Modbus RTU over TCP vs Modbus TCP: Which Your Converter Needs">
+<meta name="twitter:title" content="Modbus RTU to TCP: RTU over TCP vs Modbus TCP Converters">
 <meta name="twitter:description" content="Modbus RTU over TCP sends the serial frame and its CRC unchanged; Modbus TCP adds a 7-byte MBAP header. The wrong one gets no answer. How to tell which a converter needs and test it from Windows.">
 <meta name="twitter:image" content="https://modbusmanager.com/og-modbus-rtu-over-tcp.png">
 
@@ -102,6 +102,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Yes: ASCII/TCP, RTU/UDP and ASCII/UDP are separate tabs in the connection dialog, next to Modbus TCP, UDP and Modbus TCP Security (TLS)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I convert Modbus RTU to Modbus TCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Three ways: a serial device server in transparent mode, with a master that speaks RTU over TCP; a Modbus gateway that converts the protocol, so the master speaks plain Modbus TCP with the RS-485 address as unit ID; or a PC running gateway software that reads the RS-485 line and serves the values as one Modbus TCP map. Which one fits depends on what your master supports and how many devices share the line."
       }
     }
   ]
@@ -489,6 +497,36 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
   </table>
   <p>If the documentation is no help, try both: Modbus TCP first on port 502, RTU over TCP on the converter's data port. The one that returns values is right. The converter's own web page also tells you &mdash; a serial port configured in <em>TCP Server</em> mode with no Modbus settings is transparent.</p>
 
+  <h2>What It Looks Like in the Serial Monitor</h2>
+
+  <figure style="margin:1.4rem 0;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--ink);max-width:920px">
+    <img src="/modbus-rtu-over-tcp-serial-monitor.png" width="920" height="442" loading="lazy" decoding="async"
+         alt="ModbusManager Serial Monitor, two captures: above, Modbus TCP requests 00 08 00 00 00 06 01 03 00 00 00 06 sent to a transparent converter with no reply; below, RTU over TCP requests 01 03 00 00 00 06 C5 C8 each answered by a 17-byte reply 01 03 0C ..."
+         style="width:100%;height:auto;display:block">
+    <figcaption style="font-family:'IBM Plex Mono',monospace;font-size:.68rem;color:var(--steel);padding:.6rem .9rem;background:var(--ink)">
+      Same converter, same data port 4001. Above: Modbus TCP &mdash; a header, no CRC, no answer. Below: RTU over TCP &mdash; the serial frame with its CRC, and the meter replies.
+    </figcaption>
+  </figure>
+  <p>Above, plain Modbus TCP goes to a serial device server in transparent mode: every request starts with the MBAP header (<code>00 08 00 00 00 06</code>, then unit 1, function 03), has no CRC, and the line stays silent until the timeout. Below, the same port with the <strong>RTU/TCP</strong> tab: <code>01 03 00 00 00 06 C5 C8</code> goes out with its two CRC bytes and the meter answers with 17 bytes, <code>01 03 0C</code> and twelve data bytes. The Serial Monitor shows these bytes for every framing, so you can see which one a converter expects instead of guessing.</p>
+
+  <h2>Modbus RTU to Modbus TCP: Three Ways</h2>
+  <table>
+    <tr><th>Way</th><th>The master or PLC speaks</th><th>Watch out for</th></tr>
+    <tr><td>Serial device server, transparent mode</td><td><strong>RTU over TCP</strong> to the converter&rsquo;s data port</td><td>The master must support RTU over TCP; one master per port; allow for the serial line in the timeout</td></tr>
+    <tr><td>Modbus gateway (protocol converter)</td><td><strong>Modbus TCP</strong>, port 502, unit ID = RS-485 slave address</td><td>A unit ID with no device behind it gets exception 0B, <em>gateway target device failed to respond</em>, from the converter itself</td></tr>
+    <tr><td>A PC as the gateway (<a href="/modbus-gateway-software.html">ModbusManager Pro Gateway</a>)</td><td><strong>Modbus TCP</strong> to one common map</td><td>Needs a Windows PC that stays on; in return several RS-485 and TCP devices answer as one slave</td></tr>
+  </table>
+
+  <figure style="margin:1.4rem 0;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--ink)">
+    <img src="/modbus-gateway-rtu-to-tcp.png" width="1190" height="632" loading="lazy" decoding="async"
+         alt="ModbusManager Pro Gateway running: Modbus TCP slave port 1502, two source endpoints (RS-485 on COM13 at 9600 baud and a boiler on Modbus TCP 127.0.0.1:5020, both connected) and four mapping rows: Meter_A_W and Meter_B_W from RS-485 slaves 1 and 2, Boiler_T read and Boiler_SP written, all into slave 10 holding registers 0 to 3"
+         style="width:100%;height:auto;display:block">
+    <figcaption style="font-family:'IBM Plex Mono',monospace;font-size:.68rem;color:var(--steel);padding:.6rem .9rem;background:var(--ink)">
+      Modbus RTU to Modbus TCP in software: two meters on one RS-485 line and a boiler on TCP, served to the PLC as slave 10, registers 0 to 3, on port 1502.
+    </figcaption>
+  </figure>
+  <p>The third way suits a site where the PLC should not poll each serial device itself: the gateway is the only master on the RS-485 line, reads every device in turn, and the PLC gets all values in one Modbus TCP request. If a meter stops answering, its registers keep the last good value, or the PLC gets exception 0B for them if you choose so, and the other devices carry on. See <a href="/modbus-gateway-software.html">Modbus gateway software</a> for the full setup.</p>
+
   <h2>Connect in RTU over TCP Mode</h2>
 
   <figure style="margin:1.4rem 0;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--ink);max-width:620px">
@@ -536,6 +574,9 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
 
   <h3>What is the difference between Modbus RTU over TCP and Modbus TCP?</h3>
   <p>Modbus TCP sends a 7-byte MBAP header (transaction ID, protocol ID, length, unit ID) and the request, without a CRC. RTU over TCP sends the serial RTU frame unchanged &mdash; slave address, request and CRC-16 &mdash; inside a TCP connection. A device or converter understands only one of them.</p>
+
+  <h3>How do I convert Modbus RTU to Modbus TCP?</h3>
+  <p>Three ways: a serial device server in transparent mode, with a master that speaks RTU over TCP; a Modbus gateway that converts the protocol, so the master speaks plain Modbus TCP with the RS-485 address as unit ID; or a PC running gateway software that reads the RS-485 line and serves the values as one Modbus TCP map. Which one fits depends on what your master supports and how many devices share the line.</p>
 
   <h3>When do I use RTU over TCP?</h3>
   <p>When an RS-485 device sits behind a serial device server in transparent, raw or TCP-server mode, which copies bytes between the network and the serial line without converting the protocol. A Modbus gateway that converts the protocol wants plain Modbus TCP instead.</p>

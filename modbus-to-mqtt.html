@@ -111,6 +111,14 @@
         "@type": "Answer",
         "text": "ModbusManager Pro 1.9.6 or newer — the gateway and MQTT are Pro features. For BACnet devices, BACManager publishes BACnet objects to MQTT the same way. The free 14-day trial includes everything."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this a Modbus to MQTT gateway or a bridge?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Both words describe the same job: polling Modbus as the master on one side and publishing as an MQTT client on the other. ModbusManager Pro does it in software on a Windows PC, for as many RTU and TCP devices as you add, instead of a hardware Modbus MQTT gateway per line — and the same gateway can also serve a Modbus TCP map to a PLC."
+      }
     }
   ]
 }
@@ -560,6 +568,15 @@ sdm630/export_energy/state   2291.4</pre>
   </table>
   <p>A single-phase <a href="/eastron-sdm120-modbus.html">SDM120</a> uses the same numbering for voltage (30001), current (30007), frequency (30071) and energy (30073, 30075), but has its active power at 30013 (address 12) and power factor at 30031 (address 30); drop the L2/L3 rows. Its default baud rate is 2400, not 9600.</p>
 
+  <figure style="margin:1.8rem 0;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--ink)">
+    <img src="/modbus-mqtt-running.png" width="1195" height="385" loading="lazy" decoding="async"
+         alt="ModbusManager Pro gateway running: twelve SDM630 rows with Dest MQTT, each showing its live value (voltages about 230 V, currents, total power 5.747 kW, power factor 0.926, frequency 49.98 Hz, import energy 18342.6 kWh, export energy 2291.4 kWh) and a write row for the demand period showing 30"
+         style="width:100%;height:auto;display:block">
+    <figcaption style="font-family:'IBM Plex Mono',monospace;font-size:.68rem;color:var(--steel);padding:.6rem .9rem;background:var(--ink)">
+      The SDM630 workspace running on COM13 at 9600 baud, 8N1, unit 1. The last row writes the demand period (holding register, address 2); 30 has just arrived on its /set topic. Screenshot from the video.
+    </figcaption>
+  </figure>
+
   <div class="callout">
     <strong>RS-485 and Home Assistant on one meter:</strong> a Modbus RTU line has one master. If Home Assistant's own Modbus integration already polls the meter through a USB adapter, do not add a second master on the same bus &mdash; let the gateway be the only one and give Home Assistant the values over MQTT.
   </div>
@@ -602,6 +619,9 @@ sdm630/export_energy/state   2291.4</pre>
 
   <h3>Can ModbusManager read Modbus RTU and publish it to MQTT?</h3>
   <p>Yes. Add an RTU endpoint for the RS-485 port (a USB adapter is fine), add a row per register with MQTT as the destination, enter the broker and start the gateway. Modbus TCP devices work the same way, and both can run at once.</p>
+
+  <h3>Is this a Modbus to MQTT gateway or a bridge?</h3>
+  <p>Both words describe the same job: polling Modbus as the master on one side and publishing as an MQTT client on the other. ModbusManager Pro does it in software on a Windows PC, for as many RTU and TCP devices as you add, instead of a hardware Modbus MQTT gateway per line &mdash; and the same gateway can also serve a Modbus TCP map to a PLC.</p>
 
   <h3>What does the MQTT payload look like?</h3>
   <p>A plain number per topic, in engineering units after scale and offset: <code>230.4</code>, <code>18342.67</code>, or <code>1</code>/<code>0</code> for coils. Each row has its own retained topic <code>&lt;base&gt;/&lt;topic&gt;/state</code>, and <code>&lt;base&gt;/status</code> says online or offline.</p>
