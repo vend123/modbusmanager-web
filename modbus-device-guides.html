@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Modbus Device Guides: Inverters, Meters, Drives, PLCs</title>
-<meta name="description" content="53 Modbus guides: Huawei, Sungrow, Victron, Eastron, Schneider, ABB, Danfoss, Siemens and more — register maps from vendor documents, traps, free workspaces.">
+<meta name="description" content="58 Modbus guides: Huawei, Sungrow, Victron, Eastron, Schneider, ABB, Danfoss, Siemens and more — register maps from vendor documents, traps, free workspaces.">
 <meta name="keywords" content="Modbus device guides, Modbus register map, Modbus inverter, Modbus energy meter, Modbus VFD, Modbus PLC">
 <meta name="author" content="ModbusManager">
 <meta name="robots" content="index, follow">
@@ -108,6 +108,13 @@ td.formula{font-family:'IBM Plex Mono',monospace;font-size:0.78rem;color:var(--a
 .cta-box p{color:#B9BDB6;font-size:0.85rem;margin:0}
 .cta-box a{background:var(--safety);color:var(--ink);padding:0.65rem 1.4rem;border-radius:2px;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:1rem;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
 .cta-box a:hover{background:#fff}
+.cta-strip{background:var(--plate);border:1.5px solid var(--ink);border-left:4px solid var(--safety);padding:1rem 1.2rem;border-radius:2px;margin:1.8rem 0;display:flex;gap:0.8rem 1rem;align-items:center;flex-wrap:wrap}
+.cta-strip p{margin:0;flex:1 1 320px;font-size:0.9rem;color:var(--body);line-height:1.55}
+.cta-strip p strong{color:var(--ink)}
+.cta-strip a{white-space:nowrap;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:0.95rem;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;padding:0.5rem 1rem;border-radius:2px;border:1.5px solid var(--ink);color:var(--ink);background:transparent}
+.cta-strip .acts{display:flex;gap:0.6rem;flex-wrap:wrap}
+.cta-strip a.go{background:var(--safety)}
+.cta-strip a:hover{background:#fff}
 .download-box{border:2px solid var(--ink);background:var(--enclosure2);padding:1.4rem 1.8rem;border-radius:3px;margin:2rem 0;display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap;justify-content:space-between}
 .download-box h3{margin:0 0 0.3rem;font-size:1rem;border:none;padding:0;overflow-wrap:anywhere;font-family:'IBM Plex Mono',monospace;color:var(--ink)}
 .download-box p{margin:0;font-size:0.82rem;color:var(--muted);max-width:46ch}
@@ -320,6 +327,8 @@ nav .nav-links.open .nav-search .ns-l{display:inline;margin-left:0.45rem;font-si
             <a href="/siemens-pac3200-modbus.html">Siemens SENTRON PAC3200</a>
             <a href="/socomec-diris-a40-modbus.html">Socomec DIRIS A-40</a>
             <a href="/wattnode-modbus.html">WattNode</a>
+            <a href="/abb-b23-b24-modbus.html">ABB B23 / B24</a>
+            <a href="/tuf2000-flow-meter-modbus.html">TUF-2000 flow meter</a>
           </div></div>
         </div>
         <div class="nd-group">
@@ -342,8 +351,10 @@ nav .nav-links.open .nav-search .ns-l{display:inline;margin-left:0.45rem;font-si
             <a href="/siemens-sinamics-g120-modbus.html">Siemens SINAMICS G120</a>
             <a href="/powerflex-525-modbus.html">PowerFlex 525</a>
             <a href="/durapulse-gs20-modbus.html">DURApulse GS20</a>
+            <a href="/delta-vfd-ms300-modbus.html">Delta MS300 / C2000</a>
             <a href="/yaskawa-v1000-modbus.html">Yaskawa V1000</a>
             <a href="/modbus-hmi-ebm-papst.html">ebm-papst EC Fan</a>
+            <a href="/ebm-papst-ec-fan-modbus.html">ebm-papst EC fan registers</a>
             <a href="/modbus-vfd-speed-reference.html">VFD Speed Registers</a>
           </div></div>
         </div>
@@ -363,6 +374,7 @@ nav .nav-links.open .nav-search .ns-l{display:inline;margin-left:0.45rem;font-si
             <a href="/deepsea-dse7320-modbus.html">Deep Sea DSE7320 generator</a>
             <a href="/deepsea-dse8610-modbus.html">Deep Sea DSE8610 load share</a>
             <a href="/woodward-easygen-3000-modbus.html">Woodward easYgen-3000 generator</a>
+            <a href="/smartgen-hgm6100-modbus.html">SmartGen HGM6120NC generator</a>
           </div></div>
         </div>
         <a href="/register-map-service.html"><span class="ni">&#128203;&#65039;</span>Register Map from your PDF</a>
@@ -395,7 +407,7 @@ nav .nav-links.open .nav-search .ns-l{display:inline;margin-left:0.45rem;font-si
 
   <h1>Modbus Device Guides and How-tos</h1>
 
-  <p class="lead">Every guide on this site in one place: 53 pages on reading real devices over Modbus &mdash; inverters, energy meters, drives, PLCs &mdash; and on the protocol details that trip people up. Each device guide has its register map from the vendor's own documents, the traps an integrator meets, and most come with a free ModbusManager workspace you can open and point at your device &mdash; <a href="/workspace.html">how workspaces work</a>.</p>
+  <p class="lead">Every guide on this site in one place: 58 pages on reading real devices over Modbus &mdash; inverters, energy meters, drives, PLCs &mdash; and on the protocol details that trip people up. Each device guide has its register map from the vendor's own documents, the traps an integrator meets, and most come with a free ModbusManager workspace you can open and point at your device &mdash; <a href="/workspace.html">how workspaces work</a>.</p>
 <!-- site-search-box (build-search.js) -->
 <style>
 .hub-search{max-width:640px;margin:1.4rem 0 1.6rem;text-align:left}
@@ -458,6 +470,8 @@ nav .nav-links.open .nav-search .ns-l{display:inline;margin-left:0.45rem;font-si
       <a class="gh-card" href="/siemens-pac3200-modbus.html"><span class="gh-name">Siemens SENTRON PAC3200</span><span class="gh-ws">free workspace</span><span class="gh-desc">Siemens SENTRON PAC3200 Modbus TCP/RTU: switch from SEAbus, offset = wire address, Float values, energy as Double at 801, RS485 126 8N2. Free workspace.</span></a>
       <a class="gh-card" href="/socomec-diris-a40-modbus.html"><span class="gh-name">Socomec DIRIS A-40</span><span class="gh-ws">free workspace</span><span class="gh-desc">Socomec DIRIS A-40 Modbus table: legacy block 50512 (power in 10 W) vs 18476 (W), frequency Hz/100 vs mHz, THD and harmonics. Free workspace.</span></a>
       <a class="gh-card" href="/wattnode-modbus.html"><span class="gh-name">WattNode</span><span class="gh-desc">Why a new WattNode reads voltage correctly but power wrong, which register fixes it, and how to commission the meter over RS-485 in minutes.</span></a>
+      <a class="gh-card" href="/abb-b23-b24-modbus.html"><span class="gh-name">ABB B23 / B24</span><span class="gh-ws">free workspace</span><span class="gh-desc">ABB B23 and B24 on Modbus RTU: 5000h energy (U64, 0.01 kWh), 5B00h values (power S32, 0.01 W), no minus one, which type codes have RS-485. Free workspace.</span></a>
+      <a class="gh-card" href="/tuf2000-flow-meter-modbus.html"><span class="gh-name">TUF-2000 flow meter</span><span class="gh-ws">free workspace</span><span class="gh-desc">TUF-2000M/B flow meter on Modbus RTU: 1-based REG numbers, REAL4 low word first, LONG totalizers, error bits, pipe registers. Free workspace.</span></a>
   </div>
 
   <h2 class="gh-group">Heat pumps &amp; HVAC</h2>
@@ -478,8 +492,10 @@ nav .nav-links.open .nav-search .ns-l{display:inline;margin-left:0.45rem;font-si
       <a class="gh-card" href="/siemens-sinamics-g120-modbus.html"><span class="gh-name">Siemens SINAMICS G120</span><span class="gh-ws">free workspace</span><span class="gh-desc">SINAMICS G120 CU240B-2 / CU240E-2 on Modbus RTU: p2030 = 2, address switch, STW1 40100, ZSW1 40110, diagnostics 40340, 0x047F. Free workspace.</span></a>
       <a class="gh-card" href="/powerflex-525-modbus.html"><span class="gh-name">PowerFlex 525</span><span class="gh-desc">Why PowerFlex 525 Modbus reads land one register off, which function codes the drive answers, and how to verify it on a live drive with a free tool.</span></a>
       <a class="gh-card" href="/durapulse-gs20-modbus.html"><span class="gh-name">DURApulse GS20</span><span class="gh-desc">How any GS20 parameter number converts into a Modbus register, where the two control words live, and how to verify both on a real drive.</span></a>
+      <a class="gh-card" href="/delta-vfd-ms300-modbus.html"><span class="gh-name">Delta MS300 / C2000</span><span class="gh-ws">free workspace</span><span class="gh-desc">Delta MS300 / C2000 Modbus RTU: factory protocol ASCII (09-04 = 1), hex GGnnH addresses, 00-20/00-21 = RS-485, 2000h run, 2001h 0.01 Hz. Free workspace.</span></a>
       <a class="gh-card" href="/yaskawa-v1000-modbus.html"><span class="gh-name">Yaskawa V1000</span><span class="gh-ws">free workspace</span><span class="gh-desc">Yaskawa V1000 MEMOBUS/Modbus: default slave 31 (1FH) at 9600 no parity, run command 0001H, reference 0002H, monitor block 0020H, why FC06 is rejected, exception codes 21H-24H. Free workspace.</span></a>
       <a class="gh-card" href="/modbus-hmi-ebm-papst.html"><span class="gh-name">ebm-papst EC Fan</span><span class="gh-ws">free workspace</span><span class="gh-desc">Monitor and control a bank of ebm-papst EC fans on one live dashboard. Free 16-fan demo workspace, runs on the built-in simulator or real fans.</span></a>
+      <a class="gh-card" href="/ebm-papst-ec-fan-modbus.html"><span class="gh-name">ebm-papst EC fan registers</span><span class="gh-ws">free workspace</span><span class="gh-desc">ebm-papst EC fan MODBUS-RTU: D001 setpoint, D010 speed (64000 = max), D011 status bits, D101 RS485 source, address and baud. Free workspace.</span></a>
       <a class="gh-card" href="/modbus-vfd-speed-reference.html"><span class="gh-name">VFD Speed Registers</span><span class="gh-desc">Which Modbus holding register sets a VFD frequency setpoint from a PLC: the speed reference and control word addresses for ABB ACS580/ACS880, Yaskawa V1000, PowerFlex 525 and DURApulse GS20 — and how to get the scaling right.</span></a>
   </div>
 
@@ -497,11 +513,12 @@ nav .nav-links.open .nav-search .ns-l{display:inline;margin-left:0.45rem;font-si
       <a class="gh-card" href="/deepsea-dse7320-modbus.html"><span class="gh-name">Deep Sea DSE7320 generator</span><span class="gh-ws">free workspace</span><span class="gh-desc">DSE7320 MKII Modbus RTU via GenComm: address = page x 256 + offset, 8N1, sentinels like 0xFFFF, alarm flags, start/stop keys. Free workspace.</span></a>
       <a class="gh-card" href="/deepsea-dse8610-modbus.html"><span class="gh-name">Deep Sea DSE8610 load share</span><span class="gh-ws">free workspace</span><span class="gh-desc">DSE8610 MKII on Modbus TCP or RTU 8N2: GenComm bus registers 1091 and 1584, load share, sync and MSC alarms, 4 TCP masters, run priority. Free workspace.</span></a>
       <a class="gh-card" href="/woodward-easygen-3000-modbus.html"><span class="gh-name">Woodward easYgen-3000 generator</span><span class="gh-ws">free workspace</span><span class="gh-desc">easYgen-3000 Modbus RTU: data protocol 5010 at 450001 (wire 50000), power exponents, 32-bit block, control mode, breaker bits, J1939. Free workspace.</span></a>
+      <a class="gh-card" href="/smartgen-hgm6100-modbus.html"><span class="gh-name">SmartGen HGM6120NC generator</span><span class="gh-ws">free workspace</span><span class="gh-desc">SmartGen HGM6110NC/HGM6120NC Modbus RTU: which models have RS-485, register map, decimal-split run hours, status coils, FC05 remote start. Free workspace.</span></a>
   </div>
 
   <h2 class="gh-group">Modbus how-to</h2>
   <div class="gh-grid">
-      <a class="gh-card" href="/modbus-rtu-over-tcp.html"><span class="gh-name">Modbus RTU over TCP vs Modbus TCP: Which Your Converter Needs</span><span class="gh-desc">RTU over TCP sends the serial frame with its CRC; Modbus TCP adds an MBAP header. How to tell which your serial device server needs, and how to test it.</span></a>
+      <a class="gh-card" href="/modbus-rtu-over-tcp.html"><span class="gh-name">Modbus RTU to TCP: RTU over TCP vs Modbus TCP Converters</span><span class="gh-desc">RTU over TCP sends the serial frame with its CRC; Modbus TCP adds an MBAP header. How to tell which your serial device server needs, and how to test it.</span></a>
       <a class="gh-card" href="/modbus-tcp-security-tls.html"><span class="gh-name">Modbus TCP Security (TLS, Port 802): Certificates and Testing</span><span class="gh-desc">Modbus/TCP Security wraps Modbus in TLS on port 802 with X.509 certificates on both sides. What you need, test certificates with OpenSSL, how to connect.</span></a>
       <a class="gh-card" href="/modbus-to-mqtt.html"><span class="gh-name">Modbus to MQTT Gateway for Windows (RTU &amp; TCP, Home Assistant)</span><span class="gh-ws">free workspace</span><span class="gh-desc">Publish Modbus RTU and TCP registers to MQTT: one retained topic per value, Home Assistant discovery, writes over /set. No code. Free SDM630 workspace.</span></a>
       <a class="gh-card" href="/workspace.html"><span class="gh-name">ModbusManager Workspaces: What They Are and How to Use Them</span><span class="gh-desc">A workspace is one .json file with poll windows, dashboard, tags and script. Open a ready one from a device guide, connect your device, save your own.</span></a>

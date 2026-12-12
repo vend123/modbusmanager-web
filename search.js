@@ -14,7 +14,7 @@
   if (window.__siteSearch) return;
   var COUNT_URL = 'https://script.google.com/macros/s/AKfycbyx9RacY_l5KDK0RBBmLk41uKv3McyR_UJmCTWqnRqklh6fYgeXvYecddcQDGzRx5-F/exec';
   var BM = /bacmanager/i.test(location.hostname) || document.documentElement.getAttribute('data-site') === 'bm';
-  var STOP = { the: 1, a: 1, an: 1, of: 1, for: 1, to: 1, and: 1, or: 1, with: 1, how: 1, in: 1, on: 1, my: 1, is: 1 };
+  var STOP = { the: 1, a: 1, an: 1, of: 1, for: 1, to: 1, and: 1, or: 1, with: 1, how: 1, in: 1, on: 1, my: 1, is: 1, manager: 1 };   // manager: our name, one word in the pages ('SE90K Manager')
   // a few words people use for what the pages call otherwise
   var SYN = {
     vfd: ['drive', 'inverter'], drives: ['drive'], frequency: ['drive'], converter: ['drive'],
@@ -57,6 +57,10 @@
   function wordScore(p, t) {
     var alts = [t].concat(SYN[t] || []);
     if (t.length > 3 && /s$/.test(t)) alts.push(t.slice(0, -1));
+    // model names the pages spell otherwise (2026-12-12 SearchMiss: 'SE90K Manager', 'smatrdongle')
+    if (/dongle$/.test(t)) alts.push('sdongle', 'dongle');
+    if (/^se\d+k(us)?$/.test(t)) alts.push('solaredge');
+    if (/^s[gh]\d{2,}/.test(t)) alts.push('sungrow');   // 'SG3125HV-MV' (2026-12-12)
     var per = {}, hasDigit = /\d/.test(t);
     alts.forEach(function (a, i) {
       var mul = i === 0 ? 1 : 0.6;

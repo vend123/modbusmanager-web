@@ -406,6 +406,51 @@
       "desc": "Meter values to MQTT, energy ready for the HA Energy dashboard",
       "ws": "SDM630_MQTT_HomeAssistant.json",
       "page": "modbus-to-mqtt.html"
+    },
+    {
+      "id": "smartgen-hgm6100",
+      "name": "SmartGen HGM6120NC (genset)",
+      "cat": "plc",
+      "proto": "Modbus RTU",
+      "desc": "HGM6100N series: mains / generator values, engine speed, oil, coolant, run hours split by 10000, remote start/stop coils",
+      "ws": "SmartGen_HGM6100N.json",
+      "page": "smartgen-hgm6100-modbus.html"
+    },
+    {
+      "id": "tuf2000-flow-meter",
+      "name": "TUF-2000 ultrasonic flow / heat meter",
+      "cat": "meters",
+      "proto": "Modbus RTU",
+      "desc": "REG0001-based table: flow, velocity, LONG+fraction totalizers, energy, T1/T2, signal quality; REAL4 low word first",
+      "ws": "TUF-2000_Flow_Meter.json",
+      "page": "tuf2000-flow-meter-modbus.html"
+    },
+    {
+      "id": "ebmpapst-ec-registers",
+      "name": "ebm-papst EC fan (one fan, registers)",
+      "cat": "hvac",
+      "proto": "Modbus RTU",
+      "desc": "MODBUS-RTU parameter spec: D010 speed, D001 setpoint, D011/D012 status bits, DC link, temperatures, energy, set value source",
+      "ws": "ebm-papst_EC_fan.json",
+      "page": "ebm-papst-ec-fan-modbus.html"
+    },
+    {
+      "id": "abb-b23-b24",
+      "name": "ABB B23 / B24 energy meter",
+      "cat": "meters",
+      "proto": "Modbus RTU",
+      "desc": "B23 312-100 Silver: 5000h 64-bit energy, tariffs, 5B00h instantaneous values, quadrant; FFFF for a value the model lacks",
+      "ws": "ABB_B23_B24.json",
+      "page": "abb-b23-b24-modbus.html"
+    },
+    {
+      "id": "delta-vfd-ms300",
+      "name": "Delta VFD-MS300 / C2000 (drive)",
+      "cat": "drives",
+      "proto": "Modbus RTU",
+      "desc": "2000h command block, 2100h status block (error, status word, Hz, A, DC bus, kW), 220Eh temperatures, 09-xx port parameters",
+      "ws": "Delta_VFD_MS300_monitor.json",
+      "page": "delta-vfd-ms300-modbus.html"
     }
   ]
 }

@@ -73,6 +73,8 @@ ModbusManager is a native Windows desktop application from E-Netter OÜ (Estonia
 - [Carlo Gavazzi EM340 / EM24](https://modbusmanager.com/carlo-gavazzi-em24-em340-modbus.html): INT32 low word first
 - [Chint DTSU666](https://modbusmanager.com/chint-dtsu666-modbus.html): 0.1 V floats, CT ratio
 - [WattNode](https://modbusmanager.com/wattnode-modbus.html): the CT rating step before any reading
+- [ABB B23 / B24](https://modbusmanager.com/abb-b23-b24-modbus.html): hex addresses on the wire as printed, 64-bit energy in 0.01 kWh, FFFF instead of exceptions, Steel models import only
+- [TUF-2000 flow meter](https://modbusmanager.com/tuf2000-flow-meter-modbus.html): ultrasonic flow / heat meter, REG0001 = address 0, REAL4 low word first, pipe size registers not in the manual
 
 ## Device guides: drives and EC fans
 
@@ -83,7 +85,9 @@ ModbusManager is a native Windows desktop application from E-Netter OÜ (Estonia
 - [Schneider Altivar ATV320 / ATV630](https://modbusmanager.com/schneider-altivar-atv320-atv630-modbus.html): scanner, ETA, CMD
 - [PowerFlex 525](https://modbusmanager.com/powerflex-525-modbus.html): why reads land one register off
 - [DURApulse GS20](https://modbusmanager.com/durapulse-gs20-modbus.html): parameter number to register formula
+- [Delta VFD-MS300 / C2000](https://modbusmanager.com/delta-vfd-ms300-modbus.html): 2000h write block, 2100h-210Fh status, parameter group-number addressing (09-00 = 0900h), 00-20/00-21 sources to RS-485
 - [ebm-papst EC fans](https://modbusmanager.com/modbus-hmi-ebm-papst.html): a bank of fans on one dashboard, 16-fan demo
+- [ebm-papst EC fan registers](https://modbusmanager.com/ebm-papst-ec-fan-modbus.html): one fan: D0xx addresses go on the wire as printed, 64000 = 100 %, set value source D101, customer password for writes
 
 ## Device guides: HVAC, refrigeration, pumps and controllers
 
@@ -96,6 +100,7 @@ ModbusManager is a native Windows desktop application from E-Netter OÜ (Estonia
 - [Deep Sea DSE7320](https://modbusmanager.com/deepsea-dse7320-modbus.html): GenComm, address = page x 256 + offset, sentinels, control keys
 - [Deep Sea DSE8610](https://modbusmanager.com/deepsea-dse8610-modbus.html): bus, load share and sync alarms
 - [Woodward easYgen-3000](https://modbusmanager.com/woodward-easygen-3000-modbus.html): data protocol 5010 at 450001
+- [SmartGen HGM6100N](https://modbusmanager.com/smartgen-hgm6100-modbus.html): genset controller, NC models only on RS-485, counters split by 10000, max 120 registers
 
 ## Optional
 

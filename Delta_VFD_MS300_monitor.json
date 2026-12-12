@@ -1,0 +1,957 @@
+{
+  "version": 2,
+  "polls": [
+    {
+      "name": "Status 2100h-210Fh (8448-8463)",
+      "fc": 3,
+      "addr": 8448,
+      "qty": 16,
+      "slaveId": 1,
+      "interval": 500,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 8448,
+      "chartName": "Status 2100h-210Fh (8448-8463) [8448]",
+      "logFile": "log_Status_2100h_210Fh_8448_8463_.txt"
+    },
+    {
+      "name": "Display 2200h-2210h (8704-8720)",
+      "fc": 3,
+      "addr": 8704,
+      "qty": 17,
+      "slaveId": 1,
+      "interval": 1000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 8704,
+      "chartName": "Display 2200h-2210h (8704-8720) [8704]",
+      "logFile": "log_Display_2200h_2210h_8704_8720_.txt"
+    },
+    {
+      "name": "Sources 00-20, 00-21 (0014h-0015h)",
+      "fc": 3,
+      "addr": 20,
+      "qty": 2,
+      "slaveId": 1,
+      "interval": 5000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 20,
+      "chartName": "Sources 00-20, 00-21 (0014h-0015h) [20]",
+      "logFile": "log_Sources_00_20_00_21_0014h_0015h_.txt"
+    },
+    {
+      "name": "Comms 09-00..09-04 (0900h-0904h)",
+      "fc": 3,
+      "addr": 2304,
+      "qty": 5,
+      "slaveId": 1,
+      "interval": 5000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 2304,
+      "chartName": "Comms 09-00..09-04 (0900h-0904h) [2304]",
+      "logFile": "log_Comms_09_00_09_04_0900h_0904h_.txt"
+    },
+    {
+      "name": "Comms 09-09, 09-10 (0909h-090Ah)",
+      "fc": 3,
+      "addr": 2313,
+      "qty": 2,
+      "slaveId": 1,
+      "interval": 5000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 2313,
+      "chartName": "Comms 09-09, 09-10 (0909h-090Ah) [2313]",
+      "logFile": "log_Comms_09_09_09_10_0909h_090Ah_.txt"
+    }
+  ],
+  "activePoll": 0,
+  "condColors": {},
+  "scaling": {},
+  "valueNames": {},
+  "chartSeries": [],
+  "slaveBlocks": [],
+  "dashTheme": "modern",
+  "dashFx": true,
+  "dashBgColor": "#0d1117",
+  "dashPages": [
+    {
+      "id": 1,
+      "name": "MS300",
+      "elements": [
+        {
+          "id": 1,
+          "value": 0,
+          "type": "statictext",
+          "x": 20,
+          "y": 10,
+          "w": 840,
+          "h": 30,
+          "text": "Supply fan SF-2  ·  Delta VFD-MS300  ·  Modbus RTU, unit 1, read-only",
+          "fontSize": 20,
+          "bold": true,
+          "color": "#e6eef8"
+        },
+        {
+          "id": 2,
+          "value": 0,
+          "type": "drive",
+          "x": 20,
+          "y": 50,
+          "w": 300,
+          "h": 190,
+          "label": "SF-2 MS300",
+          "unit": "Hz",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "powerUnit": "kW",
+          "fbTimeout": 10,
+          "startVal": 18,
+          "stopVal": 1,
+          "resetVal": 2,
+          "resetBack": 0,
+          "resetMs": 1000,
+          "items": [
+            {
+              "role": "run",
+              "name": "RUN",
+              "sourceType": "register",
+              "slaveId": 1,
+              "regType": "holdingRegisters",
+              "address": 8449,
+              "bit": 0
+            },
+            {
+              "role": "ready",
+              "name": "READY"
+            },
+            {
+              "role": "atSp",
+              "name": "AT SP"
+            },
+            {
+              "role": "warn",
+              "name": "WARN"
+            },
+            {
+              "role": "fault",
+              "name": "FAULT",
+              "sourceType": "tag",
+              "tagName": "Drive_fault"
+            },
+            {
+              "role": "hand",
+              "name": "HAND"
+            },
+            {
+              "role": "faultCode",
+              "name": "CODE",
+              "sourceType": "tag",
+              "tagName": "Error_code"
+            },
+            {
+              "role": "freq",
+              "name": "HZ",
+              "sourceType": "tag",
+              "tagName": "Out_Hz"
+            },
+            {
+              "role": "current",
+              "name": "A",
+              "sourceType": "tag",
+              "tagName": "Out_A"
+            },
+            {
+              "role": "power",
+              "name": "P",
+              "sourceType": "tag",
+              "tagName": "Power_kW"
+            },
+            {
+              "role": "speedAct",
+              "name": "SPEED",
+              "sourceType": "tag",
+              "tagName": "Out_Hz"
+            },
+            {
+              "role": "ref",
+              "name": "REF"
+            },
+            {
+              "role": "hours",
+              "name": "H"
+            },
+            {
+              "role": "runCmd",
+              "name": "RUN CMD"
+            },
+            {
+              "role": "resetCmd",
+              "name": "RESET"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "value": 0,
+          "type": "text",
+          "x": 20,
+          "y": 248,
+          "w": 145,
+          "h": 64,
+          "label": "Freq. command 2102h",
+          "unit": "Hz",
+          "decimals": 2,
+          "fontSize": 20,
+          "color": "#9fb3cc",
+          "sourceType": "tag",
+          "tagName": "FreqCmd_Hz"
+        },
+        {
+          "id": 4,
+          "value": 0,
+          "type": "text",
+          "x": 175,
+          "y": 248,
+          "w": 145,
+          "h": 64,
+          "label": "Output voltage 2106h",
+          "unit": "V",
+          "decimals": 1,
+          "fontSize": 20,
+          "color": "#9fb3cc",
+          "sourceType": "tag",
+          "tagName": "Out_V"
+        },
+        {
+          "id": 5,
+          "value": 0,
+          "type": "text",
+          "x": 20,
+          "y": 320,
+          "w": 145,
+          "h": 64,
+          "label": "Torque 210Bh",
+          "unit": "%",
+          "decimals": 1,
+          "fontSize": 20,
+          "color": "#9fb3cc",
+          "sourceType": "tag",
+          "tagName": "Torque_pct"
+        },
+        {
+          "id": 6,
+          "value": 0,
+          "type": "text",
+          "x": 175,
+          "y": 320,
+          "w": 145,
+          "h": 64,
+          "label": "DC bus 2105h",
+          "unit": "V",
+          "decimals": 1,
+          "fontSize": 20,
+          "color": "#9fb3cc",
+          "sourceType": "tag",
+          "tagName": "DCbus_V"
+        },
+        {
+          "id": 7,
+          "value": 0,
+          "type": "text",
+          "x": 495,
+          "y": 240,
+          "w": 145,
+          "h": 64,
+          "label": "IGBT temp. 220Eh",
+          "unit": "°C",
+          "decimals": 1,
+          "fontSize": 20,
+          "color": "#9fb3cc",
+          "sourceType": "tag",
+          "tagName": "IGBT_C"
+        },
+        {
+          "id": 8,
+          "value": 0,
+          "type": "bitword",
+          "x": 340,
+          "y": 50,
+          "w": 300,
+          "h": 130,
+          "label": "Status 2101h",
+          "sourceType": "register",
+          "slaveId": 1,
+          "regType": "holdingRegisters",
+          "address": 8449,
+          "wsize": 16,
+          "wordOrder": "hl",
+          "view": "all",
+          "bitCols": 1,
+          "showNums": true,
+          "emptyText": "",
+          "bits": [
+            {
+              "bit": 0,
+              "name": "State bit 0 (x1 = turning)",
+              "kind": "ok"
+            },
+            {
+              "bit": 1,
+              "name": "State bit 1 (1x = run command)",
+              "kind": "ok"
+            },
+            {
+              "bit": 2,
+              "name": "JOG command",
+              "kind": "info"
+            },
+            {
+              "bit": 3,
+              "name": "Direction bit 3",
+              "kind": "info"
+            },
+            {
+              "bit": 4,
+              "name": "Direction bit 4 (REV)",
+              "kind": "info"
+            },
+            {
+              "bit": 8,
+              "name": "Frequency from communication",
+              "kind": "info"
+            },
+            {
+              "bit": 9,
+              "name": "Frequency from analog signal",
+              "kind": "info"
+            },
+            {
+              "bit": 10,
+              "name": "Run command from communication",
+              "kind": "info"
+            },
+            {
+              "bit": 11,
+              "name": "Parameter locked",
+              "kind": "warn"
+            },
+            {
+              "bit": 12,
+              "name": "Copy from keypad enabled",
+              "kind": "info"
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "value": 0,
+          "type": "multistate",
+          "x": 340,
+          "y": 188,
+          "w": 145,
+          "h": 44,
+          "label": "State 2101h bit1-0",
+          "states": "0=Stopped:#9fb3cc,1=Decelerating:#f0c040,2=Standby:#9fb3cc,3=Operating:#3fd28a",
+          "sourceType": "tag",
+          "tagName": "Run_state"
+        },
+        {
+          "id": 10,
+          "value": 0,
+          "type": "multistate",
+          "x": 495,
+          "y": 188,
+          "w": 145,
+          "h": 44,
+          "label": "Direction bit4-3",
+          "states": "0=FWD:#3fd28a,1=REV to FWD:#f0c040,2=REV:#9fb3cc,3=FWD to REV:#f0c040",
+          "sourceType": "tag",
+          "tagName": "Direction"
+        },
+        {
+          "id": 11,
+          "value": 0,
+          "type": "multistate",
+          "x": 340,
+          "y": 240,
+          "w": 145,
+          "h": 64,
+          "label": "Error code 2100h low byte",
+          "states": "0=No fault:#3fd28a,1=ocA:#f85149,2=ocd:#f85149,3=ocn:#f85149,4=GFF:#f85149,6=ocS:#f85149,7=ovA:#f85149,8=ovd:#f85149,9=ovn:#f85149,10=ovS:#f85149,11=LvA:#f85149,12=Lvd:#f85149,13=Lvn:#f85149,14=LvS:#f85149,15=OrP:#f85149,16=oH1:#f85149,21=oL:#f85149,22=EoL1:#f85149,24=oH3:#f85149,26=ot1:#f85149,27=ot2:#f85149,28=uC:#f85149,41=AFE:#f85149,48=ACE:#f85149,49=EF:#f85149,50=EF1:#f85149,51=bb:#f85149,54=CE1:#f85149,55=CE2:#f85149,56=CE3:#f85149,57=CE4:#f85149,58=CE10:#f85149,76=STo:#f85149",
+          "sourceType": "tag",
+          "tagName": "Error_code"
+        },
+        {
+          "id": 12,
+          "value": 0,
+          "type": "text",
+          "x": 340,
+          "y": 312,
+          "w": 145,
+          "h": 64,
+          "label": "Speed 210Ch",
+          "unit": "rpm",
+          "decimals": 0,
+          "fontSize": 20,
+          "color": "#9fb3cc",
+          "sourceType": "tag",
+          "tagName": "Speed_rpm"
+        },
+        {
+          "id": 13,
+          "value": 0,
+          "type": "text",
+          "x": 495,
+          "y": 312,
+          "w": 145,
+          "h": 64,
+          "label": "PF angle 210Ah",
+          "unit": "°",
+          "decimals": 1,
+          "fontSize": 20,
+          "color": "#9fb3cc",
+          "sourceType": "tag",
+          "tagName": "PF_angle"
+        },
+        {
+          "id": 14,
+          "value": 0,
+          "type": "statictext",
+          "x": 660,
+          "y": 50,
+          "w": 200,
+          "h": 24,
+          "text": "Port and sources",
+          "fontSize": 15,
+          "bold": true,
+          "color": "#9fb3cc"
+        },
+        {
+          "id": 15,
+          "value": 0,
+          "type": "text",
+          "x": 660,
+          "y": 78,
+          "w": 200,
+          "h": 42,
+          "label": "Address 09-00 (0900h)",
+          "unit": "",
+          "decimals": 0,
+          "fontSize": 20,
+          "color": "#9fb3cc",
+          "sourceType": "tag",
+          "tagName": "Com_addr"
+        },
+        {
+          "id": 16,
+          "value": 0,
+          "type": "multistate",
+          "x": 660,
+          "y": 122,
+          "w": 200,
+          "h": 42,
+          "label": "Speed 09-01 (0901h)",
+          "states": "48=4.8 kbps:#9fb3cc,96=9.6 kbps:#9fb3cc,192=19.2 kbps:#3fd28a,384=38.4 kbps:#9fb3cc,576=57.6 kbps:#9fb3cc,1152=115.2 kbps:#9fb3cc",
+          "sourceType": "tag",
+          "tagName": "Com_baud"
+        },
+        {
+          "id": 17,
+          "value": 0,
+          "type": "multistate",
+          "x": 660,
+          "y": 166,
+          "w": 200,
+          "h": 42,
+          "label": "Protocol 09-04 (0904h)",
+          "states": "1=7N2 ASCII:#f0c040,2=7E1 ASCII:#f0c040,3=7O1 ASCII:#f0c040,4=7E2 ASCII:#f0c040,5=7O2 ASCII:#f0c040,6=8N1 ASCII:#f0c040,7=8N2 ASCII:#f0c040,8=8E1 ASCII:#f0c040,9=8O1 ASCII:#f0c040,10=8E2 ASCII:#f0c040,11=8O2 ASCII:#f0c040,12=8N1 RTU:#3fd28a,13=8N2 RTU:#3fd28a,14=8E1 RTU:#3fd28a,15=8O1 RTU:#3fd28a,16=8E2 RTU:#3fd28a,17=8O2 RTU:#3fd28a",
+          "sourceType": "tag",
+          "tagName": "Com_protocol"
+        },
+        {
+          "id": 18,
+          "value": 0,
+          "type": "text",
+          "x": 660,
+          "y": 210,
+          "w": 200,
+          "h": 42,
+          "label": "Time-out 09-03 (0903h)",
+          "unit": "s",
+          "decimals": 1,
+          "fontSize": 20,
+          "color": "#9fb3cc",
+          "sourceType": "tag",
+          "tagName": "Com_timeout_s"
+        },
+        {
+          "id": 19,
+          "value": 0,
+          "type": "multistate",
+          "x": 660,
+          "y": 254,
+          "w": 200,
+          "h": 42,
+          "label": "On loss 09-02 (0902h)",
+          "states": "0=Warn + keep running:#f0c040,1=Warn + ramp to stop:#3fd28a,2=Warn + coast to stop:#3fd28a,3=No warning:#f0c040",
+          "sourceType": "tag",
+          "tagName": "Com_fault"
+        },
+        {
+          "id": 20,
+          "value": 0,
+          "type": "multistate",
+          "x": 660,
+          "y": 298,
+          "w": 200,
+          "h": 42,
+          "label": "Freq. source 00-20 (0014h)",
+          "states": "0=Keypad:#f0c040,1=RS-485:#3fd28a,2=Analog input:#f0c040,3=UP/DOWN:#f0c040,4=Pulse input:#f0c040,6=CANopen:#f0c040,7=Keypad dial:#f0c040,8=Comm. card:#f0c040",
+          "sourceType": "tag",
+          "tagName": "Src_freq"
+        },
+        {
+          "id": 21,
+          "value": 0,
+          "type": "multistate",
+          "x": 660,
+          "y": 342,
+          "w": 200,
+          "h": 42,
+          "label": "Run source 00-21 (0015h)",
+          "states": "0=Keypad:#f0c040,1=Terminals:#f0c040,2=RS-485:#3fd28a,3=CANopen:#f0c040,5=Comm. card:#f0c040",
+          "sourceType": "tag",
+          "tagName": "Src_run"
+        },
+        {
+          "id": 22,
+          "value": 0,
+          "type": "multitend",
+          "x": 20,
+          "y": 396,
+          "w": 840,
+          "h": 148,
+          "label": "Output frequency 2103h and frequency command 2102h (Hz)",
+          "maxPoints": 1200,
+          "decimals": 2,
+          "sampleMs": 500,
+          "items": [
+            {
+              "name": "Output 2103h",
+              "sourceType": "tag",
+              "tagName": "Out_Hz",
+              "color": "#00d4aa",
+              "value": 0
+            },
+            {
+              "name": "Command 2102h",
+              "sourceType": "tag",
+              "tagName": "FreqCmd_Hz",
+              "color": "#f0c040",
+              "value": 0
+            }
+          ],
+          "yMin": 0,
+          "yMax": 50
+        }
+      ]
+    }
+  ],
+  "tags": [
+    {
+      "name": "Error_word",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 8448,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "High byte warn code, low byte error code (2100h, decimal 8448)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Drive_status",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 8449,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "Operation status: bit1-0 state, bit4-3 direction, bit8 frequency / bit10 operation from communication (2101h, decimal 8449)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "FreqCmd_Hz",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 8450,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "Frequency command, 0.01 Hz (2102h, decimal 8450)",
+      "scale": 0.01,
+      "offset": 0
+    },
+    {
+      "name": "Out_Hz",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 8451,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "Output frequency, 0.01 Hz (2103h, decimal 8451)",
+      "scale": 0.01,
+      "offset": 0
+    },
+    {
+      "name": "Out_A",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 8452,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "Output current, 0.01 A (0.1 A above 655.35 A, see 211Fh) (2104h, decimal 8452)",
+      "scale": 0.01,
+      "offset": 0
+    },
+    {
+      "name": "DCbus_V",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 8453,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "DC-BUS voltage, 0.1 V (2105h, decimal 8453)",
+      "scale": 0.1,
+      "offset": 0
+    },
+    {
+      "name": "Out_V",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 8454,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "Output voltage, 0.1 V (2106h, decimal 8454)",
+      "scale": 0.1,
+      "offset": 0
+    },
+    {
+      "name": "PF_angle",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 8458,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "Power factor angle, 0.1 deg (210Ah, decimal 8458)",
+      "scale": 0.1,
+      "offset": 0
+    },
+    {
+      "name": "Torque_pct",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 8459,
+      "dataType": "int16",
+      "wordOrder": "big",
+      "description": "Output torque, 0.1 % (210Bh, decimal 8459)",
+      "scale": 0.1,
+      "offset": 0
+    },
+    {
+      "name": "Speed_rpm",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 8460,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "Actual motor speed, rpm (210Ch, decimal 8460)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Power_kW",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 8463,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "Power output, 0.001 kW (210Fh, decimal 8463)",
+      "scale": 0.001,
+      "offset": 0
+    },
+    {
+      "name": "IGBT_C",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 8718,
+      "dataType": "int16",
+      "wordOrder": "big",
+      "description": "IGBT temperature of the power module, 0.1 degC (220Eh, decimal 8718)",
+      "scale": 0.1,
+      "offset": 0
+    },
+    {
+      "name": "Cap_C",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 8719,
+      "dataType": "int16",
+      "wordOrder": "big",
+      "description": "Temperature of capacitance, 0.1 degC (220Fh, decimal 8719)",
+      "scale": 0.1,
+      "offset": 0
+    },
+    {
+      "name": "Src_freq",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 20,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "Pr. 00-20 source of master frequency command: 1 = RS-485 (0014h, decimal 20)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Src_run",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 21,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "Pr. 00-21 source of operation command: 2 = RS-485 (0015h, decimal 21)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Com_addr",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 2304,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "Pr. 09-00 communication address (0900h, decimal 2304)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Com_baud",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 2305,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "Pr. 09-01 transmission speed, kbps x10 (192 = 19.2) (0901h, decimal 2305)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Com_fault",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 2306,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "Pr. 09-02 transmission fault treatment (0902h, decimal 2306)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Com_timeout_s",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 2307,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "Pr. 09-03 time-out detection, 0.1 s (0.0 = off) (0903h, decimal 2307)",
+      "scale": 0.1,
+      "offset": 0
+    },
+    {
+      "name": "Com_protocol",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 2308,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "Pr. 09-04 protocol: 1-11 ASCII, 12-17 RTU (0904h, decimal 2308)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Com_delay_ms",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 2313,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "Pr. 09-09 response delay, 0.1 ms (0909h, decimal 2313)",
+      "scale": 0.1,
+      "offset": 0
+    },
+    {
+      "name": "Com_freq_Hz",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 2314,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "Pr. 09-10 main frequency of the communication, 0.01 Hz (090Ah, decimal 2314)",
+      "scale": 0.01,
+      "offset": 0
+    },
+    {
+      "name": "Error_code",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "low byte of 2100h, by the script (06-17 fault numbers)"
+    },
+    {
+      "name": "Warn_code",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "high byte of 2100h, by the script"
+    },
+    {
+      "name": "Run_state",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "2101h bit1-0, by the script: 0 stop, 1 decelerating, 2 standby, 3 operating"
+    },
+    {
+      "name": "Direction",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "2101h bit4-3, by the script: 0 FWD, 1 REV to FWD, 2 REV, 3 FWD to REV"
+    },
+    {
+      "name": "Drive_fault",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "1 while the error code is not 0, by the script"
+    }
+  ],
+  "script": "(* Delta MS300: 2100h carries two codes, 2101h two-bit fields.          *)\n(* High byte of 2100h = warn code, low byte = error code (06-17 numbers). *)\nError_code := Error_word MOD 256;\nWarn_code := (Error_word - Error_code) / 256;\n(* 2101h bit1-0: 00 stop, 01 decelerating, 10 standby, 11 operating.    *)\nRun_state := Drive_status MOD 4;\n(* 2101h bit4-3: 00 FWD, 01 REV to FWD, 10 REV, 11 FWD to REV (MS300).  *)\nDirection := ((Drive_status MOD 32) - (Drive_status MOD 8)) / 8;\nIF Error_code > 0 THEN Drive_fault := 1; ELSE Drive_fault := 0; END_IF;\n",
+  "scriptInterval": "1000",
+  "historianLogging": {
+    "registers": [],
+    "tags": []
+  },
+  "saved": "2026-12-12T12:00:00.000Z"
+}

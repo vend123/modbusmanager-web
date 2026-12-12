@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sungrow Inverter Modbus Register Map (SG &amp; SH, TCP / RS485)</title>
 <meta name="description" content="Sungrow SG and SH inverter Modbus registers: addresses minus one, FC04 vs FC03, low-word-first 32-bit values, work states, WiNet-S setup, free workspace.">
-<meta name="keywords" content="Sungrow Modbus, Sungrow Modbus TCP, Sungrow register map, Sungrow SG Modbus registers, Sungrow SH hybrid Modbus, WiNet-S Modbus TCP, Sungrow 5031, Sungrow work state, Sungrow RS485">
+<meta name="keywords" content="Sungrow Modbus, Sungrow Modbus TCP, Sungrow register map, Sungrow SG Modbus registers, Sungrow SH hybrid Modbus, WiNet-S Modbus TCP, Sungrow 5031, Sungrow work state, Sungrow RS485, Sungrow SG3125HV central inverter">
 <meta name="author" content="ModbusManager">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://modbusmanager.com/sungrow-inverter-modbus.html">
@@ -53,7 +53,7 @@
     "name": "ModbusManager",
     "url": "https://modbusmanager.com"
   },
-  "keywords": "Sungrow Modbus, Sungrow Modbus TCP, Sungrow register map, Sungrow SG Modbus registers, Sungrow SH hybrid Modbus, WiNet-S Modbus TCP, Sungrow 5031, Sungrow work state, Sungrow RS485"
+  "keywords": "Sungrow Modbus, Sungrow Modbus TCP, Sungrow register map, Sungrow SG Modbus registers, Sungrow SH hybrid Modbus, WiNet-S Modbus TCP, Sungrow 5031, Sungrow work state, Sungrow RS485, Sungrow SG3125HV central inverter"
 }
 </script>
 
@@ -391,6 +391,8 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
             <a href="/siemens-pac3200-modbus.html">Siemens SENTRON PAC3200</a>
             <a href="/socomec-diris-a40-modbus.html">Socomec DIRIS A-40</a>
             <a href="/wattnode-modbus.html">WattNode</a>
+            <a href="/abb-b23-b24-modbus.html">ABB B23 / B24</a>
+            <a href="/tuf2000-flow-meter-modbus.html">TUF-2000 flow meter</a>
           </div></div>
         </div>
         <div class="nd-group">
@@ -413,8 +415,10 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
             <a href="/siemens-sinamics-g120-modbus.html">Siemens SINAMICS G120</a>
             <a href="/powerflex-525-modbus.html">PowerFlex 525</a>
             <a href="/durapulse-gs20-modbus.html">DURApulse GS20</a>
+            <a href="/delta-vfd-ms300-modbus.html">Delta MS300 / C2000</a>
             <a href="/yaskawa-v1000-modbus.html">Yaskawa V1000</a>
             <a href="/modbus-hmi-ebm-papst.html">ebm-papst EC Fan</a>
+            <a href="/ebm-papst-ec-fan-modbus.html">ebm-papst EC fan registers</a>
             <a href="/modbus-vfd-speed-reference.html">VFD Speed Registers</a>
           </div></div>
         </div>
@@ -434,6 +438,7 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
             <a href="/deepsea-dse7320-modbus.html">Deep Sea DSE7320 generator</a>
             <a href="/deepsea-dse8610-modbus.html">Deep Sea DSE8610 load share</a>
             <a href="/woodward-easygen-3000-modbus.html">Woodward easYgen-3000 generator</a>
+            <a href="/smartgen-hgm6100-modbus.html">SmartGen HGM6120NC generator</a>
           </div></div>
         </div>
         <a href="/register-map-service.html"><span class="ni">&#128203;&#65039;</span>Register Map from your PDF</a>
@@ -560,6 +565,8 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
     <tr><td class="mono">5148</td><td class="mono">5147</td><td>Grid frequency, higher resolution (newer models)</td><td class="mono">U16</td><td class="formula">0.01</td><td>Hz</td></tr>
   </table>
   <p>5025&ndash;5030, 5037 and 5050&ndash;5070 are reserved. Read the defined ranges and split a request at a reserved gap if your inverter refuses it. A few common device type codes: SG10RT <code>0x2433</code>, SG5.0RS <code>0x2606</code>, SG50CX <code>0x2C02</code>, SG110CX <code>0x2C06</code>, SG250HX <code>0x2C0C</code>.</p>
+
+  <p><strong>Central inverters.</strong> The SG3125HV and its medium-voltage turnkey station SG3125HV-MV are Sungrow central inverters, outside the string-inverter and residential-hybrid documents this page is built from. Do not assume the addresses above for them: ask Sungrow for the protocol of your central inverter or of the plant&rsquo;s data logger, then build the tags from that document the same way.</p>
 
   <div class="cta-strip">
     <p><strong>Skip the typing.</strong> All 19 SG registers are already in a free, ready-made workspace &mdash; addresses, data types and scaling set, with a dashboard. Open it in ModbusManager Pro: free 14-day trial, no credit card.</p>

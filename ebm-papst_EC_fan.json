@@ -1,0 +1,1446 @@
+{
+  "version": 2,
+  "polls": [
+    {
+      "name": "ebm-papst feedback D010-D01E (input)",
+      "fc": 4,
+      "addr": 53264,
+      "qty": 15,
+      "slaveId": 1,
+      "interval": 1000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 53264,
+      "chartName": "ebm-papst feedback D010-D01E (input) [53264]",
+      "logFile": "log_ebm_papst_feedback_D010_D01E_input_.txt"
+    },
+    {
+      "name": "ebm-papst power relative D021 (input)",
+      "fc": 4,
+      "addr": 53281,
+      "qty": 1,
+      "slaveId": 1,
+      "interval": 1000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 53281,
+      "chartName": "ebm-papst power relative D021 (input) [53281]",
+      "logFile": "log_ebm_papst_power_relative_D021_input_.txt"
+    },
+    {
+      "name": "ebm-papst power W, source, energy D027-D02A (input)",
+      "fc": 4,
+      "addr": 53287,
+      "qty": 4,
+      "slaveId": 1,
+      "interval": 1000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 53287,
+      "chartName": "ebm-papst power W, source, energy D027-D02A (input) [53287]",
+      "logFile": "log_ebm_papst_power_W_source_energy_D027_D02A_input_.txt"
+    },
+    {
+      "name": "ebm-papst setpoint D001 (holding)",
+      "fc": 3,
+      "addr": 53249,
+      "qty": 1,
+      "slaveId": 1,
+      "interval": 1000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 53249,
+      "chartName": "ebm-papst setpoint D001 (holding) [53249]",
+      "logFile": "log_ebm_papst_setpoint_D001_holding_.txt"
+    },
+    {
+      "name": "ebm-papst enable D00F (holding)",
+      "fc": 3,
+      "addr": 53263,
+      "qty": 1,
+      "slaveId": 1,
+      "interval": 1000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 53263,
+      "chartName": "ebm-papst enable D00F (holding) [53263]",
+      "logFile": "log_ebm_papst_enable_D00F_holding_.txt"
+    },
+    {
+      "name": "ebm-papst identification D000-D005 (input)",
+      "fc": 4,
+      "addr": 53248,
+      "qty": 6,
+      "slaveId": 1,
+      "interval": 10000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 53248,
+      "chartName": "ebm-papst identification D000-D005 (input) [53248]",
+      "logFile": "log_ebm_papst_identification_D000_D005_input_.txt"
+    },
+    {
+      "name": "ebm-papst operating hours D009-D00A (holding)",
+      "fc": 3,
+      "addr": 53257,
+      "qty": 2,
+      "slaveId": 1,
+      "interval": 10000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 53257,
+      "chartName": "ebm-papst operating hours D009-D00A (holding) [53257]",
+      "logFile": "log_ebm_papst_operating_hours_D009_D00A_holding_.txt"
+    },
+    {
+      "name": "ebm-papst address, source, mode D100-D107 (holding)",
+      "fc": 3,
+      "addr": 53504,
+      "qty": 8,
+      "slaveId": 1,
+      "interval": 10000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 53504,
+      "chartName": "ebm-papst address, source, mode D100-D107 (holding) [53504]",
+      "logFile": "log_ebm_papst_address_source_mode_D100_D107_holding_.txt"
+    },
+    {
+      "name": "ebm-papst max speed D119-D11A (holding)",
+      "fc": 3,
+      "addr": 53529,
+      "qty": 2,
+      "slaveId": 1,
+      "interval": 10000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 53529,
+      "chartName": "ebm-papst max speed D119-D11A (holding) [53529]",
+      "logFile": "log_ebm_papst_max_speed_D119_D11A_holding_.txt"
+    },
+    {
+      "name": "ebm-papst ramps D11F-D120 (holding)",
+      "fc": 3,
+      "addr": 53535,
+      "qty": 2,
+      "slaveId": 1,
+      "interval": 10000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 53535,
+      "chartName": "ebm-papst ramps D11F-D120 (holding) [53535]",
+      "logFile": "log_ebm_papst_ramps_D11F_D120_holding_.txt"
+    },
+    {
+      "name": "ebm-papst interface D149-D14A (holding)",
+      "fc": 3,
+      "addr": 53577,
+      "qty": 2,
+      "slaveId": 1,
+      "interval": 10000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 53577,
+      "chartName": "ebm-papst interface D149-D14A (holding) [53577]",
+      "logFile": "log_ebm_papst_interface_D149_D14A_holding_.txt"
+    },
+    {
+      "name": "ebm-papst fail-safe D15B-D15E (holding)",
+      "fc": 3,
+      "addr": 53595,
+      "qty": 4,
+      "slaveId": 1,
+      "interval": 10000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 53595,
+      "chartName": "ebm-papst fail-safe D15B-D15E (holding) [53595]",
+      "logFile": "log_ebm_papst_fail_safe_D15B_D15E_holding_.txt"
+    },
+    {
+      "name": "ebm-papst enable source D16A-D16C (holding)",
+      "fc": 3,
+      "addr": 53610,
+      "qty": 3,
+      "slaveId": 1,
+      "interval": 10000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 53610,
+      "chartName": "ebm-papst enable source D16A-D16C (holding) [53610]",
+      "logFile": "log_ebm_papst_enable_source_D16A_D16C_holding_.txt"
+    },
+    {
+      "name": "ebm-papst references, serial D1A0-D1A4 (holding)",
+      "fc": 3,
+      "addr": 53664,
+      "qty": 5,
+      "slaveId": 1,
+      "interval": 10000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 53664,
+      "chartName": "ebm-papst references, serial D1A0-D1A4 (holding) [53664]",
+      "logFile": "log_ebm_papst_references_serial_D1A0_D1A4_holding_.txt"
+    }
+  ],
+  "activePoll": 0,
+  "condColors": {},
+  "scaling": {},
+  "valueNames": {},
+  "chartSeries": [],
+  "slaveBlocks": [],
+  "dashTheme": "modern",
+  "dashFx": true,
+  "dashBgColor": "#0d1117",
+  "dashPages": [
+    {
+      "id": 1,
+      "name": "EC fan",
+      "elements": [
+        {
+          "id": 1,
+          "value": 0,
+          "type": "statictext",
+          "x": 20,
+          "y": 10,
+          "w": 840,
+          "h": 30,
+          "text": "EC fan  ·  ebm-papst MODBUS-RTU  ·  unit 1, speed control, setpoint over RS-485",
+          "fontSize": 20,
+          "bold": true,
+          "color": "#e6eef8"
+        },
+        {
+          "id": 2,
+          "value": 0,
+          "type": "drive",
+          "x": 20,
+          "y": 50,
+          "w": 300,
+          "h": 196,
+          "label": "EC fan · ID 1",
+          "unit": "%",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "powerUnit": "W",
+          "fbTimeout": 10,
+          "startVal": 1,
+          "stopVal": 0,
+          "resetVal": 4,
+          "resetBack": 0,
+          "resetMs": 1000,
+          "items": [
+            {
+              "role": "run",
+              "name": "RUN",
+              "sourceType": "tag",
+              "tagName": "Fan_running"
+            },
+            {
+              "role": "ready",
+              "name": "ENABLE",
+              "sourceType": "register",
+              "slaveId": 1,
+              "regType": "inputRegisters",
+              "address": 53276
+            },
+            {
+              "role": "atSp",
+              "name": "AT SP"
+            },
+            {
+              "role": "warn",
+              "name": "WARN",
+              "sourceType": "register",
+              "slaveId": 1,
+              "regType": "inputRegisters",
+              "address": 53266
+            },
+            {
+              "role": "fault",
+              "name": "FAULT",
+              "sourceType": "register",
+              "slaveId": 1,
+              "regType": "inputRegisters",
+              "address": 53265,
+              "bit": 4
+            },
+            {
+              "role": "hand",
+              "name": "HAND"
+            },
+            {
+              "role": "faultCode",
+              "name": "CODE"
+            },
+            {
+              "role": "freq",
+              "name": "HZ"
+            },
+            {
+              "role": "current",
+              "name": "A"
+            },
+            {
+              "role": "power",
+              "name": "P",
+              "sourceType": "tag",
+              "tagName": "Power_W"
+            },
+            {
+              "role": "speedAct",
+              "name": "SPEED",
+              "sourceType": "register",
+              "slaveId": 1,
+              "regType": "inputRegisters",
+              "address": 53264,
+              "div": 640
+            },
+            {
+              "role": "ref",
+              "name": "REF",
+              "sourceType": "register",
+              "slaveId": 1,
+              "regType": "holdingRegisters",
+              "address": 53249,
+              "div": 640
+            },
+            {
+              "role": "hours",
+              "name": "H",
+              "sourceType": "tag",
+              "tagName": "Operating_hours"
+            },
+            {
+              "role": "runCmd",
+              "name": "RUN CMD"
+            },
+            {
+              "role": "resetCmd",
+              "name": "RESET",
+              "sourceType": "register",
+              "slaveId": 1,
+              "regType": "holdingRegisters",
+              "address": 53248
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "value": 0,
+          "type": "text",
+          "x": 20,
+          "y": 254,
+          "w": 145,
+          "h": 58,
+          "label": "Power D027",
+          "unit": "W",
+          "decimals": 0,
+          "fontSize": 22,
+          "color": "#00d4aa",
+          "sourceType": "tag",
+          "tagName": "Power_W"
+        },
+        {
+          "id": 4,
+          "value": 0,
+          "type": "text",
+          "x": 175,
+          "y": 254,
+          "w": 145,
+          "h": 58,
+          "label": "Power from D021",
+          "unit": "W",
+          "decimals": 1,
+          "fontSize": 22,
+          "color": "#f0c040",
+          "sourceType": "tag",
+          "tagName": "Power_D021_W"
+        },
+        {
+          "id": 5,
+          "value": 0,
+          "type": "text",
+          "x": 20,
+          "y": 318,
+          "w": 145,
+          "h": 58,
+          "label": "DC link D013",
+          "unit": "V",
+          "decimals": 1,
+          "fontSize": 22,
+          "color": "#00d4aa",
+          "sourceType": "tag",
+          "tagName": "DC_link_V"
+        },
+        {
+          "id": 6,
+          "value": 0,
+          "type": "text",
+          "x": 175,
+          "y": 318,
+          "w": 145,
+          "h": 58,
+          "label": "Module temp. D015",
+          "unit": "°C",
+          "decimals": 0,
+          "fontSize": 22,
+          "color": "#00d4aa",
+          "sourceType": "tag",
+          "tagName": "Module_temp"
+        },
+        {
+          "id": 7,
+          "value": 0,
+          "type": "fan",
+          "x": 340,
+          "y": 50,
+          "w": 90,
+          "h": 90,
+          "label": "Fan",
+          "threshold": 1,
+          "min": 0,
+          "max": 100,
+          "colorOn": "#00d4aa",
+          "colorOff": "#5b6470",
+          "spinDir": "cw",
+          "sourceType": "tag",
+          "tagName": "Speed_pct"
+        },
+        {
+          "id": 8,
+          "value": 0,
+          "type": "gauge",
+          "x": 445,
+          "y": 50,
+          "w": 145,
+          "h": 145,
+          "label": "Speed",
+          "min": 0,
+          "max": 1500,
+          "unit": "rpm",
+          "color": "#00d4aa",
+          "sourceType": "tag",
+          "tagName": "Speed_rpm"
+        },
+        {
+          "id": 9,
+          "value": 0,
+          "type": "text",
+          "x": 340,
+          "y": 200,
+          "w": 122,
+          "h": 58,
+          "label": "Speed D010",
+          "unit": "rpm",
+          "decimals": 0,
+          "fontSize": 22,
+          "color": "#00d4aa",
+          "sourceType": "tag",
+          "tagName": "Speed_rpm"
+        },
+        {
+          "id": 10,
+          "value": 0,
+          "type": "text",
+          "x": 468,
+          "y": 200,
+          "w": 122,
+          "h": 58,
+          "label": "Setpoint D001",
+          "unit": "rpm",
+          "decimals": 0,
+          "fontSize": 22,
+          "color": "#a78bfa",
+          "sourceType": "tag",
+          "tagName": "Setpoint_rpm"
+        },
+        {
+          "id": 11,
+          "value": 0,
+          "type": "text",
+          "x": 340,
+          "y": 262,
+          "w": 122,
+          "h": 58,
+          "label": "Max speed D119",
+          "unit": "rpm",
+          "decimals": 0,
+          "fontSize": 22,
+          "color": "#9fb3cc",
+          "sourceType": "tag",
+          "tagName": "Max_speed_rpm"
+        },
+        {
+          "id": 12,
+          "value": 0,
+          "type": "text",
+          "x": 468,
+          "y": 262,
+          "w": 122,
+          "h": 58,
+          "label": "Energy D029",
+          "unit": "kWh",
+          "decimals": 0,
+          "fontSize": 22,
+          "color": "#9fb3cc",
+          "sourceType": "tag",
+          "tagName": "Energy_kWh"
+        },
+        {
+          "id": 13,
+          "value": 0,
+          "type": "multistate",
+          "x": 340,
+          "y": 324,
+          "w": 122,
+          "h": 56,
+          "label": "Set value source D028",
+          "states": "0=Ain1 0-10 V:#f0c040,1=RS485 D001:#3fd28a,2=Ain2:#f0c040,3=PWMin3:#f0c040,255=Fail-safe:#f85149",
+          "sourceType": "tag",
+          "tagName": "Set_value_source_act"
+        },
+        {
+          "id": 14,
+          "value": 0,
+          "type": "multistate",
+          "x": 468,
+          "y": 324,
+          "w": 122,
+          "h": 56,
+          "label": "Mode D106",
+          "states": "0=Speed control:#3fd28a,1=Sensor control:#9fb3cc,2=Open-loop:#9fb3cc",
+          "sourceType": "tag",
+          "tagName": "Operating_mode"
+        },
+        {
+          "id": 15,
+          "value": 0,
+          "type": "bitword",
+          "x": 610,
+          "y": 50,
+          "w": 250,
+          "h": 160,
+          "label": "Motor status D011",
+          "sourceType": "register",
+          "slaveId": 1,
+          "regType": "inputRegisters",
+          "address": 53265,
+          "wsize": 16,
+          "wordOrder": "hl",
+          "view": "all",
+          "bitCols": 1,
+          "showNums": true,
+          "emptyText": "",
+          "bits": [
+            {
+              "bit": 7,
+              "name": "BLK motor blocked",
+              "kind": "alarm"
+            },
+            {
+              "bit": 6,
+              "name": "HLL Hall sensor",
+              "kind": "alarm"
+            },
+            {
+              "bit": 5,
+              "name": "TFM motor overheated",
+              "kind": "alarm"
+            },
+            {
+              "bit": 4,
+              "name": "FB fan bad (any error)",
+              "kind": "alarm"
+            },
+            {
+              "bit": 3,
+              "name": "SKF controller comms",
+              "kind": "alarm"
+            },
+            {
+              "bit": 2,
+              "name": "TFE output stage hot",
+              "kind": "alarm"
+            },
+            {
+              "bit": 0,
+              "name": "PHA phase / line",
+              "kind": "alarm"
+            },
+            {
+              "bit": 8,
+              "name": "n_Limit speed limit",
+              "kind": "alarm"
+            },
+            {
+              "bit": 10,
+              "name": "RL_Cal calibration",
+              "kind": "alarm"
+            },
+            {
+              "bit": 12,
+              "name": "UzLow DC link low",
+              "kind": "alarm"
+            }
+          ]
+        },
+        {
+          "id": 16,
+          "value": 0,
+          "type": "bitword",
+          "x": 610,
+          "y": 218,
+          "w": 250,
+          "h": 162,
+          "label": "Warning D012",
+          "sourceType": "register",
+          "slaveId": 1,
+          "regType": "inputRegisters",
+          "address": 53266,
+          "wsize": 16,
+          "wordOrder": "hl",
+          "view": "all",
+          "bitCols": 1,
+          "showNums": true,
+          "emptyText": "",
+          "bits": [
+            {
+              "bit": 0,
+              "name": "I_Limit current limit",
+              "kind": "warn"
+            },
+            {
+              "bit": 1,
+              "name": "L_high line impedance",
+              "kind": "warn"
+            },
+            {
+              "bit": 2,
+              "name": "P_Limit power limiter",
+              "kind": "warn"
+            },
+            {
+              "bit": 3,
+              "name": "TE_high power module",
+              "kind": "warn"
+            },
+            {
+              "bit": 4,
+              "name": "TM_high motor temp.",
+              "kind": "warn"
+            },
+            {
+              "bit": 5,
+              "name": "TEI_high electronics",
+              "kind": "warn"
+            },
+            {
+              "bit": 6,
+              "name": "UzLow DC link low",
+              "kind": "warn"
+            },
+            {
+              "bit": 7,
+              "name": "Brems braking",
+              "kind": "warn"
+            },
+            {
+              "bit": 8,
+              "name": "RL_Cal calibrating",
+              "kind": "info"
+            },
+            {
+              "bit": 9,
+              "name": "n_Low speed low",
+              "kind": "warn"
+            },
+            {
+              "bit": 10,
+              "name": "Kabelbr. open circuit",
+              "kind": "warn"
+            },
+            {
+              "bit": 12,
+              "name": "UzHigh DC link high",
+              "kind": "warn"
+            },
+            {
+              "bit": 14,
+              "name": "UeHigh line high",
+              "kind": "warn"
+            },
+            {
+              "bit": 15,
+              "name": "LRF shedding",
+              "kind": "info"
+            }
+          ]
+        },
+        {
+          "id": 17,
+          "value": 0,
+          "type": "multitend",
+          "x": 20,
+          "y": 390,
+          "w": 840,
+          "h": 154,
+          "label": "Speed, setpoint and modulation level (% of maximum)",
+          "maxPoints": 1200,
+          "decimals": 1,
+          "sampleMs": 1000,
+          "yMin": 0,
+          "yMax": 100,
+          "items": [
+            {
+              "name": "Speed D010",
+              "sourceType": "tag",
+              "tagName": "Speed_pct",
+              "color": "#00d4aa",
+              "value": 0
+            },
+            {
+              "name": "Setpoint D001",
+              "sourceType": "tag",
+              "tagName": "Setpoint_pct",
+              "color": "#a78bfa",
+              "value": 0
+            },
+            {
+              "name": "Modulation D019",
+              "sourceType": "tag",
+              "tagName": "Modulation_pct",
+              "color": "#f0c040",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "tags": [
+    {
+      "name": "Identification",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 53248,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "identification, 0x0011 = ebm-papst product range V6.2 (D000 = 53248)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Speed_raw",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 53264,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "current speed, 64000 = maximum speed D119 (D010 = 53264)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Motor_status",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 53265,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "motor status bits, 0 = no error (D011 = 53265)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Warning_bits",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 53266,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "warning bits, 0 = no warning (D012 = 53266)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "DC_link_U_raw",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 53267,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "DC-link voltage, V = x / 256 x Uz reference (D013 = 53267)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "DC_link_I_raw",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 53268,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "DC-link current, A = x / 256 x Iz reference (D014 = 53268)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Module_temp",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 53269,
+      "dataType": "int16",
+      "wordOrder": "big",
+      "description": "module temperature degC, signed (D015 = 53269)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Motor_temp",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 53270,
+      "dataType": "int16",
+      "wordOrder": "big",
+      "description": "motor temperature degC, signed (D016 = 53270)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Electronics_temp",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 53271,
+      "dataType": "int16",
+      "wordOrder": "big",
+      "description": "temperature inside electronics degC, signed (D017 = 53271)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Direction",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 53272,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "current direction of rotation, 0 = counter-clockwise, 1 = clockwise (D018 = 53272)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Modulation_pct",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 53273,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "current modulation level %, 65536 = 100 % (D019 = 53273)",
+      "scale": 0.00152587890625,
+      "offset": 0
+    },
+    {
+      "name": "Set_value_raw",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 53274,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "current set value, speed control: 64000 = maximum speed (D01A = 53274)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Enable_state",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 53276,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "Enable / Disable input state, 1 = motor start permitted (D01C = 53276)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Power_rel_raw",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 53281,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "current power relative, W = x / 65535 x Uz ref x Iz ref (D021 = 53281)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Power_W",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 53287,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "current power W (D027 = 53287)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Set_value_source_act",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 53288,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "current set value source, 0 Ain1, 1 RS485, 2 Ain2, 3 PWMin3, 255 fail-safe (D028 = 53288)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Energy_kWh",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 53289,
+      "dataType": "uint32",
+      "wordOrder": "big",
+      "description": "energy consumption counter kWh since delivery, D029 high word, D02A low word (D029 = 53289)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Setpoint_raw",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 53249,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "setpoint, speed control: 64000 = maximum speed; acts only when D101 = 1 (D001 = 53249)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Enable_cmd",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 53263,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "Enable / Disable, 0 off, 1 on; acts only when D16A = 1 (D00F = 53263)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Operating_hours",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 53257,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "operating hours counter h (D009 = 53257)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Operating_minutes",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 53258,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "operating minutes counter (D00A = 53258)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Fan_address",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 53504,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "fan address 1-247 (EEPROM) (D100 = 53504)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Set_value_source",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 53505,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "set value source 0 Ain1 (factory), 1 RS485, 2 Ain2, 3 PWMin3 (EEPROM) (D101 = 53505)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Store_set_value",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 53507,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "store set value 0 no, 1 yes (EEPROM) (D103 = 53507)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Operating_mode",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 53510,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "operating mode parameter set 1: 0 speed control, 1 sensor control, 2 open-loop (EEPROM) (D106 = 53510)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Max_speed_rpm",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 53529,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "maximum speed rpm, the 64000 reference (EEPROM) (D119 = 53529)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Max_perm_speed_rpm",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 53530,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "maximum permissible speed rpm (EEPROM) (D11A = 53530)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Ramp_up_s",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 53535,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "ramp-up curve s for 0 -> 64000, x 2.5 s (EEPROM) (D11F = 53535)",
+      "scale": 2.5,
+      "offset": 0
+    },
+    {
+      "name": "Ramp_down_s",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 53536,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "ramp-down curve s, x 2.5 s (EEPROM) (D120 = 53536)",
+      "scale": 2.5,
+      "offset": 0
+    },
+    {
+      "name": "Baud_code",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 53577,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "transmission speed 0 1200 ... 4 19200 ... 7 115200 (EEPROM) (D149 = 53577)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Parity_code",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 53578,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "parity 0 8E1, 1 8O1, 2 8N2, 3 8N1 (EEPROM) (D14A = 53578)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "FailSafe_source",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 53596,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "fail-safe set value source 0 inactive, 1 parameter D15D, 2 Ain1, 3 Ain2, 4 PWMin3 (EEPROM) (D15C = 53596)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "FailSafe_sp_raw",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 53597,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "fail-safe set value, coded as the setpoint (EEPROM) (D15D = 53597)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "FailSafe_delay_s",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 53598,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "fail-safe time delay s, x 100 ms (EEPROM) (D15E = 53598)",
+      "scale": 0.1,
+      "offset": 0
+    },
+    {
+      "name": "Enable_source",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 53610,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "Enable / Disable source 0 inactive, 1 parameter D00F, 2-6 digital inputs (EEPROM) (D16A = 53610)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Uz_ref_V",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 53664,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "DC-link voltage reference V, x 20 mV (D1A0 = 53664)",
+      "scale": 0.02,
+      "offset": 0
+    },
+    {
+      "name": "Iz_ref_A",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 53665,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "DC-link current reference A, x 2 mA (D1A1 = 53665)",
+      "scale": 0.002,
+      "offset": 0
+    },
+    {
+      "name": "Speed_rpm",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "current speed rpm = D010 / 64000 x D119, by the script"
+    },
+    {
+      "name": "Speed_pct",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "current speed % of maximum speed = D010 / 640, by the script"
+    },
+    {
+      "name": "Setpoint_pct",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "setpoint % of maximum speed = D001 / 640, by the script"
+    },
+    {
+      "name": "Setpoint_rpm",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "setpoint rpm = D001 / 64000 x D119, by the script"
+    },
+    {
+      "name": "DC_link_V",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "DC-link voltage V = D013 / 256 x D1A0 x 0.02, by the script"
+    },
+    {
+      "name": "DC_link_A",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "DC-link current A = D014 / 256 x D1A1 x 0.002, by the script"
+    },
+    {
+      "name": "Power_D021_W",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "power W from the relative D021 and the references, by the script"
+    },
+    {
+      "name": "Fan_running",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "1 while the actual speed D010 is above 0, by the script"
+    }
+  ],
+  "script": "(* ebm-papst EC fan: speeds are relative, 64000 = maximum speed D119.     *)\n(* (MODBUS parameter specification V6.2, 2.3 Setpoint, 2.33, 3.8)          *)\nSpeed_rpm := Speed_raw / 64000.0 * Max_speed_rpm;\nSetpoint_rpm := Setpoint_raw / 64000.0 * Max_speed_rpm;\nSpeed_pct := Speed_raw / 640.0;\nSetpoint_pct := Setpoint_raw / 640.0;\n(* DC link: value / 256 x reference; references D1A0 x 20 mV, D1A1 x 2 mA *)\nDC_link_V := DC_link_U_raw / 256.0 * Uz_ref_V;\nDC_link_A := DC_link_I_raw / 256.0 * Iz_ref_A;\n(* D021 relative power: / 65535 x Uz ref x Iz ref. D027 is already in W. *)\nPower_D021_W := Power_rel_raw / 65535.0 * Uz_ref_V * Iz_ref_A;\nIF Speed_raw > 0 THEN Fan_running := 1; ELSE Fan_running := 0; END_IF;\n",
+  "scriptInterval": "1000",
+  "historianLogging": {
+    "registers": [],
+    "tags": []
+  },
+  "saved": "2026-12-12T12:00:00.000Z"
+}

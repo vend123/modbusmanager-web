@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ebm-papst Modbus Registers: EC Fan Setpoint, Speed, Status</title>
+<meta name="description" content="ebm-papst EC fan MODBUS-RTU: D001 setpoint, D010 speed (64000 = max), D011 status bits, D101 RS485 source, address and baud. Free workspace.">
+<meta name="keywords" content="ebm-papst Modbus, ebmpapst Modbus, ebm-papst Modbus registers, ebm-papst EC fan Modbus RTU, ebm-papst setpoint D001, ebm-papst D010 speed, ebm-papst motor status D011, RadiCal Modbus, ebm bus, ebmBUS vs Modbus, ebm-papst fan address">
+<meta name="author" content="ModbusManager">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://modbusmanager.com/ebm-papst-ec-fan-modbus.html">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+<meta property="og:site_name" content="ModbusManager">
+<meta property="og:title" content="ebm-papst Modbus Registers: EC Fan Setpoint, Speed, Status">
+<meta property="og:description" content="Run an ebm-papst EC fan over MODBUS-RTU: hex D-registers sent unchanged (D010 = 53264), why a fresh fan ignores the setpoint until D101 = 1 and D000 = 2, the 64000 speed scale against D119, motor status and warning bits, power in W and relative, fail-safe, and changing address or baud rate. Free ModbusManager workspace.">
+<meta property="og:url" content="https://modbusmanager.com/ebm-papst-ec-fan-modbus.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://modbusmanager.com/og-ebm-papst-ec-fan.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-12-12T00:00:00Z">
+<meta property="article:section" content="Guides">
+<meta property="article:tag" content="ebm-papst">
+<meta property="article:tag" content="Modbus">
+<meta property="article:tag" content="EC fan">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ebm-papst Modbus Registers: EC Fan Setpoint, Speed, Status">
+<meta name="twitter:description" content="Run an ebm-papst EC fan over MODBUS-RTU: hex D-registers sent unchanged (D010 = 53264), why a fresh fan ignores the setpoint until D101 = 1 and D000 = 2, the 64000 speed scale against D119, motor status and warning bits, power in W and relative, fail-safe, and changing address or baud rate. Free ModbusManager workspace.">
+<meta name="twitter:image" content="https://modbusmanager.com/og-ebm-papst-ec-fan.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "ebm-papst EC Fan Modbus Registers: Setpoint D001, Speed D010, Motor Status D011 and the 64000 Scale",
+  "description": "Run an ebm-papst EC fan over MODBUS-RTU: hex D-registers sent unchanged (D010 = 53264), why a fresh fan ignores the setpoint until D101 = 1 and D000 = 2, the 64000 speed scale against D119, motor status and warning bits, power in W and relative, fail-safe, and changing address or baud rate. Free ModbusManager workspace.",
+  "url": "https://modbusmanager.com/ebm-papst-ec-fan-modbus.html",
+  "image": "https://modbusmanager.com/og-ebm-papst-ec-fan.png",
+  "datePublished": "2026-12-12",
+  "author": {
+    "@type": "Organization",
+    "name": "ModbusManager",
+    "url": "https://modbusmanager.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ModbusManager",
+    "url": "https://modbusmanager.com"
+  },
+  "keywords": "ebm-papst Modbus, ebmpapst Modbus, ebm-papst Modbus registers, ebm-papst EC fan Modbus RTU, ebm-papst setpoint D001, ebm-papst D010 speed, ebm-papst motor status D011, RadiCal Modbus, ebm bus, ebmBUS vs Modbus, ebm-papst fan address"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I set the speed of an ebm-papst EC fan over Modbus?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Write the setpoint to holding register D001 (decimal 53249) with FC06. In speed control, 64000 is the fan's maximum speed (D119), so 70 % is 44800. First set D101 = 1 (set value source RS485) and write D000 = 2 to activate it. From the factory the fan follows its 0–10 V input and ignores D001."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the Modbus registers of an ebm-papst EC fan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Input registers (FC04): D010 actual speed, D011 motor status, D012 warning, D013 DC-link voltage, D015 module temperature, D019 modulation level, D027 power in W, D029/D02A energy in kWh. Holding registers (FC03/FC06): D000 reset, D001 setpoint, D00F enable, D100 address, D101 set value source, D119 maximum speed, D149/D14A baud and parity. The hex number is the wire address: D010 = 53264."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does my ebm-papst fan read wrong values?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Usually a +1 offset: the master sends 53265 for D010 and gets the motor status instead. ebm-papst's registers go on the wire unchanged, with no 30001 or 40001. Also scale the speed: 64000 means maximum speed (D119), not rpm."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the default Modbus settings of an ebm-papst fan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Address 1, 19200 baud, 8 data bits, even parity, 1 stop bit (8E1), RTU over RS-485 with RSA = D1 and RSB = D0. ebm-papst recommends a timeout of about 150 ms. The baud rate (D149), parity (D14A) and address (D100) can be changed, and each change is activated with D000 = 2."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between ebmBUS and Modbus?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They are two different protocols with separate ebm-papst specifications. This register map and ModbusManager are for fans with MODBUS-RTU; the data sheet says which interface a fan has. A MODBUS fan answers 0x0011 in input register D000 if it follows the current V6.2 specification."
+      }
+    }
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+:root{--enclosure:#D8DAD5;--enclosure2:#E6E8E3;--plate:#F4F5F2;--ink:#16181A;--body:#3A3E40;--muted:#5F5E5A;--steel:#B9BDB6;--safety:#F2A900;--amber-ink:#9A6700;--run:#1E7A4F;--bad:#A32D2D}
+body{font-family:'Archivo',sans-serif;background:var(--enclosure);color:var(--ink);min-height:100vh}
+nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 2rem;border-bottom:2px solid var(--ink);position:sticky;top:0;background:var(--enclosure2);z-index:100}
+.logo{font-family:'Saira Condensed',sans-serif;font-size:1.25rem;font-weight:700;color:var(--ink);letter-spacing:0.05em;text-transform:uppercase;text-decoration:none}
+.logo span{color:var(--amber-ink)}
+.nav-links{display:flex;gap:1.1rem;list-style:none;font-family:'IBM Plex Mono',monospace;font-size:0.74rem;letter-spacing:0.04em;color:var(--muted);flex-wrap:wrap}
+.nav-links a{color:inherit;text-decoration:none;text-transform:uppercase;white-space:nowrap}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{background:var(--ink);color:var(--safety);padding:0.5rem 1.3rem;border-radius:2px;font-family:'Saira Condensed',sans-serif;font-size:0.95rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;text-decoration:none}
+.nav-cta:hover{color:#fff}
+.hazard{height:10px;background:repeating-linear-gradient(45deg,var(--safety) 0 14px,var(--ink) 14px 28px)}
+.article-wrap{max-width:860px;margin:0 auto;padding:3rem 2rem 5rem}
+.section{max-width:860px;margin:0 auto;padding:1rem 2rem 4.5rem}
+.sec-label{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.7rem}
+.sec-title{font-family:'Saira Condensed',sans-serif;font-size:2.2rem;font-weight:700;text-transform:uppercase;letter-spacing:0.02em;line-height:1.1;margin-bottom:1.4rem}
+@media(max-width:640px){.section{padding:0.5rem 1.2rem 3.5rem}.sec-title{font-size:1.7rem}}
+.breadcrumb{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;color:var(--muted);margin-bottom:2rem}
+.breadcrumb a{color:var(--muted);text-decoration:none}
+.breadcrumb a:hover{color:var(--ink)}
+h1{font-family:'Saira Condensed',sans-serif;font-size:2.6rem;font-weight:700;line-height:1.05;text-transform:uppercase;letter-spacing:0.01em;margin-bottom:1rem}
+h2{font-family:'Saira Condensed',sans-serif;font-size:1.5rem;font-weight:700;text-transform:uppercase;letter-spacing:0.03em;margin:2.5rem 0 0.8rem;padding-top:0.5rem;border-top:2px solid var(--ink)}
+h3{font-family:'Saira Condensed',sans-serif;font-size:1.1rem;font-weight:600;text-transform:uppercase;letter-spacing:0.03em;margin:1.5rem 0 0.5rem;color:var(--amber-ink)}
+p{font-size:0.93rem;color:var(--body);line-height:1.75;margin-bottom:1rem}
+ul{font-size:0.93rem;color:var(--body);line-height:1.75;margin:0 0 1rem 1.2rem;padding-left:0.6rem}
+li{margin-bottom:0.4rem}
+.lead{font-size:1.05rem;color:var(--ink);line-height:1.7;margin-bottom:2rem;border-left:3px solid var(--safety);padding-left:1rem}
+code{font-family:'IBM Plex Mono',monospace;font-size:0.82rem;background:#fff;border:1px solid var(--steel);padding:1px 5px;border-radius:2px}
+pre{font-family:'IBM Plex Mono',monospace;font-size:0.8rem;background:var(--ink);color:#E6E8E3;padding:1.2rem 1.4rem;border-radius:3px;overflow-x:auto;margin:1.2rem 0;line-height:1.6}
+pre .c{color:#888}
+pre .v{color:#F2A900}
+pre .k{color:#7ec8e3}
+table{width:100%;border-collapse:collapse;font-size:0.83rem;margin:1.2rem 0;background:var(--plate);border:2px solid var(--ink)}
+th{text-align:left;padding:0.65rem 0.9rem;border-bottom:2px solid var(--ink);background:var(--enclosure2);font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted)}
+td{padding:0.6rem 0.9rem;border-bottom:1px solid var(--steel);color:var(--body)}
+tr:hover td{background:#ECEEE9}
+td.mono{font-family:'IBM Plex Mono',monospace;font-size:0.78rem}
+td.formula{font-family:'IBM Plex Mono',monospace;font-size:0.78rem;color:var(--amber-ink)}
+.callout{background:var(--plate);border:1.5px solid var(--ink);border-left:4px solid var(--safety);padding:1rem 1.2rem;border-radius:2px;margin:1.5rem 0;font-size:0.88rem;color:var(--body);line-height:1.6}
+.callout strong{color:var(--ink)}
+.callout.tip{border-left-color:var(--run)}
+.callout.warn{border-left-color:var(--bad)}
+.step-num{display:inline-block;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:0.85rem;background:var(--ink);color:var(--safety);padding:2px 8px;border-radius:2px;margin-right:8px;letter-spacing:0.05em}
+.cta-box{background:var(--ink);color:var(--enclosure);padding:2rem 2.2rem;border-radius:3px;margin:3rem 0;display:flex;gap:2rem;align-items:center;flex-wrap:wrap}
+.cta-box h3{color:var(--safety);margin:0 0 0.4rem;font-size:1.2rem;border:none;padding:0}
+.cta-box p{color:#B9BDB6;font-size:0.85rem;margin:0}
+.cta-box a{background:var(--safety);color:var(--ink);padding:0.65rem 1.4rem;border-radius:2px;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:1rem;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.cta-box a:hover{background:#fff}
+.cta-strip{background:var(--plate);border:1.5px solid var(--ink);border-left:4px solid var(--safety);padding:1rem 1.2rem;border-radius:2px;margin:1.8rem 0;display:flex;gap:0.8rem 1rem;align-items:center;flex-wrap:wrap}
+.cta-strip p{margin:0;flex:1 1 320px;font-size:0.9rem;color:var(--body);line-height:1.55}
+.cta-strip p strong{color:var(--ink)}
+.cta-strip a{white-space:nowrap;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:0.95rem;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;padding:0.5rem 1rem;border-radius:2px;border:1.5px solid var(--ink);color:var(--ink);background:transparent}
+.cta-strip .acts{display:flex;gap:0.6rem;flex-wrap:wrap}
+.cta-strip a.go{background:var(--safety)}
+.cta-strip a:hover{background:#fff}
+.download-box{border:2px solid var(--ink);background:var(--enclosure2);padding:1.4rem 1.8rem;border-radius:3px;margin:2rem 0;display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.download-box h3{margin:0 0 0.3rem;font-size:1rem;border:none;padding:0;overflow-wrap:anywhere;font-family:'IBM Plex Mono',monospace;color:var(--ink)}
+.download-box p{margin:0;font-size:0.82rem;color:var(--muted);max-width:46ch}
+.download-box a{background:var(--ink);color:var(--enclosure);padding:0.6rem 1.3rem;border-radius:2px;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:0.95rem;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.download-box a:hover{background:var(--safety);color:var(--ink)}
+footer{border-top:2px solid var(--ink);padding:2rem 3rem;display:flex;justify-content:space-between;align-items:center;font-size:0.8rem;color:var(--muted);flex-wrap:wrap;gap:1rem;background:var(--enclosure2)}
+.footer-logo{font-family:'Saira Condensed',sans-serif;color:var(--ink);font-weight:700;text-transform:uppercase;letter-spacing:0.05em}
+footer a{color:var(--muted);text-decoration:none}
+footer a:hover{color:var(--ink)}
+@media(max-width:640px){nav .nav-links{display:none}.article-wrap{padding:2rem 1.2rem 4rem}h1{font-size:2rem}}
+
+@media(max-width:680px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}td,th{white-space:normal;word-break:break-word}}
+
+@media(max-width:680px){nav{padding:0.7rem 1rem;gap:0.6rem}.nav-cta{padding:0.4rem 0.7rem;font-size:0.75rem}nav>div>a:first-child:not(.nav-cta){display:none}}
+
+
+.nav-burger{display:none;background:none;border:none;font-size:1.5rem;color:var(--ink,#16181A);cursor:pointer;padding:0 0.3rem;line-height:1}
+@media(max-width:768px){
+.nav-burger{display:block;margin-left:auto}
+nav .nav-links.open{display:flex!important;flex-direction:column;position:absolute;top:100%;left:0;right:0;box-sizing:border-box;background:var(--enclosure2,#e8e9e4);border-bottom:2px solid var(--ink,#16181A);padding:0.8rem 1.2rem;gap:0.9rem;z-index:150;box-shadow:0 8px 20px rgba(0,0,0,0.15)}
+}
+
+@media(max-width:768px){nav>div>a:first-child:not(.nav-cta){display:none}.nav-cta{padding:0.4rem 0.7rem;font-size:0.75rem}.compare-table{min-width:0!important}}
+
+@media(max-width:768px){nav .nav-links.open a,nav .nav-links.open .nav-drop-label{white-space:normal!important;word-break:break-word}}
+
+@media(max-width:680px){pre,code{white-space:pre-wrap;word-break:break-word;max-width:100%;overflow-x:auto}}
+
+/* family slogan band, slim (2026-10-22) */
+.slogan-band.slim{background:var(--safety,#F2A900);border-bottom:2px solid var(--ink,#16181A);padding:0.5rem 1rem;text-align:center;color:var(--ink,#16181A);display:flex;gap:0.3rem 1rem;justify-content:center;align-items:baseline;flex-wrap:wrap}
+.slogan-band.slim .sb-main{font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:1.3rem;line-height:1.1;letter-spacing:0.05em;text-transform:uppercase}
+.slogan-band.slim .sb-sub{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;letter-spacing:0.05em;text-transform:uppercase}
+.slogan-band.slim a{color:var(--ink,#16181A);font-weight:700}
+@media(max-width:768px){.slogan-band.slim .sb-main{font-size:1.05rem}.slogan-band.slim .sb-sub{display:none}}
+</style>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-42Q8HEKC0X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    'ad_storage': 'denied',
+    'ad_user_data': 'denied',
+    'ad_personalization': 'denied',
+    'analytics_storage': 'denied'
+  });
+  try { if (localStorage.getItem('mm_consent') === 'granted') { gtag('consent', 'update', {'analytics_storage': 'granted'}); } } catch(e) {}
+  gtag('js', new Date());
+  gtag('config', 'G-42Q8HEKC0X');
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org","@type": "BreadcrumbList","itemListElement": [{"@type": "ListItem","position": 1,"name": "ModbusManager","item": "https://modbusmanager.com/"},{"@type": "ListItem","position": 2,"name": "Guides","item": "https://modbusmanager.com/modbus-device-guides.html"},{"@type": "ListItem","position": 3,"name": "ebm-papst EC Fan Modbus","item": "https://modbusmanager.com/ebm-papst-ec-fan-modbus.html"}]}
+</script>
+<style id="sf-css">
+footer.sf{display:block;text-align:left;padding:2.2rem 3rem 1.6rem;border-top:2px solid var(--ink,#16181A);background:var(--enclosure2,#E8EAE5);color:var(--muted,#5F5E5A);font-family:'Archivo',sans-serif;font-size:.92rem}
+footer.sf a{color:var(--muted,#5F5E5A);text-decoration:none}
+footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
+.sf-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.6rem 2rem;max-width:1100px}
+.sf-col{display:flex;flex-direction:column;gap:.45rem;min-width:0}
+.sf-h{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink,#16181A);font-weight:600;margin-bottom:.2rem}
+.sf-bot{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;align-items:baseline;justify-content:space-between;border-top:1px solid var(--steel,#B9BDB6);margin-top:1.8rem;padding-top:1rem;font-size:.85rem}
+.sf-logo{font-family:'Saira Condensed',sans-serif;color:var(--ink,#16181A);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+@media(max-width:768px){footer.sf{padding:1.8rem 1.2rem}.sf-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1100px){.sec-label,.eyebrow,.np-eyebrow,.np-specs span,.step-label,.def-label,.toc-label,.c-label,.q-k,.plan-label,.os-tag,.pro-tag,.ed,.sb-sub,.sb-sub a,.nd-head,.also-label,figcaption{font-size:11px!important}}
+.sf-swipe{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--amber-ink,#8A6200);text-align:right;margin:.3rem 0 .4rem}
+.sf-swipe[hidden]{display:none}
+</style>
+<style id="site-nav">
+/* site menu (tools/web-research/site-nav.js) */
+.nav-drop{position:relative;padding-bottom:0.6rem;margin-bottom:-0.6rem}
+.nav-drop-label{cursor:pointer;text-transform:uppercase;white-space:nowrap;color:inherit;display:inline-block}
+.nav-drop.nd-has>.nav-drop-label{color:var(--ink,#16181A);font-weight:600}
+.nav-drop-menu{position:absolute;top:100%;left:0;padding-top:0.6rem;display:none;z-index:200}
+.nav-drop:hover>.nav-drop-menu,.nav-drop:focus-within>.nav-drop-menu{display:block}
+.nd-box{display:flex;flex-direction:column;background:var(--enclosure2,#e8e9e4);border:1px solid var(--ink,#16181A);border-radius:3px;box-shadow:0 6px 20px rgba(0,0,0,0.18);padding:0.35rem 0;min-width:210px}
+.nav-drop-menu a,.nd-glabel{display:flex;align-items:center;gap:0.55rem;padding:0.45rem 1rem;white-space:nowrap;text-transform:none;font-family:'IBM Plex Mono',monospace;font-size:0.78rem;letter-spacing:0.02em;color:var(--ink,#16181A);text-decoration:none;background:none;border:none;text-align:left;cursor:pointer;width:100%;box-sizing:border-box}
+.nav-drop-menu a:hover,.nd-glabel:hover,.nd-group:hover>.nd-glabel,.nd-group.open>.nd-glabel{background:var(--safety,#F2A900);color:var(--ink,#16181A)}
+.nav-drop-menu .ni{display:inline-block;width:1.25rem;text-align:center;flex:none;font-size:0.9rem;line-height:1}
+.nav-drop-menu a.nd-sub{padding-left:2.1rem;font-size:0.75rem}
+.nav-drop-menu .nd-hot{color:#9A6700;font-weight:600}
+.nav-drop-menu a[aria-current="page"]{font-weight:700;box-shadow:inset 3px 0 0 var(--safety,#F2A900)}
+.nd-group.nd-has>.nd-glabel{font-weight:700}
+.nd-arrow{margin-left:auto;padding-left:1rem;font-size:0.7rem;color:var(--muted,#5F5E5A);display:inline-block;transform-origin:calc(50% + 0.5rem) 50%}
+.nd-group{position:relative}
+.nd-flyout{display:none;position:absolute;left:100%;top:-0.4rem;padding-left:0.25rem;z-index:210}
+.nd-group:hover>.nd-flyout,.nd-group:focus-within>.nd-flyout,.nd-group.open>.nd-flyout{display:block}
+.nd-head{font-family:'IBM Plex Mono',monospace;font-size:0.64rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted,#5F5E5A);padding:0.55rem 1rem 0.15rem;border-top:1px solid var(--steel,#B9BDB6);margin-top:0.25rem}
+.nd-box>.nd-head:first-child{border-top:none;margin-top:0}
+/* tablet (769-1100px): logo, six menu items and the button need ~840px; below that the menu
+   wrapped to two or three lines and the download button ran off the screen (2026-11-10).
+   769-900px gets the ☰ menu as on phones (the pages' own phone rules stop at 768px);
+   901-1100px keeps the row, tighter. The small text download link repeats the button,
+   so it goes in this range, as it already does on phones. */
+@media(min-width:769px) and (max-width:1100px){
+nav{gap:1rem!important;padding-left:1.2rem!important;padding-right:1.2rem!important}
+nav .nav-links{gap:1.1rem!important;letter-spacing:0.02em!important;white-space:nowrap}
+nav>div>a:not(.nav-cta){display:none!important}
+nav .nav-cta{white-space:nowrap;padding:0.45rem 0.9rem!important}
+}
+@media(min-width:769px) and (max-width:900px){
+nav .nav-burger{display:block!important;margin-left:auto}
+nav .nav-links{display:none!important}
+nav .nav-links.open{display:flex!important;flex-direction:column;position:absolute;top:100%;left:0;right:0;box-sizing:border-box;background:var(--enclosure2,#e8e9e4);border-bottom:2px solid var(--ink,#16181A);padding:0.8rem 1.2rem;gap:0.9rem;z-index:150;box-shadow:0 8px 20px rgba(0,0,0,0.15);white-space:normal;margin:0!important}
+}
+@media(max-width:900px){
+nav .nav-links.open{align-items:stretch;text-align:left}
+nav .nav-links.open .nav-drop{padding-bottom:0;margin-bottom:0}
+nav .nav-links.open .nav-drop-label{font-weight:700;color:var(--ink,#16181A)}
+nav .nav-links.open .nav-drop-menu{position:static;display:block;padding:0;margin:0.3rem 0 0.2rem}
+nav .nav-links.open .nd-box{border:none;box-shadow:none;background:none;padding:0;min-width:0}
+nav .nav-links.open .nav-drop-menu a,nav .nav-links.open .nd-glabel{padding:0.4rem 0;font-size:0.82rem;white-space:normal}
+nav .nav-links.open .nav-drop-menu a.nd-sub{padding-left:1.8rem}
+nav .nav-links.open .nd-flyout a[aria-current="page"]{padding-left:0.6rem}
+nav .nav-links.open .nd-flyout{position:static;padding:0 0 0.3rem 1.8rem;display:none}
+nav .nav-links.open .nd-group:hover>.nd-flyout,nav .nav-links.open .nd-group:focus-within>.nd-flyout{display:none}
+nav .nav-links.open .nd-group.open>.nd-flyout{display:block}
+nav .nav-links.open .nd-group.open>.nd-glabel,nav .nav-links.open .nd-group:hover>.nd-glabel{background:none}
+nav .nav-links.open .nd-group.open .nd-arrow{transform:rotate(90deg)}
+nav .nav-links.open .nd-head{padding:0.45rem 0 0.1rem}
+}
+.nav-search{position:relative}
+.nav-search .ns-link{text-decoration:none;display:inline-flex;align-items:center;line-height:1}
+.nav-search .ns-i{display:block}
+.nav-search .ns-link:hover .ns-i,.nav-search .ns-link[aria-current="page"] .ns-i{color:var(--amber-ink,#9A6700)}
+.nav-search .ns-l{display:none}
+nav .nav-links.open .nav-search .ns-l{display:inline;margin-left:0.45rem;font-size:0.82rem}
+.nav-search .ns-form{display:none;position:relative;margin:0}
+.nav-search .ns-form .ns-i{position:absolute;left:0.55rem;top:50%;transform:translateY(-50%);color:var(--muted,#5F5E5A);pointer-events:none}
+.nav-search .ns-in{width:180px;box-sizing:border-box;font:500 0.76rem 'IBM Plex Mono',monospace;letter-spacing:0.02em;text-transform:none;padding:0.45rem 0.6rem 0.45rem 1.95rem;border:1.5px solid var(--ink,#16181A);border-radius:3px;background:var(--plate,#fff);color:var(--ink,#16181A)}
+.nav-search .ns-in:focus{outline:2px solid var(--safety,#F2A900);outline-offset:1px}
+.nav-search .ns-drop{position:absolute;right:0;top:calc(100% + 0.4rem);width:340px}
+.ns-drop{background:var(--enclosure2,#e8e9e4);border:1px solid var(--ink,#16181A);border-radius:3px;box-shadow:0 8px 22px rgba(0,0,0,0.2);z-index:300;padding:0.3rem 0;text-transform:none;letter-spacing:normal;white-space:normal;text-align:left}
+.ns-drop[hidden]{display:none}
+.nav-search .ns-drop a,.nav-search .ns-drop .nd-t,.nav-search .ns-drop .nd-u,.nav-search .ns-drop .nd-none{text-transform:none!important;letter-spacing:normal!important;white-space:normal!important;overflow-wrap:anywhere}
+.ns-drop a{display:block;padding:0.45rem 0.9rem;text-decoration:none;color:var(--ink,#16181A)}
+.ns-drop a.on,.ns-drop a:hover{background:var(--safety,#F2A900)}
+.ns-drop .nd-t{display:block;font:600 0.86rem 'Archivo',sans-serif;line-height:1.3}
+.ns-drop .nd-u{display:block;font:0.66rem 'IBM Plex Mono',monospace;color:var(--muted,#5F5E5A);margin-top:0.1rem}
+.ns-drop .nd-none{padding:0.55rem 0.9rem;font-size:0.82rem;line-height:1.45;color:var(--body,#3d3d3a)}
+.ns-drop .nd-all{border-top:1px solid var(--steel,#B9BDB6);margin-top:0.2rem;font:600 0.7rem 'IBM Plex Mono',monospace;text-transform:uppercase!important;letter-spacing:0.04em!important}
+@media(min-width:1240px){.nav-search .ns-form{display:block}.nav-search .ns-link{display:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="logo">Modbus<span>Manager</span></a>
+    <button class="nav-burger" aria-label="Menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+  <ul class="nav-links">
+    <li class="nav-drop">
+      <span class="nav-drop-label" tabindex="0">Features &#9662;</span>
+      <div class="nav-drop-menu"><div class="nd-box">
+        <a href="/modbus-scanner.html" class="nd-hot"><span class="ni">&#128269;&#65039;</span>Modbus Scanner</a>
+        <a href="/modbus-slave-simulator.html"><span class="ni">&#129514;&#65039;</span>Slave Simulator</a>
+        <a href="/modbus-rtu-over-tcp.html" class="nd-sub"><span class="ni">&#128257;&#65039;</span>RTU over TCP</a>
+        <a href="/modbus-tcp-security-tls.html" class="nd-sub"><span class="ni">&#128274;&#65039;</span>Modbus TCP Security (TLS)</a>
+        <a href="/modbus-hmi-dashboard.html"><span class="ni">&#128202;&#65039;</span>HMI Dashboard</a>
+        <a href="/modbus-hmi-runtime.html" class="nd-sub"><span class="ni">&#128421;&#65039;</span>HMI Runtime (OEM)</a>
+        <a href="/modbus-data-logger-software.html"><span class="ni">&#128200;&#65039;</span>Data Logger</a>
+        <a href="/modbus-rtu-rs485-data-logger.html" class="nd-sub"><span class="ni">&#128223;&#65039;</span>RTU / RS-485 Logging</a>
+        <a href="/modbus-logging-interval-deadband.html" class="nd-sub"><span class="ni">&#9201;&#65039;</span>Interval &amp; Deadband</a>
+        <a href="/modbus-to-csv-logging.html" class="nd-sub"><span class="ni">&#128196;&#65039;</span>CSV Export</a>
+        <a href="/modbus-alarm-software.html"><span class="ni">&#128276;&#65039;</span>Alarms</a>
+        <a href="/modbus-gateway-software.html"><span class="ni">&#128256;&#65039;</span>Gateway</a>
+        <a href="/modbus-to-mqtt.html" class="nd-sub"><span class="ni">&#128225;&#65039;</span>Modbus to MQTT</a>
+        <a href="/modbus-structured-text-scripting.html"><span class="ni">&#127991;&#65039;</span>Tags &amp; Structured Text</a>
+      </div></div>
+    </li>
+    <li class="nav-drop nd-has">
+      <span class="nav-drop-label" tabindex="0">Guides &#9662;</span>
+      <div class="nav-drop-menu"><div class="nd-box">
+        <a href="/modbus-device-guides.html"><span class="ni">&#128218;&#65039;</span>All guides</a>
+        <div class="nd-group">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#9728;&#65039;</span>Solar &amp; inverters<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/huawei-smartlogger-modbus.html">Huawei SmartLogger</a>
+            <a href="/huawei-sun2000-modbus.html">Huawei SUN2000</a>
+            <a href="/huawei-sun2000-home-assistant.html">SUN2000 &rarr; Home Assistant</a>
+            <a href="/sungrow-inverter-modbus.html">Sungrow Inverters</a>
+            <a href="/sunspec-modbus-sma-fronius-solaredge.html">SunSpec: SMA, Fronius, SolarEdge</a>
+            <a href="/fronius-gen24-modbus.html">Fronius GEN24 inverter</a>
+            <a href="/sma-sunny-tripower-modbus.html">SMA Sunny Tripower</a>
+            <a href="/solaredge-modbus.html">SolarEdge Inverters</a>
+            <a href="/victron-gx-modbus-tcp.html">Victron Cerbo GX</a>
+            <a href="/goodwe-et-hybrid-modbus.html">GoodWe ET Hybrid</a>
+            <a href="/solis-inverter-modbus.html">Solis inverter</a>
+            <a href="/deye-sunsynk-growatt-modbus.html">Deye, Sunsynk &amp; Growatt</a>
+            <a href="/lufft-ws-weather-sensor-modbus.html">Lufft WS weather sensors</a>
+          </div></div>
+        </div>
+        <div class="nd-group">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#128268;&#65039;</span>EV charging<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/alfen-eve-modbus.html">Alfen Eve EV charger</a>
+          </div></div>
+        </div>
+        <div class="nd-group">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#9889;&#65039;</span>Energy meters<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/schneider-powerlogic-pm5000-modbus.html">Schneider PM5000</a>
+            <a href="/schneider-pm3200-modbus.html">Schneider PM3250</a>
+            <a href="/schneider-iem3000-modbus.html">Schneider iEM3250</a>
+            <a href="/chint-dtsu666-modbus.html">Chint DTSU666 energy meter</a>
+            <a href="/eastron-sdm630-modbus.html">Eastron SDM630</a>
+            <a href="/eastron-sdm120-modbus.html">Eastron SDM120</a>
+            <a href="/eastron-sdm230-sdm72-modbus.html">Eastron SDM230 / SDM72</a>
+            <a href="/carlo-gavazzi-em24-em340-modbus.html">Carlo Gavazzi EM340 / EM24</a>
+            <a href="/janitza-umg-96-pa-modbus.html">Janitza UMG 96-PA</a>
+            <a href="/siemens-pac3200-modbus.html">Siemens SENTRON PAC3200</a>
+            <a href="/socomec-diris-a40-modbus.html">Socomec DIRIS A-40</a>
+            <a href="/wattnode-modbus.html">WattNode</a>
+            <a href="/abb-b23-b24-modbus.html">ABB B23 / B24</a>
+            <a href="/tuf2000-flow-meter-modbus.html">TUF-2000 flow meter</a>
+          </div></div>
+        </div>
+        <div class="nd-group">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#9832;&#65039;</span>Heat pumps &amp; HVAC<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/nibe-s-series-modbus.html">NIBE S-series heat pumps</a>
+            <a href="/coolmaster-vrf-modbus.html">CoolMasterNet VRF</a>
+            <a href="/grundfos-magna3-cim-modbus.html">Grundfos MAGNA3 (CIM)</a>
+            <a href="/carel-pco-modbus.html">Carel pCO (chiller / AHU)</a>
+          </div></div>
+        </div>
+        <div class="nd-group nd-has">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#9881;&#65039;</span>Drives &amp; EC fans<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/abb-acs580-modbus.html">ABB ACS580</a>
+            <a href="/abb-acs880-modbus.html">ABB ACS880</a>
+            <a href="/abb-ach580-modbus.html">ABB ACH580</a>
+            <a href="/danfoss-vlt-fc102-fc302-modbus.html">Danfoss FC 102 / FC 302</a>
+            <a href="/schneider-altivar-atv320-atv630-modbus.html">Schneider ATV320 / ATV630</a>
+            <a href="/siemens-sinamics-g120-modbus.html">Siemens SINAMICS G120</a>
+            <a href="/powerflex-525-modbus.html">PowerFlex 525</a>
+            <a href="/durapulse-gs20-modbus.html">DURApulse GS20</a>
+            <a href="/delta-vfd-ms300-modbus.html">Delta MS300 / C2000</a>
+            <a href="/yaskawa-v1000-modbus.html">Yaskawa V1000</a>
+            <a href="/modbus-hmi-ebm-papst.html">ebm-papst EC Fan</a>
+            <a href="/ebm-papst-ec-fan-modbus.html" aria-current="page">ebm-papst EC fan registers</a>
+            <a href="/modbus-vfd-speed-reference.html">VFD Speed Registers</a>
+          </div></div>
+        </div>
+        <div class="nd-group">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#127981;&#65039;</span>Siemens PLCs<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/modbus-hmi-siemens-s7-1200.html">Siemens S7-1200 HMI</a>
+            <a href="/siemens-s7-put-get.html">Siemens S7 PUT/GET</a>
+          </div></div>
+        </div>
+        <div class="nd-group">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#127899;&#65039;</span>Controllers<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/omron-e5cc-modbus.html">Omron E5CC temperature controller</a>
+            <a href="/danfoss-ak-cc-350-modbus.html">Danfoss AK-CC 350 case controller</a>
+            <a href="/danfoss-erc-21x-modbus.html">Danfoss ERC 21x refrigeration controller</a>
+            <a href="/deepsea-dse7320-modbus.html">Deep Sea DSE7320 generator</a>
+            <a href="/deepsea-dse8610-modbus.html">Deep Sea DSE8610 load share</a>
+            <a href="/woodward-easygen-3000-modbus.html">Woodward easYgen-3000 generator</a>
+            <a href="/smartgen-hgm6100-modbus.html">SmartGen HGM6120NC generator</a>
+          </div></div>
+        </div>
+        <a href="/register-map-service.html"><span class="ni">&#128203;&#65039;</span>Register Map from your PDF</a>
+        <a href="/workspace.html"><span class="ni">&#128190;&#65039;</span>Workspaces: open &amp; use</a>
+        <a href="/manual.html"><span class="ni">&#128214;&#65039;</span>Documentation</a>
+        <a href="/modbus-poll-alternative.html"><span class="ni">&#9878;&#65039;</span>vs Modbus Poll</a>
+      </div></div>
+    </li>
+    <li><a href="/#pro">Pro</a></li>
+    <li><a href="/#pricing">Pricing</a></li>
+    <li><a href="/#support">Support</a></li>
+    <li><a href="https://bacmanager.com">BACManager &#8599;</a></li>
+    <li class="nav-search"><form class="ns-form" role="search" action="/search.html" method="get"><svg class="ns-i" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.6 15.6L21 21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><input class="ns-in" type="search" name="q" placeholder="Search devices…" autocomplete="off" spellcheck="false" aria-label="Search this site"><div class="ns-drop" role="listbox" hidden></div></form><a class="ns-link" href="/search.html" title="Search this site" aria-label="Search this site"><svg class="ns-i" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.6 15.6L21 21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><span class="ns-l">Search</span></a><script src="/search.js" defer></script></li>
+  </ul>
+  <div style="display:flex;gap:12px;align-items:center">
+    <a href="#download" data-dl="github.com/vend123/modbusmanager-downloads/releases/download/pro-v1.10.1/Modbus.Manager.Pro.Setup.1.10.1.exe" class="nav-cta" onclick="gtag('event', 'trial_download', {'event_category': 'Download', 'event_label': 'ModbusManagerPro-ebm-papst-Nav', 'product': 'pro', 'value': 1})">Download free Pro trial</a>
+  </div>
+</nav>
+<div class="slogan-band slim">
+  <span class="sb-main">Every device. One tool. Pay once.</span>
+  <span class="sb-sub">Modbus &middot; BACnet &middot; Siemens S7 &middot; one-time licence &middot; also from us: <a href="https://bacmanager.com">BACManager&nbsp;&#8599;</a></span>
+</div>
+<div class="hazard"></div>
+
+<div class="article-wrap">
+
+  <div class="breadcrumb">
+    <a href="/">ModbusManager</a> &rsaquo; Guides &rsaquo; ebm-papst EC Fan Modbus
+  </div>
+
+  <h1>ebm-papst EC Fan Modbus Registers: Setpoint D001, Speed D010, Motor Status D011 and the 64000 Scale</h1>
+
+  <p class="lead">How to run an ebm-papst EC fan with integrated <strong>MODBUS-RTU</strong> electronics from a Modbus master: the hexadecimal D-registers and the decimal numbers on the wire, why a fresh fan ignores the setpoint, the 64000 speed scale, the motor status and warning bits, and how to change the address or baud rate without losing the fan. Everything here comes from ebm-papst's own documents: the MODBUS parameter specification V6.2 and the MODBUS checklist for PLC systems.</p>
+
+  <figure style="margin:1.8rem 0;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--ink)">
+    <img src="/ebm-papst-ec-fan-dashboard.png" width="1320" height="825" loading="lazy" decoding="async"
+         alt="ModbusManager Pro dashboard for an ebm-papst EC fan on MODBUS-RTU, unit 1: drive faceplate running at 70 % with setpoint 70 % and 409 W, actual speed 1015 rpm and setpoint 1015 rpm of a maximum speed of 1450 rpm, modulation level 67.9 %, power 409 W from D027 and 409.5 W calculated from the relative power D021, DC link 559.4 V, module temperature 41 °C, energy counter 18 734 kWh, set value source RS485, speed control mode, motor status and warning bits all clear, and a trend of speed, setpoint and modulation level"
+         style="width:100%;height:auto;display:block">
+    <figcaption style="font-family:'IBM Plex Mono',monospace;font-size:.68rem;color:var(--steel);padding:.6rem .9rem;background:var(--ink)">
+      The free workspace below on a simulated EC fan built from ebm-papst's register map. The speed 44800 from D010 becomes 1015 rpm only together with the maximum speed 1450 rpm from D119.
+    </figcaption>
+  </figure>
+
+  <h2>Which Fans This Covers</h2>
+  <p>ebm-papst builds Modbus into the electronics of many of its EC fans and motors: RadiCal and RadiPac centrifugal fans, axial EC fans and others with an RS-485 connection. The register map below is the <strong>&ldquo;ebm-papst product range&rdquo; specification V6.2</strong>. A fan that follows it answers <strong>0x0011</strong> in input register D000 (Identification). Read D000 first. ebm-papst says that a device with another identification does not follow this document. Older fans have their own MODBUS specification, and some parameters (power in W, the energy counter) only came with V6.</p>
+  <div class="callout">
+    <strong>ebmBUS is not MODBUS.</strong> ebm-papst publishes two separate specifications: MODBUS and ebmBUS. This page and ModbusManager cover MODBUS-RTU only. The data sheet of the fan says which interface it has. ebm-papst sends the current specifications for both after a free registration on its download page. The MODBUS checklist for PLC systems can be downloaded without registering.
+  </div>
+
+  <h2>Connection Settings</h2>
+  <table>
+    <tr><th>Setting</th><th>Value</th><th>Notes</th></tr>
+    <tr><td>Interface</td><td class="mono">RS-485, two-wire, half duplex</td><td>ebm-papst <strong>RSA = D1</strong>, <strong>RSB = D0</strong> in Modbus terms</td></tr>
+    <tr><td>Mode</td><td class="mono">RTU</td><td>ASCII is not supported</td></tr>
+    <tr><td>Baud rate</td><td class="mono">19200 (recommended)</td><td>1200 to 115200 possible, register D149</td></tr>
+    <tr><td>Frame</td><td class="mono">8E1 (recommended)</td><td>8O1, 8N2, 8N1 possible, register D14A</td></tr>
+    <tr><td>Address</td><td class="mono">1 from the factory</td><td>1&ndash;247, register D100; 0 = broadcast, no answer</td></tr>
+    <tr><td>Timeout</td><td class="mono">about 150 ms</td><td>ebm-papst gives a response time of about 100 ms</td></tr>
+    <tr><td>Function codes</td><td class="mono">03, 04, 06, 08, 16</td><td>FC08 subfunction 0000 only. Plus ebm-papst's own 0x43, 0x44, 0x46, 0x50 (addressing by serial number)</td></tr>
+    <tr><td>Per read</td><td class="mono">max. 37 registers</td><td>The telegram is limited to 80 bytes; 38 registers or more gives exception 03</td></tr>
+  </table>
+
+  <h2>Hex Registers, Decimal on the Wire</h2>
+  <p>ebm-papst numbers its registers in hexadecimal: <strong>D000 to D1FF</strong> and beyond. That number goes into the Modbus frame unchanged. Current speed D010 is <strong>0xD010 = 53264</strong>, with no +1 and no 30001 or 40001 prefix. Many tools take decimal addresses, so enter 53264. If your master counts from 1, it sends 53265, which is the motor status. ebm-papst's checklist warns that an offset like this gives <em>wrong values without an error</em>. Their test: read input register D023 (the 0&ndash;10 V input), turn a 0&ndash;10 V signal up and down, and watch it move from 0 to FFFF. If nothing moves, try D024.</p>
+  <p>The addresses are above 9999, so the master must support extended addressing. ebm-papst notes that older SIMATIC PLCs cannot read input registers beyond 9999. Feedback values are <strong>input registers (FC04)</strong>; settings are <strong>holding registers (FC03, written with FC06 or FC16)</strong>. Some numbers exist in both tables with different meanings: input D010 is the actual speed, holding D010 is the remote-control value for the 0&ndash;10 V output.</p>
+
+  <h2>Input Registers (FC04): Feedback</h2>
+  <table>
+    <tr><th>Register</th><th>Decimal</th><th>Value</th><th>Coding</th></tr>
+    <tr><td class="mono">D000</td><td class="mono">53248</td><td>Identification</td><td>0x0011 = product range, spec 6.2</td></tr>
+    <tr><td class="mono">D010</td><td class="mono">53264</td><td><strong>Current speed</strong></td><td>rpm = value / 64000 &times; maximum speed (D119)</td></tr>
+    <tr><td class="mono">D011</td><td class="mono">53265</td><td><strong>Motor status</strong></td><td>error bits, see below; 0 = no error</td></tr>
+    <tr><td class="mono">D012</td><td class="mono">53266</td><td><strong>Warning</strong></td><td>warning bits, see below</td></tr>
+    <tr><td class="mono">D013</td><td class="mono">53267</td><td>DC-link voltage</td><td>V = value / 256 &times; reference Uz</td></tr>
+    <tr><td class="mono">D014</td><td class="mono">53268</td><td>DC-link current</td><td>A = value / 256 &times; reference Iz</td></tr>
+    <tr><td class="mono">D015 / D016 / D017</td><td class="mono">53269&ndash;53271</td><td>Module / motor / electronics temperature</td><td>&deg;C, signed integer</td></tr>
+    <tr><td class="mono">D018</td><td class="mono">53272</td><td>Current direction of rotation</td><td>0 counter-clockwise, 1 clockwise</td></tr>
+    <tr><td class="mono">D019</td><td class="mono">53273</td><td>Current modulation level</td><td>% = value / 65536 &times; 100</td></tr>
+    <tr><td class="mono">D01A</td><td class="mono">53274</td><td>Current set value</td><td>coded like the setpoint D001</td></tr>
+    <tr><td class="mono">D01C</td><td class="mono">53276</td><td>Enable / Disable input state</td><td>0 = motor stop, 1 = start permitted</td></tr>
+    <tr><td class="mono">D021</td><td class="mono">53281</td><td>Current power, relative</td><td>W = value / 65535 &times; ref. Uz &times; ref. Iz</td></tr>
+    <tr><td class="mono">D027</td><td class="mono">53287</td><td><strong>Current power</strong></td><td>W, directly</td></tr>
+    <tr><td class="mono">D028</td><td class="mono">53288</td><td>Current set value source</td><td>0 Ain1, 1 RS485, 2 Ain2, 3 PWMin3, <strong>255 fail-safe</strong></td></tr>
+    <tr><td class="mono">D029 / D02A</td><td class="mono">53289 / 53290</td><td>Energy consumption counter</td><td>kWh since delivery, 32-bit, D029 high word</td></tr>
+  </table>
+  <p>D01F, D020, D022, D025 and D026 are reserved. Reading them is legal, because the fan returns exception 02 only outside D000&ndash;D2FE. Their content is not documented, so the workspace reads D010&ndash;D01E, D021 and D027&ndash;D02A as three blocks. D027, D028 and the energy counter were added in specification V6.00. On an older fan, use D021 and the two reference values instead.</p>
+
+  <h2>Holding Registers (FC03 / FC06): Control and Settings</h2>
+  <table>
+    <tr><th>Register</th><th>Decimal</th><th>Parameter</th><th>Coding</th><th>Password</th></tr>
+    <tr><td class="mono">D000</td><td class="mono">53248</td><td>Reset</td><td>bit 0 software reset, <strong>bit 1 transfer parameter (2)</strong>, <strong>bit 2 reset error (4)</strong>, bit 3 boot-loader reset; bits clear themselves</td><td>no</td></tr>
+    <tr><td class="mono">D001</td><td class="mono">53249</td><td><strong>Setpoint</strong></td><td>speed control: 64000 = maximum speed; open-loop: 65536 = 100 %; 0 = stop</td><td>no</td></tr>
+    <tr><td class="mono">D002&ndash;D004</td><td class="mono">53250&ndash;53252</td><td>Password</td><td>6 bytes, cleared after 4 minutes</td><td>&mdash;</td></tr>
+    <tr><td class="mono">D009 / D00A</td><td class="mono">53257 / 53258</td><td>Operating hours / minutes</td><td>counters</td><td>read only</td></tr>
+    <tr><td class="mono">D00F</td><td class="mono">53263</td><td><strong>Enable / Disable</strong></td><td>0 off, 1 on; only counts when D16A = 1</td><td>no</td></tr>
+    <tr><td class="mono">D100</td><td class="mono">53504</td><td><strong>Fan address</strong></td><td>1&ndash;247</td><td>no</td></tr>
+    <tr><td class="mono">D101</td><td class="mono">53505</td><td><strong>Set value source</strong></td><td>0 analog Ain1 (factory), <strong>1 RS485</strong>, 2 Ain2, 3 PWM</td><td>no</td></tr>
+    <tr><td class="mono">D103</td><td class="mono">53507</td><td>Store set value</td><td>0 no, 1 yes (and restart with it after power-up)</td><td>no</td></tr>
+    <tr><td class="mono">D106</td><td class="mono">53510</td><td>Operating mode (parameter set 1)</td><td>0 speed control, 1 sensor control, 2 open-loop</td><td>no</td></tr>
+    <tr><td class="mono">D119</td><td class="mono">53529</td><td><strong>Maximum speed</strong></td><td>rpm; the reference for every speed value</td><td>yes</td></tr>
+    <tr><td class="mono">D11F / D120</td><td class="mono">53535 / 53536</td><td>Ramp-up / ramp-down</td><td>value &times; 2.5 s for the full range</td><td>no</td></tr>
+    <tr><td class="mono">D149 / D14A</td><td class="mono">53577 / 53578</td><td>Baud rate / parity</td><td>4 = 19200, 5 = 38400, 3 = 9600 &middot; 0 = 8E1, 1 = 8O1, 2 = 8N2, 3 = 8N1</td><td>yes</td></tr>
+    <tr><td class="mono">D15C / D15D / D15E</td><td class="mono">53596&ndash;53598</td><td>Fail-safe source / set value / delay</td><td>0 inactive, 1 use D15D &middot; coded like D001 &middot; value &times; 100 ms</td><td>yes</td></tr>
+    <tr><td class="mono">D16A</td><td class="mono">53610</td><td>Enable / Disable source</td><td>0 inactive, 1 parameter D00F, 2&ndash;6 digital inputs</td><td>no</td></tr>
+    <tr><td class="mono">D1A0 / D1A1</td><td class="mono">53664 / 53665</td><td>DC-link voltage / current reference</td><td>value &times; 20 mV / value &times; 2 mA</td><td>read only</td></tr>
+    <tr><td class="mono">D1A2&ndash;D1AA</td><td class="mono">53666&ndash;53674</td><td>Serial number, production date, fan type</td><td>ASCII and YY/WW</td><td>read only</td></tr>
+  </table>
+  <p>&ldquo;Password&rdquo; means the parameter needs ebm-papst's <em>customer</em> authorization. Write the password to D002&ndash;D004 first; ebm-papst prints it in its public MODBUS checklist (item 13). It stays valid for about four minutes. Without it the fan answers FC06 with <strong>exception 04</strong>. D00F, D101 and the other parameters marked &ldquo;no&rdquo; can be written without a password. Read only means only ebm-papst can write it.</p>
+
+  <h2>Setting the Speed: Three Things Before D001 Works</h2>
+  <ol>
+    <li><strong>Set value source = RS485.</strong> From the factory the fan takes its set value from the 0&ndash;10 V input. ebm-papst's checklist puts it plainly: in that mode the set value over MODBUS is ignored. Write <code>D101 = 1</code>.</li>
+    <li><strong>Transfer the parameter.</strong> Registers from D100 up live in EEPROM. A change takes effect only after <code>D000 = 2</code> (transfer parameter) or a power cycle. Without it, D101 reads back 1 but the fan still follows the analog input.</li>
+    <li><strong>Enable.</strong> If D16A (Enable / Disable source) is 1, the fan runs only with <code>D00F = 1</code>. If an enable input is configured, the terminal decides. D01C shows the result.</li>
+  </ol>
+  <p>Then write the setpoint to D001. In speed control (D106 = 0), <strong>64000 = maximum speed D119</strong>: 70 % is 44800, and with D119 = 1450 rpm that is 1015 rpm. In open-loop mode (D106 = 2) the same register is a modulation level with 65536 = 100 %. The lowest 4 bits are ignored. D010 actual speed uses the same 64000 scale, so read D119 once and convert. A value of 44800 alone tells you nothing in rpm.</p>
+  <p>ebm-papst's recommended first-time setup, from the checklist: D101 = 1, D103 = 0, D104 = 1, D105 = 0, D106 = 2 (open-loop) or 0 (speed control), then D000 = 2. Read D119, and D1A0 and D1A1 if you want to calculate power from D021.</p>
+
+  <div class="callout">
+    <strong>Do not write EEPROM registers in a loop.</strong> The fan's EEPROM survives about 100 000 writes, according to ebm-papst. Every write to D100 or above goes into it, and so does every D001 setpoint while &ldquo;store set value&rdquo; D103 = 1. Set <code>D103 = 0</code> when a controller sends the setpoint continuously, and write D1xx parameters only at commissioning. With D103 = 0 the fan does not restart by itself after a power cut, so the master has to send the setpoint again.
+  </div>
+
+  <h2>Motor Status D011 and Warning D012</h2>
+  <table>
+    <tr><th>Bit</th><th>Motor status D011 (error)</th><th>Warning D012 (pre-warning)</th></tr>
+    <tr><td class="mono">15</td><td>&mdash;</td><td>LRF: shedding function active</td></tr>
+    <tr><td class="mono">14</td><td>&mdash;</td><td>UeHigh: line voltage high</td></tr>
+    <tr><td class="mono">12</td><td>UzLow: DC-link undervoltage</td><td>UzHigh: DC-link voltage high</td></tr>
+    <tr><td class="mono">10</td><td>RL_Cal: rotor position sensor calibration error</td><td>Kabelbr.: open circuit at the analog or PWM set value input</td></tr>
+    <tr><td class="mono">9</td><td>&mdash;</td><td>n_Low: speed below the rotation monitoring limit</td></tr>
+    <tr><td class="mono">8</td><td>n_Limit: speed limit exceeded</td><td>RL_Cal: calibration in progress</td></tr>
+    <tr><td class="mono">7</td><td><strong>BLK: motor blocked</strong></td><td>Brems: braking mode (driven the wrong way from outside at high speed)</td></tr>
+    <tr><td class="mono">6</td><td>HLL: Hall sensor error</td><td>UzLow: DC-link voltage low</td></tr>
+    <tr><td class="mono">5</td><td>TFM: motor overheating</td><td>TEI_high: electronics temperature high</td></tr>
+    <tr><td class="mono">4</td><td><strong>FB: fan bad, set with every error</strong></td><td>TM_high: motor temperature high</td></tr>
+    <tr><td class="mono">3</td><td>SKF: communication error between the two controllers</td><td>TE_high: power module temperature high</td></tr>
+    <tr><td class="mono">2</td><td>TFE: output stage overheating</td><td>P_Limit: power limiter in action</td></tr>
+    <tr><td class="mono">1</td><td>&mdash;</td><td>L_high: line impedance too high</td></tr>
+    <tr><td class="mono">0</td><td>PHA: phase failure (3~) or line undervoltage (1~)</td><td>I_Limit: current limitation in action</td></tr>
+  </table>
+  <p>Bit 4 (FB) is the one to alarm on: it is set whenever any error is present. The other bits say which one. Reset errors with <code>D000 = 4</code> (bit 2). The fan also resets all errors when Enable goes from enabled to disabled. A warning means a limit is close. The fan keeps running, possibly limited (P_Limit, I_Limit).</p>
+
+  <h2>Power, DC Link and Energy</h2>
+  <p>Power comes twice. <strong>D027 is watts</strong>, ready to use. <strong>D021 is relative</strong>: watts = D021 / 65535 &times; (D1A0 &times; 0.02 V) &times; (D1A1 &times; 0.002 A). The DC-link registers use the same references divided by 256: Uz = D013 / 256 &times; reference Uz. The references differ from fan to fan, so read D1A0 and D1A1 from each fan instead of copying them. The workspace below shows D027 and the value calculated from D021 side by side. The energy counter D029/D02A is in <strong>kWh</strong> since delivery, 32 bits, high word first. Temperatures D015&ndash;D017 are whole &deg;C and signed, so read them as Int16.</p>
+
+  <h2>Fail-Safe: Why the Fan Changes Speed by Itself</h2>
+  <p>With the set value coming over RS485 and fail-safe active (D15C not 0), the fan watches the bus. If no command reaches it for the <strong>fail-safe time delay D15E</strong> (value &times; 100 ms), it switches to the fail-safe set value D15D and to the fail-safe direction D15B. D028 then reads 255. ebm-papst's checklist describes the classic case: a BMS that polls every two minutes, against a delay of at most 25.5 s on MODBUS 5 fans. The fan keeps changing speed and it looks like a fault. Poll each fan faster than its delay, or set D15C = 0 if the BMS cannot. It is a safety function, so decide on purpose.</p>
+
+  <h2>Many Fans on One Line, Address and Baud Changes</h2>
+  <ul>
+    <li><strong>Unique addresses.</strong> Every fan leaves the factory at address 1. ebm-papst recommends keeping 1 free on a running installation, so a replacement fan can be connected and re-addressed. Write the new address to D100, then <code>D000 = 2</code>. From then on the fan answers at the new address.</li>
+    <li><strong>All fans at address 1?</strong> Connect them one at a time. ebm-papst's EC-Control software reads and sets fan addresses. The specification also has commands 0x43&ndash;0x50 that address a fan by its serial number, and an auto-addressing mode (D00C) that counts pulses on input Din1 passed from fan to fan over an extra wire.</li>
+    <li><strong>Baud rate and parity</strong> (password needed): write the password, D149, D14A, then <code>D000 = 2</code>. The fan answers with the new setting from then on, so change the master right away. Only all fans on one line together, and preferably not at all: ebm-papst advises staying on 19200 8E1.</li>
+    <li><strong>Unknown setting?</strong> Use the interface emergency function. Switch the fan off and on, set the master to 19200 8E1, and send &ldquo;read D149, 2 registers&rdquo; eleven times. After 10 bad telegrams the fan talks 19200 8E1, after 10 more 2400 8E1, then its own setting again. The answer tells you what is stored.</li>
+    <li><strong>Polling time.</strong> About 100 ms per answer: a line of 20 fans with three requests each needs about 6 s per round. Keep that under the fail-safe delay.</li>
+  </ul>
+
+  <h2>A Frame, Byte by Byte</h2>
+  <p>Unit 1. The CRC goes low byte first.</p>
+  <table>
+    <tr><th></th><th>Bytes</th><th>Meaning</th></tr>
+    <tr><td>Read speed</td><td class="mono">01 04 D0 10 00 01 08 CF</td><td>FC04, input register 0xD010 = 53264, 1 register</td></tr>
+    <tr><td>Response</td><td class="mono">01 04 02 AF 00 C4 C0</td><td><span class="mono">0xAF00</span> = 44800 &rarr; 44800 / 64000 &times; 1450 = <strong>1015 rpm</strong></td></tr>
+    <tr><td>Read max. speed</td><td class="mono">01 03 D1 19 00 01 6C F1</td><td>FC03, holding 0xD119; answer <span class="mono">05 AA</span> = 1450 rpm</td></tr>
+    <tr><td>Source = RS485</td><td class="mono">01 06 D1 01 00 01 20 F6</td><td>FC06, D101 = 1 (EEPROM)</td></tr>
+    <tr><td>Transfer parameter</td><td class="mono">01 06 D0 00 00 02 30 CB</td><td>D000 = 2: the change takes effect</td></tr>
+    <tr><td>Setpoint 70 %</td><td class="mono">01 06 D0 01 AF 00 9D 3A</td><td>D001 = 44800; the fan echoes the frame</td></tr>
+    <tr><td>No password</td><td class="mono">01 86 04 43 A3</td><td>exception 04 on a write to D149</td></tr>
+  </table>
+
+  <h2>Common Mistakes</h2>
+  <ul>
+    <li><strong>Setpoint written, fan does not react:</strong> D101 is still 0 (0&ndash;10 V), or D101 was written without <code>D000 = 2</code>, or Enable is off (D01C = 0).</li>
+    <li><strong>Values that make no sense, no error:</strong> a +1 offset in the master. 53264 is D010; 53265 is the motor status.</li>
+    <li><strong>&ldquo;Illegal data address&rdquo;:</strong> the address is outside D000&ndash;D5FF / D000&ndash;D2FE, usually 30001 or 40001 added in front, or the master cannot address above 9999.</li>
+    <li><strong>&ldquo;Illegal data value&rdquo; on a read:</strong> more than 37 registers in one request.</li>
+    <li><strong>Exception 04 on a write:</strong> the parameter needs the customer password, or only ebm-papst may write it.</li>
+    <li><strong>Speed reads 44800 instead of rpm:</strong> scale with D119; 64000 = maximum speed.</li>
+    <li><strong>Fan drops to another speed every so often:</strong> fail-safe; poll faster than D15E or switch it off.</li>
+    <li><strong>No answer at all:</strong> wrong baud or parity (use the emergency function), RSA/RSB swapped, two fans on the same address, or an ebmBUS fan.</li>
+  </ul>
+
+  <h2>Step-by-Step: Reading an EC Fan with ModbusManager</h2>
+  <ol>
+    <li>Wire a USB&ndash;RS-485 adapter: D1 to RSA, D0 to RSB. Terminate the line at both ends.</li>
+    <li>In ModbusManager choose RTU, the COM port, 19200, Even, 1 stop bit, timeout 150 ms or more.</li>
+    <li>Poll FC04 from address 53264, quantity 15: D010 speed to D01E. D000 at 53248 should read 17 (0x0011).</li>
+    <li>Poll FC03 at 53529 for D119. Speed in rpm = D010 / 64000 &times; D119.</li>
+    <li>Open the workspace below to get all values named and scaled, the status bits decoded and the setpoint on a faceplate.</li>
+  </ol>
+
+  <h2>Download a Ready-Made Workspace</h2>
+  <ul>
+    <li>Fourteen polls: the feedback block D010&ndash;D01E, power D021 and D027&ndash;D02A with FC04; setpoint, enable, address, set value source, mode, maximum speed, ramps, interface, fail-safe and references with FC03. No block crosses a reserved register.</li>
+    <li>45 tags with ebm-papst's names and scaling: speed, status, warning, DC link, temperatures, modulation, power, set value source, energy, setpoint and all commissioning parameters.</li>
+    <li>A script that turns the 64000 scale into rpm and %, the DC-link values and D021 into V, A and W.</li>
+    <li>A dashboard: drive faceplate with the setpoint as % of maximum speed (writes D001), error reset (D000 = 4), fault from D011 bit 4 and warning from D012; a spinning fan, a speed gauge, power from D027 and D021, DC link, temperatures, energy, set value source and mode, the motor status and warning bits, and a trend of speed, setpoint and modulation level.</li>
+  </ul>
+  <div class="callout">
+    <strong>Writes only the setpoint and the error reset.</strong> The fan must already have D101 = 1 (RS485) and, in speed control, D106 = 0. The workspace writes no EEPROM parameter and no password. Unit ID 1; change it in the polls and tags for another address. The speed gauge goes to 1500 rpm, so set its maximum to your fan's D119. Tags, script and dashboard are ModbusManager Pro features. Standard opens the poll windows only.
+  </div>
+  <div class="download-box">
+    <div>
+      <h3>ebm-papst_EC_fan.json</h3>
+      <p>ebm-papst EC fan workspace (MODBUS-RTU, specification V6.2). Open via Workspace &rsaquo; Open in ModbusManager Pro, or from the in-app Device library.</p>
+    </div>
+    <a href="/ebm-papst_EC_fan.json" download>Download Workspace</a>
+  </div>
+
+  <div class="cta-box">
+    <div>
+      <h3>Try it with ModbusManager Pro</h3>
+      <p>Drive faceplate, status-word bits and historian for every fan on the line, and one Modbus TCP or MQTT map for the BMS. Free 14-day trial. No credit card. Windows 10/11.</p>
+    </div>
+    <a href="#download" data-dl="github.com/vend123/modbusmanager-downloads/releases/download/pro-v1.10.1/Modbus.Manager.Pro.Setup.1.10.1.exe" onclick="gtag('event', 'trial_download', {'event_category': 'Download', 'event_label': 'ModbusManagerPro-ebmEC-Body', 'product': 'pro', 'value': 1})">Download Pro Trial</a>
+  </div>
+
+  <p>A whole bank of EC fans on one screen, with a free 16-fan demo file: <a href="/modbus-hmi-ebm-papst.html">ebm-papst EC fan HMI</a>. Drives on the same air handler: <a href="/danfoss-vlt-fc102-fc302-modbus.html">Danfoss FC 102</a>, <a href="/abb-ach580-modbus.html">ABB ACH580</a>. Speed references across brands: <a href="/modbus-vfd-speed-reference.html">VFD speed registers</a>. All guides: <a href="/modbus-device-guides.html">Modbus device guides</a>.</p>
+
+  <h2>Frequently Asked Questions</h2>
+
+  <h3>How do I set the speed of an ebm-papst EC fan over Modbus?</h3>
+  <p>Write the setpoint to holding register D001 (decimal 53249) with FC06. In speed control, 64000 is the fan's maximum speed (D119), so 70 % is 44800. First set D101 = 1 (set value source RS485) and write D000 = 2 to activate it. From the factory the fan follows its 0&ndash;10 V input and ignores D001.</p>
+
+  <h3>What are the Modbus registers of an ebm-papst EC fan?</h3>
+  <p>Input registers (FC04): D010 actual speed, D011 motor status, D012 warning, D013 DC-link voltage, D015 module temperature, D019 modulation level, D027 power in W, D029/D02A energy in kWh. Holding registers (FC03/FC06): D000 reset, D001 setpoint, D00F enable, D100 address, D101 set value source, D119 maximum speed, D149/D14A baud and parity. The hex number is the wire address: D010 = 53264.</p>
+
+  <h3>Why does my ebm-papst fan read wrong values?</h3>
+  <p>Usually a +1 offset: the master sends 53265 for D010 and gets the motor status instead. ebm-papst's registers go on the wire unchanged, with no 30001 or 40001. Also scale the speed: 64000 means maximum speed (D119), not rpm.</p>
+
+  <h3>What are the default Modbus settings of an ebm-papst fan?</h3>
+  <p>Address 1, 19200 baud, 8 data bits, even parity, 1 stop bit (8E1), RTU over RS-485 with RSA = D1 and RSB = D0. ebm-papst recommends a timeout of about 150 ms. The baud rate (D149), parity (D14A) and address (D100) can be changed, and each change is activated with D000 = 2.</p>
+
+  <h3>What is the difference between ebmBUS and Modbus?</h3>
+  <p>They are two different protocols with separate ebm-papst specifications. This register map and ModbusManager are for fans with MODBUS-RTU; the data sheet says which interface a fan has. A MODBUS fan answers 0x0011 in input register D000 if it follows the current V6.2 specification.</p>
+
+  <h2>Sources</h2>
+  <p style="font-size:0.85rem">ebm-papst Mulfingen, <em>MODBUS parameter specification for &ldquo;ebm-papst product range&rdquo; V6.2, Excerpt</em> (March 6, 2019): protocol frame and function codes (pp. 9&ndash;17), commands addressed by serial number (pp. 18&ndash;27), holding register overview and coding (pp. 28&ndash;34), reset, setpoint and password (pp. 35&ndash;38), addressing, enable, fan address and set value source (pp. 40&ndash;48), store set value, operating mode, maximum speed and ramps (pp. 50&ndash;59), interface settings and emergency function (pp. 73&ndash;75), fail-safe (pp. 84&ndash;87), enable source (pp. 90&ndash;91), reference values and manufacturing data (pp. 95&ndash;97), input registers (pp. 110&ndash;122). ebm-papst distributes the current specification after registration on its MODBUS / ebmBUS download page. ebm-papst, <em>QUICK START / Troubleshooting Guide for ebm-papst MODBUS fans with PLC systems</em> (2019-05-10), public PDF on ebmpapst.com. The workspace was tested against a simulator built from these documents, not a physical fan. What a reserved register returns is not stated; check fan-specific values such as maximum speed and the reference values on your own fan.</p>
+
+</div>
+
+<div class="hazard"></div>
+<!-- GATEWAY CROSS-LINK -->
+<section class="section">
+  <div class="sec-label">// one line, many fans</div>
+  <h2 class="sec-title">Every fan on one map</h2>
+  <div style="max-width:820px;margin:0 auto;background:var(--plate);border:2px solid var(--ink);border-radius:3px;padding:1.5rem 1.8rem">
+    <p style="color:var(--body);line-height:1.75;margin:0 0 1.1rem">An air handler or a fan wall often has a row of EC fans on one RS-485 line. ModbusManager Pro polls them all, scales speed and power once, and republishes clean values as one Modbus TCP map for the BMS, an EMS or a PLC &mdash; or sends them to MQTT.</p>
+    <a href="/modbus-gateway-software.html" style="font-family:'IBM Plex Mono',monospace;font-size:0.8rem;font-weight:600;color:var(--amber-ink);text-decoration:none;letter-spacing:0.04em;text-transform:uppercase">Modbus gateway software &rarr;</a>
+  </div>
+</section>
+<footer class="sf" id="support">
+  <div class="sf-cols">
+    <div class="sf-col"><div class="sf-h">Features</div>
+      <a href="/modbus-hmi-dashboard.html">HMI Dashboard</a>
+      <a href="/modbus-data-logger-software.html">Data Logger</a>
+      <a href="/modbus-rtu-rs485-data-logger.html">RTU logging</a>
+      <a href="/modbus-to-csv-logging.html">CSV export</a>
+      <a href="/modbus-alarm-software.html">Alarms</a>
+      <a href="/modbus-slave-simulator.html">Slave simulator</a>
+      <a href="/modbus-gateway-software.html">Gateway</a>
+      <a href="/modbus-to-mqtt.html">Modbus to MQTT</a>
+      <a href="/modbus-structured-text-scripting.html">Tags &amp; scripting</a>
+    </div>
+    <div class="sf-col"><div class="sf-h">Devices</div>
+      <a href="/eastron-sdm630-modbus.html">Energy meters</a>
+      <a href="/modbus-vfd-speed-reference.html">VFD drives</a>
+      <a href="/huawei-smartlogger-modbus.html">Solar / inverters</a>
+    </div>
+    <div class="sf-col"><div class="sf-h">Help</div>
+      <a href="/manual.html">Documentation</a>
+      <a href="/#install">Install notes</a>
+      <a href="/linux-mac.html">Linux / Pi / Mac waitlist</a>
+      <a href="mailto:support@modbusmanager.com">Support</a>
+    </div>
+    <div class="sf-col"><div class="sf-h">Company</div>
+      <a href="/">Home</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/license-terms.html">License terms</a>
+      <a href="https://bacmanager.com">BACManager (BACnet) &#8599;</a>
+    </div>
+  </div>
+  <div class="sf-bot"><span class="sf-logo">ModbusManager</span><span>Every device. One tool. Pay once.</span><span>&copy; 2026 E-Netter O&Uuml;</span><a href="mailto:support@modbusmanager.com">support@modbusmanager.com</a></div>
+<script id="sf-js">(function(){
+  function box(t){for(var e=t,i=0;e&&i<3;e=e.parentElement,i++){var o=getComputedStyle(e).overflowX;if(o==='auto'||o==='scroll')return e}return null}
+  function check(b){var h=b.previousElementSibling,wide=b.scrollWidth>b.clientWidth+4;
+    if(!h||!h.classList.contains('sf-swipe')){if(!wide)return;h=document.createElement('div');h.className='sf-swipe';h.textContent='Table continues \u2014 swipe sideways \u2192';b.parentNode.insertBefore(h,b);
+      b.addEventListener('scroll',function(){if(b.scrollLeft>20)h.hidden=true},{passive:true})}
+    if(!wide)h.hidden=true;else if(b.scrollLeft<=20)h.hidden=false}
+  function run(){var seen=[];document.querySelectorAll('table').forEach(function(t){var b=box(t);if(b&&seen.indexOf(b)<0){seen.push(b);check(b);if(window.ResizeObserver)new ResizeObserver(function(){check(b)}).observe(b)}})}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();</script>
+</footer>
+
+
+<!-- Cookie consent (Google Analytics) -->
+<style>
+#mm-consent{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:var(--ink,#16181A);color:#E6E8E3;border-top:3px solid var(--safety,#F2A900);padding:1rem 1.4rem;display:none;font-family:'Archivo',sans-serif;font-size:0.88rem;line-height:1.5}
+#mm-consent.show{display:flex;gap:1rem 1.4rem;align-items:center;flex-wrap:wrap;justify-content:center}
+#mm-consent p{margin:0;max-width:720px}
+#mm-consent a{color:var(--safety,#F2A900);text-decoration:underline}
+#mm-consent .mm-btns{display:flex;gap:.6rem;flex-shrink:0}
+#mm-consent button{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;padding:.6rem 1.1rem;border:2px solid var(--safety,#F2A900);border-radius:3px;cursor:pointer}
+#mm-consent .mm-accept{background:var(--safety,#F2A900);color:var(--ink,#16181A);font-weight:600}
+#mm-consent .mm-decline{background:transparent;color:var(--safety,#F2A900)}
+</style>
+<div id="mm-consent" role="dialog" aria-label="Cookie consent">
+  <p>We use Google Analytics cookies to see how the site is used. You can accept or decline &mdash; declining keeps analytics off. See our <a href="/privacy.html">Privacy Policy</a>.</p>
+  <div class="mm-btns">
+    <button class="mm-decline" type="button" onclick="mmConsent(false)">Decline</button>
+    <button class="mm-accept" type="button" onclick="mmConsent(true)">Accept</button>
+  </div>
+</div>
+<script>
+(function(){
+  function apply(g){ if(typeof gtag==='function'){ gtag('consent','update',{'analytics_storage': g?'granted':'denied'}); } }
+  window.mmConsent=function(ok){
+    try{ localStorage.setItem('mm_consent', ok?'granted':'denied'); }catch(e){}
+    apply(ok);
+    var b=document.getElementById('mm-consent'); if(b){ b.classList.remove('show'); }
+  };
+  function init(){
+    var c=null; try{ c=localStorage.getItem('mm_consent'); }catch(e){}
+    if(c==='granted'){ apply(true); }
+    else if(c==='denied'){ apply(false); }
+    else { var b=document.getElementById('mm-consent'); if(b){ b.classList.add('show'); } }
+  }
+  if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', init); } else { init(); }
+})();
+</script>
+
+<script src="/email-capture.js" defer></script>
+
+<script>
+/* Download buttons (2026-10-26): the installer is fetched on a click, not
+   through the link's href, so crawlers that follow every link no longer count
+   as downloads on GitHub. data-dl is the address without https://.
+   Each click is also counted in our own Google Sheet (Apps Script), cookie
+   consent or not: site, product, version, page, referrer, language, time
+   zone. No cookies, no IP address. The download never waits for it.
+   A workspace (.json or .zip on this site) is counted as product "Workspace" with
+   the file name as its version, a manual (.pdf) as product "Manual"; both
+   download as before. */
+function dlCount(product, version) {
+  try {
+    navigator.sendBeacon('https://script.google.com/macros/s/AKfycbyx9RacY_l5KDK0RBBmLk41uKv3McyR_UJmCTWqnRqklh6fYgeXvYecddcQDGzRx5-F/exec', JSON.stringify({
+      site: location.hostname, product: product, version: version,
+      source: /[?&]utm_medium=update_notice(&|$)/.test(location.search) ? 'app-update' : '',
+      page: location.pathname, referrer: document.referrer, lang: navigator.language,
+      tz: (window.Intl && Intl.DateTimeFormat().resolvedOptions().timeZone) || ''
+    }));
+  } catch (err) {}
+}
+document.addEventListener('click', function (e) {
+  if (!e.target.closest) return;
+  var w = e.target.closest('a[href$=".json"], a[href$=".zip"], a[href$=".zap15_1"]');
+  if (w) { dlCount('Workspace', (w.getAttribute('href').match(/([^\/]+)\.(?:json|zip|zap15_1)$/) || [])[1] || ''); return; }
+  var m = e.target.closest('a[href$=".pdf"]');
+  if (m) { dlCount('Manual', (m.getAttribute('href').match(/([^\/]+)\.pdf$/) || [])[1] || ''); return; }
+  var a = e.target.closest('a[data-dl]');
+  if (!a || e.defaultPrevented) return;
+  e.preventDefault();
+  var dl = a.getAttribute('data-dl');
+  dlCount(/bacmanager/i.test(dl) ? 'BACManager' : (/Pro\.Setup|pro-v/i.test(dl) ? 'ModbusManager Pro' : 'ModbusManager Standard'),
+    (dl.match(/(\d+(?:\.\d+)+)\.exe$/) || [])[1] || '');
+  window.location.href = 'https://' + dl;
+});
+</script>
+<script src="/open-in-app.js" defer></script>
+<script src="/count.js" defer></script>
+</body>
+</html>

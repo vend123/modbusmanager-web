@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delta VFD-MS300 Modbus: 2000h, 2001h, 2100h and Settings</title>
+<meta name="description" content="Delta MS300 / C2000 Modbus RTU: factory protocol ASCII (09-04 = 1), hex GGnnH addresses, 00-20/00-21 = RS-485, 2000h run, 2001h 0.01 Hz. Free workspace.">
+<meta name="keywords" content="Delta MS300 Modbus, Delta VFD Modbus address, VFD-MS300 Modbus RTU, Delta 2000H command, Delta 2001H frequency, Delta C2000 Modbus, MS300 09-04, Delta VFD RS485 parameters, Delta 2100H error code, MS300 00-20 00-21">
+<meta name="author" content="ModbusManager">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://modbusmanager.com/delta-vfd-ms300-modbus.html">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+<meta property="og:site_name" content="ModbusManager">
+<meta property="og:title" content="Delta VFD-MS300 Modbus: 2000h, 2001h, 2100h and Settings">
+<meta property="og:description" content="Read and control a Delta Electronics VFD-MS300 over Modbus RTU: why it answers nothing from the factory (09-04 = 1 is ASCII), parameter addresses in hex, 00-20 and 00-21 for RS-485 control, the 2000h command bits, 2001h frequency in 0.01 Hz, the 2100h error code and 2101h status word, and what the C2000 shares. Free read-only ModbusManager workspace.">
+<meta property="og:url" content="https://modbusmanager.com/delta-vfd-ms300-modbus.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://modbusmanager.com/og-delta-vfd-ms300.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-12-12T00:00:00Z">
+<meta property="article:section" content="Guides">
+<meta property="article:tag" content="Delta Electronics">
+<meta property="article:tag" content="Modbus">
+<meta property="article:tag" content="VFD">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Delta VFD-MS300 Modbus: 2000h, 2001h, 2100h and Settings">
+<meta name="twitter:description" content="Read and control a Delta Electronics VFD-MS300 over Modbus RTU: why it answers nothing from the factory (09-04 = 1 is ASCII), parameter addresses in hex, 00-20 and 00-21 for RS-485 control, the 2000h command bits, 2001h frequency in 0.01 Hz, the 2100h error code and 2101h status word, and what the C2000 shares. Free read-only ModbusManager workspace.">
+<meta name="twitter:image" content="https://modbusmanager.com/og-delta-vfd-ms300.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Delta VFD-MS300 Modbus: 2000h Command, 2001h Frequency, 2100h Status (C2000 Too)",
+  "description": "Read and control a Delta Electronics VFD-MS300 over Modbus RTU: why it answers nothing from the factory (09-04 = 1 is ASCII), parameter addresses in hex, 00-20 and 00-21 for RS-485 control, the 2000h command bits, 2001h frequency in 0.01 Hz, the 2100h error code and 2101h status word, and what the C2000 shares. Free read-only ModbusManager workspace.",
+  "url": "https://modbusmanager.com/delta-vfd-ms300-modbus.html",
+  "image": "https://modbusmanager.com/og-delta-vfd-ms300.png",
+  "datePublished": "2026-12-12",
+  "author": {
+    "@type": "Organization",
+    "name": "ModbusManager",
+    "url": "https://modbusmanager.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ModbusManager",
+    "url": "https://modbusmanager.com"
+  },
+  "keywords": "Delta MS300 Modbus, Delta VFD Modbus address, VFD-MS300 Modbus RTU, Delta 2000H command, Delta 2001H frequency, Delta C2000 Modbus, MS300 09-04, Delta VFD RS485 parameters, Delta 2100H error code, MS300 00-20 00-21"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What are the Delta MS300 Modbus addresses?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The command word is 2000h (8192), the frequency command 2001h (8193) in 0.01 Hz and the reset 2002h. Status starts at 2100h: error code, status word, frequency command, output frequency 2103h, output current 2104h, DC bus, output voltage, torque, rpm and power up to 210Fh. Parameters are at GGnnH, for example 09-04 at 0904h."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I convert a Delta parameter number to a Modbus address?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Write the group as the high byte and the parameter number as the low byte, both in hex: 01-12 is 010Ch (268), 00-20 is 0014h (20), 09-04 is 0904h (2308). The result is the wire address; subtract nothing, and add 1 only if your master counts from 1."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does my Delta MS300 not answer Modbus RTU?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Its protocol leaves the factory as 09-04 = 1, Modbus ASCII 7N2, at 9.6 kbps and address 1. Set 09-04 to an RTU format, 12 to 17 (13 is 8N2, 14 is 8E1), and match 09-01 and 09-00 to the master."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I start and stop a Delta VFD over Modbus?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Set 00-20 = 1 and 00-21 = 2 so frequency and run come from RS-485. Then write 4500 to 2001h for 45.00 Hz and 0x0012 to 2000h to run forward; 0x0022 runs reverse and 0x0001 stops. 2002h = 0x0002 resets a fault."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I read the error code of a Delta MS300 over Modbus?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Read 2100h: the low byte is the error code, using the fault record numbers of 06-17, and the high byte is the warn code. 49 is EF external fault, 54 to 57 are the communication errors CE1 to CE4, 58 is CE10 communication time-out."
+      }
+    }
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+:root{--enclosure:#D8DAD5;--enclosure2:#E6E8E3;--plate:#F4F5F2;--ink:#16181A;--body:#3A3E40;--muted:#5F5E5A;--steel:#B9BDB6;--safety:#F2A900;--amber-ink:#9A6700;--run:#1E7A4F;--bad:#A32D2D}
+body{font-family:'Archivo',sans-serif;background:var(--enclosure);color:var(--ink);min-height:100vh}
+nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 2rem;border-bottom:2px solid var(--ink);position:sticky;top:0;background:var(--enclosure2);z-index:100}
+.logo{font-family:'Saira Condensed',sans-serif;font-size:1.25rem;font-weight:700;color:var(--ink);letter-spacing:0.05em;text-transform:uppercase;text-decoration:none}
+.logo span{color:var(--amber-ink)}
+.nav-links{display:flex;gap:1.1rem;list-style:none;font-family:'IBM Plex Mono',monospace;font-size:0.74rem;letter-spacing:0.04em;color:var(--muted);flex-wrap:wrap}
+.nav-links a{color:inherit;text-decoration:none;text-transform:uppercase;white-space:nowrap}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{background:var(--ink);color:var(--safety);padding:0.5rem 1.3rem;border-radius:2px;font-family:'Saira Condensed',sans-serif;font-size:0.95rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;text-decoration:none}
+.nav-cta:hover{color:#fff}
+.hazard{height:10px;background:repeating-linear-gradient(45deg,var(--safety) 0 14px,var(--ink) 14px 28px)}
+.article-wrap{max-width:860px;margin:0 auto;padding:3rem 2rem 5rem}
+.section{max-width:860px;margin:0 auto;padding:1rem 2rem 4.5rem}
+.sec-label{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.7rem}
+.sec-title{font-family:'Saira Condensed',sans-serif;font-size:2.2rem;font-weight:700;text-transform:uppercase;letter-spacing:0.02em;line-height:1.1;margin-bottom:1.4rem}
+@media(max-width:640px){.section{padding:0.5rem 1.2rem 3.5rem}.sec-title{font-size:1.7rem}}
+.breadcrumb{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;color:var(--muted);margin-bottom:2rem}
+.breadcrumb a{color:var(--muted);text-decoration:none}
+.breadcrumb a:hover{color:var(--ink)}
+h1{font-family:'Saira Condensed',sans-serif;font-size:2.6rem;font-weight:700;line-height:1.05;text-transform:uppercase;letter-spacing:0.01em;margin-bottom:1rem}
+h2{font-family:'Saira Condensed',sans-serif;font-size:1.5rem;font-weight:700;text-transform:uppercase;letter-spacing:0.03em;margin:2.5rem 0 0.8rem;padding-top:0.5rem;border-top:2px solid var(--ink)}
+h3{font-family:'Saira Condensed',sans-serif;font-size:1.1rem;font-weight:600;text-transform:uppercase;letter-spacing:0.03em;margin:1.5rem 0 0.5rem;color:var(--amber-ink)}
+p{font-size:0.93rem;color:var(--body);line-height:1.75;margin-bottom:1rem}
+ul{font-size:0.93rem;color:var(--body);line-height:1.75;margin:0 0 1rem 1.2rem;padding-left:0.6rem}
+li{margin-bottom:0.4rem}
+.lead{font-size:1.05rem;color:var(--ink);line-height:1.7;margin-bottom:2rem;border-left:3px solid var(--safety);padding-left:1rem}
+code{font-family:'IBM Plex Mono',monospace;font-size:0.82rem;background:#fff;border:1px solid var(--steel);padding:1px 5px;border-radius:2px}
+pre{font-family:'IBM Plex Mono',monospace;font-size:0.8rem;background:var(--ink);color:#E6E8E3;padding:1.2rem 1.4rem;border-radius:3px;overflow-x:auto;margin:1.2rem 0;line-height:1.6}
+pre .c{color:#888}
+pre .v{color:#F2A900}
+pre .k{color:#7ec8e3}
+table{width:100%;border-collapse:collapse;font-size:0.83rem;margin:1.2rem 0;background:var(--plate);border:2px solid var(--ink)}
+th{text-align:left;padding:0.65rem 0.9rem;border-bottom:2px solid var(--ink);background:var(--enclosure2);font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted)}
+td{padding:0.6rem 0.9rem;border-bottom:1px solid var(--steel);color:var(--body)}
+tr:hover td{background:#ECEEE9}
+td.mono{font-family:'IBM Plex Mono',monospace;font-size:0.78rem}
+td.formula{font-family:'IBM Plex Mono',monospace;font-size:0.78rem;color:var(--amber-ink)}
+.callout{background:var(--plate);border:1.5px solid var(--ink);border-left:4px solid var(--safety);padding:1rem 1.2rem;border-radius:2px;margin:1.5rem 0;font-size:0.88rem;color:var(--body);line-height:1.6}
+.callout strong{color:var(--ink)}
+.callout.tip{border-left-color:var(--run)}
+.callout.warn{border-left-color:var(--bad)}
+.step-num{display:inline-block;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:0.85rem;background:var(--ink);color:var(--safety);padding:2px 8px;border-radius:2px;margin-right:8px;letter-spacing:0.05em}
+.cta-box{background:var(--ink);color:var(--enclosure);padding:2rem 2.2rem;border-radius:3px;margin:3rem 0;display:flex;gap:2rem;align-items:center;flex-wrap:wrap}
+.cta-box h3{color:var(--safety);margin:0 0 0.4rem;font-size:1.2rem;border:none;padding:0}
+.cta-box p{color:#B9BDB6;font-size:0.85rem;margin:0}
+.cta-box a{background:var(--safety);color:var(--ink);padding:0.65rem 1.4rem;border-radius:2px;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:1rem;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.cta-box a:hover{background:#fff}
+.cta-strip{background:var(--plate);border:1.5px solid var(--ink);border-left:4px solid var(--safety);padding:1rem 1.2rem;border-radius:2px;margin:1.8rem 0;display:flex;gap:0.8rem 1rem;align-items:center;flex-wrap:wrap}
+.cta-strip p{margin:0;flex:1 1 320px;font-size:0.9rem;color:var(--body);line-height:1.55}
+.cta-strip p strong{color:var(--ink)}
+.cta-strip a{white-space:nowrap;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:0.95rem;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;padding:0.5rem 1rem;border-radius:2px;border:1.5px solid var(--ink);color:var(--ink);background:transparent}
+.cta-strip .acts{display:flex;gap:0.6rem;flex-wrap:wrap}
+.cta-strip a.go{background:var(--safety)}
+.cta-strip a:hover{background:#fff}
+.download-box{border:2px solid var(--ink);background:var(--enclosure2);padding:1.4rem 1.8rem;border-radius:3px;margin:2rem 0;display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.download-box h3{margin:0 0 0.3rem;font-size:1rem;border:none;padding:0;overflow-wrap:anywhere;font-family:'IBM Plex Mono',monospace;color:var(--ink)}
+.download-box p{margin:0;font-size:0.82rem;color:var(--muted);max-width:46ch}
+.download-box a{background:var(--ink);color:var(--enclosure);padding:0.6rem 1.3rem;border-radius:2px;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:0.95rem;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.download-box a:hover{background:var(--safety);color:var(--ink)}
+footer{border-top:2px solid var(--ink);padding:2rem 3rem;display:flex;justify-content:space-between;align-items:center;font-size:0.8rem;color:var(--muted);flex-wrap:wrap;gap:1rem;background:var(--enclosure2)}
+.footer-logo{font-family:'Saira Condensed',sans-serif;color:var(--ink);font-weight:700;text-transform:uppercase;letter-spacing:0.05em}
+footer a{color:var(--muted);text-decoration:none}
+footer a:hover{color:var(--ink)}
+@media(max-width:640px){nav .nav-links{display:none}.article-wrap{padding:2rem 1.2rem 4rem}h1{font-size:2rem}}
+
+@media(max-width:680px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}td,th{white-space:normal;word-break:break-word}}
+
+@media(max-width:680px){nav{padding:0.7rem 1rem;gap:0.6rem}.nav-cta{padding:0.4rem 0.7rem;font-size:0.75rem}nav>div>a:first-child:not(.nav-cta){display:none}}
+
+
+.nav-burger{display:none;background:none;border:none;font-size:1.5rem;color:var(--ink,#16181A);cursor:pointer;padding:0 0.3rem;line-height:1}
+@media(max-width:768px){
+.nav-burger{display:block;margin-left:auto}
+nav .nav-links.open{display:flex!important;flex-direction:column;position:absolute;top:100%;left:0;right:0;box-sizing:border-box;background:var(--enclosure2,#e8e9e4);border-bottom:2px solid var(--ink,#16181A);padding:0.8rem 1.2rem;gap:0.9rem;z-index:150;box-shadow:0 8px 20px rgba(0,0,0,0.15)}
+}
+
+@media(max-width:768px){nav>div>a:first-child:not(.nav-cta){display:none}.nav-cta{padding:0.4rem 0.7rem;font-size:0.75rem}.compare-table{min-width:0!important}}
+
+@media(max-width:768px){nav .nav-links.open a,nav .nav-links.open .nav-drop-label{white-space:normal!important;word-break:break-word}}
+
+@media(max-width:680px){pre,code{white-space:pre-wrap;word-break:break-word;max-width:100%;overflow-x:auto}}
+
+/* family slogan band, slim (2026-10-22) */
+.slogan-band.slim{background:var(--safety,#F2A900);border-bottom:2px solid var(--ink,#16181A);padding:0.5rem 1rem;text-align:center;color:var(--ink,#16181A);display:flex;gap:0.3rem 1rem;justify-content:center;align-items:baseline;flex-wrap:wrap}
+.slogan-band.slim .sb-main{font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:1.3rem;line-height:1.1;letter-spacing:0.05em;text-transform:uppercase}
+.slogan-band.slim .sb-sub{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;letter-spacing:0.05em;text-transform:uppercase}
+.slogan-band.slim a{color:var(--ink,#16181A);font-weight:700}
+@media(max-width:768px){.slogan-band.slim .sb-main{font-size:1.05rem}.slogan-band.slim .sb-sub{display:none}}
+</style>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-42Q8HEKC0X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    'ad_storage': 'denied',
+    'ad_user_data': 'denied',
+    'ad_personalization': 'denied',
+    'analytics_storage': 'denied'
+  });
+  try { if (localStorage.getItem('mm_consent') === 'granted') { gtag('consent', 'update', {'analytics_storage': 'granted'}); } } catch(e) {}
+  gtag('js', new Date());
+  gtag('config', 'G-42Q8HEKC0X');
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org","@type": "BreadcrumbList","itemListElement": [{"@type": "ListItem","position": 1,"name": "ModbusManager","item": "https://modbusmanager.com/"},{"@type": "ListItem","position": 2,"name": "Guides","item": "https://modbusmanager.com/modbus-device-guides.html"},{"@type": "ListItem","position": 3,"name": "Delta VFD-MS300 Modbus","item": "https://modbusmanager.com/delta-vfd-ms300-modbus.html"}]}
+</script>
+<style id="sf-css">
+footer.sf{display:block;text-align:left;padding:2.2rem 3rem 1.6rem;border-top:2px solid var(--ink,#16181A);background:var(--enclosure2,#E8EAE5);color:var(--muted,#5F5E5A);font-family:'Archivo',sans-serif;font-size:.92rem}
+footer.sf a{color:var(--muted,#5F5E5A);text-decoration:none}
+footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
+.sf-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.6rem 2rem;max-width:1100px}
+.sf-col{display:flex;flex-direction:column;gap:.45rem;min-width:0}
+.sf-h{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink,#16181A);font-weight:600;margin-bottom:.2rem}
+.sf-bot{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;align-items:baseline;justify-content:space-between;border-top:1px solid var(--steel,#B9BDB6);margin-top:1.8rem;padding-top:1rem;font-size:.85rem}
+.sf-logo{font-family:'Saira Condensed',sans-serif;color:var(--ink,#16181A);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+@media(max-width:768px){footer.sf{padding:1.8rem 1.2rem}.sf-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1100px){.sec-label,.eyebrow,.np-eyebrow,.np-specs span,.step-label,.def-label,.toc-label,.c-label,.q-k,.plan-label,.os-tag,.pro-tag,.ed,.sb-sub,.sb-sub a,.nd-head,.also-label,figcaption{font-size:11px!important}}
+.sf-swipe{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--amber-ink,#8A6200);text-align:right;margin:.3rem 0 .4rem}
+.sf-swipe[hidden]{display:none}
+</style>
+<style id="site-nav">
+/* site menu (tools/web-research/site-nav.js) */
+.nav-drop{position:relative;padding-bottom:0.6rem;margin-bottom:-0.6rem}
+.nav-drop-label{cursor:pointer;text-transform:uppercase;white-space:nowrap;color:inherit;display:inline-block}
+.nav-drop.nd-has>.nav-drop-label{color:var(--ink,#16181A);font-weight:600}
+.nav-drop-menu{position:absolute;top:100%;left:0;padding-top:0.6rem;display:none;z-index:200}
+.nav-drop:hover>.nav-drop-menu,.nav-drop:focus-within>.nav-drop-menu{display:block}
+.nd-box{display:flex;flex-direction:column;background:var(--enclosure2,#e8e9e4);border:1px solid var(--ink,#16181A);border-radius:3px;box-shadow:0 6px 20px rgba(0,0,0,0.18);padding:0.35rem 0;min-width:210px}
+.nav-drop-menu a,.nd-glabel{display:flex;align-items:center;gap:0.55rem;padding:0.45rem 1rem;white-space:nowrap;text-transform:none;font-family:'IBM Plex Mono',monospace;font-size:0.78rem;letter-spacing:0.02em;color:var(--ink,#16181A);text-decoration:none;background:none;border:none;text-align:left;cursor:pointer;width:100%;box-sizing:border-box}
+.nav-drop-menu a:hover,.nd-glabel:hover,.nd-group:hover>.nd-glabel,.nd-group.open>.nd-glabel{background:var(--safety,#F2A900);color:var(--ink,#16181A)}
+.nav-drop-menu .ni{display:inline-block;width:1.25rem;text-align:center;flex:none;font-size:0.9rem;line-height:1}
+.nav-drop-menu a.nd-sub{padding-left:2.1rem;font-size:0.75rem}
+.nav-drop-menu .nd-hot{color:#9A6700;font-weight:600}
+.nav-drop-menu a[aria-current="page"]{font-weight:700;box-shadow:inset 3px 0 0 var(--safety,#F2A900)}
+.nd-group.nd-has>.nd-glabel{font-weight:700}
+.nd-arrow{margin-left:auto;padding-left:1rem;font-size:0.7rem;color:var(--muted,#5F5E5A);display:inline-block;transform-origin:calc(50% + 0.5rem) 50%}
+.nd-group{position:relative}
+.nd-flyout{display:none;position:absolute;left:100%;top:-0.4rem;padding-left:0.25rem;z-index:210}
+.nd-group:hover>.nd-flyout,.nd-group:focus-within>.nd-flyout,.nd-group.open>.nd-flyout{display:block}
+.nd-head{font-family:'IBM Plex Mono',monospace;font-size:0.64rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted,#5F5E5A);padding:0.55rem 1rem 0.15rem;border-top:1px solid var(--steel,#B9BDB6);margin-top:0.25rem}
+.nd-box>.nd-head:first-child{border-top:none;margin-top:0}
+/* tablet (769-1100px): logo, six menu items and the button need ~840px; below that the menu
+   wrapped to two or three lines and the download button ran off the screen (2026-11-10).
+   769-900px gets the ☰ menu as on phones (the pages' own phone rules stop at 768px);
+   901-1100px keeps the row, tighter. The small text download link repeats the button,
+   so it goes in this range, as it already does on phones. */
+@media(min-width:769px) and (max-width:1100px){
+nav{gap:1rem!important;padding-left:1.2rem!important;padding-right:1.2rem!important}
+nav .nav-links{gap:1.1rem!important;letter-spacing:0.02em!important;white-space:nowrap}
+nav>div>a:not(.nav-cta){display:none!important}
+nav .nav-cta{white-space:nowrap;padding:0.45rem 0.9rem!important}
+}
+@media(min-width:769px) and (max-width:900px){
+nav .nav-burger{display:block!important;margin-left:auto}
+nav .nav-links{display:none!important}
+nav .nav-links.open{display:flex!important;flex-direction:column;position:absolute;top:100%;left:0;right:0;box-sizing:border-box;background:var(--enclosure2,#e8e9e4);border-bottom:2px solid var(--ink,#16181A);padding:0.8rem 1.2rem;gap:0.9rem;z-index:150;box-shadow:0 8px 20px rgba(0,0,0,0.15);white-space:normal;margin:0!important}
+}
+@media(max-width:900px){
+nav .nav-links.open{align-items:stretch;text-align:left}
+nav .nav-links.open .nav-drop{padding-bottom:0;margin-bottom:0}
+nav .nav-links.open .nav-drop-label{font-weight:700;color:var(--ink,#16181A)}
+nav .nav-links.open .nav-drop-menu{position:static;display:block;padding:0;margin:0.3rem 0 0.2rem}
+nav .nav-links.open .nd-box{border:none;box-shadow:none;background:none;padding:0;min-width:0}
+nav .nav-links.open .nav-drop-menu a,nav .nav-links.open .nd-glabel{padding:0.4rem 0;font-size:0.82rem;white-space:normal}
+nav .nav-links.open .nav-drop-menu a.nd-sub{padding-left:1.8rem}
+nav .nav-links.open .nd-flyout a[aria-current="page"]{padding-left:0.6rem}
+nav .nav-links.open .nd-flyout{position:static;padding:0 0 0.3rem 1.8rem;display:none}
+nav .nav-links.open .nd-group:hover>.nd-flyout,nav .nav-links.open .nd-group:focus-within>.nd-flyout{display:none}
+nav .nav-links.open .nd-group.open>.nd-flyout{display:block}
+nav .nav-links.open .nd-group.open>.nd-glabel,nav .nav-links.open .nd-group:hover>.nd-glabel{background:none}
+nav .nav-links.open .nd-group.open .nd-arrow{transform:rotate(90deg)}
+nav .nav-links.open .nd-head{padding:0.45rem 0 0.1rem}
+}
+.nav-search{position:relative}
+.nav-search .ns-link{text-decoration:none;display:inline-flex;align-items:center;line-height:1}
+.nav-search .ns-i{display:block}
+.nav-search .ns-link:hover .ns-i,.nav-search .ns-link[aria-current="page"] .ns-i{color:var(--amber-ink,#9A6700)}
+.nav-search .ns-l{display:none}
+nav .nav-links.open .nav-search .ns-l{display:inline;margin-left:0.45rem;font-size:0.82rem}
+.nav-search .ns-form{display:none;position:relative;margin:0}
+.nav-search .ns-form .ns-i{position:absolute;left:0.55rem;top:50%;transform:translateY(-50%);color:var(--muted,#5F5E5A);pointer-events:none}
+.nav-search .ns-in{width:180px;box-sizing:border-box;font:500 0.76rem 'IBM Plex Mono',monospace;letter-spacing:0.02em;text-transform:none;padding:0.45rem 0.6rem 0.45rem 1.95rem;border:1.5px solid var(--ink,#16181A);border-radius:3px;background:var(--plate,#fff);color:var(--ink,#16181A)}
+.nav-search .ns-in:focus{outline:2px solid var(--safety,#F2A900);outline-offset:1px}
+.nav-search .ns-drop{position:absolute;right:0;top:calc(100% + 0.4rem);width:340px}
+.ns-drop{background:var(--enclosure2,#e8e9e4);border:1px solid var(--ink,#16181A);border-radius:3px;box-shadow:0 8px 22px rgba(0,0,0,0.2);z-index:300;padding:0.3rem 0;text-transform:none;letter-spacing:normal;white-space:normal;text-align:left}
+.ns-drop[hidden]{display:none}
+.nav-search .ns-drop a,.nav-search .ns-drop .nd-t,.nav-search .ns-drop .nd-u,.nav-search .ns-drop .nd-none{text-transform:none!important;letter-spacing:normal!important;white-space:normal!important;overflow-wrap:anywhere}
+.ns-drop a{display:block;padding:0.45rem 0.9rem;text-decoration:none;color:var(--ink,#16181A)}
+.ns-drop a.on,.ns-drop a:hover{background:var(--safety,#F2A900)}
+.ns-drop .nd-t{display:block;font:600 0.86rem 'Archivo',sans-serif;line-height:1.3}
+.ns-drop .nd-u{display:block;font:0.66rem 'IBM Plex Mono',monospace;color:var(--muted,#5F5E5A);margin-top:0.1rem}
+.ns-drop .nd-none{padding:0.55rem 0.9rem;font-size:0.82rem;line-height:1.45;color:var(--body,#3d3d3a)}
+.ns-drop .nd-all{border-top:1px solid var(--steel,#B9BDB6);margin-top:0.2rem;font:600 0.7rem 'IBM Plex Mono',monospace;text-transform:uppercase!important;letter-spacing:0.04em!important}
+@media(min-width:1240px){.nav-search .ns-form{display:block}.nav-search .ns-link{display:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="logo">Modbus<span>Manager</span></a>
+    <button class="nav-burger" aria-label="Menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+  <ul class="nav-links">
+    <li class="nav-drop">
+      <span class="nav-drop-label" tabindex="0">Features &#9662;</span>
+      <div class="nav-drop-menu"><div class="nd-box">
+        <a href="/modbus-scanner.html" class="nd-hot"><span class="ni">&#128269;&#65039;</span>Modbus Scanner</a>
+        <a href="/modbus-slave-simulator.html"><span class="ni">&#129514;&#65039;</span>Slave Simulator</a>
+        <a href="/modbus-rtu-over-tcp.html" class="nd-sub"><span class="ni">&#128257;&#65039;</span>RTU over TCP</a>
+        <a href="/modbus-tcp-security-tls.html" class="nd-sub"><span class="ni">&#128274;&#65039;</span>Modbus TCP Security (TLS)</a>
+        <a href="/modbus-hmi-dashboard.html"><span class="ni">&#128202;&#65039;</span>HMI Dashboard</a>
+        <a href="/modbus-hmi-runtime.html" class="nd-sub"><span class="ni">&#128421;&#65039;</span>HMI Runtime (OEM)</a>
+        <a href="/modbus-data-logger-software.html"><span class="ni">&#128200;&#65039;</span>Data Logger</a>
+        <a href="/modbus-rtu-rs485-data-logger.html" class="nd-sub"><span class="ni">&#128223;&#65039;</span>RTU / RS-485 Logging</a>
+        <a href="/modbus-logging-interval-deadband.html" class="nd-sub"><span class="ni">&#9201;&#65039;</span>Interval &amp; Deadband</a>
+        <a href="/modbus-to-csv-logging.html" class="nd-sub"><span class="ni">&#128196;&#65039;</span>CSV Export</a>
+        <a href="/modbus-alarm-software.html"><span class="ni">&#128276;&#65039;</span>Alarms</a>
+        <a href="/modbus-gateway-software.html"><span class="ni">&#128256;&#65039;</span>Gateway</a>
+        <a href="/modbus-to-mqtt.html" class="nd-sub"><span class="ni">&#128225;&#65039;</span>Modbus to MQTT</a>
+        <a href="/modbus-structured-text-scripting.html"><span class="ni">&#127991;&#65039;</span>Tags &amp; Structured Text</a>
+      </div></div>
+    </li>
+    <li class="nav-drop nd-has">
+      <span class="nav-drop-label" tabindex="0">Guides &#9662;</span>
+      <div class="nav-drop-menu"><div class="nd-box">
+        <a href="/modbus-device-guides.html"><span class="ni">&#128218;&#65039;</span>All guides</a>
+        <div class="nd-group">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#9728;&#65039;</span>Solar &amp; inverters<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/huawei-smartlogger-modbus.html">Huawei SmartLogger</a>
+            <a href="/huawei-sun2000-modbus.html">Huawei SUN2000</a>
+            <a href="/huawei-sun2000-home-assistant.html">SUN2000 &rarr; Home Assistant</a>
+            <a href="/sungrow-inverter-modbus.html">Sungrow Inverters</a>
+            <a href="/sunspec-modbus-sma-fronius-solaredge.html">SunSpec: SMA, Fronius, SolarEdge</a>
+            <a href="/fronius-gen24-modbus.html">Fronius GEN24 inverter</a>
+            <a href="/sma-sunny-tripower-modbus.html">SMA Sunny Tripower</a>
+            <a href="/solaredge-modbus.html">SolarEdge Inverters</a>
+            <a href="/victron-gx-modbus-tcp.html">Victron Cerbo GX</a>
+            <a href="/goodwe-et-hybrid-modbus.html">GoodWe ET Hybrid</a>
+            <a href="/solis-inverter-modbus.html">Solis inverter</a>
+            <a href="/deye-sunsynk-growatt-modbus.html">Deye, Sunsynk &amp; Growatt</a>
+            <a href="/lufft-ws-weather-sensor-modbus.html">Lufft WS weather sensors</a>
+          </div></div>
+        </div>
+        <div class="nd-group">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#128268;&#65039;</span>EV charging<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/alfen-eve-modbus.html">Alfen Eve EV charger</a>
+          </div></div>
+        </div>
+        <div class="nd-group">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#9889;&#65039;</span>Energy meters<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/schneider-powerlogic-pm5000-modbus.html">Schneider PM5000</a>
+            <a href="/schneider-pm3200-modbus.html">Schneider PM3250</a>
+            <a href="/schneider-iem3000-modbus.html">Schneider iEM3250</a>
+            <a href="/chint-dtsu666-modbus.html">Chint DTSU666 energy meter</a>
+            <a href="/eastron-sdm630-modbus.html">Eastron SDM630</a>
+            <a href="/eastron-sdm120-modbus.html">Eastron SDM120</a>
+            <a href="/eastron-sdm230-sdm72-modbus.html">Eastron SDM230 / SDM72</a>
+            <a href="/carlo-gavazzi-em24-em340-modbus.html">Carlo Gavazzi EM340 / EM24</a>
+            <a href="/janitza-umg-96-pa-modbus.html">Janitza UMG 96-PA</a>
+            <a href="/siemens-pac3200-modbus.html">Siemens SENTRON PAC3200</a>
+            <a href="/socomec-diris-a40-modbus.html">Socomec DIRIS A-40</a>
+            <a href="/wattnode-modbus.html">WattNode</a>
+            <a href="/abb-b23-b24-modbus.html">ABB B23 / B24</a>
+            <a href="/tuf2000-flow-meter-modbus.html">TUF-2000 flow meter</a>
+          </div></div>
+        </div>
+        <div class="nd-group">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#9832;&#65039;</span>Heat pumps &amp; HVAC<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/nibe-s-series-modbus.html">NIBE S-series heat pumps</a>
+            <a href="/coolmaster-vrf-modbus.html">CoolMasterNet VRF</a>
+            <a href="/grundfos-magna3-cim-modbus.html">Grundfos MAGNA3 (CIM)</a>
+            <a href="/carel-pco-modbus.html">Carel pCO (chiller / AHU)</a>
+          </div></div>
+        </div>
+        <div class="nd-group nd-has">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#9881;&#65039;</span>Drives &amp; EC fans<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/abb-acs580-modbus.html">ABB ACS580</a>
+            <a href="/abb-acs880-modbus.html">ABB ACS880</a>
+            <a href="/abb-ach580-modbus.html">ABB ACH580</a>
+            <a href="/danfoss-vlt-fc102-fc302-modbus.html">Danfoss FC 102 / FC 302</a>
+            <a href="/schneider-altivar-atv320-atv630-modbus.html">Schneider ATV320 / ATV630</a>
+            <a href="/siemens-sinamics-g120-modbus.html">Siemens SINAMICS G120</a>
+            <a href="/powerflex-525-modbus.html">PowerFlex 525</a>
+            <a href="/durapulse-gs20-modbus.html">DURApulse GS20</a>
+            <a href="/delta-vfd-ms300-modbus.html" aria-current="page">Delta MS300 / C2000</a>
+            <a href="/yaskawa-v1000-modbus.html">Yaskawa V1000</a>
+            <a href="/modbus-hmi-ebm-papst.html">ebm-papst EC Fan</a>
+            <a href="/ebm-papst-ec-fan-modbus.html">ebm-papst EC fan registers</a>
+            <a href="/modbus-vfd-speed-reference.html">VFD Speed Registers</a>
+          </div></div>
+        </div>
+        <div class="nd-group">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#127981;&#65039;</span>Siemens PLCs<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/modbus-hmi-siemens-s7-1200.html">Siemens S7-1200 HMI</a>
+            <a href="/siemens-s7-put-get.html">Siemens S7 PUT/GET</a>
+          </div></div>
+        </div>
+        <div class="nd-group">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#127899;&#65039;</span>Controllers<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/omron-e5cc-modbus.html">Omron E5CC temperature controller</a>
+            <a href="/danfoss-ak-cc-350-modbus.html">Danfoss AK-CC 350 case controller</a>
+            <a href="/danfoss-erc-21x-modbus.html">Danfoss ERC 21x refrigeration controller</a>
+            <a href="/deepsea-dse7320-modbus.html">Deep Sea DSE7320 generator</a>
+            <a href="/deepsea-dse8610-modbus.html">Deep Sea DSE8610 load share</a>
+            <a href="/woodward-easygen-3000-modbus.html">Woodward easYgen-3000 generator</a>
+            <a href="/smartgen-hgm6100-modbus.html">SmartGen HGM6120NC generator</a>
+          </div></div>
+        </div>
+        <a href="/register-map-service.html"><span class="ni">&#128203;&#65039;</span>Register Map from your PDF</a>
+        <a href="/workspace.html"><span class="ni">&#128190;&#65039;</span>Workspaces: open &amp; use</a>
+        <a href="/manual.html"><span class="ni">&#128214;&#65039;</span>Documentation</a>
+        <a href="/modbus-poll-alternative.html"><span class="ni">&#9878;&#65039;</span>vs Modbus Poll</a>
+      </div></div>
+    </li>
+    <li><a href="/#pro">Pro</a></li>
+    <li><a href="/#pricing">Pricing</a></li>
+    <li><a href="/#support">Support</a></li>
+    <li><a href="https://bacmanager.com">BACManager &#8599;</a></li>
+    <li class="nav-search"><form class="ns-form" role="search" action="/search.html" method="get"><svg class="ns-i" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.6 15.6L21 21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><input class="ns-in" type="search" name="q" placeholder="Search devices…" autocomplete="off" spellcheck="false" aria-label="Search this site"><div class="ns-drop" role="listbox" hidden></div></form><a class="ns-link" href="/search.html" title="Search this site" aria-label="Search this site"><svg class="ns-i" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.6 15.6L21 21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><span class="ns-l">Search</span></a><script src="/search.js" defer></script></li>
+  </ul>
+  <div style="display:flex;gap:12px;align-items:center">
+    <a href="#download" data-dl="github.com/vend123/modbusmanager-downloads/releases/download/pro-v1.10.1/Modbus.Manager.Pro.Setup.1.10.1.exe" class="nav-cta" onclick="gtag('event', 'trial_download', {'event_category': 'Download', 'event_label': 'ModbusManagerPro-MS300-Nav', 'product': 'pro', 'value': 1})">Download free Pro trial</a>
+  </div>
+</nav>
+<div class="slogan-band slim">
+  <span class="sb-main">Every device. One tool. Pay once.</span>
+  <span class="sb-sub">Modbus &middot; BACnet &middot; Siemens S7 &middot; one-time licence &middot; also from us: <a href="https://bacmanager.com">BACManager&nbsp;&#8599;</a></span>
+</div>
+<div class="hazard"></div>
+
+<div class="article-wrap">
+
+  <div class="breadcrumb">
+    <a href="/">ModbusManager</a> &rsaquo; Guides &rsaquo; Delta VFD-MS300 Modbus
+  </div>
+
+  <h1>Delta VFD-MS300 Modbus: 2000h Command, 2001h Frequency, 2100h Status (C2000 Too)</h1>
+
+  <p class="lead">The Delta Electronics MS300 compact drive has Modbus on its built-in RS-485 port, with a register map that Delta has kept across its drive families: <strong>2000h</strong> for the command word, <strong>2001h</strong> for the frequency in 0.01 Hz, <strong>2100h&ndash;210Fh</strong> for status and monitor values, and every parameter at <strong>GGnnH</strong>. Three things catch people out. The drive leaves the factory talking <strong>Modbus ASCII 7N2</strong>, not RTU. The addresses are hex, and so is the parameter number inside them. And the drive ignores your commands until 00-20 and 00-21 point at RS-485. This page covers all of it from Delta's MS300 user manual and checks it against the C2000 manual.</p>
+
+  <figure style="margin:1.8rem 0;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--ink)">
+    <img src="/delta-vfd-ms300-dashboard.png" width="1320" height="825" loading="lazy" decoding="async"
+         alt="ModbusManager Pro dashboard for a Delta VFD-MS300 on supply fan SF-2: drive faceplate running at 45.0 Hz, 6.1 A and 2.7 kW with no fault, speed 1317 rpm, status word 2101h bit by bit with state operating, direction forward and frequency and run command from communication, frequency command 45.00 Hz, output voltage 360.0 V, torque 66.5 %, DC bus 565.0 V, IGBT temperature 48.5 °C, power factor angle 43.9°, error code 0, port settings address 1, 19.2 kbps, 8N2 RTU, 3.0 s time-out with ramp to stop, frequency source RS-485 and run source RS-485, and a trend of output frequency and frequency command"
+         style="width:100%;height:auto;display:block">
+    <figcaption style="font-family:'IBM Plex Mono',monospace;font-size:.68rem;color:var(--steel);padding:.6rem .9rem;background:var(--ink)">
+      The free read-only workspace below on a simulated MS300 &mdash; status at 2100h&ndash;210Fh, display values at 2200h, and the drive's own port settings read from 0900h.
+    </figcaption>
+  </figure>
+
+  <h2>Communication Settings (Group 09)</h2>
+  <table>
+    <tr><th>Parameter</th><th>Address</th><th>Setting</th><th>Factory setting</th></tr>
+    <tr><td>09-00 Communication address</td><td class="mono">0900h</td><td>1&ndash;254</td><td>1</td></tr>
+    <tr><td>09-01 COM1 transmission speed</td><td class="mono">0901h</td><td>4.8, 9.6, 19.2, 38.4, 57.6, 115.2 kbps</td><td>9.6 kbps</td></tr>
+    <tr><td>09-02 COM1 fault treatment</td><td class="mono">0902h</td><td>0 warn and keep running, 1 warn and ramp to stop, 2 warn and coast to stop, 3 no warning</td><td>3</td></tr>
+    <tr><td>09-03 COM1 time-out detection</td><td class="mono">0903h</td><td>0.0&ndash;100.0 s (0.0 = off)</td><td>0.0</td></tr>
+    <tr><td>09-04 COM1 protocol</td><td class="mono">0904h</td><td>1&ndash;11 ASCII; <strong>12 8N1, 13 8N2, 14 8E1, 15 8O1, 16 8E2, 17 8O2 RTU</strong></td><td><strong>1 = 7N2 ASCII</strong></td></tr>
+    <tr><td>09-09 Response delay</td><td class="mono">0909h</td><td>0.0&ndash;200.0 ms</td><td>2.0 ms</td></tr>
+    <tr><td>09-10 Main frequency of the communication</td><td class="mono">090Ah</td><td>0.00&ndash;599.00 Hz</td><td>60.00</td></tr>
+  </table>
+  <div class="callout">
+    <strong>The factory protocol is ASCII.</strong> 09-04 = 1 means Modbus ASCII, 7 data bits, no parity, 2 stop bits. An RTU master gets no answer at all until you set 09-04 to one of the RTU formats, for example 13 (8N2) or 14 (8E1), and the same speed in 09-01 as the master.
+  </div>
+  <p>The RS-485 port is the RJ-45 socket on the control board: <strong>pin 5 SG+</strong> and <strong>pin 4 SG&minus;</strong>, with signal ground on the pins the manual marks SGND. Pin 8 carries +10 V for the KPC-CC01 keypad &mdash; do not wire it to the bus. Out of the box 09-03 = 0.0 and 09-02 = 3, so the drive never notices that its master has gone. Set a time-out, for example 3.0 s, and 09-02 = 1 to ramp to stop on a lost link.</p>
+
+  <h2>Hex Addresses: GGnnH, and No Minus One</h2>
+  <p>Delta's rule is short: "GG means parameter group, nn means parameter number". Both are written in <strong>hex</strong>, so 04-01 is 0401h, but 00-20 is <strong>0014h</strong>, because 20 decimal is 14 hex. The addresses are the ones on the wire: the manual's own RTU example reads 2102h as <code>01 03 21 02 00 02</code>. Do not subtract 1.</p>
+  <table>
+    <tr><th>Item</th><th>Hex address</th><th>Decimal (wire)</th><th>Master that counts from 1</th></tr>
+    <tr><td>Pr. 00-20 frequency source</td><td class="mono">0014h</td><td class="mono">20</td><td class="mono">21</td></tr>
+    <tr><td>Pr. 01-12 accel time 1</td><td class="mono">010Ch</td><td class="mono">268</td><td class="mono">269</td></tr>
+    <tr><td>Pr. 09-04 protocol</td><td class="mono">0904h</td><td class="mono">2308</td><td class="mono">2309</td></tr>
+    <tr><td>Command word</td><td class="mono">2000h</td><td class="mono">8192</td><td class="mono">8193</td></tr>
+    <tr><td>Frequency command</td><td class="mono">2001h</td><td class="mono">8193</td><td class="mono">8194</td></tr>
+    <tr><td>Error / warn code</td><td class="mono">2100h</td><td class="mono">8448</td><td class="mono">8449</td></tr>
+    <tr><td>Output frequency</td><td class="mono">2103h</td><td class="mono">8451</td><td class="mono">8452</td></tr>
+    <tr><td>Output current</td><td class="mono">2104h</td><td class="mono">8452</td><td class="mono">8453</td></tr>
+  </table>
+  <p>A parameter goes on the wire with its decimal point removed: the manual writes 01-00 = 60.00 Hz as 1770h (6000) and 04-00 = 50.00 as 1388h (5000). 09-01 = 19.2 kbps reads 192.</p>
+
+  <h2>Run and Frequency From RS-485: 00-20 and 00-21</h2>
+  <table>
+    <tr><th>Parameter</th><th>Address</th><th>Set to</th><th>Other choices</th></tr>
+    <tr><td>00-20 Source of the master frequency command (AUTO)</td><td class="mono">0014h</td><td><strong>1</strong> Communication RS-485 input</td><td>0 keypad, 2 analog input, 3 UP/DOWN terminals, 4 pulse input, 6 CANopen card, 7 keypad dial, 8 communication card</td></tr>
+    <tr><td>00-21 Source of the operation command (AUTO)</td><td class="mono">0015h</td><td><strong>2</strong> Communication RS-485 input</td><td>0 keypad (factory setting), 1 external terminals, 3 CANopen card, 5 communication card</td></tr>
+  </table>
+  <p>Without them the drive answers every read but ignores 2000h and 2001h. You can check from the master: bit 8 of 2101h is "master frequency controlled by communication interface" and bit 10 "operation command controlled by communication interface". Both set is <code>0x0500</code> in the status word.</p>
+
+  <h2>Command Words 2000h&ndash;2002h</h2>
+  <table>
+    <tr><th>Address</th><th>Bits</th><th>Meaning</th></tr>
+    <tr><td class="mono" rowspan="6">2000h</td><td class="mono">1&ndash;0</td><td>00 no function, <strong>01 stop</strong>, <strong>10 run</strong>, 11 JOG + run</td></tr>
+    <tr><td class="mono">5&ndash;4</td><td>00 no function, <strong>01 FWD</strong>, <strong>10 REV</strong>, 11 change direction</td></tr>
+    <tr><td class="mono">7&ndash;6</td><td>1st&hellip;4th acceleration / deceleration time</td></tr>
+    <tr><td class="mono">11&ndash;8</td><td>0000 master speed, 0001&hellip;1111 1st&hellip;15th step speed</td></tr>
+    <tr><td class="mono">12</td><td>1: enable the bit 6&ndash;11 functions</td></tr>
+    <tr><td class="mono">14&ndash;13</td><td>00 no function, 01 operated by digital keypad, 10 operated by the 00-21 setting, 11 change operation source</td></tr>
+    <tr><td class="mono">2001h</td><td>&mdash;</td><td>Frequency command in 0.01 Hz: 45.00 Hz = 4500</td></tr>
+    <tr><td class="mono">2002h</td><td class="mono">0 / 1 / 2</td><td>1: external fault (EF) on / 1: <strong>reset</strong> / 1: base block (B.B) on</td></tr>
+  </table>
+  <table>
+    <tr><th>To do this</th><th>Write</th></tr>
+    <tr><td>Run forward</td><td><code>2000h = 0x0012</code> (bits 5&ndash;4 = 01 FWD, bits 1&ndash;0 = 10 run)</td></tr>
+    <tr><td>Run reverse</td><td><code>2000h = 0x0022</code></td></tr>
+    <tr><td>Stop (ramp or coast, as the drive's stop method is set)</td><td><code>2000h = 0x0001</code></td></tr>
+    <tr><td>Set 45.00 Hz</td><td><code>2001h = 4500</code> (0x1194)</td></tr>
+    <tr><td>Run forward at 45.00 Hz in one telegram</td><td>FC16 to 2000h, two registers: <code>0x0012, 4500</code></td></tr>
+    <tr><td>Reset a fault</td><td><code>2002h = 0x0002</code></td></tr>
+  </table>
+  <p>The MS300 knows function codes <strong>03</strong> (read), <strong>06</strong> (write one register) and <strong>16</strong> (write multiple registers, at most 20 at a time).</p>
+
+  <h2>Status and Monitor Values</h2>
+  <table>
+    <tr><th>Address</th><th>Content</th><th>Unit</th></tr>
+    <tr><td class="mono">2100h</td><td>High byte warn code, low byte error code</td><td>&mdash;</td></tr>
+    <tr><td class="mono">2101h</td><td>Bits 1&ndash;0: 00 stopped, 01 decelerating, 10 standby, 11 operating. Bit 2 JOG. Bits 4&ndash;3: 00 FWD, 01 REV to FWD, 10 REV, 11 FWD to REV. Bit 8 frequency from communication, bit 9 from analog signal, bit 10 run command from communication, bit 11 parameter locked</td><td>bits</td></tr>
+    <tr><td class="mono">2102h</td><td>Frequency command</td><td>0.01 Hz</td></tr>
+    <tr><td class="mono">2103h</td><td>Output frequency</td><td>0.01 Hz</td></tr>
+    <tr><td class="mono">2104h</td><td>Output current (0.1 A above 655.35 A; the high byte of 211Fh gives the decimals)</td><td>0.01 A</td></tr>
+    <tr><td class="mono">2105h</td><td>DC bus voltage</td><td>0.1 V</td></tr>
+    <tr><td class="mono">2106h</td><td>Output voltage</td><td>0.1 V</td></tr>
+    <tr><td class="mono">210Ah</td><td>Power factor angle</td><td>0.1&deg;</td></tr>
+    <tr><td class="mono">210Bh</td><td>Output torque</td><td>0.1 %</td></tr>
+    <tr><td class="mono">210Ch</td><td>Actual motor speed</td><td>rpm</td></tr>
+    <tr><td class="mono">210Fh</td><td>Power output</td><td>0.001 kW</td></tr>
+    <tr><td class="mono">2200h&ndash;2210h</td><td>Display values: current, counter, frequency, DC bus, output voltage, power angle, kW, rpm, torque, PG feedback, PID feedback, ACI input, <strong>220Eh IGBT temperature</strong> and <strong>220Fh capacitor temperature</strong> (0.1 &deg;C), 2210h digital inputs</td><td>see manual</td></tr>
+  </table>
+  <p>One FC03 read of 2100h, quantity 16, returns everything from the error code to the power. Stop at 210Fh: 2110h&ndash;2115h are not in Delta's address list, so the workspace never reads across them. In the screenshot the status word is <code>0x0503</code>: operating (11), forward (00), frequency and run command from RS-485.</p>
+
+  <h2>Error Codes in 2100h</h2>
+  <p>The low byte of 2100h is the error code, using the same numbers as the fault record 06-17; the high byte is the warn code. Common ones:</p>
+  <table>
+    <tr><th>Code</th><th>Display</th><th>Meaning</th></tr>
+    <tr><td class="mono">0</td><td>&mdash;</td><td>No fault</td></tr>
+    <tr><td class="mono">1 / 2 / 3</td><td>ocA / ocd / ocn</td><td>Over-current during acceleration / deceleration / constant speed</td></tr>
+    <tr><td class="mono">7 / 8 / 9</td><td>ovA / ovd / ovn</td><td>Over-voltage during acceleration / deceleration / constant speed</td></tr>
+    <tr><td class="mono">11&ndash;14</td><td>LvA / Lvd / Lvn / LvS</td><td>Low voltage</td></tr>
+    <tr><td class="mono">15</td><td>OrP</td><td>Phase loss protection</td></tr>
+    <tr><td class="mono">16</td><td>oH1</td><td>IGBT over-heat</td></tr>
+    <tr><td class="mono">21</td><td>oL</td><td>Drive over-load</td></tr>
+    <tr><td class="mono">22</td><td>EoL1</td><td>Electronic thermal relay 1 (motor)</td></tr>
+    <tr><td class="mono">49</td><td>EF</td><td>External fault input</td></tr>
+    <tr><td class="mono">54&ndash;57</td><td>CE1&ndash;CE4</td><td>Communication error: illegal function code, illegal data address, illegal data value, write to a read-only address</td></tr>
+    <tr><td class="mono">58</td><td>CE10</td><td>Modbus communication time-out (09-03)</td></tr>
+    <tr><td class="mono">76</td><td>STo</td><td>Safe torque off</td></tr>
+  </table>
+  <p>The full list is in the 06-17 description of the manual. Reset with 2002h = 0x0002 once the cause is gone.</p>
+
+  <h2>C2000: The Same Map, One Difference</h2>
+  <p>The C2000 manual gives the same GGnnH rule, the same group 09 parameters and factory settings (address 1, 9.6 kbps, 09-04 = 1 ASCII), the same 2000h, 2001h and 2002h, and the same 2100h&ndash;210Fh and 2200h values used on this page. A workspace built for one reads the other. One thing differs on paper: in 2101h bits 4&ndash;3 the MS300 manual gives 10 = REV run and 11 = FWD to REV, while the C2000 manual gives 10 = FWD to REV and 11 = REV run. Check those two bits on your own drive before you show a direction lamp. The C2000 also has analog inputs at 220Bh and 220Dh where the MS300 list says reserved.</p>
+
+  <h2>Common Mistakes</h2>
+  <ul>
+    <li><strong>No answer at all:</strong> 09-04 is still 1 (ASCII 7N2), or 09-01 does not match the master.</li>
+    <li><strong>Wrong parameter read:</strong> 00-20 read at 0020h instead of 0014h &mdash; the parameter number is hex too.</li>
+    <li><strong>Every value is from the neighbouring register:</strong> 1 subtracted from an address that was already the wire address.</li>
+    <li><strong>Commands accepted, motor still:</strong> 00-21 is not 2 (or 00-20 is not 1 for the frequency). Bits 8 and 10 of 2101h show it.</li>
+    <li><strong>45 Hz written as 45:</strong> 2001h is in 0.01 Hz &mdash; 45 means 0.45 Hz.</li>
+    <li><strong>A block read is refused:</strong> it runs past 210Fh into addresses that are not in the list. Read 2100h&ndash;210Fh and 2200h&ndash;2210h as separate blocks.</li>
+    <li><strong>The drive keeps running when the PLC stops:</strong> 09-03 = 0.0 out of the box, no time-out.</li>
+    <li><strong>Pin 8 wired to the bus:</strong> it is the +10 V keypad supply.</li>
+  </ul>
+
+  <h2>Step-by-Step: Reading an MS300 with ModbusManager</h2>
+  <ol>
+    <li>On the keypad set 09-00 = 1, 09-01 = 19.2 and 09-04 = 13 (8N2 RTU).</li>
+    <li>Connect an RS-485 adapter to the RJ-45 port: pin 5 SG+, pin 4 SG&minus;, signal ground.</li>
+    <li>In ModbusManager choose RTU, 19200, None, 2 stop bits, unit 1.</li>
+    <li>Read FC03 address 8448 (2100h), quantity 16: error code, status word, frequency, current, voltages and power.</li>
+    <li>Open the workspace below.</li>
+  </ol>
+
+  <h2>Download a Ready-Made Workspace</h2>
+  <ul>
+    <li>Five FC03 polls inside the documented blocks: 2100h&ndash;210Fh, 2200h&ndash;2210h, 00-20 / 00-21, 09-00&hellip;09-04, 09-09 / 09-10</li>
+    <li>27 tags: error and status words, frequency command and output, current, voltages, power, torque, speed, temperatures, sources and port settings, and five values decoded by a script</li>
+    <li>A script that splits 2100h into error and warn codes and 2101h into state and direction</li>
+    <li>A dashboard: drive faceplate, 2101h bit by bit, state and direction, the error code by name, port settings and sources read from the drive, and a frequency trend</li>
+  </ul>
+  <div class="callout">
+    <strong>Read-only, MS300 and C2000.</strong> Nothing is written: 2000h, 2001h and 2002h are not bound, so Start, Stop and Reset on the faceplate are disabled. Unit ID 1; change it in the polls and tags for another address. Tags, script and dashboard are ModbusManager Pro features. Standard opens the poll windows only.
+  </div>
+  <div class="download-box">
+    <div>
+      <h3>Delta_VFD_MS300_monitor.json</h3>
+      <p>Delta VFD-MS300 / C2000 read-only workspace (Modbus RTU). Open via Workspace &rsaquo; Open in ModbusManager Pro.</p>
+    </div>
+    <a href="/Delta_VFD_MS300_monitor.json" download>Download Workspace</a>
+  </div>
+
+  <div class="cta-box">
+    <div>
+      <h3>Try it with ModbusManager Pro</h3>
+      <p>Drive faceplate, status bits, historian and alarms on the error code, and every drive on the line in one Modbus TCP map or MQTT. Free 14-day trial. No credit card. Windows 10/11.</p>
+    </div>
+    <a href="#download" data-dl="github.com/vend123/modbusmanager-downloads/releases/download/pro-v1.10.1/Modbus.Manager.Pro.Setup.1.10.1.exe" onclick="gtag('event', 'trial_download', {'event_category': 'Download', 'event_label': 'ModbusManagerPro-MS300-Body', 'product': 'pro', 'value': 1})">Download Pro Trial</a>
+  </div>
+
+  <p>Same 0x2000 / 0x2001 words and the group-and-number parameter rule: <a href="/durapulse-gs20-modbus.html">DURApulse GS20 Modbus</a>. Other drives: <a href="/yaskawa-v1000-modbus.html">Yaskawa V1000</a>, <a href="/schneider-altivar-atv320-atv630-modbus.html">Schneider ATV320 / ATV630</a>, <a href="/abb-acs580-modbus.html">ABB ACS580</a>, and the <a href="/modbus-vfd-speed-reference.html">VFD speed reference guide</a>. All guides: <a href="/modbus-device-guides.html">Modbus device guides</a>.</p>
+
+  <h2>Frequently Asked Questions</h2>
+
+  <h3>What are the Delta MS300 Modbus addresses?</h3>
+  <p>The command word is 2000h (8192), the frequency command 2001h (8193) in 0.01 Hz and the reset 2002h. Status starts at 2100h: error code, status word, frequency command, output frequency 2103h, output current 2104h, DC bus, output voltage, torque, rpm and power up to 210Fh. Parameters are at GGnnH, for example 09-04 at 0904h.</p>
+
+  <h3>How do I convert a Delta parameter number to a Modbus address?</h3>
+  <p>Write the group as the high byte and the parameter number as the low byte, both in hex: 01-12 is 010Ch (268), 00-20 is 0014h (20), 09-04 is 0904h (2308). The result is the wire address; subtract nothing, and add 1 only if your master counts from 1.</p>
+
+  <h3>Why does my Delta MS300 not answer Modbus RTU?</h3>
+  <p>Its protocol leaves the factory as 09-04 = 1, Modbus ASCII 7N2, at 9.6 kbps and address 1. Set 09-04 to an RTU format, 12 to 17 (13 is 8N2, 14 is 8E1), and match 09-01 and 09-00 to the master.</p>
+
+  <h3>How do I start and stop a Delta VFD over Modbus?</h3>
+  <p>Set 00-20 = 1 and 00-21 = 2 so frequency and run come from RS-485. Then write 4500 to 2001h for 45.00 Hz and 0x0012 to 2000h to run forward; 0x0022 runs reverse and 0x0001 stops. 2002h = 0x0002 resets a fault.</p>
+
+  <h3>How do I read the error code of a Delta MS300 over Modbus?</h3>
+  <p>Read 2100h: the low byte is the error code, using the fault record numbers of 06-17, and the high byte is the warn code. 49 is EF external fault, 54 to 57 are the communication errors CE1 to CE4, 58 is CE10 communication time-out.</p>
+
+  <h2>Sources</h2>
+  <p style="font-size:0.85rem">Delta Electronics, <em>MS300 Series User Manual</em> (Standard Compact Drive): control terminals and RJ-45 pins (p. 6-5), summary of group 09 and fault records (pp. 11-26, 11-27, 11-37), 00-20 and 00-21 (pp. 12-00-8, 12-00-9), group 09 communication parameters, protocol, function codes and address list (pp. 12.1-09-1 to 12.1-09-10), warning codes (p. 13-1). Delta Electronics, <em>VFD-C2000 Series User Manual</em>, DELTA_IA-MDS_VFD-C2000_UM_EN_20190213, edition 01, firmware V2.05: group 09 and address list (pp. 12.1-09-1 to 12.1-09-12), fault records (pp. 12.1-06-9, 12.1-06-10). Delta publishes both at deltaww.com. The C2000+ was not checked. The manuals do not say what a read of the write-only command words 2000h&ndash;2002h returns, the maximum quantity of a read in RTU, or whether the 06-17 numbers are used in 2100h in every case. The workspace was tested against a simulator built from the manuals, not a physical drive.</p>
+
+</div>
+
+<div class="hazard"></div>
+<!-- GATEWAY CROSS-LINK -->
+<section class="section">
+  <div class="sec-label">// a line of drives</div>
+  <h2 class="sec-title">Every fan drive in one map</h2>
+  <div style="max-width:820px;margin:0 auto;background:var(--plate);border:2px solid var(--ink);border-radius:3px;padding:1.5rem 1.8rem">
+    <p style="color:var(--body);line-height:1.75;margin:0 0 1.1rem">A row of MS300s on one RS-485 line: ModbusManager Pro polls each drive's 2100h block, decodes the error code and status word once, and republishes frequency, current and faults as one Modbus TCP map for the PLC or SCADA &mdash; or sends them to MQTT.</p>
+    <a href="/modbus-gateway-software.html" style="font-family:'IBM Plex Mono',monospace;font-size:0.8rem;font-weight:600;color:var(--amber-ink);text-decoration:none;letter-spacing:0.04em;text-transform:uppercase">Modbus gateway software &rarr;</a>
+  </div>
+</section>
+<footer class="sf" id="support">
+  <div class="sf-cols">
+    <div class="sf-col"><div class="sf-h">Features</div>
+      <a href="/modbus-hmi-dashboard.html">HMI Dashboard</a>
+      <a href="/modbus-data-logger-software.html">Data Logger</a>
+      <a href="/modbus-rtu-rs485-data-logger.html">RTU logging</a>
+      <a href="/modbus-to-csv-logging.html">CSV export</a>
+      <a href="/modbus-alarm-software.html">Alarms</a>
+      <a href="/modbus-slave-simulator.html">Slave simulator</a>
+      <a href="/modbus-gateway-software.html">Gateway</a>
+      <a href="/modbus-to-mqtt.html">Modbus to MQTT</a>
+      <a href="/modbus-structured-text-scripting.html">Tags &amp; scripting</a>
+    </div>
+    <div class="sf-col"><div class="sf-h">Devices</div>
+      <a href="/eastron-sdm630-modbus.html">Energy meters</a>
+      <a href="/modbus-vfd-speed-reference.html">VFD drives</a>
+      <a href="/huawei-smartlogger-modbus.html">Solar / inverters</a>
+    </div>
+    <div class="sf-col"><div class="sf-h">Help</div>
+      <a href="/manual.html">Documentation</a>
+      <a href="/#install">Install notes</a>
+      <a href="/linux-mac.html">Linux / Pi / Mac waitlist</a>
+      <a href="mailto:support@modbusmanager.com">Support</a>
+    </div>
+    <div class="sf-col"><div class="sf-h">Company</div>
+      <a href="/">Home</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/license-terms.html">License terms</a>
+      <a href="https://bacmanager.com">BACManager (BACnet) &#8599;</a>
+    </div>
+  </div>
+  <div class="sf-bot"><span class="sf-logo">ModbusManager</span><span>Every device. One tool. Pay once.</span><span>&copy; 2026 E-Netter O&Uuml;</span><a href="mailto:support@modbusmanager.com">support@modbusmanager.com</a></div>
+<script id="sf-js">(function(){
+  function box(t){for(var e=t,i=0;e&&i<3;e=e.parentElement,i++){var o=getComputedStyle(e).overflowX;if(o==='auto'||o==='scroll')return e}return null}
+  function check(b){var h=b.previousElementSibling,wide=b.scrollWidth>b.clientWidth+4;
+    if(!h||!h.classList.contains('sf-swipe')){if(!wide)return;h=document.createElement('div');h.className='sf-swipe';h.textContent='Table continues \u2014 swipe sideways \u2192';b.parentNode.insertBefore(h,b);
+      b.addEventListener('scroll',function(){if(b.scrollLeft>20)h.hidden=true},{passive:true})}
+    if(!wide)h.hidden=true;else if(b.scrollLeft<=20)h.hidden=false}
+  function run(){var seen=[];document.querySelectorAll('table').forEach(function(t){var b=box(t);if(b&&seen.indexOf(b)<0){seen.push(b);check(b);if(window.ResizeObserver)new ResizeObserver(function(){check(b)}).observe(b)}})}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();</script>
+</footer>
+
+
+<!-- Cookie consent (Google Analytics) -->
+<style>
+#mm-consent{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:var(--ink,#16181A);color:#E6E8E3;border-top:3px solid var(--safety,#F2A900);padding:1rem 1.4rem;display:none;font-family:'Archivo',sans-serif;font-size:0.88rem;line-height:1.5}
+#mm-consent.show{display:flex;gap:1rem 1.4rem;align-items:center;flex-wrap:wrap;justify-content:center}
+#mm-consent p{margin:0;max-width:720px}
+#mm-consent a{color:var(--safety,#F2A900);text-decoration:underline}
+#mm-consent .mm-btns{display:flex;gap:.6rem;flex-shrink:0}
+#mm-consent button{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;padding:.6rem 1.1rem;border:2px solid var(--safety,#F2A900);border-radius:3px;cursor:pointer}
+#mm-consent .mm-accept{background:var(--safety,#F2A900);color:var(--ink,#16181A);font-weight:600}
+#mm-consent .mm-decline{background:transparent;color:var(--safety,#F2A900)}
+</style>
+<div id="mm-consent" role="dialog" aria-label="Cookie consent">
+  <p>We use Google Analytics cookies to see how the site is used. You can accept or decline &mdash; declining keeps analytics off. See our <a href="/privacy.html">Privacy Policy</a>.</p>
+  <div class="mm-btns">
+    <button class="mm-decline" type="button" onclick="mmConsent(false)">Decline</button>
+    <button class="mm-accept" type="button" onclick="mmConsent(true)">Accept</button>
+  </div>
+</div>
+<script>
+(function(){
+  function apply(g){ if(typeof gtag==='function'){ gtag('consent','update',{'analytics_storage': g?'granted':'denied'}); } }
+  window.mmConsent=function(ok){
+    try{ localStorage.setItem('mm_consent', ok?'granted':'denied'); }catch(e){}
+    apply(ok);
+    var b=document.getElementById('mm-consent'); if(b){ b.classList.remove('show'); }
+  };
+  function init(){
+    var c=null; try{ c=localStorage.getItem('mm_consent'); }catch(e){}
+    if(c==='granted'){ apply(true); }
+    else if(c==='denied'){ apply(false); }
+    else { var b=document.getElementById('mm-consent'); if(b){ b.classList.add('show'); } }
+  }
+  if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', init); } else { init(); }
+})();
+</script>
+
+<script src="/email-capture.js" defer></script>
+
+<script>
+/* Download buttons (2026-10-26): the installer is fetched on a click, not
+   through the link's href, so crawlers that follow every link no longer count
+   as downloads on GitHub. data-dl is the address without https://.
+   Each click is also counted in our own Google Sheet (Apps Script), cookie
+   consent or not: site, product, version, page, referrer, language, time
+   zone. No cookies, no IP address. The download never waits for it.
+   A workspace (.json or .zip on this site) is counted as product "Workspace" with
+   the file name as its version, a manual (.pdf) as product "Manual"; both
+   download as before. */
+function dlCount(product, version) {
+  try {
+    navigator.sendBeacon('https://script.google.com/macros/s/AKfycbyx9RacY_l5KDK0RBBmLk41uKv3McyR_UJmCTWqnRqklh6fYgeXvYecddcQDGzRx5-F/exec', JSON.stringify({
+      site: location.hostname, product: product, version: version,
+      source: /[?&]utm_medium=update_notice(&|$)/.test(location.search) ? 'app-update' : '',
+      page: location.pathname, referrer: document.referrer, lang: navigator.language,
+      tz: (window.Intl && Intl.DateTimeFormat().resolvedOptions().timeZone) || ''
+    }));
+  } catch (err) {}
+}
+document.addEventListener('click', function (e) {
+  if (!e.target.closest) return;
+  var w = e.target.closest('a[href$=".json"], a[href$=".zip"], a[href$=".zap15_1"]');
+  if (w) { dlCount('Workspace', (w.getAttribute('href').match(/([^\/]+)\.(?:json|zip|zap15_1)$/) || [])[1] || ''); return; }
+  var m = e.target.closest('a[href$=".pdf"]');
+  if (m) { dlCount('Manual', (m.getAttribute('href').match(/([^\/]+)\.pdf$/) || [])[1] || ''); return; }
+  var a = e.target.closest('a[data-dl]');
+  if (!a || e.defaultPrevented) return;
+  e.preventDefault();
+  var dl = a.getAttribute('data-dl');
+  dlCount(/bacmanager/i.test(dl) ? 'BACManager' : (/Pro\.Setup|pro-v/i.test(dl) ? 'ModbusManager Pro' : 'ModbusManager Standard'),
+    (dl.match(/(\d+(?:\.\d+)+)\.exe$/) || [])[1] || '');
+  window.location.href = 'https://' + dl;
+});
+</script>
+<script src="/open-in-app.js" defer></script>
+<script src="/count.js" defer></script>
+</body>
+</html>

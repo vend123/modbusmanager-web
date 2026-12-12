@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartGen HGM6120NC Modbus: Registers, Coils, Remote Start</title>
+<meta name="description" content="SmartGen HGM6110NC/HGM6120NC Modbus RTU: which models have RS-485, register map, decimal-split run hours, status coils, FC05 remote start. Free workspace.">
+<meta name="keywords" content="SmartGen Modbus, HGM6120NC Modbus, HGM6110NC Modbus, HGM6120N Modbus registers, SmartGen HGM6100N Modbus protocol, SmartGen genset controller RS485, HGM6120 remote start Modbus, SmartGen Modbus address">
+<meta name="author" content="ModbusManager">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://modbusmanager.com/smartgen-hgm6100-modbus.html">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+<meta property="og:site_name" content="ModbusManager">
+<meta property="og:title" content="SmartGen HGM6120NC Modbus: Registers, Coils, Remote Start">
+<meta property="og:description" content="Read a SmartGen HGM6100N series genset controller over Modbus RTU: only the NC models have RS-485, wire address = PLC address - 1, voltages, currents, engine values and genset status in FC03, running hours and energy split in decimal, mode and alarm bits in FC01, and remote start, stop and mode commands with FC05.">
+<meta property="og:url" content="https://modbusmanager.com/smartgen-hgm6100-modbus.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://modbusmanager.com/og-smartgen-hgm6100.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-12-12T00:00:00Z">
+<meta property="article:section" content="Guides">
+<meta property="article:tag" content="SmartGen">
+<meta property="article:tag" content="Modbus">
+<meta property="article:tag" content="Generator">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SmartGen HGM6120NC Modbus: Registers, Coils, Remote Start">
+<meta name="twitter:description" content="Read a SmartGen HGM6100N series genset controller over Modbus RTU: only the NC models have RS-485, wire address = PLC address - 1, voltages, currents, engine values and genset status in FC03, running hours and energy split in decimal, mode and alarm bits in FC01, and remote start, stop and mode commands with FC05.">
+<meta name="twitter:image" content="https://modbusmanager.com/og-smartgen-hgm6100.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "SmartGen HGM6120NC / HGM6110NC Modbus: Register Map, Coils and Remote Start",
+  "description": "Read a SmartGen HGM6100N series genset controller over Modbus RTU: only the NC models have RS-485, wire address = PLC address - 1, voltages, currents, engine values and genset status in FC03, running hours and energy split in decimal, mode and alarm bits in FC01, and remote start, stop and mode commands with FC05.",
+  "url": "https://modbusmanager.com/smartgen-hgm6100-modbus.html",
+  "image": "https://modbusmanager.com/og-smartgen-hgm6100.png",
+  "datePublished": "2026-12-12",
+  "author": {
+    "@type": "Organization",
+    "name": "ModbusManager",
+    "url": "https://modbusmanager.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ModbusManager",
+    "url": "https://modbusmanager.com"
+  },
+  "keywords": "SmartGen Modbus, HGM6120NC Modbus, HGM6110NC Modbus, HGM6120N Modbus registers, SmartGen HGM6100N Modbus protocol, SmartGen genset controller RS485, HGM6120 remote start Modbus, SmartGen Modbus address"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does the SmartGen HGM6120N have Modbus?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only the HGM6120NC and HGM6110NC have the RS-485 port; the HGM6120N and HGM6110N do not. On the NC models it is a Modbus RTU slave on terminals 37 (+), 36 (-) and 35 (ground), factory 9600 baud, 8N1, address 1."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What function codes does the HGM6100N support?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FC01 reads the status and alarm coils (0-127), FC03 reads the measured values (up to 120 registers per request) and FC05 sends the remote commands. SmartGen also names FC06 but documents no register for it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I start and stop a SmartGen genset over Modbus?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Write FC05 with value FF00 to coil 0 to start, coil 1 to stop, coils 2, 3 and 4 for Test, Auto and Manual mode. On the HGM6120NC coils 5 and 6 toggle the generator and mains breakers; on the HGM6110NC they open and close the generator breaker."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why are the HGM6100N running hours wrong?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Registers 42 and 43 are not a 32-bit number: hours = register 42 x 10000 + register 43. Start count (46 / 47) and energy in kWh (48 / 49) work the same way. Only the block at 2500-2511 is binary 32-bit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which register holds the SmartGen genset status?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Wire address 34 (PLC 40035): 0 Standby, 3 Crank, 5 Safety Run, 9 Normal Running, 10 High Speed Cooling, 12 ETS, 14 Stop Failure and so on. The operating mode is in coils 40-43: Test, Auto, Manual, Stop."
+      }
+    }
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+:root{--enclosure:#D8DAD5;--enclosure2:#E6E8E3;--plate:#F4F5F2;--ink:#16181A;--body:#3A3E40;--muted:#5F5E5A;--steel:#B9BDB6;--safety:#F2A900;--amber-ink:#9A6700;--run:#1E7A4F;--bad:#A32D2D}
+body{font-family:'Archivo',sans-serif;background:var(--enclosure);color:var(--ink);min-height:100vh}
+nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 2rem;border-bottom:2px solid var(--ink);position:sticky;top:0;background:var(--enclosure2);z-index:100}
+.logo{font-family:'Saira Condensed',sans-serif;font-size:1.25rem;font-weight:700;color:var(--ink);letter-spacing:0.05em;text-transform:uppercase;text-decoration:none}
+.logo span{color:var(--amber-ink)}
+.nav-links{display:flex;gap:1.1rem;list-style:none;font-family:'IBM Plex Mono',monospace;font-size:0.74rem;letter-spacing:0.04em;color:var(--muted);flex-wrap:wrap}
+.nav-links a{color:inherit;text-decoration:none;text-transform:uppercase;white-space:nowrap}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{background:var(--ink);color:var(--safety);padding:0.5rem 1.3rem;border-radius:2px;font-family:'Saira Condensed',sans-serif;font-size:0.95rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;text-decoration:none}
+.nav-cta:hover{color:#fff}
+.hazard{height:10px;background:repeating-linear-gradient(45deg,var(--safety) 0 14px,var(--ink) 14px 28px)}
+.article-wrap{max-width:860px;margin:0 auto;padding:3rem 2rem 5rem}
+.section{max-width:860px;margin:0 auto;padding:1rem 2rem 4.5rem}
+.sec-label{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.7rem}
+.sec-title{font-family:'Saira Condensed',sans-serif;font-size:2.2rem;font-weight:700;text-transform:uppercase;letter-spacing:0.02em;line-height:1.1;margin-bottom:1.4rem}
+@media(max-width:640px){.section{padding:0.5rem 1.2rem 3.5rem}.sec-title{font-size:1.7rem}}
+.breadcrumb{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;color:var(--muted);margin-bottom:2rem}
+.breadcrumb a{color:var(--muted);text-decoration:none}
+.breadcrumb a:hover{color:var(--ink)}
+h1{font-family:'Saira Condensed',sans-serif;font-size:2.6rem;font-weight:700;line-height:1.05;text-transform:uppercase;letter-spacing:0.01em;margin-bottom:1rem}
+h2{font-family:'Saira Condensed',sans-serif;font-size:1.5rem;font-weight:700;text-transform:uppercase;letter-spacing:0.03em;margin:2.5rem 0 0.8rem;padding-top:0.5rem;border-top:2px solid var(--ink)}
+h3{font-family:'Saira Condensed',sans-serif;font-size:1.1rem;font-weight:600;text-transform:uppercase;letter-spacing:0.03em;margin:1.5rem 0 0.5rem;color:var(--amber-ink)}
+p{font-size:0.93rem;color:var(--body);line-height:1.75;margin-bottom:1rem}
+ul{font-size:0.93rem;color:var(--body);line-height:1.75;margin:0 0 1rem 1.2rem;padding-left:0.6rem}
+li{margin-bottom:0.4rem}
+.lead{font-size:1.05rem;color:var(--ink);line-height:1.7;margin-bottom:2rem;border-left:3px solid var(--safety);padding-left:1rem}
+code{font-family:'IBM Plex Mono',monospace;font-size:0.82rem;background:#fff;border:1px solid var(--steel);padding:1px 5px;border-radius:2px}
+pre{font-family:'IBM Plex Mono',monospace;font-size:0.8rem;background:var(--ink);color:#E6E8E3;padding:1.2rem 1.4rem;border-radius:3px;overflow-x:auto;margin:1.2rem 0;line-height:1.6}
+pre .c{color:#888}
+pre .v{color:#F2A900}
+pre .k{color:#7ec8e3}
+table{width:100%;border-collapse:collapse;font-size:0.83rem;margin:1.2rem 0;background:var(--plate);border:2px solid var(--ink)}
+th{text-align:left;padding:0.65rem 0.9rem;border-bottom:2px solid var(--ink);background:var(--enclosure2);font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted)}
+td{padding:0.6rem 0.9rem;border-bottom:1px solid var(--steel);color:var(--body)}
+tr:hover td{background:#ECEEE9}
+td.mono{font-family:'IBM Plex Mono',monospace;font-size:0.78rem}
+td.formula{font-family:'IBM Plex Mono',monospace;font-size:0.78rem;color:var(--amber-ink)}
+.callout{background:var(--plate);border:1.5px solid var(--ink);border-left:4px solid var(--safety);padding:1rem 1.2rem;border-radius:2px;margin:1.5rem 0;font-size:0.88rem;color:var(--body);line-height:1.6}
+.callout strong{color:var(--ink)}
+.callout.tip{border-left-color:var(--run)}
+.callout.warn{border-left-color:var(--bad)}
+.step-num{display:inline-block;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:0.85rem;background:var(--ink);color:var(--safety);padding:2px 8px;border-radius:2px;margin-right:8px;letter-spacing:0.05em}
+.cta-box{background:var(--ink);color:var(--enclosure);padding:2rem 2.2rem;border-radius:3px;margin:3rem 0;display:flex;gap:2rem;align-items:center;flex-wrap:wrap}
+.cta-box h3{color:var(--safety);margin:0 0 0.4rem;font-size:1.2rem;border:none;padding:0}
+.cta-box p{color:#B9BDB6;font-size:0.85rem;margin:0}
+.cta-box a{background:var(--safety);color:var(--ink);padding:0.65rem 1.4rem;border-radius:2px;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:1rem;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.cta-box a:hover{background:#fff}
+.cta-strip{background:var(--plate);border:1.5px solid var(--ink);border-left:4px solid var(--safety);padding:1rem 1.2rem;border-radius:2px;margin:1.8rem 0;display:flex;gap:0.8rem 1rem;align-items:center;flex-wrap:wrap}
+.cta-strip p{margin:0;flex:1 1 320px;font-size:0.9rem;color:var(--body);line-height:1.55}
+.cta-strip p strong{color:var(--ink)}
+.cta-strip a{white-space:nowrap;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:0.95rem;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;padding:0.5rem 1rem;border-radius:2px;border:1.5px solid var(--ink);color:var(--ink);background:transparent}
+.cta-strip .acts{display:flex;gap:0.6rem;flex-wrap:wrap}
+.cta-strip a.go{background:var(--safety)}
+.cta-strip a:hover{background:#fff}
+.download-box{border:2px solid var(--ink);background:var(--enclosure2);padding:1.4rem 1.8rem;border-radius:3px;margin:2rem 0;display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.download-box h3{margin:0 0 0.3rem;font-size:1rem;border:none;padding:0;overflow-wrap:anywhere;font-family:'IBM Plex Mono',monospace;color:var(--ink)}
+.download-box p{margin:0;font-size:0.82rem;color:var(--muted);max-width:46ch}
+.download-box a{background:var(--ink);color:var(--enclosure);padding:0.6rem 1.3rem;border-radius:2px;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:0.95rem;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.download-box a:hover{background:var(--safety);color:var(--ink)}
+footer{border-top:2px solid var(--ink);padding:2rem 3rem;display:flex;justify-content:space-between;align-items:center;font-size:0.8rem;color:var(--muted);flex-wrap:wrap;gap:1rem;background:var(--enclosure2)}
+.footer-logo{font-family:'Saira Condensed',sans-serif;color:var(--ink);font-weight:700;text-transform:uppercase;letter-spacing:0.05em}
+footer a{color:var(--muted);text-decoration:none}
+footer a:hover{color:var(--ink)}
+@media(max-width:640px){nav .nav-links{display:none}.article-wrap{padding:2rem 1.2rem 4rem}h1{font-size:2rem}}
+
+@media(max-width:680px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}td,th{white-space:normal;word-break:break-word}}
+
+@media(max-width:680px){nav{padding:0.7rem 1rem;gap:0.6rem}.nav-cta{padding:0.4rem 0.7rem;font-size:0.75rem}nav>div>a:first-child:not(.nav-cta){display:none}}
+
+
+.nav-burger{display:none;background:none;border:none;font-size:1.5rem;color:var(--ink,#16181A);cursor:pointer;padding:0 0.3rem;line-height:1}
+@media(max-width:768px){
+.nav-burger{display:block;margin-left:auto}
+nav .nav-links.open{display:flex!important;flex-direction:column;position:absolute;top:100%;left:0;right:0;box-sizing:border-box;background:var(--enclosure2,#e8e9e4);border-bottom:2px solid var(--ink,#16181A);padding:0.8rem 1.2rem;gap:0.9rem;z-index:150;box-shadow:0 8px 20px rgba(0,0,0,0.15)}
+}
+
+@media(max-width:768px){nav>div>a:first-child:not(.nav-cta){display:none}.nav-cta{padding:0.4rem 0.7rem;font-size:0.75rem}.compare-table{min-width:0!important}}
+
+@media(max-width:768px){nav .nav-links.open a,nav .nav-links.open .nav-drop-label{white-space:normal!important;word-break:break-word}}
+
+@media(max-width:680px){pre,code{white-space:pre-wrap;word-break:break-word;max-width:100%;overflow-x:auto}}
+
+/* family slogan band, slim (2026-10-22) */
+.slogan-band.slim{background:var(--safety,#F2A900);border-bottom:2px solid var(--ink,#16181A);padding:0.5rem 1rem;text-align:center;color:var(--ink,#16181A);display:flex;gap:0.3rem 1rem;justify-content:center;align-items:baseline;flex-wrap:wrap}
+.slogan-band.slim .sb-main{font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:1.3rem;line-height:1.1;letter-spacing:0.05em;text-transform:uppercase}
+.slogan-band.slim .sb-sub{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;letter-spacing:0.05em;text-transform:uppercase}
+.slogan-band.slim a{color:var(--ink,#16181A);font-weight:700}
+@media(max-width:768px){.slogan-band.slim .sb-main{font-size:1.05rem}.slogan-band.slim .sb-sub{display:none}}
+</style>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-42Q8HEKC0X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    'ad_storage': 'denied',
+    'ad_user_data': 'denied',
+    'ad_personalization': 'denied',
+    'analytics_storage': 'denied'
+  });
+  try { if (localStorage.getItem('mm_consent') === 'granted') { gtag('consent', 'update', {'analytics_storage': 'granted'}); } } catch(e) {}
+  gtag('js', new Date());
+  gtag('config', 'G-42Q8HEKC0X');
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org","@type": "BreadcrumbList","itemListElement": [{"@type": "ListItem","position": 1,"name": "ModbusManager","item": "https://modbusmanager.com/"},{"@type": "ListItem","position": 2,"name": "Guides","item": "https://modbusmanager.com/modbus-device-guides.html"},{"@type": "ListItem","position": 3,"name": "SmartGen HGM6100N Modbus","item": "https://modbusmanager.com/smartgen-hgm6100-modbus.html"}]}
+</script>
+<style id="sf-css">
+footer.sf{display:block;text-align:left;padding:2.2rem 3rem 1.6rem;border-top:2px solid var(--ink,#16181A);background:var(--enclosure2,#E8EAE5);color:var(--muted,#5F5E5A);font-family:'Archivo',sans-serif;font-size:.92rem}
+footer.sf a{color:var(--muted,#5F5E5A);text-decoration:none}
+footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
+.sf-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.6rem 2rem;max-width:1100px}
+.sf-col{display:flex;flex-direction:column;gap:.45rem;min-width:0}
+.sf-h{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink,#16181A);font-weight:600;margin-bottom:.2rem}
+.sf-bot{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;align-items:baseline;justify-content:space-between;border-top:1px solid var(--steel,#B9BDB6);margin-top:1.8rem;padding-top:1rem;font-size:.85rem}
+.sf-logo{font-family:'Saira Condensed',sans-serif;color:var(--ink,#16181A);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+@media(max-width:768px){footer.sf{padding:1.8rem 1.2rem}.sf-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1100px){.sec-label,.eyebrow,.np-eyebrow,.np-specs span,.step-label,.def-label,.toc-label,.c-label,.q-k,.plan-label,.os-tag,.pro-tag,.ed,.sb-sub,.sb-sub a,.nd-head,.also-label,figcaption{font-size:11px!important}}
+.sf-swipe{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--amber-ink,#8A6200);text-align:right;margin:.3rem 0 .4rem}
+.sf-swipe[hidden]{display:none}
+</style>
+<style id="site-nav">
+/* site menu (tools/web-research/site-nav.js) */
+.nav-drop{position:relative;padding-bottom:0.6rem;margin-bottom:-0.6rem}
+.nav-drop-label{cursor:pointer;text-transform:uppercase;white-space:nowrap;color:inherit;display:inline-block}
+.nav-drop.nd-has>.nav-drop-label{color:var(--ink,#16181A);font-weight:600}
+.nav-drop-menu{position:absolute;top:100%;left:0;padding-top:0.6rem;display:none;z-index:200}
+.nav-drop:hover>.nav-drop-menu,.nav-drop:focus-within>.nav-drop-menu{display:block}
+.nd-box{display:flex;flex-direction:column;background:var(--enclosure2,#e8e9e4);border:1px solid var(--ink,#16181A);border-radius:3px;box-shadow:0 6px 20px rgba(0,0,0,0.18);padding:0.35rem 0;min-width:210px}
+.nav-drop-menu a,.nd-glabel{display:flex;align-items:center;gap:0.55rem;padding:0.45rem 1rem;white-space:nowrap;text-transform:none;font-family:'IBM Plex Mono',monospace;font-size:0.78rem;letter-spacing:0.02em;color:var(--ink,#16181A);text-decoration:none;background:none;border:none;text-align:left;cursor:pointer;width:100%;box-sizing:border-box}
+.nav-drop-menu a:hover,.nd-glabel:hover,.nd-group:hover>.nd-glabel,.nd-group.open>.nd-glabel{background:var(--safety,#F2A900);color:var(--ink,#16181A)}
+.nav-drop-menu .ni{display:inline-block;width:1.25rem;text-align:center;flex:none;font-size:0.9rem;line-height:1}
+.nav-drop-menu a.nd-sub{padding-left:2.1rem;font-size:0.75rem}
+.nav-drop-menu .nd-hot{color:#9A6700;font-weight:600}
+.nav-drop-menu a[aria-current="page"]{font-weight:700;box-shadow:inset 3px 0 0 var(--safety,#F2A900)}
+.nd-group.nd-has>.nd-glabel{font-weight:700}
+.nd-arrow{margin-left:auto;padding-left:1rem;font-size:0.7rem;color:var(--muted,#5F5E5A);display:inline-block;transform-origin:calc(50% + 0.5rem) 50%}
+.nd-group{position:relative}
+.nd-flyout{display:none;position:absolute;left:100%;top:-0.4rem;padding-left:0.25rem;z-index:210}
+.nd-group:hover>.nd-flyout,.nd-group:focus-within>.nd-flyout,.nd-group.open>.nd-flyout{display:block}
+.nd-head{font-family:'IBM Plex Mono',monospace;font-size:0.64rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted,#5F5E5A);padding:0.55rem 1rem 0.15rem;border-top:1px solid var(--steel,#B9BDB6);margin-top:0.25rem}
+.nd-box>.nd-head:first-child{border-top:none;margin-top:0}
+/* tablet (769-1100px): logo, six menu items and the button need ~840px; below that the menu
+   wrapped to two or three lines and the download button ran off the screen (2026-11-10).
+   769-900px gets the ☰ menu as on phones (the pages' own phone rules stop at 768px);
+   901-1100px keeps the row, tighter. The small text download link repeats the button,
+   so it goes in this range, as it already does on phones. */
+@media(min-width:769px) and (max-width:1100px){
+nav{gap:1rem!important;padding-left:1.2rem!important;padding-right:1.2rem!important}
+nav .nav-links{gap:1.1rem!important;letter-spacing:0.02em!important;white-space:nowrap}
+nav>div>a:not(.nav-cta){display:none!important}
+nav .nav-cta{white-space:nowrap;padding:0.45rem 0.9rem!important}
+}
+@media(min-width:769px) and (max-width:900px){
+nav .nav-burger{display:block!important;margin-left:auto}
+nav .nav-links{display:none!important}
+nav .nav-links.open{display:flex!important;flex-direction:column;position:absolute;top:100%;left:0;right:0;box-sizing:border-box;background:var(--enclosure2,#e8e9e4);border-bottom:2px solid var(--ink,#16181A);padding:0.8rem 1.2rem;gap:0.9rem;z-index:150;box-shadow:0 8px 20px rgba(0,0,0,0.15);white-space:normal;margin:0!important}
+}
+@media(max-width:900px){
+nav .nav-links.open{align-items:stretch;text-align:left}
+nav .nav-links.open .nav-drop{padding-bottom:0;margin-bottom:0}
+nav .nav-links.open .nav-drop-label{font-weight:700;color:var(--ink,#16181A)}
+nav .nav-links.open .nav-drop-menu{position:static;display:block;padding:0;margin:0.3rem 0 0.2rem}
+nav .nav-links.open .nd-box{border:none;box-shadow:none;background:none;padding:0;min-width:0}
+nav .nav-links.open .nav-drop-menu a,nav .nav-links.open .nd-glabel{padding:0.4rem 0;font-size:0.82rem;white-space:normal}
+nav .nav-links.open .nav-drop-menu a.nd-sub{padding-left:1.8rem}
+nav .nav-links.open .nd-flyout a[aria-current="page"]{padding-left:0.6rem}
+nav .nav-links.open .nd-flyout{position:static;padding:0 0 0.3rem 1.8rem;display:none}
+nav .nav-links.open .nd-group:hover>.nd-flyout,nav .nav-links.open .nd-group:focus-within>.nd-flyout{display:none}
+nav .nav-links.open .nd-group.open>.nd-flyout{display:block}
+nav .nav-links.open .nd-group.open>.nd-glabel,nav .nav-links.open .nd-group:hover>.nd-glabel{background:none}
+nav .nav-links.open .nd-group.open .nd-arrow{transform:rotate(90deg)}
+nav .nav-links.open .nd-head{padding:0.45rem 0 0.1rem}
+}
+.nav-search{position:relative}
+.nav-search .ns-link{text-decoration:none;display:inline-flex;align-items:center;line-height:1}
+.nav-search .ns-i{display:block}
+.nav-search .ns-link:hover .ns-i,.nav-search .ns-link[aria-current="page"] .ns-i{color:var(--amber-ink,#9A6700)}
+.nav-search .ns-l{display:none}
+nav .nav-links.open .nav-search .ns-l{display:inline;margin-left:0.45rem;font-size:0.82rem}
+.nav-search .ns-form{display:none;position:relative;margin:0}
+.nav-search .ns-form .ns-i{position:absolute;left:0.55rem;top:50%;transform:translateY(-50%);color:var(--muted,#5F5E5A);pointer-events:none}
+.nav-search .ns-in{width:180px;box-sizing:border-box;font:500 0.76rem 'IBM Plex Mono',monospace;letter-spacing:0.02em;text-transform:none;padding:0.45rem 0.6rem 0.45rem 1.95rem;border:1.5px solid var(--ink,#16181A);border-radius:3px;background:var(--plate,#fff);color:var(--ink,#16181A)}
+.nav-search .ns-in:focus{outline:2px solid var(--safety,#F2A900);outline-offset:1px}
+.nav-search .ns-drop{position:absolute;right:0;top:calc(100% + 0.4rem);width:340px}
+.ns-drop{background:var(--enclosure2,#e8e9e4);border:1px solid var(--ink,#16181A);border-radius:3px;box-shadow:0 8px 22px rgba(0,0,0,0.2);z-index:300;padding:0.3rem 0;text-transform:none;letter-spacing:normal;white-space:normal;text-align:left}
+.ns-drop[hidden]{display:none}
+.nav-search .ns-drop a,.nav-search .ns-drop .nd-t,.nav-search .ns-drop .nd-u,.nav-search .ns-drop .nd-none{text-transform:none!important;letter-spacing:normal!important;white-space:normal!important;overflow-wrap:anywhere}
+.ns-drop a{display:block;padding:0.45rem 0.9rem;text-decoration:none;color:var(--ink,#16181A)}
+.ns-drop a.on,.ns-drop a:hover{background:var(--safety,#F2A900)}
+.ns-drop .nd-t{display:block;font:600 0.86rem 'Archivo',sans-serif;line-height:1.3}
+.ns-drop .nd-u{display:block;font:0.66rem 'IBM Plex Mono',monospace;color:var(--muted,#5F5E5A);margin-top:0.1rem}
+.ns-drop .nd-none{padding:0.55rem 0.9rem;font-size:0.82rem;line-height:1.45;color:var(--body,#3d3d3a)}
+.ns-drop .nd-all{border-top:1px solid var(--steel,#B9BDB6);margin-top:0.2rem;font:600 0.7rem 'IBM Plex Mono',monospace;text-transform:uppercase!important;letter-spacing:0.04em!important}
+@media(min-width:1240px){.nav-search .ns-form{display:block}.nav-search .ns-link{display:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="logo">Modbus<span>Manager</span></a>
+    <button class="nav-burger" aria-label="Menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+  <ul class="nav-links">
+    <li class="nav-drop">
+      <span class="nav-drop-label" tabindex="0">Features &#9662;</span>
+      <div class="nav-drop-menu"><div class="nd-box">
+        <a href="/modbus-scanner.html" class="nd-hot"><span class="ni">&#128269;&#65039;</span>Modbus Scanner</a>
+        <a href="/modbus-slave-simulator.html"><span class="ni">&#129514;&#65039;</span>Slave Simulator</a>
+        <a href="/modbus-rtu-over-tcp.html" class="nd-sub"><span class="ni">&#128257;&#65039;</span>RTU over TCP</a>
+        <a href="/modbus-tcp-security-tls.html" class="nd-sub"><span class="ni">&#128274;&#65039;</span>Modbus TCP Security (TLS)</a>
+        <a href="/modbus-hmi-dashboard.html"><span class="ni">&#128202;&#65039;</span>HMI Dashboard</a>
+        <a href="/modbus-hmi-runtime.html" class="nd-sub"><span class="ni">&#128421;&#65039;</span>HMI Runtime (OEM)</a>
+        <a href="/modbus-data-logger-software.html"><span class="ni">&#128200;&#65039;</span>Data Logger</a>
+        <a href="/modbus-rtu-rs485-data-logger.html" class="nd-sub"><span class="ni">&#128223;&#65039;</span>RTU / RS-485 Logging</a>
+        <a href="/modbus-logging-interval-deadband.html" class="nd-sub"><span class="ni">&#9201;&#65039;</span>Interval &amp; Deadband</a>
+        <a href="/modbus-to-csv-logging.html" class="nd-sub"><span class="ni">&#128196;&#65039;</span>CSV Export</a>
+        <a href="/modbus-alarm-software.html"><span class="ni">&#128276;&#65039;</span>Alarms</a>
+        <a href="/modbus-gateway-software.html"><span class="ni">&#128256;&#65039;</span>Gateway</a>
+        <a href="/modbus-to-mqtt.html" class="nd-sub"><span class="ni">&#128225;&#65039;</span>Modbus to MQTT</a>
+        <a href="/modbus-structured-text-scripting.html"><span class="ni">&#127991;&#65039;</span>Tags &amp; Structured Text</a>
+      </div></div>
+    </li>
+    <li class="nav-drop nd-has">
+      <span class="nav-drop-label" tabindex="0">Guides &#9662;</span>
+      <div class="nav-drop-menu"><div class="nd-box">
+        <a href="/modbus-device-guides.html"><span class="ni">&#128218;&#65039;</span>All guides</a>
+        <div class="nd-group">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#9728;&#65039;</span>Solar &amp; inverters<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/huawei-smartlogger-modbus.html">Huawei SmartLogger</a>
+            <a href="/huawei-sun2000-modbus.html">Huawei SUN2000</a>
+            <a href="/huawei-sun2000-home-assistant.html">SUN2000 &rarr; Home Assistant</a>
+            <a href="/sungrow-inverter-modbus.html">Sungrow Inverters</a>
+            <a href="/sunspec-modbus-sma-fronius-solaredge.html">SunSpec: SMA, Fronius, SolarEdge</a>
+            <a href="/fronius-gen24-modbus.html">Fronius GEN24 inverter</a>
+            <a href="/sma-sunny-tripower-modbus.html">SMA Sunny Tripower</a>
+            <a href="/solaredge-modbus.html">SolarEdge Inverters</a>
+            <a href="/victron-gx-modbus-tcp.html">Victron Cerbo GX</a>
+            <a href="/goodwe-et-hybrid-modbus.html">GoodWe ET Hybrid</a>
+            <a href="/solis-inverter-modbus.html">Solis inverter</a>
+            <a href="/deye-sunsynk-growatt-modbus.html">Deye, Sunsynk &amp; Growatt</a>
+            <a href="/lufft-ws-weather-sensor-modbus.html">Lufft WS weather sensors</a>
+          </div></div>
+        </div>
+        <div class="nd-group">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#128268;&#65039;</span>EV charging<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/alfen-eve-modbus.html">Alfen Eve EV charger</a>
+          </div></div>
+        </div>
+        <div class="nd-group">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#9889;&#65039;</span>Energy meters<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/schneider-powerlogic-pm5000-modbus.html">Schneider PM5000</a>
+            <a href="/schneider-pm3200-modbus.html">Schneider PM3250</a>
+            <a href="/schneider-iem3000-modbus.html">Schneider iEM3250</a>
+            <a href="/chint-dtsu666-modbus.html">Chint DTSU666 energy meter</a>
+            <a href="/eastron-sdm630-modbus.html">Eastron SDM630</a>
+            <a href="/eastron-sdm120-modbus.html">Eastron SDM120</a>
+            <a href="/eastron-sdm230-sdm72-modbus.html">Eastron SDM230 / SDM72</a>
+            <a href="/carlo-gavazzi-em24-em340-modbus.html">Carlo Gavazzi EM340 / EM24</a>
+            <a href="/janitza-umg-96-pa-modbus.html">Janitza UMG 96-PA</a>
+            <a href="/siemens-pac3200-modbus.html">Siemens SENTRON PAC3200</a>
+            <a href="/socomec-diris-a40-modbus.html">Socomec DIRIS A-40</a>
+            <a href="/wattnode-modbus.html">WattNode</a>
+            <a href="/abb-b23-b24-modbus.html">ABB B23 / B24</a>
+            <a href="/tuf2000-flow-meter-modbus.html">TUF-2000 flow meter</a>
+          </div></div>
+        </div>
+        <div class="nd-group">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#9832;&#65039;</span>Heat pumps &amp; HVAC<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/nibe-s-series-modbus.html">NIBE S-series heat pumps</a>
+            <a href="/coolmaster-vrf-modbus.html">CoolMasterNet VRF</a>
+            <a href="/grundfos-magna3-cim-modbus.html">Grundfos MAGNA3 (CIM)</a>
+            <a href="/carel-pco-modbus.html">Carel pCO (chiller / AHU)</a>
+          </div></div>
+        </div>
+        <div class="nd-group">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#9881;&#65039;</span>Drives &amp; EC fans<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/abb-acs580-modbus.html">ABB ACS580</a>
+            <a href="/abb-acs880-modbus.html">ABB ACS880</a>
+            <a href="/abb-ach580-modbus.html">ABB ACH580</a>
+            <a href="/danfoss-vlt-fc102-fc302-modbus.html">Danfoss FC 102 / FC 302</a>
+            <a href="/schneider-altivar-atv320-atv630-modbus.html">Schneider ATV320 / ATV630</a>
+            <a href="/siemens-sinamics-g120-modbus.html">Siemens SINAMICS G120</a>
+            <a href="/powerflex-525-modbus.html">PowerFlex 525</a>
+            <a href="/durapulse-gs20-modbus.html">DURApulse GS20</a>
+            <a href="/delta-vfd-ms300-modbus.html">Delta MS300 / C2000</a>
+            <a href="/yaskawa-v1000-modbus.html">Yaskawa V1000</a>
+            <a href="/modbus-hmi-ebm-papst.html">ebm-papst EC Fan</a>
+            <a href="/ebm-papst-ec-fan-modbus.html">ebm-papst EC fan registers</a>
+            <a href="/modbus-vfd-speed-reference.html">VFD Speed Registers</a>
+          </div></div>
+        </div>
+        <div class="nd-group">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#127981;&#65039;</span>Siemens PLCs<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/modbus-hmi-siemens-s7-1200.html">Siemens S7-1200 HMI</a>
+            <a href="/siemens-s7-put-get.html">Siemens S7 PUT/GET</a>
+          </div></div>
+        </div>
+        <div class="nd-group nd-has">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#127899;&#65039;</span>Controllers<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/omron-e5cc-modbus.html">Omron E5CC temperature controller</a>
+            <a href="/danfoss-ak-cc-350-modbus.html">Danfoss AK-CC 350 case controller</a>
+            <a href="/danfoss-erc-21x-modbus.html">Danfoss ERC 21x refrigeration controller</a>
+            <a href="/deepsea-dse7320-modbus.html">Deep Sea DSE7320 generator</a>
+            <a href="/deepsea-dse8610-modbus.html">Deep Sea DSE8610 load share</a>
+            <a href="/woodward-easygen-3000-modbus.html">Woodward easYgen-3000 generator</a>
+            <a href="/smartgen-hgm6100-modbus.html" aria-current="page">SmartGen HGM6120NC generator</a>
+          </div></div>
+        </div>
+        <a href="/register-map-service.html"><span class="ni">&#128203;&#65039;</span>Register Map from your PDF</a>
+        <a href="/workspace.html"><span class="ni">&#128190;&#65039;</span>Workspaces: open &amp; use</a>
+        <a href="/manual.html"><span class="ni">&#128214;&#65039;</span>Documentation</a>
+        <a href="/modbus-poll-alternative.html"><span class="ni">&#9878;&#65039;</span>vs Modbus Poll</a>
+      </div></div>
+    </li>
+    <li><a href="/#pro">Pro</a></li>
+    <li><a href="/#pricing">Pricing</a></li>
+    <li><a href="/#support">Support</a></li>
+    <li><a href="https://bacmanager.com">BACManager &#8599;</a></li>
+    <li class="nav-search"><form class="ns-form" role="search" action="/search.html" method="get"><svg class="ns-i" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.6 15.6L21 21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><input class="ns-in" type="search" name="q" placeholder="Search devices…" autocomplete="off" spellcheck="false" aria-label="Search this site"><div class="ns-drop" role="listbox" hidden></div></form><a class="ns-link" href="/search.html" title="Search this site" aria-label="Search this site"><svg class="ns-i" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.6 15.6L21 21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><span class="ns-l">Search</span></a><script src="/search.js" defer></script></li>
+  </ul>
+  <div style="display:flex;gap:12px;align-items:center">
+    <a href="#download" data-dl="github.com/vend123/modbusmanager-downloads/releases/download/pro-v1.10.1/Modbus.Manager.Pro.Setup.1.10.1.exe" class="nav-cta" onclick="gtag('event', 'trial_download', {'event_category': 'Download', 'event_label': 'ModbusManagerPro-HGM6100N-Nav', 'product': 'pro', 'value': 1})">Download free Pro trial</a>
+  </div>
+</nav>
+<div class="slogan-band slim">
+  <span class="sb-main">Every device. One tool. Pay once.</span>
+  <span class="sb-sub">Modbus &middot; BACnet &middot; Siemens S7 &middot; one-time licence &middot; also from us: <a href="https://bacmanager.com">BACManager&nbsp;&#8599;</a></span>
+</div>
+<div class="hazard"></div>
+
+<div class="article-wrap">
+
+  <div class="breadcrumb">
+    <a href="/">ModbusManager</a> &rsaquo; Guides &rsaquo; SmartGen HGM6100N Modbus
+  </div>
+
+  <h1>SmartGen HGM6120NC / HGM6110NC Modbus: Register Map, Coils and Remote Start</h1>
+
+  <p class="lead">The SmartGen HGM6100N series runs a single genset: the HGM6110N starts it on a remote start signal, the HGM6120N adds mains monitoring and automatic mains failure (AMF) transfer. SmartGen publishes the complete Modbus RTU map for it. This guide covers what catches people out &mdash; only the &ldquo;C&rdquo; models have the RS-485 port, running hours and energy are split in decimal rather than binary, and the remote commands are coils &mdash; and lists the registers and coils a genset dashboard needs, with the wire address of each.</p>
+
+  <figure style="margin:1.8rem 0;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--ink)">
+    <img src="/smartgen-hgm6100-dashboard.png" width="1320" height="825" loading="lazy" decoding="async"
+         alt="ModbusManager Pro dashboard for a SmartGen HGM6120NC genset controller after a mains blackout: Auto mode, genset status Normal Running, generator on load and mains not normal, mains 0 V, generator 92.7 kW at power factor 0.88 and 50.0 Hz, phase voltages 231, 232 and 230 V, currents 152.4, 147.8 and 156.1 A, engine 1500 RPM, water temperature 82 °C, oil pressure 380 kPa, battery 27.6 V, fuel level 18 %, 12486.6 running hours, 418265 kWh, no alarm, and a trend of generator power and load percentage"
+         style="width:100%;height:auto;display:block">
+    <figcaption style="font-family:'IBM Plex Mono',monospace;font-size:.68rem;color:var(--steel);padding:.6rem .9rem;background:var(--ink)">
+      The free workspace below on a simulated HGM6120NC &mdash; the mains has failed and the genset carries the load in Auto mode.
+    </figcaption>
+  </figure>
+
+  <h2>Which HGM6100N Has Modbus?</h2>
+  <p>SmartGen's user manual says it plainly: <strong>HGM6110NC and HGM6120NC have an RS-485 port, HGM6110N and HGM6120N do not.</strong> On a controller without the &ldquo;C&rdquo; there is nothing to wire to; the USB port on the back is for the configuration software only. The same communication protocol also covers the HGM6110CAN / HGM6120CAN, which add J1939 engine data; the -4G and -5 variants have their own protocol documents.</p>
+  <table>
+    <tr><th>Model</th><th>Function</th><th>RS-485 Modbus</th></tr>
+    <tr><td>HGM6110N</td><td>Automatic start module (remote start input)</td><td>No</td></tr>
+    <tr><td>HGM6110NC</td><td>Automatic start module</td><td><strong>Yes</strong></td></tr>
+    <tr><td>HGM6120N</td><td>AMF: mains monitoring and mains / generator transfer</td><td>No</td></tr>
+    <tr><td>HGM6120NC</td><td>AMF</td><td><strong>Yes</strong></td></tr>
+  </table>
+
+  <h2>Connection</h2>
+  <ul>
+    <li><strong>Terminals:</strong> 37 RS485+, 36 RS485&minus;, 35 RS485 common ground. Half duplex, two wires. The shield is earthed at one end.</li>
+    <li><strong>Factory settings:</strong> Modbus RTU, <strong>9600 baud, 8 data bits, no parity, 1 stop bit, module address 1</strong>. The baud rate is parameter 95 (2400, 4800, 9600, 19200 or 115200); the address is parameter 61 (1&ndash;254). Parity can be set to none, odd or even. The panel password is 0318.</li>
+    <li><strong>Termination:</strong> the controller has a built-in 120&nbsp;&Omega; resistor, switched by the &ldquo;match resistor enable&rdquo; setting, which is <strong>enabled from the factory</strong>. Leave it on only on the controllers at the two ends of the bus.</li>
+    <li><strong>Function codes:</strong> FC01 reads the status and alarm coils, FC03 reads the values, FC05 sends remote commands. SmartGen also names FC06 but documents no register for it. Modbus ASCII is not supported.</li>
+    <li><strong>Limits:</strong> at most <strong>120 registers per FC03 request</strong> (not the 125 the Modbus standard allows), up to 32 controllers on one bus, and give the controller more than 200 ms to answer.</li>
+  </ul>
+
+  <h2>Wire Address = PLC Address &minus; 1</h2>
+  <p>SmartGen's tables print two columns: the &ldquo;Modbus address&rdquo;, which is what goes in the frame, and the &ldquo;PLC address&rdquo;, which is one higher with a 4 in front for registers. Battery voltage is Modbus address 0024 = PLC address 40025; the coil &ldquo;Auto Mode&rdquo; is 0041 = PLC 0042. Use the first column in ModbusManager and in most masters; use the second only if your PLC or SCADA counts from 1.</p>
+
+  <h2>Key Registers (FC03)</h2>
+  <p>Everything is 16 bits in a fixed unit; there is no scaling exponent to read first.</p>
+  <table>
+    <tr><th>Wire</th><th>PLC</th><th>Value</th><th>Type</th><th>Unit</th></tr>
+    <tr><td class="mono">0&ndash;5</td><td class="mono">40001&ndash;40006</td><td>Mains voltage UA, UB, UC, UAB, UBC, UCA</td><td>U16</td><td>1 V</td></tr>
+    <tr><td class="mono">6</td><td class="mono">40007</td><td>Mains frequency</td><td>U16</td><td>0.1 Hz</td></tr>
+    <tr><td class="mono">7&ndash;12</td><td class="mono">40008&ndash;40013</td><td>Generator voltage UA, UB, UC, UAB, UBC, UCA</td><td>U16</td><td>1 V</td></tr>
+    <tr><td class="mono">13</td><td class="mono">40014</td><td>Generator frequency</td><td>U16</td><td>0.1 Hz</td></tr>
+    <tr><td class="mono">14&ndash;16</td><td class="mono">40015&ndash;40017</td><td>Current phase A, B, C</td><td>U16</td><td>0.1 A</td></tr>
+    <tr><td class="mono">17 / 19 / 21</td><td class="mono">40018 / 40020 / 40022</td><td>Water temperature / oil pressure / fuel level</td><td>U16</td><td>&deg;C / kPa / %</td></tr>
+    <tr><td class="mono">23</td><td class="mono">40024</td><td>Engine speed</td><td>U16</td><td>RPM</td></tr>
+    <tr><td class="mono">24 / 25</td><td class="mono">40025 / 40026</td><td>Battery voltage / D+ (charger) voltage</td><td>U16</td><td>0.1 V</td></tr>
+    <tr><td class="mono">26 / 27 / 28</td><td class="mono">40027 / 40028 / 40029</td><td>Total active / reactive / apparent power</td><td>S16</td><td>1 kW / kvar / kVA</td></tr>
+    <tr><td class="mono">29</td><td class="mono">40030</td><td>Power factor</td><td>S16</td><td>0.01</td></tr>
+    <tr><td class="mono">30 / 31</td><td class="mono">40031 / 40032</td><td>Maintenance countdown</td><td>U16</td><td>h / min</td></tr>
+    <tr><td class="mono">34 / 35</td><td class="mono">40035 / 40036</td><td><strong>Genset status</strong> (below) / its delay</td><td>U16</td><td>&mdash; / s</td></tr>
+    <tr><td class="mono">40 / 41</td><td class="mono">40041 / 40042</td><td>Mains status: 0 normal, 1 abnormal / its delay</td><td>U16</td><td>&mdash; / s</td></tr>
+    <tr><td class="mono">42&ndash;45</td><td class="mono">40043&ndash;40046</td><td><strong>Running time</strong> h (two registers, below), min, s</td><td>U16</td><td>h / min / s</td></tr>
+    <tr><td class="mono">46 / 47</td><td class="mono">40047 / 40048</td><td><strong>Start count</strong> (two registers)</td><td>U16</td><td>&mdash;</td></tr>
+    <tr><td class="mono">48 / 49</td><td class="mono">40049 / 40050</td><td><strong>Energy</strong> (two registers)</td><td>U16</td><td>kWh</td></tr>
+    <tr><td class="mono">52&ndash;54</td><td class="mono">40053&ndash;40055</td><td>Active power phase A, B, C</td><td>S16</td><td>1 kW</td></tr>
+    <tr><td class="mono">55</td><td class="mono">40056</td><td>Load output percentage</td><td>U16</td><td>%</td></tr>
+    <tr><td class="mono">72&ndash;78</td><td class="mono">40073&ndash;40079</td><td>Controller clock: year, month, day, weekday, h, min, s</td><td>U16</td><td>&mdash;</td></tr>
+    <tr><td class="mono">2500 / 2502 / 2504</td><td class="mono">42501 / 42503 / 42505</td><td>Current phase A, B, C</td><td>U32</td><td>0.1 A</td></tr>
+    <tr><td class="mono">2506 / 2508 / 2510</td><td class="mono">42507 / 42509 / 42511</td><td>Total active / reactive / apparent power</td><td>S32</td><td>0.1 kW / kvar / kVA</td></tr>
+  </table>
+  <p>The 32-bit block at 2500&ndash;2511 gives power to 0.1 kW and currents above 6553.5 A. SmartGen's formula is MSB &times; 65536 + LSB; the workspace reads the first register as the high word. Check it once: 2506 divided by 10 must be close to the 16-bit kW at 26. Registers 32&ndash;33, 56&ndash;69 and 82&ndash;91 carry engine-ECU data on the HGM6100CAN and are reserved on the HGM6100N; 98&ndash;114 hold fuel-level records on the HGM6100N but DM1 / DM2 fault codes on the CAN model.</p>
+  <div class="callout tip">
+    <strong>Frequency: 0.1 Hz in the table, 0.01 Hz in a note.</strong> SmartGen's register table gives generator and mains frequency a ratio of 0.1 (500 = 50.0 Hz), while a general note in the same document explains scaling with &ldquo;5000 &times; 0.01 Hz = 50.00 Hz&rdquo;. The workspace follows the table. If your controller reads about 5000 at 50 Hz, change the tag's scale to 0.01.
+  </div>
+
+  <h2>Running Hours, Starts and Energy Are Split in Decimal</h2>
+  <p>The accumulated values each take two registers, but they are <strong>not</strong> a 32-bit number. The first register holds the ten-thousands (0&ndash;9000) and the second the rest (0&ndash;9999):</p>
+  <p class="mono" style="text-align:center">value = register 42 &times; 10000 + register 43</p>
+  <p>The simulated controller in the picture reads 1 and 2486 at 42 / 43: <strong>12&nbsp;486 hours</strong>. Read the pair as an unsigned 32-bit value and you get 1 &times; 65536 + 2486 = 68&nbsp;022 hours &mdash; plausible enough to go unnoticed. The same rule applies to the start count (46 / 47) and energy in kWh (48 / 49). The workspace reads the halves as separate tags and joins them in a script. Only the block at 2500&ndash;2511 is ordinary binary 32-bit.</p>
+
+  <h2>Genset Status and Mode</h2>
+  <p><strong>Genset status</strong> (wire 34) is a number from SmartGen's table; wire 35 counts down the delay of that step in seconds:</p>
+  <table>
+    <tr><th>No.</th><th>Status</th><th>No.</th><th>Status</th></tr>
+    <tr><td class="mono">0</td><td>Standby</td><td class="mono">8</td><td>Wait for Load</td></tr>
+    <tr><td class="mono">1</td><td>Preheat</td><td class="mono">9</td><td><strong>Normal Running</strong></td></tr>
+    <tr><td class="mono">2</td><td>Fuel Output</td><td class="mono">10</td><td>High Speed Cooling</td></tr>
+    <tr><td class="mono">3</td><td>Crank</td><td class="mono">11</td><td>Stop Idle</td></tr>
+    <tr><td class="mono">4</td><td>Crank Rest</td><td class="mono">12</td><td>ETS (energise to stop)</td></tr>
+    <tr><td class="mono">5</td><td>Safety Run</td><td class="mono">13</td><td>Wait for Stop</td></tr>
+    <tr><td class="mono">6</td><td>Start Idle</td><td class="mono">14</td><td>Stop Failure</td></tr>
+    <tr><td class="mono">7</td><td>High Speed Warming Up</td><td class="mono">15</td><td>After Stop</td></tr>
+  </table>
+  <p>The <strong>operating mode</strong> is not a register: it is four coils, one per mode &mdash; <span class="mono">40</span> Test, <span class="mono">41</span> Auto, <span class="mono">42</span> Manual, <span class="mono">43</span> Stop. Wire 36 is the remote start status (0 no delay, 1 start delay, 2 stop delay).</p>
+
+  <h2>Status and Alarm Coils (FC01)</h2>
+  <p>FC01 from coil 0 returns the controller's state as bits. Read 80 coils from 0 and you have everything the HGM6100N reports; coils 80&ndash;127 are engine and aftertreatment alarms that only the HGM6100CAN fills.</p>
+  <table>
+    <tr><th>Coil (wire)</th><th>Meaning</th><th>Coil (wire)</th><th>Meaning</th></tr>
+    <tr><td class="mono">0 / 1 / 2</td><td>Common alarm / warning / shutdown</td><td class="mono">40&ndash;43</td><td>Test / Auto / Manual / Stop mode</td></tr>
+    <tr><td class="mono">3 / 4</td><td>Remote mode / remote lock</td><td class="mono">48&ndash;53</td><td>Emergency stop input, aux. inputs 1&ndash;5</td></tr>
+    <tr><td class="mono">6 / 7</td><td><strong>Mains on-load / gen on-load</strong></td><td class="mono">56 / 57</td><td>Crank relay / fuel relay output</td></tr>
+    <tr><td class="mono">8</td><td>Emergency stop</td><td class="mono">58&ndash;61</td><td>Aux. outputs 1&ndash;4</td></tr>
+    <tr><td class="mono">9&ndash;23</td><td>Shutdowns: overspeed &hellip; crank failure (17), high water temp (18), low oil pressure (19) &hellip;</td><td class="mono">64 / 65</td><td>Mains fault / mains normal</td></tr>
+    <tr><td class="mono">24&ndash;39</td><td>Warnings: high temp, low oil pressure, low fuel (28), charging failure (29), battery &hellip;</td><td class="mono">66&ndash;69</td><td>Mains over / undervoltage, loss of phase, blackout</td></tr>
+    <tr><td class="mono">37</td><td>Maintenance time due warning</td><td class="mono">72&ndash;77</td><td>Gen normal, gen over / undervoltage, over / underfrequency, overcurrent</td></tr>
+  </table>
+  <p>Coils 54, 62, 63, 70, 71 and 79 mean different things on the HGM6100N and the HGM6100CAN (for example 70 is the high-temperature shutdown from the analog sensor on the HGM6100N, reserved on the CAN model) &mdash; check SmartGen's table for your model before you alarm on them.</p>
+
+  <h2>Remote Start, Stop and Mode (FC05)</h2>
+  <p>The remote commands are write-only coils, sent with FC05 and the value <strong>FF00</strong>. Each one acts like a press of the panel key, once:</p>
+  <table>
+    <tr><th>Coil (wire)</th><th>HGM6120NC</th><th>HGM6110NC</th></tr>
+    <tr><td class="mono">0</td><td colspan="2">Start</td></tr>
+    <tr><td class="mono">1</td><td colspan="2">Stop</td></tr>
+    <tr><td class="mono">2 / 3 / 4</td><td colspan="2">Test / Auto / Manual mode</td></tr>
+    <tr><td class="mono">5</td><td>Generator close / open</td><td>Generator open</td></tr>
+    <tr><td class="mono">6</td><td>Mains close / open</td><td>Generator close</td></tr>
+  </table>
+  <p>SmartGen's table text says &ldquo;send 00FFH&rdquo;, but its own example frame sends FF00, which is the standard Modbus &ldquo;on&rdquo; value: <span class="mono">01 05 00 03 FF 00 7C 3A</span> puts the controller in Auto, and the controller echoes the frame. SmartGen does not say whether a remote start needs a particular mode; on the panel the start key works in Manual mode, so switch to Manual first and test it before you rely on it. Coils 5 and 6 differ between the two models. Reading these addresses with FC01 gives the status coils, not the commands.</p>
+
+  <h2>Worked RTU Frames</h2>
+  <p>Battery and D+ voltage from address 1, wire 24, two registers (SmartGen's own example request):</p>
+  <table>
+    <tr><th>Direction</th><th>Bytes</th></tr>
+    <tr><td>Request</td><td class="mono">01 03 00 18 00 02 44 0C</td></tr>
+    <tr><td>Response</td><td class="mono">01 03 04 01 14 01 17 FA 55</td></tr>
+  </table>
+  <p>0x0114 = 276 &rarr; 27.6 V battery; 0x0117 = 279 &rarr; 27.9 V on D+, so the charging alternator works. Running hours, wire 42, four registers: <span class="mono">01 03 00 2A 00 04 65 C1</span> &rarr; <span class="mono">01 03 08 00 01 09 B6 00 25 00 0C 5D 9A</span> = 1 &times; 10000 + 2486 h, 37 min, 12 s. The 32-bit total power, wire 2506 = 0x09CA, two registers: <span class="mono">01 03 09 CA 00 02 E7 A9</span> &rarr; <span class="mono">01 03 04 00 00 03 9F BA AB</span> = 927 = 92.7 kW. All 80 status coils: <span class="mono">01 01 00 00 00 50 3C 36</span> &rarr; <span class="mono">01 01 0A 80 00 00 00 00 02 00 12 21 01 DA CC</span> &mdash; 0x80 in the first byte is coil 7 (gen on-load), 0x02 in the sixth is coil 41 (Auto), 0x21 in the ninth is coils 64 and 69 (mains fault, blackout).</p>
+
+  <h2>Common Mistakes</h2>
+  <ul>
+    <li><strong>No answer at all:</strong> the controller is an HGM6110N / HGM6120N without RS-485, A and B are swapped, or the baud rate is not the 9600 of parameter 95.</li>
+    <li><strong>Every value is one register off:</strong> the PLC address (40025) went into the frame. The wire address is 24.</li>
+    <li><strong>Running hours far too high:</strong> 42 / 43 read as one 32-bit value. Use MSB &times; 10000 + LSB.</li>
+    <li><strong>Exception on a large read:</strong> more than 120 registers in one request &mdash; split it.</li>
+    <li><strong>Frequency 10 times off:</strong> check whether your firmware uses 0.1 Hz (the table) or 0.01 Hz.</li>
+    <li><strong>Remote command ignored:</strong> sent with 00FF instead of FF00, written with FC06 or FC15, or the controller is in a mode that does not accept it.</li>
+    <li><strong>A value reads 32766:</strong> SmartGen's code for &ldquo;no valid data&rdquo; (the display shows ###), not a measurement.</li>
+    <li><strong>Load percentage wrong:</strong> by default it is average current divided by the Full Load Rating (parameter 36, factory 500 A); set the rating to your alternator.</li>
+  </ul>
+
+  <h2>Step-by-Step: Reading an HGM6120NC with ModbusManager</h2>
+  <ol>
+    <li>Wire terminals 37 (+), 36 (&minus;) and 35 (GND) to your RS-485 adapter.</li>
+    <li>In ModbusManager choose RTU, 9600, no parity, 1 stop bit, slave ID 1 (or the module address set on the panel).</li>
+    <li>Read FC03 at 0, quantity 56: voltages, currents, engine values, status and counters.</li>
+    <li>Read FC01 at 0, quantity 80, for mode, breaker and alarm bits. Or open the workspace below.</li>
+  </ol>
+
+  <h2>Download a Ready-Made Workspace</h2>
+  <ul>
+    <li>Three polls, none longer than 120 registers and none crossing a gap in the map: FC03 0&ndash;114 (all HGM6100N values), FC03 2500&ndash;2511 (32-bit currents and powers) and FC01 coils 0&ndash;79</li>
+    <li>64 tags with SmartGen's names and a script that joins the decimal-split running hours, start count and energy, and turns the mode coils and common alarm coils into one value each</li>
+    <li>A dashboard: the generator and transfer elements, the three-phase meter element, mode, genset status with SmartGen's status texts, speed, water temperature, oil pressure, battery, frequency, power factor, mains voltage, fuel level, running hours, energy, alarm state, and a generator power / load trend</li>
+  </ul>
+  <div class="callout">
+    <strong>Read-only.</strong> Nothing is written &mdash; no FC05 remote command. Address 1, 9600 8N1 are the factory settings; change them to match parameters 61 and 95. Tags, script and dashboard are ModbusManager Pro features; Standard opens the poll windows only.
+  </div>
+  <div class="download-box">
+    <div>
+      <h3>SmartGen_HGM6100N.json</h3>
+      <p>SmartGen HGM6110NC / HGM6120NC genset controller workspace (Modbus RTU). Open via Workspace &rsaquo; Open in ModbusManager Pro, or from the in-app Device library.</p>
+    </div>
+    <a href="/SmartGen_HGM6100N.json" download>Download Workspace</a>
+  </div>
+
+  <div class="cta-box">
+    <div>
+      <h3>Try it with ModbusManager Pro</h3>
+      <p>Generator, transfer switch and three-phase meter elements, alarms on the alarm coils, a historian for running hours and load, and MQTT to Home Assistant. Free 14-day trial. No credit card. Windows 10/11.</p>
+    </div>
+    <a href="#download" data-dl="github.com/vend123/modbusmanager-downloads/releases/download/pro-v1.10.1/Modbus.Manager.Pro.Setup.1.10.1.exe" onclick="gtag('event', 'trial_download', {'event_category': 'Download', 'event_label': 'ModbusManagerPro-HGM6100N-Body', 'product': 'pro', 'value': 1})">Download Pro Trial</a>
+  </div>
+
+  <p>Other genset controllers: <a href="/deepsea-dse7320-modbus.html">Deep Sea DSE7320 (GenComm)</a> and <a href="/woodward-easygen-3000-modbus.html">Woodward easYgen-3000</a>. The meter on the incomer: <a href="/schneider-powerlogic-pm5000-modbus.html">Schneider PM5000</a>. All guides: <a href="/modbus-device-guides.html">Modbus device guides</a>.</p>
+
+  <h2>Frequently Asked Questions</h2>
+
+  <h3>Does the SmartGen HGM6120N have Modbus?</h3>
+  <p>Only the HGM6120NC and HGM6110NC have the RS-485 port; the HGM6120N and HGM6110N do not. On the NC models it is a Modbus RTU slave on terminals 37 (+), 36 (&minus;) and 35 (ground), factory 9600 baud, 8N1, address 1.</p>
+
+  <h3>What function codes does the HGM6100N support?</h3>
+  <p>FC01 reads the status and alarm coils (0&ndash;127), FC03 reads the measured values (up to 120 registers per request) and FC05 sends the remote commands. SmartGen also names FC06 but documents no register for it.</p>
+
+  <h3>How do I start and stop a SmartGen genset over Modbus?</h3>
+  <p>Write FC05 with value FF00 to coil 0 to start, coil 1 to stop, coils 2, 3 and 4 for Test, Auto and Manual mode. On the HGM6120NC coils 5 and 6 toggle the generator and mains breakers; on the HGM6110NC they open and close the generator breaker.</p>
+
+  <h3>Why are the HGM6100N running hours wrong?</h3>
+  <p>Registers 42 and 43 are not a 32-bit number: hours = register 42 &times; 10000 + register 43. Start count (46 / 47) and energy in kWh (48 / 49) work the same way. Only the block at 2500&ndash;2511 is binary 32-bit.</p>
+
+  <h3>Which register holds the SmartGen genset status?</h3>
+  <p>Wire address 34 (PLC 40035): 0 Standby, 3 Crank, 5 Safety Run, 9 Normal Running, 10 High Speed Cooling, 12 ETS, 14 Stop Failure and so on. The operating mode is in coils 40&ndash;43: Test, Auto, Manual, Stop.</p>
+
+  <h2>Sources</h2>
+  <p style="font-size:0.85rem">SmartGen, <em>HGM6100N/HGM6100CAN Genset Controller Communication Protocol</em>, version 1.7, 2025-07-01 (description p. 4, FC01 coils p. 6&ndash;9, FC03 registers and notes p. 11&ndash;20, FC05 remote coils p. 20, genset status p. 21&ndash;22); <em>HGM6100N Series Genset Controller (HGM6110N/6120N/6110NC/6120NC) User Manual</em>, version 2.4, 2026-08-31 (models p. 5, terminals p. 17, parameters 61 and 95 p. 21&ndash;23), both smartgen.cn. The HGM6100N-4G, HGM6100N-5, HGM6110LT/6120LT and HGM6110Z/6120Z have their own protocol documents. Tested against a simulator built from these documents, not against a physical controller.</p>
+
+</div>
+
+<div class="hazard"></div>
+<!-- GATEWAY CROSS-LINK -->
+<section class="section">
+  <div class="sec-label">// beyond the generator</div>
+  <h2 class="sec-title">The genset plus the rest of the switchboard</h2>
+  <div style="max-width:820px;margin:0 auto;background:var(--plate);border:2px solid var(--ink);border-radius:3px;padding:1.5rem 1.8rem">
+    <p style="color:var(--body);line-height:1.75;margin:0 0 1.1rem">ModbusManager Pro reads every HGM6120NC on the RS-485 bus next to the incomer meter, UPS and PLCs, and republishes the values as one Modbus TCP map or as MQTT topics with Home Assistant discovery.</p>
+    <a href="/modbus-gateway-software.html" style="font-family:'IBM Plex Mono',monospace;font-size:0.8rem;font-weight:600;color:var(--amber-ink);text-decoration:none;letter-spacing:0.04em;text-transform:uppercase">Modbus gateway software &rarr;</a>
+  </div>
+</section>
+<footer class="sf" id="support">
+  <div class="sf-cols">
+    <div class="sf-col"><div class="sf-h">Features</div>
+      <a href="/modbus-hmi-dashboard.html">HMI Dashboard</a>
+      <a href="/modbus-data-logger-software.html">Data Logger</a>
+      <a href="/modbus-rtu-rs485-data-logger.html">RTU logging</a>
+      <a href="/modbus-to-csv-logging.html">CSV export</a>
+      <a href="/modbus-alarm-software.html">Alarms</a>
+      <a href="/modbus-slave-simulator.html">Slave simulator</a>
+      <a href="/modbus-gateway-software.html">Gateway</a>
+      <a href="/modbus-to-mqtt.html">Modbus to MQTT</a>
+      <a href="/modbus-structured-text-scripting.html">Tags &amp; scripting</a>
+    </div>
+    <div class="sf-col"><div class="sf-h">Devices</div>
+      <a href="/eastron-sdm630-modbus.html">Energy meters</a>
+      <a href="/modbus-vfd-speed-reference.html">VFD drives</a>
+      <a href="/huawei-smartlogger-modbus.html">Solar / inverters</a>
+    </div>
+    <div class="sf-col"><div class="sf-h">Help</div>
+      <a href="/manual.html">Documentation</a>
+      <a href="/#install">Install notes</a>
+      <a href="/linux-mac.html">Linux / Pi / Mac waitlist</a>
+      <a href="mailto:support@modbusmanager.com">Support</a>
+    </div>
+    <div class="sf-col"><div class="sf-h">Company</div>
+      <a href="/">Home</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/license-terms.html">License terms</a>
+      <a href="https://bacmanager.com">BACManager (BACnet) &#8599;</a>
+    </div>
+  </div>
+  <div class="sf-bot"><span class="sf-logo">ModbusManager</span><span>Every device. One tool. Pay once.</span><span>&copy; 2026 E-Netter O&Uuml;</span><a href="mailto:support@modbusmanager.com">support@modbusmanager.com</a></div>
+<script id="sf-js">(function(){
+  function box(t){for(var e=t,i=0;e&&i<3;e=e.parentElement,i++){var o=getComputedStyle(e).overflowX;if(o==='auto'||o==='scroll')return e}return null}
+  function check(b){var h=b.previousElementSibling,wide=b.scrollWidth>b.clientWidth+4;
+    if(!h||!h.classList.contains('sf-swipe')){if(!wide)return;h=document.createElement('div');h.className='sf-swipe';h.textContent='Table continues \u2014 swipe sideways \u2192';b.parentNode.insertBefore(h,b);
+      b.addEventListener('scroll',function(){if(b.scrollLeft>20)h.hidden=true},{passive:true})}
+    if(!wide)h.hidden=true;else if(b.scrollLeft<=20)h.hidden=false}
+  function run(){var seen=[];document.querySelectorAll('table').forEach(function(t){var b=box(t);if(b&&seen.indexOf(b)<0){seen.push(b);check(b);if(window.ResizeObserver)new ResizeObserver(function(){check(b)}).observe(b)}})}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();</script>
+</footer>
+
+
+<!-- Cookie consent (Google Analytics) -->
+<style>
+#mm-consent{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:var(--ink,#16181A);color:#E6E8E3;border-top:3px solid var(--safety,#F2A900);padding:1rem 1.4rem;display:none;font-family:'Archivo',sans-serif;font-size:0.88rem;line-height:1.5}
+#mm-consent.show{display:flex;gap:1rem 1.4rem;align-items:center;flex-wrap:wrap;justify-content:center}
+#mm-consent p{margin:0;max-width:720px}
+#mm-consent a{color:var(--safety,#F2A900);text-decoration:underline}
+#mm-consent .mm-btns{display:flex;gap:.6rem;flex-shrink:0}
+#mm-consent button{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;padding:.6rem 1.1rem;border:2px solid var(--safety,#F2A900);border-radius:3px;cursor:pointer}
+#mm-consent .mm-accept{background:var(--safety,#F2A900);color:var(--ink,#16181A);font-weight:600}
+#mm-consent .mm-decline{background:transparent;color:var(--safety,#F2A900)}
+</style>
+<div id="mm-consent" role="dialog" aria-label="Cookie consent">
+  <p>We use Google Analytics cookies to see how the site is used. You can accept or decline &mdash; declining keeps analytics off. See our <a href="/privacy.html">Privacy Policy</a>.</p>
+  <div class="mm-btns">
+    <button class="mm-decline" type="button" onclick="mmConsent(false)">Decline</button>
+    <button class="mm-accept" type="button" onclick="mmConsent(true)">Accept</button>
+  </div>
+</div>
+<script>
+(function(){
+  function apply(g){ if(typeof gtag==='function'){ gtag('consent','update',{'analytics_storage': g?'granted':'denied'}); } }
+  window.mmConsent=function(ok){
+    try{ localStorage.setItem('mm_consent', ok?'granted':'denied'); }catch(e){}
+    apply(ok);
+    var b=document.getElementById('mm-consent'); if(b){ b.classList.remove('show'); }
+  };
+  function init(){
+    var c=null; try{ c=localStorage.getItem('mm_consent'); }catch(e){}
+    if(c==='granted'){ apply(true); }
+    else if(c==='denied'){ apply(false); }
+    else { var b=document.getElementById('mm-consent'); if(b){ b.classList.add('show'); } }
+  }
+  if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', init); } else { init(); }
+})();
+</script>
+
+<script src="/email-capture.js" defer></script>
+
+<script>
+/* Download buttons (2026-10-26): the installer is fetched on a click, not
+   through the link's href, so crawlers that follow every link no longer count
+   as downloads on GitHub. data-dl is the address without https://.
+   Each click is also counted in our own Google Sheet (Apps Script), cookie
+   consent or not: site, product, version, page, referrer, language, time
+   zone. No cookies, no IP address. The download never waits for it.
+   A workspace (.json or .zip on this site) is counted as product "Workspace" with
+   the file name as its version, a manual (.pdf) as product "Manual"; both
+   download as before. */
+function dlCount(product, version) {
+  try {
+    navigator.sendBeacon('https://script.google.com/macros/s/AKfycbyx9RacY_l5KDK0RBBmLk41uKv3McyR_UJmCTWqnRqklh6fYgeXvYecddcQDGzRx5-F/exec', JSON.stringify({
+      site: location.hostname, product: product, version: version,
+      source: /[?&]utm_medium=update_notice(&|$)/.test(location.search) ? 'app-update' : '',
+      page: location.pathname, referrer: document.referrer, lang: navigator.language,
+      tz: (window.Intl && Intl.DateTimeFormat().resolvedOptions().timeZone) || ''
+    }));
+  } catch (err) {}
+}
+document.addEventListener('click', function (e) {
+  if (!e.target.closest) return;
+  var w = e.target.closest('a[href$=".json"], a[href$=".zip"], a[href$=".zap15_1"]');
+  if (w) { dlCount('Workspace', (w.getAttribute('href').match(/([^\/]+)\.(?:json|zip|zap15_1)$/) || [])[1] || ''); return; }
+  var m = e.target.closest('a[href$=".pdf"]');
+  if (m) { dlCount('Manual', (m.getAttribute('href').match(/([^\/]+)\.pdf$/) || [])[1] || ''); return; }
+  var a = e.target.closest('a[data-dl]');
+  if (!a || e.defaultPrevented) return;
+  e.preventDefault();
+  var dl = a.getAttribute('data-dl');
+  dlCount(/bacmanager/i.test(dl) ? 'BACManager' : (/Pro\.Setup|pro-v/i.test(dl) ? 'ModbusManager Pro' : 'ModbusManager Standard'),
+    (dl.match(/(\d+(?:\.\d+)+)\.exe$/) || [])[1] || '');
+  window.location.href = 'https://' + dl;
+});
+</script>
+<script src="/open-in-app.js" defer></script>
+<script src="/count.js" defer></script>
+</body>
+</html>

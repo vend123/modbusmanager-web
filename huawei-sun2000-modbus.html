@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Huawei SUN2000 Modbus Register Map: TCP, SDongle &amp; RS485</title>
 <meta name="description" content="SUN2000 inverter Modbus registers: active power 32080, yield 32114, status 32089, meter 37113. Enable Modbus TCP on the SDongle, unit ID, port, free workspace.">
-<meta name="keywords" content="Huawei SUN2000 Modbus, SUN2000 Modbus TCP, SUN2000 register map, SDongle Modbus TCP, Huawei inverter Modbus registers, SUN2000 32080, SUN2000 unit ID, SUN2000 port 6607, DTSU666 Modbus, LUNA2000 Modbus">
+<meta name="keywords" content="Huawei SUN2000 Modbus, SUN2000 Modbus TCP, SUN2000 register map, SDongle Modbus TCP, Huawei Smart Dongle Modbus, SmartDongle, Huawei inverter Modbus registers, SUN2000 32080, SUN2000 unit ID, SUN2000 port 6607, DTSU666 Modbus, LUNA2000 Modbus">
 <meta name="author" content="ModbusManager">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://modbusmanager.com/huawei-sun2000-modbus.html">
@@ -391,6 +391,8 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
             <a href="/siemens-pac3200-modbus.html">Siemens SENTRON PAC3200</a>
             <a href="/socomec-diris-a40-modbus.html">Socomec DIRIS A-40</a>
             <a href="/wattnode-modbus.html">WattNode</a>
+            <a href="/abb-b23-b24-modbus.html">ABB B23 / B24</a>
+            <a href="/tuf2000-flow-meter-modbus.html">TUF-2000 flow meter</a>
           </div></div>
         </div>
         <div class="nd-group">
@@ -413,8 +415,10 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
             <a href="/siemens-sinamics-g120-modbus.html">Siemens SINAMICS G120</a>
             <a href="/powerflex-525-modbus.html">PowerFlex 525</a>
             <a href="/durapulse-gs20-modbus.html">DURApulse GS20</a>
+            <a href="/delta-vfd-ms300-modbus.html">Delta MS300 / C2000</a>
             <a href="/yaskawa-v1000-modbus.html">Yaskawa V1000</a>
             <a href="/modbus-hmi-ebm-papst.html">ebm-papst EC Fan</a>
+            <a href="/ebm-papst-ec-fan-modbus.html">ebm-papst EC fan registers</a>
             <a href="/modbus-vfd-speed-reference.html">VFD Speed Registers</a>
           </div></div>
         </div>
@@ -434,6 +438,7 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
             <a href="/deepsea-dse7320-modbus.html">Deep Sea DSE7320 generator</a>
             <a href="/deepsea-dse8610-modbus.html">Deep Sea DSE8610 load share</a>
             <a href="/woodward-easygen-3000-modbus.html">Woodward easYgen-3000 generator</a>
+            <a href="/smartgen-hgm6100-modbus.html">SmartGen HGM6120NC generator</a>
           </div></div>
         </div>
         <a href="/register-map-service.html"><span class="ni">&#128203;&#65039;</span>Register Map from your PDF</a>
@@ -517,7 +522,7 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
 
   <h2>Enabling Modbus TCP on the SDongle</h2>
 
-  <p>Out of the box the SDongleA-05 does not accept Modbus TCP. Huawei's <em>SDongleA-05 Modbus TCP Guide</em> describes the switch:</p>
+  <p>Out of the box the SDongleA-05 &mdash; Huawei&rsquo;s Smart Dongle, often called the SmartDongle &mdash; does not accept Modbus TCP. Huawei's <em>SDongleA-05 Modbus TCP Guide</em> describes the switch:</p>
 
   <p><span class="step-num">1</span> In the FusionSolar app (formerly SUN2000 app), connect to the inverter and log in as <strong>installer</strong>.</p>
   <p><span class="step-num">2</span> Open <strong>Settings &rsaquo; Communication configuration &rsaquo; Dongle parameter settings &rsaquo; Modbus-TCP</strong>.</p>
