@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kamstrup MULTICAL 403 / 603 Modbus Registers: Heat Meter</title>
+<meta name="description" content="MULTICAL 403/603/803 Modbus module: datagram 300 addresses, float and integer x 10^factor, unit codes, invalid 0x4F800000. Free workspace.">
+<meta name="keywords" content="Kamstrup MULTICAL Modbus, MULTICAL 603 Modbus registers, MULTICAL 403 Modbus, Kamstrup Modbus module HC-003-67, Kamstrup HC-003-82 Modbus TCP, Kamstrup heat meter Modbus register map, MULTICAL 803 Modbus, Kamstrup datagram 300, Kamstrup 4294967296, heat meter Modbus RTU">
+<meta name="author" content="ModbusManager">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://modbusmanager.com/kamstrup-multical-modbus.html">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+<meta property="og:site_name" content="ModbusManager">
+<meta property="og:title" content="Kamstrup MULTICAL 403 / 603 Modbus Registers: Heat Meter">
+<meta property="og:description" content="Read a Kamstrup MULTICAL 403, 603 or 803 heat meter through the Modbus module (HC-003-67 RTU, HC-003-82 TCP): default datagram xx-yy-300, hex address = wire address, values as floats and as integers with a 10^x factor, unit codes, the invalid value 0x4F800000, and the byte-addressed legacy datagram 301. Free ModbusManager workspace.">
+<meta property="og:url" content="https://modbusmanager.com/kamstrup-multical-modbus.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://modbusmanager.com/og-kamstrup-multical.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-12-13T00:00:00Z">
+<meta property="article:section" content="Guides">
+<meta property="article:tag" content="Kamstrup">
+<meta property="article:tag" content="Modbus">
+<meta property="article:tag" content="Heat meter">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kamstrup MULTICAL 403 / 603 Modbus Registers: Heat Meter">
+<meta name="twitter:description" content="Read a Kamstrup MULTICAL 403, 603 or 803 heat meter through the Modbus module (HC-003-67 RTU, HC-003-82 TCP): default datagram xx-yy-300, hex address = wire address, values as floats and as integers with a 10^x factor, unit codes, the invalid value 0x4F800000, and the byte-addressed legacy datagram 301. Free ModbusManager workspace.">
+<meta name="twitter:image" content="https://modbusmanager.com/og-kamstrup-multical.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Kamstrup MULTICAL 403 / 603 / 803 Modbus Registers: Heat Meter over Modbus RTU and TCP",
+  "description": "Read a Kamstrup MULTICAL 403, 603 or 803 heat meter through the Modbus module (HC-003-67 RTU, HC-003-82 TCP): default datagram xx-yy-300, hex address = wire address, values as floats and as integers with a 10^x factor, unit codes, the invalid value 0x4F800000, and the byte-addressed legacy datagram 301. Free ModbusManager workspace.",
+  "url": "https://modbusmanager.com/kamstrup-multical-modbus.html",
+  "image": "https://modbusmanager.com/og-kamstrup-multical.png",
+  "datePublished": "2026-12-13",
+  "author": {
+    "@type": "Organization",
+    "name": "ModbusManager",
+    "url": "https://modbusmanager.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ModbusManager",
+    "url": "https://modbusmanager.com"
+  },
+  "keywords": "Kamstrup MULTICAL Modbus, MULTICAL 603 Modbus registers, MULTICAL 403 Modbus, Kamstrup Modbus module HC-003-67, Kamstrup HC-003-82 Modbus TCP, Kamstrup heat meter Modbus register map, MULTICAL 803 Modbus, Kamstrup datagram 300, Kamstrup 4294967296, heat meter Modbus RTU"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What are the Modbus registers of a Kamstrup MULTICAL 603?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In the default datagram xx-yy-300 of the Modbus module: flow V1 at address 0x0000, actual power 0x0004, t1 0x0006, t2 0x0008, t1-t2 0x000E, heat energy E1 0x0014, cooling energy E3 0x0018 and volume V1 0x0034, all as 32-bit IEEE floats. The unit codes start at 0x0052. The same values as 32-bit integers start at 0x0099, with 10^x factors from 0x00EB."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the Kamstrup register number start at 0 or 1?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Kamstrup counts the Modbus register from 1 and gives the memory address in hex beside it. Register 1 is address 0. The hex address is the address in the request."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does my MULTICAL read 4294967296?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "That is 0x4F800000, Kamstrup’s invalid value for a float. The meter does not have that register, for example t3 or a pressure input that is not fitted. The integer registers use 0x7FFFFFFF instead."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I scale the Kamstrup integer registers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each 32-bit integer has a factor register: result = 10^factor × integer. Volume V1 at 0x00CD with factor −2 at 0x0105: 4 821 357 becomes 48 213.57 m³. The floats from 0x0000 need no factor."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between Kamstrup datagram 300 and 301?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "300 is the default: word-addressed, floats and integers with factors. 301 is the legacy layout for MULTICAL 602 compatibility. Registers 1 to 169 are byte-addressed, the unit codes differ, and scaling uses decimals. A register map for one does not fit the other."
+      }
+    }
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+:root{--enclosure:#D8DAD5;--enclosure2:#E6E8E3;--plate:#F4F5F2;--ink:#16181A;--body:#3A3E40;--muted:#5F5E5A;--steel:#B9BDB6;--safety:#F2A900;--amber-ink:#9A6700;--run:#1E7A4F;--bad:#A32D2D}
+body{font-family:'Archivo',sans-serif;background:var(--enclosure);color:var(--ink);min-height:100vh}
+nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 2rem;border-bottom:2px solid var(--ink);position:sticky;top:0;background:var(--enclosure2);z-index:100}
+.logo{font-family:'Saira Condensed',sans-serif;font-size:1.25rem;font-weight:700;color:var(--ink);letter-spacing:0.05em;text-transform:uppercase;text-decoration:none}
+.logo span{color:var(--amber-ink)}
+.nav-links{display:flex;gap:1.1rem;list-style:none;font-family:'IBM Plex Mono',monospace;font-size:0.74rem;letter-spacing:0.04em;color:var(--muted);flex-wrap:wrap}
+.nav-links a{color:inherit;text-decoration:none;text-transform:uppercase;white-space:nowrap}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{background:var(--ink);color:var(--safety);padding:0.5rem 1.3rem;border-radius:2px;font-family:'Saira Condensed',sans-serif;font-size:0.95rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;text-decoration:none}
+.nav-cta:hover{color:#fff}
+.hazard{height:10px;background:repeating-linear-gradient(45deg,var(--safety) 0 14px,var(--ink) 14px 28px)}
+.article-wrap{max-width:860px;margin:0 auto;padding:3rem 2rem 5rem}
+.section{max-width:860px;margin:0 auto;padding:1rem 2rem 4.5rem}
+.sec-label{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.7rem}
+.sec-title{font-family:'Saira Condensed',sans-serif;font-size:2.2rem;font-weight:700;text-transform:uppercase;letter-spacing:0.02em;line-height:1.1;margin-bottom:1.4rem}
+@media(max-width:640px){.section{padding:0.5rem 1.2rem 3.5rem}.sec-title{font-size:1.7rem}}
+.breadcrumb{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;color:var(--muted);margin-bottom:2rem}
+.breadcrumb a{color:var(--muted);text-decoration:none}
+.breadcrumb a:hover{color:var(--ink)}
+h1{font-family:'Saira Condensed',sans-serif;font-size:2.6rem;font-weight:700;line-height:1.05;text-transform:uppercase;letter-spacing:0.01em;margin-bottom:1rem}
+h2{font-family:'Saira Condensed',sans-serif;font-size:1.5rem;font-weight:700;text-transform:uppercase;letter-spacing:0.03em;margin:2.5rem 0 0.8rem;padding-top:0.5rem;border-top:2px solid var(--ink)}
+h3{font-family:'Saira Condensed',sans-serif;font-size:1.1rem;font-weight:600;text-transform:uppercase;letter-spacing:0.03em;margin:1.5rem 0 0.5rem;color:var(--amber-ink)}
+p{font-size:0.93rem;color:var(--body);line-height:1.75;margin-bottom:1rem}
+ul{font-size:0.93rem;color:var(--body);line-height:1.75;margin:0 0 1rem 1.2rem;padding-left:0.6rem}
+li{margin-bottom:0.4rem}
+.lead{font-size:1.05rem;color:var(--ink);line-height:1.7;margin-bottom:2rem;border-left:3px solid var(--safety);padding-left:1rem}
+code{font-family:'IBM Plex Mono',monospace;font-size:0.82rem;background:#fff;border:1px solid var(--steel);padding:1px 5px;border-radius:2px}
+pre{font-family:'IBM Plex Mono',monospace;font-size:0.8rem;background:var(--ink);color:#E6E8E3;padding:1.2rem 1.4rem;border-radius:3px;overflow-x:auto;margin:1.2rem 0;line-height:1.6}
+pre .c{color:#888}
+pre .v{color:#F2A900}
+pre .k{color:#7ec8e3}
+table{width:100%;border-collapse:collapse;font-size:0.83rem;margin:1.2rem 0;background:var(--plate);border:2px solid var(--ink)}
+th{text-align:left;padding:0.65rem 0.9rem;border-bottom:2px solid var(--ink);background:var(--enclosure2);font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted)}
+td{padding:0.6rem 0.9rem;border-bottom:1px solid var(--steel);color:var(--body)}
+tr:hover td{background:#ECEEE9}
+td.mono{font-family:'IBM Plex Mono',monospace;font-size:0.78rem}
+td.formula{font-family:'IBM Plex Mono',monospace;font-size:0.78rem;color:var(--amber-ink)}
+.callout{background:var(--plate);border:1.5px solid var(--ink);border-left:4px solid var(--safety);padding:1rem 1.2rem;border-radius:2px;margin:1.5rem 0;font-size:0.88rem;color:var(--body);line-height:1.6}
+.callout strong{color:var(--ink)}
+.callout.tip{border-left-color:var(--run)}
+.callout.warn{border-left-color:var(--bad)}
+.step-num{display:inline-block;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:0.85rem;background:var(--ink);color:var(--safety);padding:2px 8px;border-radius:2px;margin-right:8px;letter-spacing:0.05em}
+.cta-box{background:var(--ink);color:var(--enclosure);padding:2rem 2.2rem;border-radius:3px;margin:3rem 0;display:flex;gap:2rem;align-items:center;flex-wrap:wrap}
+.cta-box h3{color:var(--safety);margin:0 0 0.4rem;font-size:1.2rem;border:none;padding:0}
+.cta-box p{color:#B9BDB6;font-size:0.85rem;margin:0}
+.cta-box a{background:var(--safety);color:var(--ink);padding:0.65rem 1.4rem;border-radius:2px;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:1rem;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.cta-box a:hover{background:#fff}
+.cta-strip{background:var(--plate);border:1.5px solid var(--ink);border-left:4px solid var(--safety);padding:1rem 1.2rem;border-radius:2px;margin:1.8rem 0;display:flex;gap:0.8rem 1rem;align-items:center;flex-wrap:wrap}
+.cta-strip p{margin:0;flex:1 1 320px;font-size:0.9rem;color:var(--body);line-height:1.55}
+.cta-strip p strong{color:var(--ink)}
+.cta-strip a{white-space:nowrap;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:0.95rem;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;padding:0.5rem 1rem;border-radius:2px;border:1.5px solid var(--ink);color:var(--ink);background:transparent}
+.cta-strip .acts{display:flex;gap:0.6rem;flex-wrap:wrap}
+.cta-strip a.go{background:var(--safety)}
+.cta-strip a:hover{background:#fff}
+.download-box{border:2px solid var(--ink);background:var(--enclosure2);padding:1.4rem 1.8rem;border-radius:3px;margin:2rem 0;display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.download-box h3{margin:0 0 0.3rem;font-size:1rem;border:none;padding:0;overflow-wrap:anywhere;font-family:'IBM Plex Mono',monospace;color:var(--ink)}
+.download-box p{margin:0;font-size:0.82rem;color:var(--muted);max-width:46ch}
+.download-box a{background:var(--ink);color:var(--enclosure);padding:0.6rem 1.3rem;border-radius:2px;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:0.95rem;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.download-box a:hover{background:var(--safety);color:var(--ink)}
+footer{border-top:2px solid var(--ink);padding:2rem 3rem;display:flex;justify-content:space-between;align-items:center;font-size:0.8rem;color:var(--muted);flex-wrap:wrap;gap:1rem;background:var(--enclosure2)}
+.footer-logo{font-family:'Saira Condensed',sans-serif;color:var(--ink);font-weight:700;text-transform:uppercase;letter-spacing:0.05em}
+footer a{color:var(--muted);text-decoration:none}
+footer a:hover{color:var(--ink)}
+@media(max-width:640px){nav .nav-links{display:none}.article-wrap{padding:2rem 1.2rem 4rem}h1{font-size:2rem}}
+
+@media(max-width:680px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}td,th{white-space:normal;word-break:break-word}}
+
+@media(max-width:680px){nav{padding:0.7rem 1rem;gap:0.6rem}.nav-cta{padding:0.4rem 0.7rem;font-size:0.75rem}nav>div>a:first-child:not(.nav-cta){display:none}}
+
+
+.nav-burger{display:none;background:none;border:none;font-size:1.5rem;color:var(--ink,#16181A);cursor:pointer;padding:0 0.3rem;line-height:1}
+@media(max-width:768px){
+.nav-burger{display:block;margin-left:auto}
+nav .nav-links.open{display:flex!important;flex-direction:column;position:absolute;top:100%;left:0;right:0;box-sizing:border-box;background:var(--enclosure2,#e8e9e4);border-bottom:2px solid var(--ink,#16181A);padding:0.8rem 1.2rem;gap:0.9rem;z-index:150;box-shadow:0 8px 20px rgba(0,0,0,0.15)}
+}
+
+@media(max-width:768px){nav>div>a:first-child:not(.nav-cta){display:none}.nav-cta{padding:0.4rem 0.7rem;font-size:0.75rem}.compare-table{min-width:0!important}}
+
+@media(max-width:768px){nav .nav-links.open a,nav .nav-links.open .nav-drop-label{white-space:normal!important;word-break:break-word}}
+
+@media(max-width:680px){pre,code{white-space:pre-wrap;word-break:break-word;max-width:100%;overflow-x:auto}}
+
+/* family slogan band, slim (2026-10-22) */
+.slogan-band.slim{background:var(--safety,#F2A900);border-bottom:2px solid var(--ink,#16181A);padding:0.5rem 1rem;text-align:center;color:var(--ink,#16181A);display:flex;gap:0.3rem 1rem;justify-content:center;align-items:baseline;flex-wrap:wrap}
+.slogan-band.slim .sb-main{font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:1.3rem;line-height:1.1;letter-spacing:0.05em;text-transform:uppercase}
+.slogan-band.slim .sb-sub{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;letter-spacing:0.05em;text-transform:uppercase}
+.slogan-band.slim a{color:var(--ink,#16181A);font-weight:700}
+@media(max-width:768px){.slogan-band.slim .sb-main{font-size:1.05rem}.slogan-band.slim .sb-sub{display:none}}
+</style>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-42Q8HEKC0X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    'ad_storage': 'denied',
+    'ad_user_data': 'denied',
+    'ad_personalization': 'denied',
+    'analytics_storage': 'denied'
+  });
+  try { if (localStorage.getItem('mm_consent') === 'granted') { gtag('consent', 'update', {'analytics_storage': 'granted'}); } } catch(e) {}
+  gtag('js', new Date());
+  gtag('config', 'G-42Q8HEKC0X');
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org","@type": "BreadcrumbList","itemListElement": [{"@type": "ListItem","position": 1,"name": "ModbusManager","item": "https://modbusmanager.com/"},{"@type": "ListItem","position": 2,"name": "Guides","item": "https://modbusmanager.com/modbus-device-guides.html"},{"@type": "ListItem","position": 3,"name": "Kamstrup MULTICAL Modbus","item": "https://modbusmanager.com/kamstrup-multical-modbus.html"}]}
+</script>
+<style id="sf-css">
+footer.sf{display:block;text-align:left;padding:2.2rem 3rem 1.6rem;border-top:2px solid var(--ink,#16181A);background:var(--enclosure2,#E8EAE5);color:var(--muted,#5F5E5A);font-family:'Archivo',sans-serif;font-size:.92rem}
+footer.sf a{color:var(--muted,#5F5E5A);text-decoration:none}
+footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
+.sf-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.6rem 2rem;max-width:1100px}
+.sf-col{display:flex;flex-direction:column;gap:.45rem;min-width:0}
+.sf-h{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink,#16181A);font-weight:600;margin-bottom:.2rem}
+.sf-bot{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;align-items:baseline;justify-content:space-between;border-top:1px solid var(--steel,#B9BDB6);margin-top:1.8rem;padding-top:1rem;font-size:.85rem}
+.sf-logo{font-family:'Saira Condensed',sans-serif;color:var(--ink,#16181A);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+@media(max-width:768px){footer.sf{padding:1.8rem 1.2rem}.sf-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1100px){.sec-label,.eyebrow,.np-eyebrow,.np-specs span,.step-label,.def-label,.toc-label,.c-label,.q-k,.plan-label,.os-tag,.pro-tag,.ed,.sb-sub,.sb-sub a,.nd-head,.also-label,figcaption{font-size:11px!important}}
+.sf-swipe{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--amber-ink,#8A6200);text-align:right;margin:.3rem 0 .4rem}
+.sf-swipe[hidden]{display:none}
+</style>
+<style id="site-nav">
+/* site menu (tools/web-research/site-nav.js) */
+.nav-drop{position:relative;padding-bottom:0.6rem;margin-bottom:-0.6rem}
+.nav-drop-label{cursor:pointer;text-transform:uppercase;white-space:nowrap;color:inherit;display:inline-block}
+.nav-drop.nd-has>.nav-drop-label{color:var(--ink,#16181A);font-weight:600}
+.nav-drop-menu{position:absolute;top:100%;left:0;padding-top:0.6rem;display:none;z-index:200}
+.nav-drop:hover>.nav-drop-menu,.nav-drop:focus-within>.nav-drop-menu{display:block}
+.nd-box{display:flex;flex-direction:column;background:var(--enclosure2,#e8e9e4);border:1px solid var(--ink,#16181A);border-radius:3px;box-shadow:0 6px 20px rgba(0,0,0,0.18);padding:0.35rem 0;min-width:210px}
+.nav-drop-menu a,.nd-glabel{display:flex;align-items:center;gap:0.55rem;padding:0.45rem 1rem;white-space:nowrap;text-transform:none;font-family:'IBM Plex Mono',monospace;font-size:0.78rem;letter-spacing:0.02em;color:var(--ink,#16181A);text-decoration:none;background:none;border:none;text-align:left;cursor:pointer;width:100%;box-sizing:border-box}
+.nav-drop-menu a:hover,.nd-glabel:hover,.nd-group:hover>.nd-glabel,.nd-group.open>.nd-glabel{background:var(--safety,#F2A900);color:var(--ink,#16181A)}
+.nav-drop-menu .ni{display:inline-block;width:1.25rem;text-align:center;flex:none;font-size:0.9rem;line-height:1}
+.nav-drop-menu a.nd-sub{padding-left:2.1rem;font-size:0.75rem}
+.nav-drop-menu .nd-hot{color:#9A6700;font-weight:600}
+.nav-drop-menu a[aria-current="page"]{font-weight:700;box-shadow:inset 3px 0 0 var(--safety,#F2A900)}
+.nd-group.nd-has>.nd-glabel{font-weight:700}
+.nd-arrow{margin-left:auto;padding-left:1rem;font-size:0.7rem;color:var(--muted,#5F5E5A);display:inline-block;transform-origin:calc(50% + 0.5rem) 50%}
+.nd-group{position:relative}
+.nd-flyout{display:none;position:absolute;left:100%;top:-0.4rem;padding-left:0.25rem;z-index:210}
+.nd-group:hover>.nd-flyout,.nd-group:focus-within>.nd-flyout,.nd-group.open>.nd-flyout{display:block}
+.nd-head{font-family:'IBM Plex Mono',monospace;font-size:0.64rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted,#5F5E5A);padding:0.55rem 1rem 0.15rem;border-top:1px solid var(--steel,#B9BDB6);margin-top:0.25rem}
+.nd-box>.nd-head:first-child{border-top:none;margin-top:0}
+/* tablet (769-1100px): logo, six menu items and the button need ~840px; below that the menu
+   wrapped to two or three lines and the download button ran off the screen (2026-11-10).
+   769-900px gets the ☰ menu as on phones (the pages' own phone rules stop at 768px);
+   901-1100px keeps the row, tighter. The small text download link repeats the button,
+   so it goes in this range, as it already does on phones. */
+@media(min-width:769px) and (max-width:1100px){
+nav{gap:1rem!important;padding-left:1.2rem!important;padding-right:1.2rem!important}
+nav .nav-links{gap:1.1rem!important;letter-spacing:0.02em!important;white-space:nowrap}
+nav>div>a:not(.nav-cta){display:none!important}
+nav .nav-cta{white-space:nowrap;padding:0.45rem 0.9rem!important}
+}
+@media(min-width:769px) and (max-width:900px){
+nav .nav-burger{display:block!important;margin-left:auto}
+nav .nav-links{display:none!important}
+nav .nav-links.open{display:flex!important;flex-direction:column;position:absolute;top:100%;left:0;right:0;box-sizing:border-box;background:var(--enclosure2,#e8e9e4);border-bottom:2px solid var(--ink,#16181A);padding:0.8rem 1.2rem;gap:0.9rem;z-index:150;box-shadow:0 8px 20px rgba(0,0,0,0.15);white-space:normal;margin:0!important}
+}
+@media(max-width:900px){
+nav .nav-links.open{align-items:stretch;text-align:left}
+nav .nav-links.open .nav-drop{padding-bottom:0;margin-bottom:0}
+nav .nav-links.open .nav-drop-label{font-weight:700;color:var(--ink,#16181A)}
+nav .nav-links.open .nav-drop-menu{position:static;display:block;padding:0;margin:0.3rem 0 0.2rem}
+nav .nav-links.open .nd-box{border:none;box-shadow:none;background:none;padding:0;min-width:0}
+nav .nav-links.open .nav-drop-menu a,nav .nav-links.open .nd-glabel{padding:0.4rem 0;font-size:0.82rem;white-space:normal}
+nav .nav-links.open .nav-drop-menu a.nd-sub{padding-left:1.8rem}
+nav .nav-links.open .nd-flyout a[aria-current="page"]{padding-left:0.6rem}
+nav .nav-links.open .nd-flyout{position:static;padding:0 0 0.3rem 1.8rem;display:none}
+nav .nav-links.open .nd-group:hover>.nd-flyout,nav .nav-links.open .nd-group:focus-within>.nd-flyout{display:none}
+nav .nav-links.open .nd-group.open>.nd-flyout{display:block}
+nav .nav-links.open .nd-group.open>.nd-glabel,nav .nav-links.open .nd-group:hover>.nd-glabel{background:none}
+nav .nav-links.open .nd-group.open .nd-arrow{transform:rotate(90deg)}
+nav .nav-links.open .nd-head{padding:0.45rem 0 0.1rem}
+}
+.nav-search{position:relative}
+.nav-search .ns-link{text-decoration:none;display:inline-flex;align-items:center;line-height:1}
+.nav-search .ns-i{display:block}
+.nav-search .ns-link:hover .ns-i,.nav-search .ns-link[aria-current="page"] .ns-i{color:var(--amber-ink,#9A6700)}
+.nav-search .ns-l{display:none}
+nav .nav-links.open .nav-search .ns-l{display:inline;margin-left:0.45rem;font-size:0.82rem}
+.nav-search .ns-form{display:none;position:relative;margin:0}
+.nav-search .ns-form .ns-i{position:absolute;left:0.55rem;top:50%;transform:translateY(-50%);color:var(--muted,#5F5E5A);pointer-events:none}
+.nav-search .ns-in{width:180px;box-sizing:border-box;font:500 0.76rem 'IBM Plex Mono',monospace;letter-spacing:0.02em;text-transform:none;padding:0.45rem 0.6rem 0.45rem 1.95rem;border:1.5px solid var(--ink,#16181A);border-radius:3px;background:var(--plate,#fff);color:var(--ink,#16181A)}
+.nav-search .ns-in:focus{outline:2px solid var(--safety,#F2A900);outline-offset:1px}
+.nav-search .ns-drop{position:absolute;right:0;top:calc(100% + 0.4rem);width:340px}
+.ns-drop{background:var(--enclosure2,#e8e9e4);border:1px solid var(--ink,#16181A);border-radius:3px;box-shadow:0 8px 22px rgba(0,0,0,0.2);z-index:300;padding:0.3rem 0;text-transform:none;letter-spacing:normal;white-space:normal;text-align:left}
+.ns-drop[hidden]{display:none}
+.nav-search .ns-drop a,.nav-search .ns-drop .nd-t,.nav-search .ns-drop .nd-u,.nav-search .ns-drop .nd-none{text-transform:none!important;letter-spacing:normal!important;white-space:normal!important;overflow-wrap:anywhere}
+.ns-drop a{display:block;padding:0.45rem 0.9rem;text-decoration:none;color:var(--ink,#16181A)}
+.ns-drop a.on,.ns-drop a:hover{background:var(--safety,#F2A900)}
+.ns-drop .nd-t{display:block;font:600 0.86rem 'Archivo',sans-serif;line-height:1.3}
+.ns-drop .nd-u{display:block;font:0.66rem 'IBM Plex Mono',monospace;color:var(--muted,#5F5E5A);margin-top:0.1rem}
+.ns-drop .nd-none{padding:0.55rem 0.9rem;font-size:0.82rem;line-height:1.45;color:var(--body,#3d3d3a)}
+.ns-drop .nd-all{border-top:1px solid var(--steel,#B9BDB6);margin-top:0.2rem;font:600 0.7rem 'IBM Plex Mono',monospace;text-transform:uppercase!important;letter-spacing:0.04em!important}
+@media(min-width:1240px){.nav-search .ns-form{display:block}.nav-search .ns-link{display:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="logo">Modbus<span>Manager</span></a>
+    <button class="nav-burger" aria-label="Menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+  <ul class="nav-links">
+    <li class="nav-drop">
+      <span class="nav-drop-label" tabindex="0">Features &#9662;</span>
+      <div class="nav-drop-menu"><div class="nd-box">
+        <a href="/modbus-scanner.html" class="nd-hot"><span class="ni">&#128269;&#65039;</span>Modbus Scanner</a>
+        <a href="/modbus-slave-simulator.html"><span class="ni">&#129514;&#65039;</span>Slave Simulator</a>
+        <a href="/modbus-rtu-over-tcp.html" class="nd-sub"><span class="ni">&#128257;&#65039;</span>RTU over TCP</a>
+        <a href="/modbus-tcp-security-tls.html" class="nd-sub"><span class="ni">&#128274;&#65039;</span>Modbus TCP Security (TLS)</a>
+        <a href="/modbus-hmi-dashboard.html"><span class="ni">&#128202;&#65039;</span>HMI Dashboard</a>
+        <a href="/modbus-hmi-runtime.html" class="nd-sub"><span class="ni">&#128421;&#65039;</span>HMI Runtime (OEM)</a>
+        <a href="/modbus-data-logger-software.html"><span class="ni">&#128200;&#65039;</span>Data Logger</a>
+        <a href="/modbus-rtu-rs485-data-logger.html" class="nd-sub"><span class="ni">&#128223;&#65039;</span>RTU / RS-485 Logging</a>
+        <a href="/modbus-logging-interval-deadband.html" class="nd-sub"><span class="ni">&#9201;&#65039;</span>Interval &amp; Deadband</a>
+        <a href="/modbus-to-csv-logging.html" class="nd-sub"><span class="ni">&#128196;&#65039;</span>CSV Export</a>
+        <a href="/modbus-alarm-software.html"><span class="ni">&#128276;&#65039;</span>Alarms</a>
+        <a href="/modbus-gateway-software.html"><span class="ni">&#128256;&#65039;</span>Gateway</a>
+        <a href="/modbus-to-mqtt.html" class="nd-sub"><span class="ni">&#128225;&#65039;</span>Modbus to MQTT</a>
+        <a href="/modbus-structured-text-scripting.html"><span class="ni">&#127991;&#65039;</span>Tags &amp; Structured Text</a>
+      </div></div>
+    </li>
+    <li class="nav-drop nd-has">
+      <span class="nav-drop-label" tabindex="0">Guides &#9662;</span>
+      <div class="nav-drop-menu"><div class="nd-box">
+        <a href="/modbus-device-guides.html"><span class="ni">&#128218;&#65039;</span>All guides</a>
+        <div class="nd-group">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#9728;&#65039;</span>Solar &amp; inverters<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/huawei-smartlogger-modbus.html">Huawei SmartLogger</a>
+            <a href="/huawei-sun2000-modbus.html">Huawei SUN2000</a>
+            <a href="/huawei-sun2000-home-assistant.html">SUN2000 &rarr; Home Assistant</a>
+            <a href="/sungrow-inverter-modbus.html">Sungrow Inverters</a>
+            <a href="/sunspec-modbus-sma-fronius-solaredge.html">SunSpec: SMA, Fronius, SolarEdge</a>
+            <a href="/fronius-gen24-modbus.html">Fronius GEN24 inverter</a>
+            <a href="/sma-sunny-tripower-modbus.html">SMA Sunny Tripower</a>
+            <a href="/solaredge-modbus.html">SolarEdge Inverters</a>
+            <a href="/victron-gx-modbus-tcp.html">Victron Cerbo GX</a>
+            <a href="/goodwe-et-hybrid-modbus.html">GoodWe ET Hybrid</a>
+            <a href="/solis-inverter-modbus.html">Solis inverter</a>
+            <a href="/deye-sunsynk-growatt-modbus.html">Deye, Sunsynk &amp; Growatt</a>
+            <a href="/lufft-ws-weather-sensor-modbus.html">Lufft WS weather sensors</a>
+          </div></div>
+        </div>
+        <div class="nd-group">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#128268;&#65039;</span>EV charging<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/alfen-eve-modbus.html">Alfen Eve EV charger</a>
+          </div></div>
+        </div>
+        <div class="nd-group nd-has">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#9889;&#65039;</span>Energy meters<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/schneider-powerlogic-pm5000-modbus.html">Schneider PM5000</a>
+            <a href="/schneider-pm3200-modbus.html">Schneider PM3250</a>
+            <a href="/schneider-iem3000-modbus.html">Schneider iEM3250</a>
+            <a href="/chint-dtsu666-modbus.html">Chint DTSU666 energy meter</a>
+            <a href="/eastron-sdm630-modbus.html">Eastron SDM630</a>
+            <a href="/eastron-sdm120-modbus.html">Eastron SDM120</a>
+            <a href="/eastron-sdm230-sdm72-modbus.html">Eastron SDM230 / SDM72</a>
+            <a href="/carlo-gavazzi-em24-em340-modbus.html">Carlo Gavazzi EM340 / EM24</a>
+            <a href="/janitza-umg-96-pa-modbus.html">Janitza UMG 96-PA</a>
+            <a href="/siemens-pac3200-modbus.html">Siemens SENTRON PAC3200</a>
+            <a href="/socomec-diris-a40-modbus.html">Socomec DIRIS A-40</a>
+            <a href="/wattnode-modbus.html">WattNode</a>
+            <a href="/abb-b23-b24-modbus.html">ABB B23 / B24</a>
+            <a href="/tuf2000-flow-meter-modbus.html">TUF-2000 flow meter</a>
+            <a href="/eh-promag-400-modbus.html">E+H Promag 400</a>
+            <a href="/siemens-fst030-modbus.html">Siemens SITRANS FST030</a>
+            <a href="/kamstrup-multical-modbus.html" aria-current="page">Kamstrup MULTICAL</a>
+            <a href="/krohne-ifc300-modbus.html">KROHNE IFC 300</a>
+            <a href="/belimo-energy-valve-modbus.html">Belimo Energy Valve</a>
+          </div></div>
+        </div>
+        <div class="nd-group">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#9832;&#65039;</span>Heat pumps &amp; HVAC<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/nibe-s-series-modbus.html">NIBE S-series heat pumps</a>
+            <a href="/coolmaster-vrf-modbus.html">CoolMasterNet VRF</a>
+            <a href="/grundfos-magna3-cim-modbus.html">Grundfos MAGNA3 (CIM)</a>
+            <a href="/carel-pco-modbus.html">Carel pCO (chiller / AHU)</a>
+          </div></div>
+        </div>
+        <div class="nd-group">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#9881;&#65039;</span>Drives &amp; EC fans<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/abb-acs580-modbus.html">ABB ACS580</a>
+            <a href="/abb-acs880-modbus.html">ABB ACS880</a>
+            <a href="/abb-ach580-modbus.html">ABB ACH580</a>
+            <a href="/danfoss-vlt-fc102-fc302-modbus.html">Danfoss FC 102 / FC 302</a>
+            <a href="/schneider-altivar-atv320-atv630-modbus.html">Schneider ATV320 / ATV630</a>
+            <a href="/siemens-sinamics-g120-modbus.html">Siemens SINAMICS G120</a>
+            <a href="/powerflex-525-modbus.html">PowerFlex 525</a>
+            <a href="/durapulse-gs20-modbus.html">DURApulse GS20</a>
+            <a href="/delta-vfd-ms300-modbus.html">Delta MS300 / C2000</a>
+            <a href="/yaskawa-v1000-modbus.html">Yaskawa V1000</a>
+            <a href="/modbus-hmi-ebm-papst.html">ebm-papst EC Fan</a>
+            <a href="/ebm-papst-ec-fan-modbus.html">ebm-papst EC fan registers</a>
+            <a href="/modbus-vfd-speed-reference.html">VFD Speed Registers</a>
+          </div></div>
+        </div>
+        <div class="nd-group">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#127981;&#65039;</span>Siemens PLCs<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/modbus-hmi-siemens-s7-1200.html">Siemens S7-1200 HMI</a>
+            <a href="/siemens-s7-put-get.html">Siemens S7 PUT/GET</a>
+          </div></div>
+        </div>
+        <div class="nd-group">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#127899;&#65039;</span>Controllers<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/omron-e5cc-modbus.html">Omron E5CC temperature controller</a>
+            <a href="/danfoss-ak-cc-350-modbus.html">Danfoss AK-CC 350 case controller</a>
+            <a href="/danfoss-erc-21x-modbus.html">Danfoss ERC 21x refrigeration controller</a>
+            <a href="/deepsea-dse7320-modbus.html">Deep Sea DSE7320 generator</a>
+            <a href="/deepsea-dse8610-modbus.html">Deep Sea DSE8610 load share</a>
+            <a href="/woodward-easygen-3000-modbus.html">Woodward easYgen-3000 generator</a>
+            <a href="/smartgen-hgm6100-modbus.html">SmartGen HGM6120NC generator</a>
+          </div></div>
+        </div>
+        <a href="/register-map-service.html"><span class="ni">&#128203;&#65039;</span>Register Map from your PDF</a>
+        <a href="/workspace.html"><span class="ni">&#128190;&#65039;</span>Workspaces: open &amp; use</a>
+        <a href="/manual.html"><span class="ni">&#128214;&#65039;</span>Documentation</a>
+        <a href="/modbus-poll-alternative.html"><span class="ni">&#9878;&#65039;</span>vs Modbus Poll</a>
+      </div></div>
+    </li>
+    <li><a href="/#pro">Pro</a></li>
+    <li><a href="/#pricing">Pricing</a></li>
+    <li><a href="/#support">Support</a></li>
+    <li><a href="https://bacmanager.com">BACManager &#8599;</a></li>
+    <li class="nav-search"><form class="ns-form" role="search" action="/search.html" method="get"><svg class="ns-i" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.6 15.6L21 21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><input class="ns-in" type="search" name="q" placeholder="Search devices…" autocomplete="off" spellcheck="false" aria-label="Search this site"><div class="ns-drop" role="listbox" hidden></div></form><a class="ns-link" href="/search.html" title="Search this site" aria-label="Search this site"><svg class="ns-i" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.6 15.6L21 21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><span class="ns-l">Search</span></a><script src="/search.js" defer></script></li>
+  </ul>
+  <div style="display:flex;gap:12px;align-items:center">
+    <a href="#download" data-dl="github.com/vend123/modbusmanager-downloads/releases/download/pro-v1.10.1/Modbus.Manager.Pro.Setup.1.10.1.exe" class="nav-cta" onclick="gtag('event', 'trial_download', {'event_category': 'Download', 'event_label': 'ModbusManagerPro-Kamstrup-Nav', 'product': 'pro', 'value': 1})">Download free Pro trial</a>
+  </div>
+</nav>
+<div class="slogan-band slim">
+  <span class="sb-main">Every device. One tool. Pay once.</span>
+  <span class="sb-sub">Modbus &middot; BACnet &middot; Siemens S7 &middot; one-time licence &middot; also from us: <a href="https://bacmanager.com">BACManager&nbsp;&#8599;</a></span>
+</div>
+<div class="hazard"></div>
+
+<div class="article-wrap">
+
+  <div class="breadcrumb">
+    <a href="/">ModbusManager</a> &rsaquo; Guides &rsaquo; Kamstrup MULTICAL Modbus
+  </div>
+
+  <h1>Kamstrup MULTICAL 403 / 603 / 803 Modbus Registers: Heat Meter over Modbus RTU and TCP</h1>
+
+  <p class="lead">How to read a Kamstrup MULTICAL heat meter through its Modbus module (HC-003-67 for Modbus RTU, HC-003-82 for Modbus/KMP TCP/IP). In the default datagram <strong>xx-yy-300</strong> the memory address in Kamstrup's hex column is the wire address. Each value is there <strong>twice</strong>: as an IEEE float from 0x0000, and as a 32-bit integer from 0x0099 with its own <strong>10<sup>x</sup> factor</strong>. Units are separate 16-bit codes. A register the meter does not have holds an <strong>invalid value</strong>, and as a float that value reads as 4 294 967 296. The legacy datagram xx-yy-301 is different: half of it is <strong>byte-addressed</strong>. The register numbers on this page come from Kamstrup's Modbus data sheet.</p>
+
+  <figure style="margin:1.8rem 0;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--ink)">
+    <img src="/kamstrup-multical-dashboard.png" width="1320" height="825" loading="lazy" decoding="async"
+         alt="ModbusManager Pro dashboard for a Kamstrup MULTICAL 603 in a district heating substation"
+         style="width:100%;height:auto;display:block">
+    <figcaption style="font-family:'IBM Plex Mono',monospace;font-size:.68rem;color:var(--steel);padding:.6rem .9rem;background:var(--ink)">
+      The free workspace below on a simulated MULTICAL 603 with the register map on this page. The bottom rows check the integer copies against the floats, show the invalid value of an input that is not fitted, and read the units from the meter.
+    </figcaption>
+  </figure>
+
+  <h2>Which Kamstrup This Is About</h2>
+  <p>The MULTICAL 403, 603 and 803 are Kamstrup's heat and cooling meters. They have no Modbus of their own. A plug-in module adds it: <strong>HC-003-67</strong> for Modbus RTU on RS-485, or <strong>HC-003-82</strong> for Modbus TCP and Kamstrup's KMP over Ethernet. Both use the same datagrams. The datagram is the register layout the module is configured with: three digits at the end of the module configuration, such as xx-yy-300.</p>
+  <p>One datagram serves all three meters. A register the attached meter does not have is filled with the invalid value. A MULTICAL 403 has fewer registers than a 603, and the 603 fewer than an 803. The MULTICAL 803 also has its own datagram, xx-yy-302, with high-resolution registers.</p>
+
+  <h2>Addresses: the Hex Column Is the Wire</h2>
+  <p>Kamstrup's tables have two columns: &ldquo;Modbus register&rdquo; counted from 1, and &ldquo;Address (hex)&rdquo;. The legend says it plainly: register 1 &ldquo;corresponds to the memory address 0&rdquo;. So the hex address is what goes in the request. Flow V1 is register 1, address 0x0000. Heat energy E1 is register 21, address 0x0014 = 20.</p>
+  <p>In ModbusManager use the hex address with Base 0 (tick Hex address to type it in hex), or the register number with Base 1.</p>
+
+  <h2>The Default Datagram xx-yy-300</h2>
+  <table>
+    <thead><tr><th>Value</th><th>Float (2 regs)</th><th>Unit code (1 reg)</th><th>Integer (2 regs)</th><th>Factor (1 reg)</th></tr></thead>
+    <tbody>
+      <tr><td>Flow V1 actual</td><td>0x0000</td><td>0x0052</td><td>0x0099</td><td>0x00EB</td></tr>
+      <tr><td>Actual power</td><td>0x0004</td><td>0x0054</td><td>0x009D</td><td>0x00ED</td></tr>
+      <tr><td>t1 actual (supply)</td><td>0x0006</td><td>0x0055</td><td>0x009F</td><td>0x00EE</td></tr>
+      <tr><td>t2 actual (return)</td><td>0x0008</td><td>0x0056</td><td>0x00A1</td><td>0x00EF</td></tr>
+      <tr><td>t3, t4</td><td>0x000A, 0x000C</td><td>0x0057, 0x0058</td><td>0x00A3, 0x00A5</td><td>0x00F0, 0x00F1</td></tr>
+      <tr><td>t1-t2 diff. temp.</td><td>0x000E</td><td>0x0059</td><td>0x00A7</td><td>0x00F2</td></tr>
+      <tr><td>P1, P2 actual</td><td>0x0010, 0x0012</td><td>0x005A, 0x005B</td><td>0x00A9, 0x00AB</td><td>0x00F3, 0x00F4</td></tr>
+      <tr><td>Heat energy E1</td><td>0x0014</td><td>0x005C</td><td>0x00AD</td><td>0x00F5</td></tr>
+      <tr><td>Cooling energy E3</td><td>0x0018</td><td>0x005E</td><td>0x00B1</td><td>0x00F7</td></tr>
+      <tr><td>Volume V1</td><td>0x0034</td><td>0x006C</td><td>0x00CD</td><td>0x0105</td></tr>
+      <tr><td>Mass M1</td><td>0x004E</td><td>0x0079</td><td>0x00E7</td><td>&mdash;</td></tr>
+    </tbody>
+  </table>
+  <p>Integers only, 32-bit unsigned: info code 0x007B, operating hours 0x007D, error hour counter 0x007F, date (yy.mm.dd) 0x0081, time 0x0083, serial no. 0x0091, meter type 0x0093. The datagram also carries E2, E4&ndash;E11, tariff registers TA2&ndash;TA4, A1/A2, pulse inputs, COP and tariff limits. All of them follow the same pattern.</p>
+
+  <h2>Float or Integer: the 10<sup>x</sup> Factor</h2>
+  <p>&ldquo;Most values can be read at two different addresses, either as IEEE Float or as 32-bit signed integers.&rdquo; The float is the value in its unit. The integer has to be scaled: <strong>result = 10<sup>factor</sup> &times; integer</strong>, with the factor a signed 16-bit register of its own. Volume V1 read as integer 4 821 357 with factor &minus;2 is 48 213.57 m³.</p>
+  <p>Use the floats when your master reads floats. A 32-bit float holds whole numbers exactly only up to 16 777 216. Above that a float energy can no longer show every kWh. The integer copy with its factor keeps every digit. The free workspace reads both for E1 and V1 and shows them side by side.</p>
+
+  <h2>Units Are Codes</h2>
+  <p>Every value has a unit register: 0x0052 for flow V1, 0x0054 for power, 0x005C for E1, 0x006C for V1. The meter is configured in kWh, MWh or GJ, in l/h or m³/h, and the Modbus value follows that configuration.</p>
+  <table>
+    <thead><tr><th>Code</th><th>Unit</th><th>Code</th><th>Unit</th><th>Code</th><th>Unit</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Wh</td><td>21</td><td>W</td><td>37</td><td>°C</td></tr>
+      <tr><td>2</td><td>kWh</td><td>22</td><td>kW</td><td>38</td><td>K</td></tr>
+      <tr><td>3</td><td>MWh</td><td>23</td><td>MW</td><td>39</td><td>l</td></tr>
+      <tr><td>4</td><td>GWh</td><td>24</td><td>GW</td><td>40</td><td>m³</td></tr>
+      <tr><td>6</td><td>kJ</td><td>41</td><td>l/h</td><td>52</td><td>bar</td></tr>
+      <tr><td>7</td><td>MJ</td><td>42</td><td>m³/h</td><td>55</td><td>m³ &times; 10</td></tr>
+      <tr><td>8</td><td>GJ</td><td>44</td><td>ton</td><td>58</td><td>minutes</td></tr>
+    </tbody>
+  </table>
+  <p>Code 55, m³ &times; 10, is the one to watch. The volume value is then a tenth of the real volume.</p>
+
+  <h2>Invalid Values: 4 294 967 296 Is Not a Temperature</h2>
+  <table>
+    <thead><tr><th>Format</th><th>Invalid value</th><th>Reads as</th></tr></thead>
+    <tbody>
+      <tr><td>32-bit IEEE float</td><td>0x4F800000</td><td>4 294 967 296</td></tr>
+      <tr><td>32-bit signed integer</td><td>0x7FFFFFFF</td><td>2 147 483 647</td></tr>
+      <tr><td>32-bit unsigned integer</td><td>0xFFFFFFFF</td><td>4 294 967 295</td></tr>
+      <tr><td>16-bit</td><td>0x0000</td><td>0</td></tr>
+    </tbody>
+  </table>
+  <p>A MULTICAL 603 without a t3 sensor returns 0x4F800000 for t3, which is 4.29 billion degrees. The module answers normally, with no Modbus exception. A trend or an average that takes the value as it is goes wrong. Filter these values in the master, or don&rsquo;t poll registers your meter does not have.</p>
+
+  <h2>Word Order and Line Settings</h2>
+  <p>The Modbus data sheet maps registers but does not state the word order of the 32-bit values, the slave address or the serial settings. Those are set in the module and described in the module&rsquo;s own installation guide. The free workspace assumes high word first and slave 1. Check it on one value: read 0x0006, two registers, as Float32. If t1 shows the supply temperature from the meter&rsquo;s display, the order is right. If it shows a huge or tiny number, swap the words.</p>
+
+  <h2>The Legacy Datagram xx-yy-301 Is Byte-Addressed</h2>
+  <p>Modules configured with the legacy datagram (for MULTICAL 602 compatibility) are different. In registers 1 to 169, &ldquo;the address is incremented by the number of bytes in the data&rdquo;: 2 for a 16-bit value, 4 for a 32-bit one. Only registers 257 to 341 are word-addressed. Its units also use other codes (17 = kWh, 50 = m³/h), and its scaling uses decimals (10<sup>&minus;x</sup>) instead of a factor. A register map for the 300 datagram reads nonsense from a 301 module. Check the last three digits of the module configuration first.</p>
+
+  <h2>Info Code</h2>
+  <p>Info code (0x007B) is 0 when the meter has nothing to report. In the default datagram it is the meter&rsquo;s info value. Datagram xx-yy-940 (403 and 603) and xx-yy-942 (803) are the same as 300 and 302, except that the info code register holds the individual info bits. The bits are listed in the meter&rsquo;s technical description, not in the Modbus data sheet.</p>
+
+  <h2>Common Mistakes</h2>
+  <ul>
+    <li><strong>Off by one.</strong> The hex address is the wire address. Register 21 (E1) is address 20.</li>
+    <li><strong>Integer without its factor.</strong> 4 821 357 is 48 213.57 m³ with factor &minus;2.</li>
+    <li><strong>Assuming kWh.</strong> The meter may count MWh or GJ. Read the unit code.</li>
+    <li><strong>Trusting 4 294 967 296.</strong> That is the invalid float, not a reading.</li>
+    <li><strong>The legacy datagram.</strong> xx-yy-301 is byte-addressed and uses other unit codes.</li>
+    <li><strong>Energy as float above 16.7 million.</strong> The float can no longer show every unit. Use the integer and its factor.</li>
+  </ul>
+
+  <h2>Step-by-Step: Reading a MULTICAL with ModbusManager</h2>
+  <ol>
+    <li>Connect the module: RS-485 for HC-003-67, Ethernet for HC-003-82. Use the line settings and address from the module configuration.</li>
+    <li>Add a poll window: FC03, address 0, quantity 16. That covers flow V1 and V2, power, t1 to t4 and t1-t2.</li>
+    <li>Set the data type to Float32. Check that t1 at address 6 matches the meter&rsquo;s display. If it doesn&rsquo;t, tick Swap.</li>
+    <li>Read the units: address 0x0052, quantity 13.</li>
+    <li>Read E1 at 0x0014 as a float, or the integer at 0x00AD with the factor at 0x00F5.</li>
+    <li>Open the workspace below to get the values named, the integer copies scaled and the units on screen.</li>
+  </ol>
+
+  <h2>Download a Ready-Made Workspace</h2>
+  <ul>
+    <li>Eleven FC03 polls on registers the data sheet lists: flows, power and temperatures every second, energies and volume every 5 s, units and serial once a minute</li>
+    <li>24 tags: flow V1, power, t1, t2, t3, t1-t2, E1, E3, V1, five unit codes, info code, operating and error hours, serial no., and E1 and V1 as integers with their factors</li>
+    <li>A script that scales the integer copies: integer &times; 10<sup>factor</sup></li>
+    <li>A dashboard: power, flow, supply and return, a power trend, energy, volume, the integer copies, t3 as an example of the invalid value, and the units the meter reports</li>
+    <li>Heat power and E1 logged to History when the workspace opens</li>
+  </ul>
+  <div class="callout">
+    <strong>Read-only, default datagram xx-yy-300, slave 1, high word first.</strong> Nothing is written. Set the slave ID to your module&rsquo;s address and check the word order on t1. Tags, script, dashboard and History are ModbusManager Pro features. Standard opens the poll windows only.
+  </div>
+  <div class="download-box">
+    <div>
+      <h3>Kamstrup_MULTICAL.json</h3>
+      <p>Kamstrup MULTICAL 403 / 603 / 803 heat meter workspace (Modbus module, datagram xx-yy-300). Open via Workspace &rsaquo; Open in ModbusManager Pro, or from the in-app Device library.</p>
+    </div>
+    <a href="/Kamstrup_MULTICAL.json" download>Download Workspace</a>
+  </div>
+
+  <div class="cta-box">
+    <div>
+      <h3>Try it with ModbusManager Pro</h3>
+      <p>Heat power, energy and temperatures on one dashboard, History for energy, and one Modbus TCP or MQTT map for every meter in the plant room. Free 14-day trial. No credit card. Windows 10/11.</p>
+    </div>
+    <a href="#download" data-dl="github.com/vend123/modbusmanager-downloads/releases/download/pro-v1.10.1/Modbus.Manager.Pro.Setup.1.10.1.exe" onclick="gtag('event', 'trial_download', {'event_category': 'Download', 'event_label': 'ModbusManagerPro-Kamstrup-Body', 'product': 'pro', 'value': 1})">Download Pro Trial</a>
+  </div>
+
+  <p>Other flow and heat meters: <a href="/tuf2000-flow-meter-modbus.html">TUF-2000</a>, <a href="/eh-promag-400-modbus.html">Endress+Hauser Promag 400</a>, <a href="/krohne-ifc300-modbus.html">KROHNE IFC 300</a>, <a href="/belimo-energy-valve-modbus.html">Belimo Energy Valve</a>. Forward the values to a BMS: <a href="/modbus-gateway-software.html">Modbus gateway</a>, or to a broker: <a href="/modbus-to-mqtt.html">Modbus to MQTT</a>. All guides: <a href="/modbus-device-guides.html">Modbus device guides</a>.</p>
+
+  <h2>Frequently Asked Questions</h2>
+
+  <h3>What are the Modbus registers of a Kamstrup MULTICAL 603?</h3>
+  <p>In the default datagram xx-yy-300 of the Modbus module: flow V1 at address 0x0000, actual power 0x0004, t1 0x0006, t2 0x0008, t1-t2 0x000E, heat energy E1 0x0014, cooling energy E3 0x0018 and volume V1 0x0034, all as 32-bit IEEE floats. The unit codes start at 0x0052. The same values as 32-bit integers start at 0x0099, with 10<sup>x</sup> factors from 0x00EB.</p>
+
+  <h3>Does the Kamstrup register number start at 0 or 1?</h3>
+  <p>Kamstrup counts the Modbus register from 1 and gives the memory address in hex beside it. Register 1 is address 0. The hex address is the address in the request.</p>
+
+  <h3>Why does my MULTICAL read 4294967296?</h3>
+  <p>That is 0x4F800000, Kamstrup&rsquo;s invalid value for a float. The meter does not have that register, for example t3 or a pressure input that is not fitted. The integer registers use 0x7FFFFFFF instead.</p>
+
+  <h3>How do I scale the Kamstrup integer registers?</h3>
+  <p>Each 32-bit integer has a factor register: result = 10<sup>factor</sup> &times; integer. Volume V1 at 0x00CD with factor &minus;2 at 0x0105: 4 821 357 becomes 48 213.57 m³. The floats from 0x0000 need no factor.</p>
+
+  <h3>What is the difference between Kamstrup datagram 300 and 301?</h3>
+  <p>300 is the default: word-addressed, floats and integers with factors. 301 is the legacy layout for MULTICAL 602 compatibility. Registers 1 to 169 are byte-addressed, the unit codes differ, and scaling uses decimals. A register map for one does not fit the other.</p>
+
+  <h2>Sources</h2>
+  <p style="font-size:0.85rem">Kamstrup, <em>Modbus RTU &middot; Modbus/KMP TCP/IP, Data sheet</em>, FILE100004479_C_EN_03.2025: default datagram xx-yy-300 and its table legend, units and invalid values (pp. 3&ndash;8), legacy datagram xx-yy-301 (pp. 9&ndash;12), datagram xx-yy-940/942 (p. 20). Public on kamstrup.com. The data sheet does not give the word order or the serial settings, so the check on t1 above is ours. Not tested on a real MULTICAL. The dashboard picture is from a simulator built from these tables.</p>
+
+</div>
+
+<div class="hazard"></div>
+<!-- GATEWAY CROSS-LINK -->
+<section class="section">
+  <div class="sec-label">// heat, flow and power on one line</div>
+  <h2 class="sec-title">Every meter in one map</h2>
+  <div style="max-width:820px;margin:0 auto;background:var(--plate);border:2px solid var(--ink);border-radius:3px;padding:1.5rem 1.8rem">
+    <p style="color:var(--body);line-height:1.75;margin:0 0 1.1rem">A plant room often has MULTICAL heat meters next to flowmeters, pumps and electricity meters. ModbusManager Pro polls them all, scales the integer copies and filters the invalid values once, and republishes clean values as one Modbus TCP map for the BMS or an energy system &mdash; or sends them to MQTT.</p>
+    <a href="/modbus-gateway-software.html" style="font-family:'IBM Plex Mono',monospace;font-size:0.8rem;font-weight:600;color:var(--amber-ink);text-decoration:none;letter-spacing:0.04em;text-transform:uppercase">Modbus gateway software &rarr;</a>
+  </div>
+</section>
+<footer class="sf" id="support">
+  <div class="sf-cols">
+    <div class="sf-col"><div class="sf-h">Features</div>
+      <a href="/modbus-hmi-dashboard.html">HMI Dashboard</a>
+      <a href="/modbus-data-logger-software.html">Data Logger</a>
+      <a href="/modbus-rtu-rs485-data-logger.html">RTU logging</a>
+      <a href="/modbus-to-csv-logging.html">CSV export</a>
+      <a href="/modbus-alarm-software.html">Alarms</a>
+      <a href="/modbus-slave-simulator.html">Slave simulator</a>
+      <a href="/modbus-gateway-software.html">Gateway</a>
+      <a href="/modbus-to-mqtt.html">Modbus to MQTT</a>
+      <a href="/modbus-structured-text-scripting.html">Tags &amp; scripting</a>
+    </div>
+    <div class="sf-col"><div class="sf-h">Devices</div>
+      <a href="/eastron-sdm630-modbus.html">Energy meters</a>
+      <a href="/modbus-vfd-speed-reference.html">VFD drives</a>
+      <a href="/huawei-smartlogger-modbus.html">Solar / inverters</a>
+    </div>
+    <div class="sf-col"><div class="sf-h">Help</div>
+      <a href="/manual.html">Documentation</a>
+      <a href="/#install">Install notes</a>
+      <a href="/linux-mac.html">Linux / Pi / Mac waitlist</a>
+      <a href="mailto:support@modbusmanager.com">Support</a>
+    </div>
+    <div class="sf-col"><div class="sf-h">Company</div>
+      <a href="/">Home</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/license-terms.html">License terms</a>
+      <a href="https://bacmanager.com">BACManager (BACnet) &#8599;</a>
+    </div>
+  </div>
+  <div class="sf-bot"><span class="sf-logo">ModbusManager</span><span>Every device. One tool. Pay once.</span><span>&copy; 2026 E-Netter O&Uuml;</span><a href="mailto:support@modbusmanager.com">support@modbusmanager.com</a></div>
+<script id="sf-js">(function(){
+  function box(t){for(var e=t,i=0;e&&i<3;e=e.parentElement,i++){var o=getComputedStyle(e).overflowX;if(o==='auto'||o==='scroll')return e}return null}
+  function check(b){var h=b.previousElementSibling,wide=b.scrollWidth>b.clientWidth+4;
+    if(!h||!h.classList.contains('sf-swipe')){if(!wide)return;h=document.createElement('div');h.className='sf-swipe';h.textContent='Table continues \u2014 swipe sideways \u2192';b.parentNode.insertBefore(h,b);
+      b.addEventListener('scroll',function(){if(b.scrollLeft>20)h.hidden=true},{passive:true})}
+    if(!wide)h.hidden=true;else if(b.scrollLeft<=20)h.hidden=false}
+  function run(){var seen=[];document.querySelectorAll('table').forEach(function(t){var b=box(t);if(b&&seen.indexOf(b)<0){seen.push(b);check(b);if(window.ResizeObserver)new ResizeObserver(function(){check(b)}).observe(b)}})}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();</script>
+</footer>
+
+
+<!-- Cookie consent (Google Analytics) -->
+<style>
+#mm-consent{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:var(--ink,#16181A);color:#E6E8E3;border-top:3px solid var(--safety,#F2A900);padding:1rem 1.4rem;display:none;font-family:'Archivo',sans-serif;font-size:0.88rem;line-height:1.5}
+#mm-consent.show{display:flex;gap:1rem 1.4rem;align-items:center;flex-wrap:wrap;justify-content:center}
+#mm-consent p{margin:0;max-width:720px}
+#mm-consent a{color:var(--safety,#F2A900);text-decoration:underline}
+#mm-consent .mm-btns{display:flex;gap:.6rem;flex-shrink:0}
+#mm-consent button{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;padding:.6rem 1.1rem;border:2px solid var(--safety,#F2A900);border-radius:3px;cursor:pointer}
+#mm-consent .mm-accept{background:var(--safety,#F2A900);color:var(--ink,#16181A);font-weight:600}
+#mm-consent .mm-decline{background:transparent;color:var(--safety,#F2A900)}
+</style>
+<div id="mm-consent" role="dialog" aria-label="Cookie consent">
+  <p>We use Google Analytics cookies to see how the site is used. You can accept or decline &mdash; declining keeps analytics off. See our <a href="/privacy.html">Privacy Policy</a>.</p>
+  <div class="mm-btns">
+    <button class="mm-decline" type="button" onclick="mmConsent(false)">Decline</button>
+    <button class="mm-accept" type="button" onclick="mmConsent(true)">Accept</button>
+  </div>
+</div>
+<script>
+(function(){
+  function apply(g){ if(typeof gtag==='function'){ gtag('consent','update',{'analytics_storage': g?'granted':'denied'}); } }
+  window.mmConsent=function(ok){
+    try{ localStorage.setItem('mm_consent', ok?'granted':'denied'); }catch(e){}
+    apply(ok);
+    var b=document.getElementById('mm-consent'); if(b){ b.classList.remove('show'); }
+  };
+  function init(){
+    var c=null; try{ c=localStorage.getItem('mm_consent'); }catch(e){}
+    if(c==='granted'){ apply(true); }
+    else if(c==='denied'){ apply(false); }
+    else { var b=document.getElementById('mm-consent'); if(b){ b.classList.add('show'); } }
+  }
+  if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', init); } else { init(); }
+})();
+</script>
+
+<script src="/email-capture.js" defer></script>
+
+<script>
+/* Download buttons (2026-10-26): the installer is fetched on a click, not
+   through the link's href, so crawlers that follow every link no longer count
+   as downloads on GitHub. data-dl is the address without https://.
+   Each click is also counted in our own Google Sheet (Apps Script), cookie
+   consent or not: site, product, version, page, referrer, language, time
+   zone. No cookies, no IP address. The download never waits for it.
+   A workspace (.json or .zip on this site) is counted as product "Workspace" with
+   the file name as its version, a manual (.pdf) as product "Manual"; both
+   download as before. */
+function dlCount(product, version) {
+  try {
+    navigator.sendBeacon('https://script.google.com/macros/s/AKfycbyx9RacY_l5KDK0RBBmLk41uKv3McyR_UJmCTWqnRqklh6fYgeXvYecddcQDGzRx5-F/exec', JSON.stringify({
+      site: location.hostname, product: product, version: version,
+      source: /[?&]utm_medium=update_notice(&|$)/.test(location.search) ? 'app-update' : '',
+      page: location.pathname, referrer: document.referrer, lang: navigator.language,
+      tz: (window.Intl && Intl.DateTimeFormat().resolvedOptions().timeZone) || ''
+    }));
+  } catch (err) {}
+}
+document.addEventListener('click', function (e) {
+  if (!e.target.closest) return;
+  var w = e.target.closest('a[href$=".json"], a[href$=".zip"], a[href$=".zap15_1"]');
+  if (w) { dlCount('Workspace', (w.getAttribute('href').match(/([^\/]+)\.(?:json|zip|zap15_1)$/) || [])[1] || ''); return; }
+  var m = e.target.closest('a[href$=".pdf"]');
+  if (m) { dlCount('Manual', (m.getAttribute('href').match(/([^\/]+)\.pdf$/) || [])[1] || ''); return; }
+  var a = e.target.closest('a[data-dl]');
+  if (!a || e.defaultPrevented) return;
+  e.preventDefault();
+  var dl = a.getAttribute('data-dl');
+  dlCount(/bacmanager/i.test(dl) ? 'BACManager' : (/Pro\.Setup|pro-v/i.test(dl) ? 'ModbusManager Pro' : 'ModbusManager Standard'),
+    (dl.match(/(\d+(?:\.\d+)+)\.exe$/) || [])[1] || '');
+  window.location.href = 'https://' + dl;
+});
+</script>
+<script src="/open-in-app.js" defer></script>
+<script src="/count.js" defer></script>
+</body>
+</html>

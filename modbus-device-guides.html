@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Modbus Device Guides: Inverters, Meters, Drives, PLCs</title>
-<meta name="description" content="58 Modbus guides: Huawei, Sungrow, Victron, Eastron, Schneider, ABB, Danfoss, Siemens and more — register maps from vendor documents, traps, free workspaces.">
+<meta name="description" content="63 Modbus guides: Huawei, Sungrow, Victron, Eastron, Schneider, ABB, Danfoss, Siemens and more — register maps from vendor documents, traps, free workspaces.">
 <meta name="keywords" content="Modbus device guides, Modbus register map, Modbus inverter, Modbus energy meter, Modbus VFD, Modbus PLC">
 <meta name="author" content="ModbusManager">
 <meta name="robots" content="index, follow">
@@ -329,6 +329,11 @@ nav .nav-links.open .nav-search .ns-l{display:inline;margin-left:0.45rem;font-si
             <a href="/wattnode-modbus.html">WattNode</a>
             <a href="/abb-b23-b24-modbus.html">ABB B23 / B24</a>
             <a href="/tuf2000-flow-meter-modbus.html">TUF-2000 flow meter</a>
+            <a href="/eh-promag-400-modbus.html">E+H Promag 400</a>
+            <a href="/siemens-fst030-modbus.html">Siemens SITRANS FST030</a>
+            <a href="/kamstrup-multical-modbus.html">Kamstrup MULTICAL</a>
+            <a href="/krohne-ifc300-modbus.html">KROHNE IFC 300</a>
+            <a href="/belimo-energy-valve-modbus.html">Belimo Energy Valve</a>
           </div></div>
         </div>
         <div class="nd-group">
@@ -407,7 +412,7 @@ nav .nav-links.open .nav-search .ns-l{display:inline;margin-left:0.45rem;font-si
 
   <h1>Modbus Device Guides and How-tos</h1>
 
-  <p class="lead">Every guide on this site in one place: 58 pages on reading real devices over Modbus &mdash; inverters, energy meters, drives, PLCs &mdash; and on the protocol details that trip people up. Each device guide has its register map from the vendor's own documents, the traps an integrator meets, and most come with a free ModbusManager workspace you can open and point at your device &mdash; <a href="/workspace.html">how workspaces work</a>.</p>
+  <p class="lead">Every guide on this site in one place: 63 pages on reading real devices over Modbus &mdash; inverters, energy meters, drives, PLCs &mdash; and on the protocol details that trip people up. Each device guide has its register map from the vendor's own documents, the traps an integrator meets, and most come with a free ModbusManager workspace you can open and point at your device &mdash; <a href="/workspace.html">how workspaces work</a>.</p>
 <!-- site-search-box (build-search.js) -->
 <style>
 .hub-search{max-width:640px;margin:1.4rem 0 1.6rem;text-align:left}
@@ -472,6 +477,11 @@ nav .nav-links.open .nav-search .ns-l{display:inline;margin-left:0.45rem;font-si
       <a class="gh-card" href="/wattnode-modbus.html"><span class="gh-name">WattNode</span><span class="gh-desc">Why a new WattNode reads voltage correctly but power wrong, which register fixes it, and how to commission the meter over RS-485 in minutes.</span></a>
       <a class="gh-card" href="/abb-b23-b24-modbus.html"><span class="gh-name">ABB B23 / B24</span><span class="gh-ws">free workspace</span><span class="gh-desc">ABB B23 and B24 on Modbus RTU: 5000h energy (U64, 0.01 kWh), 5B00h values (power S32, 0.01 W), no minus one, which type codes have RS-485. Free workspace.</span></a>
       <a class="gh-card" href="/tuf2000-flow-meter-modbus.html"><span class="gh-name">TUF-2000 flow meter</span><span class="gh-ws">free workspace</span><span class="gh-desc">TUF-2000M/B flow meter on Modbus RTU: 1-based REG numbers, REAL4 low word first, LONG totalizers, error bits, pipe registers. Free workspace.</span></a>
+      <a class="gh-card" href="/eh-promag-400-modbus.html"><span class="gh-name">E+H Promag 400</span><span class="gh-ws">free workspace</span><span class="gh-desc">Promag 400 on Modbus RTU: 1-based registers, byte order 1-0-3-2, address 247, flow 3874 or 2007 by firmware, totalizer overflow. Free workspace.</span></a>
+      <a class="gh-card" href="/siemens-fst030-modbus.html"><span class="gh-name">Siemens SITRANS FST030</span><span class="gh-ws">free workspace</span><span class="gh-desc">SITRANS FS230 / FST030 on Modbus RTU: flow 3000, big-endian floats, unit registers, float totalizers, path diagnostics. Free workspace.</span></a>
+      <a class="gh-card" href="/kamstrup-multical-modbus.html"><span class="gh-name">Kamstrup MULTICAL</span><span class="gh-ws">free workspace</span><span class="gh-desc">MULTICAL 403/603/803 Modbus module: datagram 300 addresses, float and integer x 10^factor, unit codes, invalid 0x4F800000. Free workspace.</span></a>
+      <a class="gh-card" href="/krohne-ifc300-modbus.html"><span class="gh-name">KROHNE IFC 300</span><span class="gh-ws">free workspace</span><span class="gh-desc">IFC 300 on Modbus RTU: 30002 is address 30002 (FC04), flow in m³/s, kelvin, S/m, double-float counters and the float copy at 41004. Free workspace.</span></a>
+      <a class="gh-card" href="/belimo-energy-valve-modbus.html"><span class="gh-name">Belimo Energy Valve</span><span class="gh-ws">free workspace</span><span class="gh-desc">Belimo Energy Valve on Modbus RTU: Register No. vs address, 0.01 scaling, signed temperatures, 32-bit LowWord first, 65535, bus watchdog. Free workspace.</span></a>
   </div>
 
   <h2 class="gh-group">Heat pumps &amp; HVAC</h2>

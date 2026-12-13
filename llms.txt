@@ -75,6 +75,11 @@ ModbusManager is a native Windows desktop application from E-Netter OÜ (Estonia
 - [WattNode](https://modbusmanager.com/wattnode-modbus.html): the CT rating step before any reading
 - [ABB B23 / B24](https://modbusmanager.com/abb-b23-b24-modbus.html): hex addresses on the wire as printed, 64-bit energy in 0.01 kWh, FFFF instead of exceptions, Steel models import only
 - [TUF-2000 flow meter](https://modbusmanager.com/tuf2000-flow-meter-modbus.html): ultrasonic flow / heat meter, REG0001 = address 0, REAL4 low word first, pipe size registers not in the manual
+- [Endress+Hauser Promag 400](https://modbusmanager.com/eh-promag-400-modbus.html): electromagnetic flowmeter, Modbus RS485, 1-based registers, factory address 247, byte order 1-0-3-2, volume flow 3874 (firmware 01: 2007), totalizer value + overflow
+- [Siemens SITRANS FST030](https://modbusmanager.com/siemens-fst030-modbus.html): clamp-on ultrasonic flowmeter, Modbus RTU, volume flow 3000, big-endian floats, units registers, float totalizers, path diagnostics
+- [Kamstrup MULTICAL](https://modbusmanager.com/kamstrup-multical-modbus.html): heat meter 403/603/803 via Modbus module, datagram xx-yy-300, hex address = wire address, floats and integers x 10^factor, unit codes, invalid 0x4F800000
+- [KROHNE IFC 300](https://modbusmanager.com/krohne-ifc300-modbus.html): electromagnetic flow converter, protocol addresses (30002 = address 30002, FC04), SI units, double-float counters with float copy at 41004
+- [Belimo Energy Valve](https://modbusmanager.com/belimo-energy-valve-modbus.html): Modbus RTU firmware 4.2.2, address = Register No. - 1, 0.01 scaling, 32-bit LowWord first, 65535 = not supported, bus watchdog
 
 ## Device guides: drives and EC fans
 

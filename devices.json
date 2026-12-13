@@ -1,6 +1,6 @@
 {
   "about": "The device library ModbusManager and BACManager read (Device library, Open in app). One entry per ready workspace on this site.",
-  "updated": "2026-11-22",
+  "updated": "2026-12-13",
   "devices": [
     {
       "id": "eastron-sdm630",
@@ -424,6 +424,51 @@
       "desc": "REG0001-based table: flow, velocity, LONG+fraction totalizers, energy, T1/T2, signal quality; REAL4 low word first",
       "ws": "TUF-2000_Flow_Meter.json",
       "page": "tuf2000-flow-meter-modbus.html"
+    },
+    {
+      "id": "eh-promag-400",
+      "name": "Endress+Hauser Promag 400 (flow)",
+      "cat": "meters",
+      "proto": "Modbus RTU",
+      "desc": "1-based registers, slave 247, floats 1-0-3-2 (low word first): volume flow 3874 (fw 01: 2007), mass flow, conductivity, totalizers + overflow, units, diagnostics",
+      "ws": "EH_Promag_400.json",
+      "page": "eh-promag-400-modbus.html"
+    },
+    {
+      "id": "siemens-fst030",
+      "name": "Siemens SITRANS FS230 / FST030 (clamp-on flow)",
+      "cat": "meters",
+      "proto": "Modbus RTU",
+      "desc": "Floats big-endian: volume flow 3000, velocities, temperature, float totalizers, units, path 1 gain, SNR, correlation, accepted bursts, alarms",
+      "ws": "Siemens_SITRANS_FST030.json",
+      "page": "siemens-fst030-modbus.html"
+    },
+    {
+      "id": "kamstrup-multical",
+      "name": "Kamstrup MULTICAL 403 / 603 / 803 (heat)",
+      "cat": "meters",
+      "proto": "Modbus RTU / TCP",
+      "desc": "Modbus module, datagram xx-yy-300: power, flow, t1/t2, energy and volume as floats, integer copies x 10^factor, unit codes, invalid 0x4F800000",
+      "ws": "Kamstrup_MULTICAL.json",
+      "page": "kamstrup-multical-modbus.html"
+    },
+    {
+      "id": "krohne-ifc300",
+      "name": "KROHNE IFC 300 (flow)",
+      "cat": "meters",
+      "proto": "Modbus RTU",
+      "desc": "Protocol addresses (FC04 30000..): flow in m³/s scaled to m³/h, K, S/m, counters from the float copy at 41004, status, Modbus settings",
+      "ws": "KROHNE_IFC_300.json",
+      "page": "krohne-ifc300-modbus.html"
+    },
+    {
+      "id": "belimo-energy-valve",
+      "name": "Belimo Energy Valve (Modbus)",
+      "cat": "hvac",
+      "proto": "Modbus RTU",
+      "desc": "Firmware 4.2.2: 0.01 scaling, signed temperatures, power / volume / energy LowWord first, error state, control mode and bus watchdog",
+      "ws": "Belimo_Energy_Valve.json",
+      "page": "belimo-energy-valve-modbus.html"
     },
     {
       "id": "ebmpapst-ec-registers",
