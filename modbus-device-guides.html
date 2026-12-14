@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Modbus Device Guides: Inverters, Meters, Drives, PLCs</title>
-<meta name="description" content="63 Modbus guides: Huawei, Sungrow, Victron, Eastron, Schneider, ABB, Danfoss, Siemens and more — register maps from vendor documents, traps, free workspaces.">
+<meta name="description" content="64 Modbus guides: Huawei, Sungrow, Victron, Eastron, Schneider, ABB, Danfoss, Siemens and more — register maps from vendor documents, traps, free workspaces.">
 <meta name="keywords" content="Modbus device guides, Modbus register map, Modbus inverter, Modbus energy meter, Modbus VFD, Modbus PLC">
 <meta name="author" content="ModbusManager">
 <meta name="robots" content="index, follow">
@@ -303,6 +303,7 @@ nav .nav-links.open .nav-search .ns-l{display:inline;margin-left:0.45rem;font-si
             <a href="/sungrow-inverter-modbus.html">Sungrow Inverters</a>
             <a href="/sunspec-modbus-sma-fronius-solaredge.html">SunSpec: SMA, Fronius, SolarEdge</a>
             <a href="/fronius-gen24-modbus.html">Fronius GEN24 inverter</a>
+            <a href="/kostal-plenticore-modbus.html">KOSTAL PLENTICORE inverter</a>
             <a href="/sma-sunny-tripower-modbus.html">SMA Sunny Tripower</a>
             <a href="/solaredge-modbus.html">SolarEdge Inverters</a>
             <a href="/victron-gx-modbus-tcp.html">Victron Cerbo GX</a>
@@ -418,7 +419,7 @@ nav .nav-links.open .nav-search .ns-l{display:inline;margin-left:0.45rem;font-si
 
   <h1>Modbus Device Guides and How-tos</h1>
 
-  <p class="lead">Every guide on this site in one place: 63 pages on reading real devices over Modbus &mdash; inverters, energy meters, drives, PLCs &mdash; and on the protocol details that trip people up. Each device guide has its register map from the vendor's own documents, the traps an integrator meets, and most come with a free ModbusManager workspace you can open and point at your device &mdash; <a href="/workspace.html">how workspaces work</a>.</p>
+  <p class="lead">Every guide on this site in one place: 64 pages on reading real devices over Modbus &mdash; inverters, energy meters, drives, PLCs &mdash; and on the protocol details that trip people up. Each device guide has its register map from the vendor's own documents, the traps an integrator meets, and most come with a free ModbusManager workspace you can open and point at your device &mdash; <a href="/workspace.html">how workspaces work</a>.</p>
 <!-- site-search-box (build-search.js) -->
 <style>
 .hub-search{max-width:640px;margin:1.4rem 0 1.6rem;text-align:left}
@@ -453,6 +454,7 @@ nav .nav-links.open .nav-search .ns-l{display:inline;margin-left:0.45rem;font-si
       <a class="gh-card" href="/sungrow-inverter-modbus.html"><span class="gh-name">Sungrow Inverters</span><span class="gh-ws">free workspace</span><span class="gh-desc">Sungrow SG and SH inverter Modbus registers: addresses minus one, FC04 vs FC03, low-word-first 32-bit values, work states, WiNet-S setup, free workspace.</span></a>
       <a class="gh-card" href="/sunspec-modbus-sma-fronius-solaredge.html"><span class="gh-name">SunSpec: SMA, Fronius, SolarEdge</span><span class="gh-ws">free workspace</span><span class="gh-desc">SunSpec Modbus explained for SMA, Fronius and SolarEdge: SunS marker at 40000, model 103 registers, scale factors, unit IDs and ports per brand, free workspace.</span></a>
       <a class="gh-card" href="/fronius-gen24-modbus.html"><span class="gh-name">Fronius GEN24 inverter</span><span class="gh-ws">free workspace</span><span class="gh-desc">Fronius GEN24 Modbus TCP: SunSpec float map, register minus one (W 40092 = address 40091), Smart Meter on unit 200, battery SOC in model 124. Free workspace.</span></a>
+      <a class="gh-card" href="/kostal-plenticore-modbus.html"><span class="gh-name">KOSTAL PLENTICORE inverter</span><span class="gh-ws">free workspace</span><span class="gh-desc">KOSTAL PLENTICORE / PIKO IQ over Modbus TCP: port 1502, unit ID 71, floats in CDAB order, FC16 one float only, battery and grid signs. Free workspace.</span></a>
       <a class="gh-card" href="/sma-sunny-tripower-modbus.html"><span class="gh-name">SMA Sunny Tripower</span><span class="gh-ws">free workspace</span><span class="gh-desc">SMA Sunny Tripower Modbus TCP: enable the server, unit ID 3 (SunSpec 126), no address offset, 32-bit registers 30775-30981, NaN values. Free workspace.</span></a>
       <a class="gh-card" href="/solaredge-modbus.html"><span class="gh-name">SolarEdge Inverters</span><span class="gh-ws">free workspace</span><span class="gh-desc">SolarEdge Modbus TCP: enable it, port 1502, unit 1, one client only. SunSpec registers at 40069, scale factors, meter at 40188, Home Assistant. Free workspace.</span></a>
       <a class="gh-card" href="/victron-gx-modbus-tcp.html"><span class="gh-name">Victron Cerbo GX</span><span class="gh-ws">free workspace</span><span class="gh-desc">Victron GX Modbus TCP: enable the server, Unit-ID 100 for system data, 227 for the MultiPlus, registers 840-850, scale factors, 0x0A/0x0B. Free workspace.</span></a>

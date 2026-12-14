@@ -219,6 +219,15 @@
       "page": "fronius-gen24-modbus.html"
     },
     {
+      "id": "kostal-plenticore",
+      "name": "KOSTAL PLENTICORE hybrid inverter",
+      "cat": "solar",
+      "proto": "Modbus TCP",
+      "desc": "Port 1502, unit 71, Float CDAB: PV strings, battery SoC and power, grid meter, power limit",
+      "ws": "KOSTAL_PLENTICORE.json",
+      "page": "kostal-plenticore-modbus.html"
+    },
+    {
       "id": "sma-sunny-tripower",
       "name": "SMA Sunny Tripower",
       "cat": "solar",

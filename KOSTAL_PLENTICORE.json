@@ -1,0 +1,1070 @@
+{
+  "version": 2,
+  "polls": [
+    {
+      "name": "MODBUS enable (2)",
+      "fc": 3,
+      "addr": 2,
+      "qty": 1,
+      "slaveId": 71,
+      "interval": 60000,
+      "disabled": false,
+      "addrBase": 0,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 2,
+      "chartName": "MODBUS enable (2) [2]",
+      "logFile": "log_MODBUS_enable_2_.txt"
+    },
+    {
+      "name": "Unit-ID, byte order (4-5)",
+      "fc": 3,
+      "addr": 4,
+      "qty": 2,
+      "slaveId": 71,
+      "interval": 5000,
+      "disabled": false,
+      "addrBase": 0,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 4,
+      "chartName": "Unit-ID, byte order (4-5) [4]",
+      "logFile": "log_Unit_ID_byte_order_4_5_.txt"
+    },
+    {
+      "name": "Inverter state (56-57)",
+      "fc": 3,
+      "addr": 56,
+      "qty": 2,
+      "slaveId": 71,
+      "interval": 2000,
+      "disabled": false,
+      "addrBase": 0,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 56,
+      "chartName": "Inverter state (56-57) [56]",
+      "logFile": "log_Inverter_state_56_57_.txt"
+    },
+    {
+      "name": "PCB temperature, total DC power (98-101)",
+      "fc": 3,
+      "addr": 98,
+      "qty": 4,
+      "slaveId": 71,
+      "interval": 2000,
+      "disabled": false,
+      "addrBase": 0,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 98,
+      "chartName": "PCB temperature, total DC power (98-101) [98]",
+      "logFile": "log_PCB_temperature_total_DC_power_98_101_.txt"
+    },
+    {
+      "name": "Energy manager, home consumption (104-125)",
+      "fc": 3,
+      "addr": 104,
+      "qty": 22,
+      "slaveId": 71,
+      "interval": 2000,
+      "disabled": false,
+      "addrBase": 0,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 104,
+      "chartName": "Energy manager, home consumption (104-125) [104]",
+      "logFile": "log_Energy_manager_home_consumption_104_125_.txt"
+    },
+    {
+      "name": "cos phi, grid frequency, phases, AC power (150-173)",
+      "fc": 3,
+      "addr": 150,
+      "qty": 24,
+      "slaveId": 71,
+      "interval": 1000,
+      "disabled": false,
+      "addrBase": 0,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 150,
+      "chartName": "cos phi, grid frequency, phases, AC power (150-173) [150]",
+      "logFile": "log_cos_phi_grid_frequency_phases_AC_power_150_173_.txt"
+    },
+    {
+      "name": "Battery current (200-203)",
+      "fc": 3,
+      "addr": 200,
+      "qty": 4,
+      "slaveId": 71,
+      "interval": 1000,
+      "disabled": false,
+      "addrBase": 0,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 200,
+      "chartName": "Battery current (200-203) [200]",
+      "logFile": "log_Battery_current_200_203_.txt"
+    },
+    {
+      "name": "Battery ready, SoC (208-211)",
+      "fc": 3,
+      "addr": 208,
+      "qty": 4,
+      "slaveId": 71,
+      "interval": 2000,
+      "disabled": false,
+      "addrBase": 0,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 208,
+      "chartName": "Battery ready, SoC (208-211) [208]",
+      "logFile": "log_Battery_ready_SoC_208_211_.txt"
+    },
+    {
+      "name": "Battery temperature, voltage (214-217)",
+      "fc": 3,
+      "addr": 214,
+      "qty": 4,
+      "slaveId": 71,
+      "interval": 1000,
+      "disabled": false,
+      "addrBase": 0,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 214,
+      "chartName": "Battery temperature, voltage (214-217) [214]",
+      "logFile": "log_Battery_temperature_voltage_214_217_.txt"
+    },
+    {
+      "name": "Powermeter, DC1 current and power (218-261)",
+      "fc": 3,
+      "addr": 218,
+      "qty": 44,
+      "slaveId": 71,
+      "interval": 1000,
+      "disabled": false,
+      "addrBase": 0,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 218,
+      "chartName": "Powermeter, DC1 current and power (218-261) [218]",
+      "logFile": "log_Powermeter_DC1_current_and_power_218_261_.txt"
+    },
+    {
+      "name": "DC1 voltage, DC2 current and power (266-271)",
+      "fc": 3,
+      "addr": 266,
+      "qty": 6,
+      "slaveId": 71,
+      "interval": 1000,
+      "disabled": false,
+      "addrBase": 0,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 266,
+      "chartName": "DC1 voltage, DC2 current and power (266-271) [266]",
+      "logFile": "log_DC1_voltage_DC2_current_and_power_266_271_.txt"
+    },
+    {
+      "name": "DC2 voltage (276-277)",
+      "fc": 3,
+      "addr": 276,
+      "qty": 2,
+      "slaveId": 71,
+      "interval": 1000,
+      "disabled": false,
+      "addrBase": 0,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 276,
+      "chartName": "DC2 voltage (276-277) [276]",
+      "logFile": "log_DC2_voltage_276_277_.txt"
+    },
+    {
+      "name": "Total, daily, yearly, monthly yield (320-327)",
+      "fc": 3,
+      "addr": 320,
+      "qty": 8,
+      "slaveId": 71,
+      "interval": 5000,
+      "disabled": false,
+      "addrBase": 0,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 320,
+      "chartName": "Total, daily, yearly, monthly yield (320-327) [320]",
+      "logFile": "log_Total_daily_yearly_monthly_yield_320_327_.txt"
+    },
+    {
+      "name": "Max power, scale factor, active power setpoint (531-533)",
+      "fc": 3,
+      "addr": 531,
+      "qty": 3,
+      "slaveId": 71,
+      "interval": 2000,
+      "disabled": false,
+      "addrBase": 0,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 531,
+      "chartName": "Max power, scale factor, active power setpoint (531-533) [531]",
+      "logFile": "log_Max_power_scale_factor_active_power_setpoint_531_533_.txt"
+    },
+    {
+      "name": "Battery limits, minimum and maximum SOC (1038-1045)",
+      "fc": 3,
+      "addr": 1038,
+      "qty": 8,
+      "slaveId": 71,
+      "interval": 5000,
+      "disabled": false,
+      "addrBase": 0,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 1038,
+      "chartName": "Battery limits, minimum and maximum SOC (1038-1045) [1038]",
+      "logFile": "log_Battery_limits_minimum_and_maximum_SOC_1038_1045_.txt"
+    }
+  ],
+  "activePoll": 0,
+  "condColors": {},
+  "scaling": {},
+  "valueNames": {},
+  "chartSeries": [],
+  "slaveBlocks": [],
+  "dashTheme": "modern",
+  "dashFx": true,
+  "dashBgColor": "#0d1117",
+  "dashPages": [
+    {
+      "id": 1,
+      "name": "PLENTICORE",
+      "elements": [
+        {
+          "id": 1,
+          "value": 0,
+          "type": "statictext",
+          "x": 20,
+          "y": 10,
+          "w": 840,
+          "h": 30,
+          "text": "KOSTAL PLENTICORE plus  ·  Modbus TCP port 1502, unit 71  ·  Float CDAB",
+          "fontSize": 20,
+          "bold": true,
+          "color": "#e6eef8"
+        },
+        {
+          "id": 2,
+          "value": 0,
+          "type": "pvflow",
+          "x": 20,
+          "y": 50,
+          "w": 380,
+          "h": 330,
+          "label": "Energy flow",
+          "unitId": 71,
+          "sBatt": "discharge",
+          "sGrid": "buy",
+          "showDay": false,
+          "animate": true,
+          "idleW": 20,
+          "maxKw": 10,
+          "pts": {
+            "pv1": {
+              "src": "tag",
+              "tagName": "DC1_W"
+            },
+            "pv2": {
+              "src": "tag",
+              "tagName": "DC2_W"
+            },
+            "batt": {
+              "src": "tag",
+              "tagName": "Bat_W"
+            },
+            "soc": {
+              "src": "tag",
+              "tagName": "SOC"
+            },
+            "grid": {
+              "src": "tag",
+              "tagName": "Grid_W"
+            },
+            "load": {
+              "src": "tag",
+              "tagName": "Home_W"
+            }
+          }
+        },
+        {
+          "id": 3,
+          "value": 0,
+          "type": "multistate",
+          "x": 420,
+          "y": 50,
+          "w": 220,
+          "h": 66,
+          "label": "Inverter state 56",
+          "states": "0=Off:#9fb3cc,1=Init:#58a6ff,2=IsoMeas:#58a6ff,3=GridCheck:#58a6ff,4=StartUp:#58a6ff,6=FeedIn:#3fd28a,7=Throttled:#f0c040,8=ExtSwitchOff:#f0c040,9=Update:#58a6ff,10=Standby:#9fb3cc,11=GridSync:#58a6ff,12=GridPreCheck:#58a6ff,13=GridSwitchOff:#f85149,14=Overheating:#f85149,15=Shutdown:#f85149,16=ImproperDcVoltage:#f85149,17=ESB:#f0c040,18=Unknown:#9fb3cc",
+          "sourceType": "tag",
+          "tagName": "Inv_State"
+        },
+        {
+          "id": 4,
+          "value": 0,
+          "type": "multistate",
+          "x": 650,
+          "y": 50,
+          "w": 210,
+          "h": 66,
+          "label": "Byte order 5",
+          "states": "0=CDAB (default):#3fd28a,1=ABCD (SunSpec):#f0c040",
+          "sourceType": "tag",
+          "tagName": "Byte_Order"
+        },
+        {
+          "id": 5,
+          "value": 0,
+          "type": "text",
+          "x": 420,
+          "y": 126,
+          "w": 155,
+          "h": 66,
+          "label": "DC1 266",
+          "unit": "V",
+          "decimals": 0,
+          "fontSize": 24,
+          "color": "#00d4aa",
+          "sourceType": "tag",
+          "tagName": "DC1_V"
+        },
+        {
+          "id": 6,
+          "value": 0,
+          "type": "text",
+          "x": 587,
+          "y": 126,
+          "w": 155,
+          "h": 66,
+          "label": "DC2 276",
+          "unit": "V",
+          "decimals": 0,
+          "fontSize": 24,
+          "color": "#00d4aa",
+          "sourceType": "tag",
+          "tagName": "DC2_V"
+        },
+        {
+          "id": 7,
+          "value": 0,
+          "type": "text",
+          "x": 754,
+          "y": 126,
+          "w": 106,
+          "h": 66,
+          "label": "Grid 152",
+          "unit": "Hz",
+          "decimals": 2,
+          "fontSize": 24,
+          "color": "#9fb3cc",
+          "sourceType": "tag",
+          "tagName": "Grid_Hz"
+        },
+        {
+          "id": 8,
+          "value": 0,
+          "type": "text",
+          "x": 420,
+          "y": 202,
+          "w": 155,
+          "h": 66,
+          "label": "Battery 216",
+          "unit": "V",
+          "decimals": 1,
+          "fontSize": 24,
+          "color": "#00d4aa",
+          "sourceType": "tag",
+          "tagName": "Bat_V"
+        },
+        {
+          "id": 9,
+          "value": 0,
+          "type": "text",
+          "x": 587,
+          "y": 202,
+          "w": 155,
+          "h": 66,
+          "label": "Battery 200",
+          "unit": "A",
+          "decimals": 2,
+          "fontSize": 24,
+          "color": "#00d4aa",
+          "sourceType": "tag",
+          "tagName": "Bat_A"
+        },
+        {
+          "id": 10,
+          "value": 0,
+          "type": "text",
+          "x": 754,
+          "y": 202,
+          "w": 106,
+          "h": 66,
+          "label": "SoC 210",
+          "unit": "%",
+          "decimals": 1,
+          "fontSize": 24,
+          "color": "#00d4aa",
+          "sourceType": "tag",
+          "tagName": "SOC"
+        },
+        {
+          "id": 11,
+          "value": 0,
+          "type": "setpoint",
+          "x": 420,
+          "y": 278,
+          "w": 220,
+          "h": 70,
+          "label": "Active power limit 533",
+          "unit": "%",
+          "spMin": 1,
+          "spMax": 100,
+          "spStep": 10,
+          "sourceType": "tag",
+          "tagName": "Active_Power_SP"
+        },
+        {
+          "id": 12,
+          "value": 0,
+          "type": "setpoint",
+          "x": 650,
+          "y": 278,
+          "w": 210,
+          "h": 70,
+          "label": "Minimum SOC 1042",
+          "unit": "%",
+          "spMin": 0,
+          "spMax": 100,
+          "spStep": 5,
+          "sourceType": "tag",
+          "tagName": "Min_SOC"
+        },
+        {
+          "id": 13,
+          "value": 0,
+          "type": "multitend",
+          "x": 20,
+          "y": 395,
+          "w": 840,
+          "h": 145,
+          "label": "PV, home, grid and battery (W)",
+          "maxPoints": 1200,
+          "decimals": 0,
+          "sampleMs": 1000,
+          "items": [
+            {
+              "name": "PV 260 + 270",
+              "sourceType": "tag",
+              "tagName": "PV_W",
+              "color": "#f0c040",
+              "value": 0
+            },
+            {
+              "name": "Home 106 + 108 + 116",
+              "sourceType": "tag",
+              "tagName": "Home_W",
+              "color": "#e6eef8",
+              "value": 0
+            },
+            {
+              "name": "Grid 252",
+              "sourceType": "tag",
+              "tagName": "Grid_W",
+              "color": "#58a6ff",
+              "value": 0
+            },
+            {
+              "name": "Battery 200 x 216",
+              "sourceType": "tag",
+              "tagName": "Bat_W",
+              "color": "#3fd28a",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "tags": [
+    {
+      "name": "Modbus_Enable",
+      "type": "register",
+      "slaveId": 71,
+      "regType": "holdingRegisters",
+      "address": 2,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "MODBUS enable, Bool (2)"
+    },
+    {
+      "name": "Unit_ID",
+      "type": "register",
+      "slaveId": 71,
+      "regType": "holdingRegisters",
+      "address": 4,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "MODBUS Unit-ID (71 by default) (4)"
+    },
+    {
+      "name": "Byte_Order",
+      "type": "register",
+      "slaveId": 71,
+      "regType": "holdingRegisters",
+      "address": 5,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "MODBUS byte order: 0 little-endian CDAB (default), 1 big-endian ABCD (5)"
+    },
+    {
+      "name": "Inv_State",
+      "type": "register",
+      "slaveId": 71,
+      "regType": "holdingRegisters",
+      "address": 56,
+      "dataType": "uint32",
+      "wordOrder": "little",
+      "scale": 1,
+      "offset": 0,
+      "description": "Inverter state, U32 CDAB: 6 FeedIn, 7 Throttled, 10 Standby ... (56)"
+    },
+    {
+      "name": "PCB_C",
+      "type": "register",
+      "slaveId": 71,
+      "regType": "holdingRegisters",
+      "address": 98,
+      "dataType": "float32",
+      "wordOrder": "little",
+      "scale": 1,
+      "offset": 0,
+      "description": "Temperature of controller PCB °C, Float CDAB (98)"
+    },
+    {
+      "name": "DC_W",
+      "type": "register",
+      "slaveId": 71,
+      "regType": "holdingRegisters",
+      "address": 100,
+      "dataType": "float32",
+      "wordOrder": "little",
+      "scale": 1,
+      "offset": 0,
+      "description": "Total DC power W, Float CDAB (100)"
+    },
+    {
+      "name": "Home_Bat_W",
+      "type": "register",
+      "slaveId": 71,
+      "regType": "holdingRegisters",
+      "address": 106,
+      "dataType": "float32",
+      "wordOrder": "little",
+      "scale": 1,
+      "offset": 0,
+      "description": "Home own consumption from battery W, Float CDAB (106)"
+    },
+    {
+      "name": "Home_Grid_W",
+      "type": "register",
+      "slaveId": 71,
+      "regType": "holdingRegisters",
+      "address": 108,
+      "dataType": "float32",
+      "wordOrder": "little",
+      "scale": 1,
+      "offset": 0,
+      "description": "Home own consumption from grid W, Float CDAB (108)"
+    },
+    {
+      "name": "Home_PV_W",
+      "type": "register",
+      "slaveId": 71,
+      "regType": "holdingRegisters",
+      "address": 116,
+      "dataType": "float32",
+      "wordOrder": "little",
+      "scale": 1,
+      "offset": 0,
+      "description": "Home own consumption from PV W, Float CDAB (116)"
+    },
+    {
+      "name": "CosPhi",
+      "type": "register",
+      "slaveId": 71,
+      "regType": "holdingRegisters",
+      "address": 150,
+      "dataType": "float32",
+      "wordOrder": "little",
+      "scale": 1,
+      "offset": 0,
+      "description": "Actual cos phi, Float CDAB (150)"
+    },
+    {
+      "name": "Grid_Hz",
+      "type": "register",
+      "slaveId": 71,
+      "regType": "holdingRegisters",
+      "address": 152,
+      "dataType": "float32",
+      "wordOrder": "little",
+      "scale": 1,
+      "offset": 0,
+      "description": "Grid frequency Hz, Float CDAB (152)"
+    },
+    {
+      "name": "L1_V",
+      "type": "register",
+      "slaveId": 71,
+      "regType": "holdingRegisters",
+      "address": 158,
+      "dataType": "float32",
+      "wordOrder": "little",
+      "scale": 1,
+      "offset": 0,
+      "description": "Voltage phase 1 V, Float CDAB (158)"
+    },
+    {
+      "name": "AC_W",
+      "type": "register",
+      "slaveId": 71,
+      "regType": "holdingRegisters",
+      "address": 172,
+      "dataType": "float32",
+      "wordOrder": "little",
+      "scale": 1,
+      "offset": 0,
+      "description": "Total AC active power W, Float CDAB (172)"
+    },
+    {
+      "name": "Bat_A",
+      "type": "register",
+      "slaveId": 71,
+      "regType": "holdingRegisters",
+      "address": 200,
+      "dataType": "float32",
+      "wordOrder": "little",
+      "scale": 1,
+      "offset": 0,
+      "description": "Actual battery charge (-) / discharge (+) current A, Float CDAB (200)"
+    },
+    {
+      "name": "Bat_Ready",
+      "type": "register",
+      "slaveId": 71,
+      "regType": "holdingRegisters",
+      "address": 208,
+      "dataType": "float32",
+      "wordOrder": "little",
+      "scale": 1,
+      "offset": 0,
+      "description": "Battery ready flag, Float CDAB (208)"
+    },
+    {
+      "name": "SOC",
+      "type": "register",
+      "slaveId": 71,
+      "regType": "holdingRegisters",
+      "address": 210,
+      "dataType": "float32",
+      "wordOrder": "little",
+      "scale": 1,
+      "offset": 0,
+      "description": "Act. state of charge SoC %, Float CDAB (210)"
+    },
+    {
+      "name": "Bat_C",
+      "type": "register",
+      "slaveId": 71,
+      "regType": "holdingRegisters",
+      "address": 214,
+      "dataType": "float32",
+      "wordOrder": "little",
+      "scale": 1,
+      "offset": 0,
+      "description": "Battery temperature °C, Float CDAB (214)"
+    },
+    {
+      "name": "Bat_V",
+      "type": "register",
+      "slaveId": 71,
+      "regType": "holdingRegisters",
+      "address": 216,
+      "dataType": "float32",
+      "wordOrder": "little",
+      "scale": 1,
+      "offset": 0,
+      "description": "Battery voltage V, Float CDAB (216)"
+    },
+    {
+      "name": "Grid_W",
+      "type": "register",
+      "slaveId": 71,
+      "regType": "holdingRegisters",
+      "address": 252,
+      "dataType": "float32",
+      "wordOrder": "little",
+      "scale": 1,
+      "offset": 0,
+      "description": "Total active power (powermeter) W; sensor at the grid connection: + supply, - feed-in, Float CDAB (252)"
+    },
+    {
+      "name": "DC1_W",
+      "type": "register",
+      "slaveId": 71,
+      "regType": "holdingRegisters",
+      "address": 260,
+      "dataType": "float32",
+      "wordOrder": "little",
+      "scale": 1,
+      "offset": 0,
+      "description": "Power DC1 W, Float CDAB (260)"
+    },
+    {
+      "name": "DC1_V",
+      "type": "register",
+      "slaveId": 71,
+      "regType": "holdingRegisters",
+      "address": 266,
+      "dataType": "float32",
+      "wordOrder": "little",
+      "scale": 1,
+      "offset": 0,
+      "description": "Voltage DC1 V, Float CDAB (266)"
+    },
+    {
+      "name": "DC2_W",
+      "type": "register",
+      "slaveId": 71,
+      "regType": "holdingRegisters",
+      "address": 270,
+      "dataType": "float32",
+      "wordOrder": "little",
+      "scale": 1,
+      "offset": 0,
+      "description": "Power DC2 W, Float CDAB (270)"
+    },
+    {
+      "name": "DC2_V",
+      "type": "register",
+      "slaveId": 71,
+      "regType": "holdingRegisters",
+      "address": 276,
+      "dataType": "float32",
+      "wordOrder": "little",
+      "scale": 1,
+      "offset": 0,
+      "description": "Voltage DC2 V, Float CDAB (276)"
+    },
+    {
+      "name": "Yield_Total_kWh",
+      "type": "register",
+      "slaveId": 71,
+      "regType": "holdingRegisters",
+      "address": 320,
+      "dataType": "float32",
+      "wordOrder": "little",
+      "scale": 0.001,
+      "offset": 0,
+      "description": "Total yield Wh, shown in kWh, Float CDAB (320)"
+    },
+    {
+      "name": "Yield_Day_kWh",
+      "type": "register",
+      "slaveId": 71,
+      "regType": "holdingRegisters",
+      "address": 322,
+      "dataType": "float32",
+      "wordOrder": "little",
+      "scale": 0.001,
+      "offset": 0,
+      "description": "Daily yield Wh, shown in kWh, Float CDAB (322)"
+    },
+    {
+      "name": "Max_Power_W",
+      "type": "register",
+      "slaveId": 71,
+      "regType": "holdingRegisters",
+      "address": 531,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "Inverter max power W (scale factor 532) (531)"
+    },
+    {
+      "name": "Active_Power_SP",
+      "type": "register",
+      "slaveId": 71,
+      "regType": "holdingRegisters",
+      "address": 533,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "Active power setpoint %, 1..100, FC06, not stored (533)"
+    },
+    {
+      "name": "Min_SOC",
+      "type": "register",
+      "slaveId": 71,
+      "regType": "holdingRegisters",
+      "address": 1042,
+      "dataType": "float32",
+      "wordOrder": "little",
+      "scale": 1,
+      "offset": 0,
+      "description": "Minimum SOC %, R/W with FC16 (2 registers), Float CDAB (1042)"
+    },
+    {
+      "name": "Max_SOC",
+      "type": "register",
+      "slaveId": 71,
+      "regType": "holdingRegisters",
+      "address": 1044,
+      "dataType": "float32",
+      "wordOrder": "little",
+      "scale": 1,
+      "offset": 0,
+      "description": "Maximum SOC %, R/W with FC16 (2 registers), Float CDAB (1044)"
+    },
+    {
+      "name": "PV_W",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "DC1 + DC2 power W"
+    },
+    {
+      "name": "Bat_W",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "battery W = current 200 x voltage 216, + discharging, - charging"
+    },
+    {
+      "name": "Home_W",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "home load W = 106 + 108 + 116"
+    }
+  ],
+  "script": "(* KOSTAL: battery power from current 200 (- charge, + discharge) x voltage 216 *)\nBat_W := Bat_A * Bat_V;\nPV_W := DC1_W + DC2_W;\n(* the home load is the sum of what PV, grid and battery give the home (note 8) *)\nHome_W := Home_PV_W + Home_Grid_W + Home_Bat_W;\n",
+  "scriptInterval": "1000",
+  "historianLogging": {
+    "registers": [],
+    "tags": []
+  },
+  "saved": "2026-12-14T12:00:00.000Z"
+}

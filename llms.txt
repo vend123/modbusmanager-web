@@ -53,6 +53,7 @@ ModbusManager is a native Windows desktop application from E-Netter OÜ (Estonia
 - [Sungrow SG and SH](https://modbusmanager.com/sungrow-inverter-modbus.html): addresses minus one, FC04 vs FC03, low word first
 - [SunSpec: SMA, Fronius, SolarEdge](https://modbusmanager.com/sunspec-modbus-sma-fronius-solaredge.html): the SunS marker, model 103, scale factors
 - [Fronius GEN24](https://modbusmanager.com/fronius-gen24-modbus.html): SunSpec float map, Smart Meter on unit 200, battery model 124
+- [KOSTAL PLENTICORE](https://modbusmanager.com/kostal-plenticore-modbus.html): Modbus TCP port 1502, unit ID 71, Float CDAB by default, FC16 one float, battery and grid signs
 - [SMA Sunny Tripower](https://modbusmanager.com/sma-sunny-tripower-modbus.html): unit ID 3, 32-bit registers, NaN values
 - [SolarEdge](https://modbusmanager.com/solaredge-modbus.html): port 1502, SunSpec at 40069, meter at 40188
 - [GoodWe ET / EH hybrid](https://modbusmanager.com/goodwe-et-hybrid-modbus.html): address 247, the 35100 block
