@@ -29,10 +29,11 @@
     trend: ['trend', 'historian'], alarm: ['alarms'], hmi: ['dashboard', 'runtime'], dashboard: ['hmi'],
     script: ['scripting', 'structured'], editor: ['scripting', 'structured'], st: ['structured', 'scripting']
   };
-  var W = { n: 10, t: 6, u: 6, h1: 5, k: 4, d: 3, x: 1 };
+  var W = { n: 10, t: 6, u: 6, h1: 5, k: 4, d: 3, x: 1, c: 2 };   // c: part and document numbers from the page's text
 
   function norm(s) {
     s = String(s || '').toLowerCase();
+    s = s.replace(/['\u2019]s\b/g, '');   // "Vertiv's SL-28170" (2026-12-14 SearchMiss): the possessive is not a word
     try { s = s.normalize('NFD').replace(/[̀-ͯ]/g, ''); } catch (e) {}
     return s.replace(/&[a-z]+;/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
   }
@@ -47,7 +48,7 @@
   function prep(list) {
     return list.map(function (e) {
       var f = {};
-      ['n', 't', 'u', 'h1', 'k', 'd', 'x'].forEach(function (k) { var v = norm(k === 'u' ? String(e.u || '').replace(/\.html$/, '') : e[k]); f[k] = { s: ' ' + v + ' ', w: v.split(' '), c: v.replace(/ /g, '') }; });
+      ['n', 't', 'u', 'h1', 'k', 'd', 'x', 'c'].forEach(function (k) { var v = norm(k === 'u' ? String(e.u || '').replace(/\.html$/, '') : e[k]); f[k] = { s: ' ' + v + ' ', w: v.split(' '), c: v.replace(/ /g, '') }; });
       return { e: e, f: f };
     });
   }
