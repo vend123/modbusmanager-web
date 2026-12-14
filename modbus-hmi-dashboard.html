@@ -297,6 +297,11 @@ nav .nav-links.open{display:flex!important;flex-direction:column;position:absolu
 .nd-group{position:relative}
 .nd-flyout{display:none;position:absolute;left:100%;top:-0.4rem;padding-left:0.25rem;z-index:210}
 .nd-group:hover>.nd-flyout,.nd-group:focus-within>.nd-flyout,.nd-group.open>.nd-flyout{display:block}
+/* long fly-outs (bm Device guides: 29 devices, 2026-12-14): the group's onmouseenter sets 1-3 columns from the room to the right and a max-height to the window bottom */
+.nd-flyout{max-height:calc(100vh - 7rem);overflow-y:auto;overscroll-behavior:contain}
+.nd-flyout .nd-box>*,.nd-sec{break-inside:avoid}
+.nd-flyout .nd-head{break-after:avoid}
+.nd-flyout .nd-box[style*="column-count"]{column-gap:0}
 .nd-head{font-family:'IBM Plex Mono',monospace;font-size:0.64rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted,#5F5E5A);padding:0.55rem 1rem 0.15rem;border-top:1px solid var(--steel,#B9BDB6);margin-top:0.25rem}
 .nd-box>.nd-head:first-child{border-top:none;margin-top:0}
 /* tablet (769-1100px): logo, six menu items and the button need ~840px; below that the menu
@@ -324,7 +329,8 @@ nav .nav-links.open .nd-box{border:none;box-shadow:none;background:none;padding:
 nav .nav-links.open .nav-drop-menu a,nav .nav-links.open .nd-glabel{padding:0.4rem 0;font-size:0.82rem;white-space:normal}
 nav .nav-links.open .nav-drop-menu a.nd-sub{padding-left:1.8rem}
 nav .nav-links.open .nd-flyout a[aria-current="page"]{padding-left:0.6rem}
-nav .nav-links.open .nd-flyout{position:static;padding:0 0 0.3rem 1.8rem;display:none}
+nav .nav-links.open .nd-flyout{position:static;padding:0 0 0.3rem 1.8rem;display:none;max-height:none!important;overflow:visible}
+nav .nav-links.open .nd-flyout .nd-box{column-count:auto!important;display:flex!important}
 nav .nav-links.open .nd-group:hover>.nd-flyout,nav .nav-links.open .nd-group:focus-within>.nd-flyout{display:none}
 nav .nav-links.open .nd-group.open>.nd-flyout{display:block}
 nav .nav-links.open .nd-group.open>.nd-glabel,nav .nav-links.open .nd-group:hover>.nd-glabel{background:none}
@@ -399,7 +405,7 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
       <span class="nav-drop-label" tabindex="0">Guides &#9662;</span>
       <div class="nav-drop-menu"><div class="nd-box">
         <a href="/modbus-device-guides.html"><span class="ni">&#128218;&#65039;</span>All guides</a>
-        <div class="nd-group">
+        <div class="nd-group" onmouseenter="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.querySelectorAll('a,.nd-head').length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d" onfocusin="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.children.length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d">
           <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#9728;&#65039;</span>Solar &amp; inverters<span class="nd-arrow">&#9656;</span></button>
           <div class="nd-flyout"><div class="nd-box">
             <a href="/huawei-smartlogger-modbus.html">Huawei SmartLogger</a>
@@ -417,13 +423,13 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
             <a href="/lufft-ws-weather-sensor-modbus.html">Lufft WS weather sensors</a>
           </div></div>
         </div>
-        <div class="nd-group">
+        <div class="nd-group" onmouseenter="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.querySelectorAll('a,.nd-head').length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d" onfocusin="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.children.length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d">
           <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#128268;&#65039;</span>EV charging<span class="nd-arrow">&#9656;</span></button>
           <div class="nd-flyout"><div class="nd-box">
             <a href="/alfen-eve-modbus.html">Alfen Eve EV charger</a>
           </div></div>
         </div>
-        <div class="nd-group">
+        <div class="nd-group" onmouseenter="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.querySelectorAll('a,.nd-head').length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d" onfocusin="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.children.length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d">
           <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#9889;&#65039;</span>Energy meters<span class="nd-arrow">&#9656;</span></button>
           <div class="nd-flyout"><div class="nd-box">
             <a href="/schneider-powerlogic-pm5000-modbus.html">Schneider PM5000</a>
@@ -447,7 +453,7 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
             <a href="/belimo-energy-valve-modbus.html">Belimo Energy Valve</a>
           </div></div>
         </div>
-        <div class="nd-group">
+        <div class="nd-group" onmouseenter="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.querySelectorAll('a,.nd-head').length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d" onfocusin="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.children.length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d">
           <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#9832;&#65039;</span>Heat pumps &amp; HVAC<span class="nd-arrow">&#9656;</span></button>
           <div class="nd-flyout"><div class="nd-box">
             <a href="/nibe-s-series-modbus.html">NIBE S-series heat pumps</a>
@@ -456,7 +462,7 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
             <a href="/carel-pco-modbus.html">Carel pCO (chiller / AHU)</a>
           </div></div>
         </div>
-        <div class="nd-group">
+        <div class="nd-group" onmouseenter="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.querySelectorAll('a,.nd-head').length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d" onfocusin="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.children.length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d">
           <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#9881;&#65039;</span>Drives &amp; EC fans<span class="nd-arrow">&#9656;</span></button>
           <div class="nd-flyout"><div class="nd-box">
             <a href="/abb-acs580-modbus.html">ABB ACS580</a>
@@ -474,14 +480,14 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
             <a href="/modbus-vfd-speed-reference.html">VFD Speed Registers</a>
           </div></div>
         </div>
-        <div class="nd-group">
+        <div class="nd-group" onmouseenter="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.querySelectorAll('a,.nd-head').length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d" onfocusin="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.children.length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d">
           <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#127981;&#65039;</span>Siemens PLCs<span class="nd-arrow">&#9656;</span></button>
           <div class="nd-flyout"><div class="nd-box">
             <a href="/modbus-hmi-siemens-s7-1200.html">Siemens S7-1200 HMI</a>
             <a href="/siemens-s7-put-get.html">Siemens S7 PUT/GET</a>
           </div></div>
         </div>
-        <div class="nd-group">
+        <div class="nd-group" onmouseenter="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.querySelectorAll('a,.nd-head').length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d" onfocusin="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.children.length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d">
           <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#127899;&#65039;</span>Controllers<span class="nd-arrow">&#9656;</span></button>
           <div class="nd-flyout"><div class="nd-box">
             <a href="/omron-e5cc-modbus.html">Omron E5CC temperature controller</a>
