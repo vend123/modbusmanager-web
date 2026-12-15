@@ -89,7 +89,7 @@ ModbusManager is a native Windows desktop application from E-Netter OÜ (Estonia
 - [Yaskawa V1000 / GA500](https://modbusmanager.com/yaskawa-v1000-modbus.html): MEMOBUS, slave 31, why FC06 is rejected
 - [Siemens SINAMICS G120](https://modbusmanager.com/siemens-sinamics-g120-modbus.html): STW1 40100, ZSW1 40110
 - [Schneider Altivar ATV320 / ATV630](https://modbusmanager.com/schneider-altivar-atv320-atv630-modbus.html): scanner, ETA, CMD
-- [PowerFlex 525](https://modbusmanager.com/powerflex-525-modbus.html): why reads land one register off
+- [PowerFlex 525](https://modbusmanager.com/powerflex-525-modbus.html): Allen-Bradley PowerFlex 525/523 on Modbus RTU from 520-UM001: node 100 at 9600 8N1, Logic Command 2000H, status 2100H bits, 2101H error code, output frequency 2103H, P046 = 3 and P047 = 3, comm loss fault 81, free workspace
 - [DURApulse GS20](https://modbusmanager.com/durapulse-gs20-modbus.html): parameter number to register formula
 - [Delta VFD-MS300 / C2000](https://modbusmanager.com/delta-vfd-ms300-modbus.html): 2000h write block, 2100h-210Fh status, parameter group-number addressing (09-00 = 0900h), 00-20/00-21 sources to RS-485
 - [ebm-papst EC fans](https://modbusmanager.com/modbus-hmi-ebm-papst.html): a bank of fans on one dashboard, 16-fan demo

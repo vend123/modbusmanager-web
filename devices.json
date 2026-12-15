@@ -505,6 +505,15 @@
       "desc": "2000h command block, 2100h status block (error, status word, Hz, A, DC bus, kW), 220Eh temperatures, 09-xx port parameters",
       "ws": "Delta_VFD_MS300_monitor.json",
       "page": "delta-vfd-ms300-modbus.html"
+    },
+    {
+      "id": "powerflex-525",
+      "name": "Allen-Bradley PowerFlex 525 / 523 (drive)",
+      "cat": "drives",
+      "proto": "Modbus RTU",
+      "desc": "2100H status block (logic status, error code, Hz, A, DC bus, V), b007 / b012 control source, P046 / P047 sources, C121-C127 RS-485 port",
+      "ws": "PowerFlex_525_monitor.json",
+      "page": "powerflex-525-modbus.html"
     }
   ]
 }

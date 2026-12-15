@@ -3,61 +3,116 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PowerFlex 525 Modbus RTU: Register Addressing Explained</title>
-<meta name="description" content="Why PowerFlex 525 Modbus reads land one register off, which function codes the drive answers, and how to verify it on a live drive with a free tool.">
-<meta name="keywords" content="PowerFlex 525 Modbus, PowerFlex 525 Modbus RTU, PowerFlex 525 register address, PowerFlex 520 Modbus register map, Allen-Bradley VFD Modbus, PowerFlex Logic Command 2000H, PowerFlex 523 Modbus, Rockwell drive Modbus RTU, PowerFlex Modbus off by one">
+<title>PowerFlex 525 Modbus RTU Registers: 2000H, 2100H, P046 and the +1 Offset</title>
+<meta name="description" content="PowerFlex 525 on Modbus RTU: node 100, 9600 8N1, Logic Command 2000H, status 2100H, error code 2101H, P046 = 3 and P047 = 3, fault 81. Free workspace.">
+<meta name="keywords" content="PowerFlex 525 Modbus, PowerFlex 525 Modbus RTU, PowerFlex 525 Modbus registers, PowerFlex 525 Modbus address, PowerFlex 525 P046 Serial DSI, PowerFlex 525 logic command 2000H, PowerFlex 525 logic status 2100H, PowerFlex 525 fault 81, PowerFlex 523 Modbus, PowerFlex 525 RS485">
+<meta name="author" content="ModbusManager">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://modbusmanager.com/powerflex-525-modbus.html">
-<meta property="og:title" content="PowerFlex 525 Modbus RTU: Register Addressing Explained">
-<meta property="og:site_name" content="ModbusManager">
-<meta property="og:description" content="The off-by-one problem, which function codes work, and how to verify the Logic Command and Status words on a real drive.">
-<meta property="og:url" content="https://modbusmanager.com/powerflex-525-modbus.html">
-<meta property="og:type" content="article">
-<meta property="og:image" content="https://modbusmanager.com/og-powerflex-525.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="PowerFlex 525 Modbus RTU: Register Addressing Explained">
-<meta name="twitter:description" content="Why PowerFlex Modbus reads land one register off, and how to verify it on the drive.">
-<meta name="twitter:image" content="https://modbusmanager.com/og-powerflex-525.png">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<meta property="og:site_name" content="ModbusManager">
+<meta property="og:title" content="PowerFlex 525 Modbus RTU Registers: 2000H, 2100H, P046 and the +1 Offset">
+<meta property="og:description" content="Read and run an Allen-Bradley PowerFlex 525 or 523 over Modbus RTU from the 520-UM001 manual: factory node 100 at 9600 8-N-1, Logic Command 2000H and Comm Frequency 2001H (0.01 Hz), Logic Status 2100H bits, 2101H error code, output frequency 2103H, parameters as registers, P046 and P047 = 3 Serial/DSI, b012 control source, comm loss fault 81. Free ModbusManager workspace.">
+<meta property="og:url" content="https://modbusmanager.com/powerflex-525-modbus.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://modbusmanager.com/og-powerflex-525.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-12-15T00:00:00Z">
+<meta property="article:section" content="Guides">
+<meta property="article:tag" content="Allen-Bradley">
+<meta property="article:tag" content="Modbus">
+<meta property="article:tag" content="Drive">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PowerFlex 525 Modbus RTU Registers: 2000H, 2100H, P046 and the +1 Offset">
+<meta name="twitter:description" content="Read and run an Allen-Bradley PowerFlex 525 or 523 over Modbus RTU from the 520-UM001 manual: factory node 100 at 9600 8-N-1, Logic Command 2000H and Comm Frequency 2001H (0.01 Hz), Logic Status 2100H bits, 2101H error code, output frequency 2103H, parameters as registers, P046 and P047 = 3 Serial/DSI, b012 control source, comm loss fault 81. Free ModbusManager workspace.">
+<meta name="twitter:image" content="https://modbusmanager.com/og-powerflex-525.png">
 
 <script type="application/ld+json">
-[
 {
-  "@context":"https://schema.org","@type":"TechArticle",
-  "headline":"PowerFlex 525 Modbus RTU: Register Addressing Explained",
-  "description":"How 0-based and 1-based Modbus addressing shifts PowerFlex 520-series register addresses by one, which function codes the drive supports, and how to verify the Logic Command and Logic Status words on a live drive.",
-  "url":"https://modbusmanager.com/powerflex-525-modbus.html","datePublished":"2026-07-27",
-  "author":{"@type":"Organization","name":"ModbusManager"},
-  "publisher":{"@type":"Organization","name":"ModbusManager"}
-},
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Allen-Bradley PowerFlex 525 Modbus RTU: Registers, P046 / P047 and the +1 Offset",
+  "description": "Read and run an Allen-Bradley PowerFlex 525 or 523 over Modbus RTU from the 520-UM001 manual: factory node 100 at 9600 8-N-1, Logic Command 2000H and Comm Frequency 2001H (0.01 Hz), Logic Status 2100H bits, 2101H error code, output frequency 2103H, parameters as registers, P046 and P047 = 3 Serial/DSI, b012 control source, comm loss fault 81. Free ModbusManager workspace.",
+  "url": "https://modbusmanager.com/powerflex-525-modbus.html",
+  "image": "https://modbusmanager.com/og-powerflex-525.png",
+  "datePublished": "2026-12-15",
+  "author": {
+    "@type": "Organization",
+    "name": "ModbusManager",
+    "url": "https://modbusmanager.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ModbusManager",
+    "url": "https://modbusmanager.com"
+  },
+  "keywords": "PowerFlex 525 Modbus, PowerFlex 525 Modbus RTU, PowerFlex 525 Modbus registers, PowerFlex 525 Modbus address, PowerFlex 525 P046 Serial DSI, PowerFlex 525 logic command 2000H, PowerFlex 525 logic status 2100H, PowerFlex 525 fault 81, PowerFlex 523 Modbus, PowerFlex 525 RS485"
+}
+</script>
+
+<script type="application/ld+json">
 {
-  "@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-   {"@type":"Question","name":"Why are my PowerFlex 525 Modbus reads one register off?",
-     "acceptedAnswer":{"@type":"Answer","text":"Because Modbus masters differ: some number registers from 0, others from 1. Rockwell documents this in the 520-series user manual and notes the listed addresses may need a +1 offset, giving Logic Command as 8192 on one master and 8193 on another. The drive did not change; the numbering convention did."}},
-   {"@type":"Question","name":"Which Modbus function codes does a PowerFlex 525 support?",
-     "acceptedAnswer":{"@type":"Answer","text":"Read Holding Registers (03), Write Single Register (06) and Write Multiple Registers (16 decimal, 10 hex). Reading with function code 04 (Input Registers) returns an illegal data address exception, because drive parameters live in the holding register space."}},
-   {"@type":"Question","name":"Where is the Logic Command word on a PowerFlex 525?",
-     "acceptedAnswer":{"@type":"Answer","text":"At register address 2000 hex. Writes to it are accepted only when the drive's start source is set to Serial/DSI, otherwise the drive ignores the command word even though the write itself succeeds."}},
-   {"@type":"Question","name":"Can I test PowerFlex Modbus communication without a PLC?",
-     "acceptedAnswer":{"@type":"Answer","text":"Yes. A Windows Modbus master tool on an RS-485 adapter can read the status word and write the command word directly, which isolates addressing and scaling questions from the PLC program."}}
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What are the Modbus registers of a PowerFlex 525?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Logic Command 2000H (8192) and Comm Frequency Command 2001H (8193, 0.01 Hz) are written with FC06. Logic Status 2100H (8448), Drive Error Code 2101H, Frequency Command 2102H, Output Frequency 2103H (0.01 Hz), Output Current 2104H (0.01 A), DC Bus Voltage 2105H and Output Voltage 2106H are read with FC03. Every parameter is the register with its own number, for example P041 = 41."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does my PowerFlex 525 ignore the start command over Modbus?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "P046 [Start Source 1] must be 3 \"Serial/DSI\". The factory setting is 1 \"Keypad\". For the speed from 2001H, P047 [Speed Reference1] must also be 3. Otherwise the drive runs at the Drive Pot speed. b012 [Control Source] reads 033 when both come from the network."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the default Modbus address of a PowerFlex 525?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "100. The factory settings are C124 node address 100, C123 data rate 9600 and C127 format RTU 8-N-1. A change takes effect after a reset or a power cycle."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the PowerFlex 525 Modbus address 8192 or 8193?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Both. The wire address of the Logic Command is 8192 (2000H). Masters that count from 1, such as a PanelView, call it 8193. Read the Logic Status at 8448 on a stopped drive: 1 means your offset is right."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the PowerFlex 525 trip with fault 81?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "F81 is DSI Communication Loss. While the drive is controlled through the RS-485 port, C125 = 0 \"Fault\" trips it when nothing arrives for C126 seconds (5.0 s factory). Keep the master polling, clear the fault with bit 3 of 2000H (write 8), or set C125 to a stop instead of a fault."
+      }
+    }
   ]
 }
-]
 </script>
-<style>
-:root{--enclosure:#D8DAD5;--enclosure2:#E6E8E3;--plate:#F4F5F2;--ink:#16181A;--body:#3A3E40;--muted:#5F5E5A;--steel:#B9BDB6;--safety:#F2A900;--amber-ink:#9A6700;--run:#1E7A4F;--bad:#A32D2D}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Archivo',sans-serif;background:var(--enclosure);color:var(--ink);min-height:100vh}
-.mono{font-family:'IBM Plex Mono',monospace}
 
-/* NAV */
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+:root{--enclosure:#D8DAD5;--enclosure2:#E6E8E3;--plate:#F4F5F2;--ink:#16181A;--body:#3A3E40;--muted:#5F5E5A;--steel:#B9BDB6;--safety:#F2A900;--amber-ink:#9A6700;--run:#1E7A4F;--bad:#A32D2D}
+body{font-family:'Archivo',sans-serif;background:var(--enclosure);color:var(--ink);min-height:100vh}
 nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 2rem;border-bottom:2px solid var(--ink);position:sticky;top:0;background:var(--enclosure2);z-index:100}
 .logo{font-family:'Saira Condensed',sans-serif;font-size:1.25rem;font-weight:700;color:var(--ink);letter-spacing:0.05em;text-transform:uppercase;text-decoration:none}
 .logo span{color:var(--amber-ink)}
@@ -66,114 +121,62 @@ nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;paddi
 .nav-links a:hover{color:var(--ink)}
 .nav-cta{background:var(--ink);color:var(--safety);padding:0.5rem 1.3rem;border-radius:2px;font-family:'Saira Condensed',sans-serif;font-size:0.95rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;text-decoration:none}
 .nav-cta:hover{color:#fff}
-
-/* HAZARD STRIPE */
 .hazard{height:10px;background:repeating-linear-gradient(45deg,var(--safety) 0 14px,var(--ink) 14px 28px)}
-
-/* HERO */
-.hero{padding:4rem 3rem 3.5rem;max-width:1140px;margin:0 auto}
-.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.9rem}
-.hero h1{font-family:'Saira Condensed',sans-serif;font-size:3rem;font-weight:700;line-height:1;color:var(--ink);margin-bottom:1rem;letter-spacing:0.01em;text-transform:uppercase;max-width:720px}
-.hero h1 .accent{color:var(--amber-ink)}
-.hero-desc{font-size:1rem;color:var(--body);line-height:1.7;margin-bottom:1.8rem;max-width:640px}
-.hero-ctas{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.btn-primary{background:var(--run);color:#fff;padding:0.75rem 1.8rem;border-radius:2px;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:1rem;letter-spacing:0.05em;text-transform:uppercase;text-decoration:none}
-.btn-primary:hover{background:#186040}
-.btn-ghost{background:transparent;color:var(--ink);border:2px solid var(--ink);padding:0.65rem 1.4rem;border-radius:2px;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:1rem;letter-spacing:0.05em;text-transform:uppercase;text-decoration:none}
-.btn-ghost:hover{background:var(--ink);color:var(--safety)}
-.hero-note{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--muted);margin-top:0.7rem}
-
-/* SECTION */
-.section{padding:3.5rem 3rem;max-width:1140px;margin:0 auto}
+.article-wrap{max-width:860px;margin:0 auto;padding:3rem 2rem 5rem}
+.section{max-width:860px;margin:0 auto;padding:1rem 2rem 4.5rem}
 .sec-label{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.7rem}
-.sec-title{font-family:'Saira Condensed',sans-serif;font-size:2.2rem;font-weight:700;text-transform:uppercase;letter-spacing:0.02em;margin-bottom:0.6rem}
-.sec-sub{font-size:0.95rem;color:var(--body);line-height:1.7;margin-bottom:2rem;max-width:680px}
-.divider-line{border:none;border-top:2px solid var(--ink)}
+.sec-title{font-family:'Saira Condensed',sans-serif;font-size:2.2rem;font-weight:700;text-transform:uppercase;letter-spacing:0.02em;line-height:1.1;margin-bottom:1.4rem}
+@media(max-width:640px){.section{padding:0.5rem 1.2rem 3.5rem}.sec-title{font-size:1.7rem}}
+.breadcrumb{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;color:var(--muted);margin-bottom:2rem}
+.breadcrumb a{color:var(--muted);text-decoration:none}
+.breadcrumb a:hover{color:var(--ink)}
+h1{font-family:'Saira Condensed',sans-serif;font-size:2.6rem;font-weight:700;line-height:1.05;text-transform:uppercase;letter-spacing:0.01em;margin-bottom:1rem}
+h2{font-family:'Saira Condensed',sans-serif;font-size:1.5rem;font-weight:700;text-transform:uppercase;letter-spacing:0.03em;margin:2.5rem 0 0.8rem;padding-top:0.5rem;border-top:2px solid var(--ink)}
+h3{font-family:'Saira Condensed',sans-serif;font-size:1.1rem;font-weight:600;text-transform:uppercase;letter-spacing:0.03em;margin:1.5rem 0 0.5rem;color:var(--amber-ink)}
+p{font-size:0.93rem;color:var(--body);line-height:1.75;margin-bottom:1rem}
+ul{font-size:0.93rem;color:var(--body);line-height:1.75;margin:0 0 1rem 1.2rem;padding-left:0.6rem}
+li{margin-bottom:0.4rem}
+.lead{font-size:1.05rem;color:var(--ink);line-height:1.7;margin-bottom:2rem;border-left:3px solid var(--safety);padding-left:1rem}
+code{font-family:'IBM Plex Mono',monospace;font-size:0.82rem;background:#fff;border:1px solid var(--steel);padding:1px 5px;border-radius:2px}
+pre{font-family:'IBM Plex Mono',monospace;font-size:0.8rem;background:var(--ink);color:#E6E8E3;padding:1.2rem 1.4rem;border-radius:3px;overflow-x:auto;margin:1.2rem 0;line-height:1.6}
+pre .c{color:#888}
+pre .v{color:#F2A900}
+pre .k{color:#7ec8e3}
+table{width:100%;border-collapse:collapse;font-size:0.83rem;margin:1.2rem 0;background:var(--plate);border:2px solid var(--ink)}
+th{text-align:left;padding:0.65rem 0.9rem;border-bottom:2px solid var(--ink);background:var(--enclosure2);font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted)}
+td{padding:0.6rem 0.9rem;border-bottom:1px solid var(--steel);color:var(--body)}
+tr:hover td{background:#ECEEE9}
+td.mono{font-family:'IBM Plex Mono',monospace;font-size:0.78rem}
+td.formula{font-family:'IBM Plex Mono',monospace;font-size:0.78rem;color:var(--amber-ink)}
+.callout{background:var(--plate);border:1.5px solid var(--ink);border-left:4px solid var(--safety);padding:1rem 1.2rem;border-radius:2px;margin:1.5rem 0;font-size:0.88rem;color:var(--body);line-height:1.6}
+.callout strong{color:var(--ink)}
+.callout.tip{border-left-color:var(--run)}
+.callout.warn{border-left-color:var(--bad)}
+.step-num{display:inline-block;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:0.85rem;background:var(--ink);color:var(--safety);padding:2px 8px;border-radius:2px;margin-right:8px;letter-spacing:0.05em}
+.cta-box{background:var(--ink);color:var(--enclosure);padding:2rem 2.2rem;border-radius:3px;margin:3rem 0;display:flex;gap:2rem;align-items:center;flex-wrap:wrap}
+.cta-box h3{color:var(--safety);margin:0 0 0.4rem;font-size:1.2rem;border:none;padding:0}
+.cta-box p{color:#B9BDB6;font-size:0.85rem;margin:0}
+.cta-box a{background:var(--safety);color:var(--ink);padding:0.65rem 1.4rem;border-radius:2px;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:1rem;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.cta-box a:hover{background:#fff}
+.cta-strip{background:var(--plate);border:1.5px solid var(--ink);border-left:4px solid var(--safety);padding:1rem 1.2rem;border-radius:2px;margin:1.8rem 0;display:flex;gap:0.8rem 1rem;align-items:center;flex-wrap:wrap}
+.cta-strip p{margin:0;flex:1 1 320px;font-size:0.9rem;color:var(--body);line-height:1.55}
+.cta-strip p strong{color:var(--ink)}
+.cta-strip a{white-space:nowrap;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:0.95rem;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;padding:0.5rem 1rem;border-radius:2px;border:1.5px solid var(--ink);color:var(--ink);background:transparent}
+.cta-strip .acts{display:flex;gap:0.6rem;flex-wrap:wrap}
+.cta-strip a.go{background:var(--safety)}
+.cta-strip a:hover{background:#fff}
+.download-box{border:2px solid var(--ink);background:var(--enclosure2);padding:1.4rem 1.8rem;border-radius:3px;margin:2rem 0;display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.download-box h3{margin:0 0 0.3rem;font-size:1rem;border:none;padding:0;overflow-wrap:anywhere;font-family:'IBM Plex Mono',monospace;color:var(--ink)}
+.download-box p{margin:0;font-size:0.82rem;color:var(--muted);max-width:46ch}
+.download-box a{background:var(--ink);color:var(--enclosure);padding:0.6rem 1.3rem;border-radius:2px;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:0.95rem;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.download-box a:hover{background:var(--safety);color:var(--ink)}
+footer{border-top:2px solid var(--ink);padding:2rem 3rem;display:flex;justify-content:space-between;align-items:center;font-size:0.8rem;color:var(--muted);flex-wrap:wrap;gap:1rem;background:var(--enclosure2)}
+.footer-logo{font-family:'Saira Condensed',sans-serif;color:var(--ink);font-weight:700;text-transform:uppercase;letter-spacing:0.05em}
+footer a{color:var(--muted);text-decoration:none}
+footer a:hover{color:var(--ink)}
+@media(max-width:640px){nav .nav-links{display:none}.article-wrap{padding:2rem 1.2rem 4rem}h1{font-size:2rem}}
 
-/* WHAT IS HMI */
-.explainer-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
-.explainer-text p{font-size:0.95rem;color:var(--body);line-height:1.75;margin-bottom:1rem}
-.definition-box{background:var(--plate);border:2px solid var(--ink);border-radius:3px;padding:1.5rem 1.8rem}
-.definition-box .def-label{font-family:'IBM Plex Mono',monospace;font-size:0.65rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.5rem}
-.definition-box p{font-size:0.9rem;color:var(--body);line-height:1.7}
-
-/* WIDGET GRID */
-.widget-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
-.widget-card{background:var(--plate);border:2px solid var(--ink);border-radius:3px;padding:1.4rem 1.6rem}
-.widget-icon{font-size:1.6rem;margin-bottom:0.7rem}
-.widget-name{font-family:'Saira Condensed',sans-serif;font-size:1.1rem;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:0.4rem}
-.widget-desc{font-size:0.85rem;color:var(--body);line-height:1.65}
-
-/* STEPS */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;counter-reset:step}
-.step{background:var(--plate);border:2px solid var(--ink);border-radius:3px;padding:1.4rem 1.6rem;position:relative}
-.step::before{counter-increment:step;content:counter(step);font-family:'Saira Condensed',sans-serif;font-size:2.5rem;font-weight:700;color:var(--enclosure2);position:absolute;top:0.5rem;right:1rem;line-height:1}
-.step-label{font-family:'IBM Plex Mono',monospace;font-size:0.62rem;color:var(--amber-ink);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.4rem}
-.step-title{font-family:'Saira Condensed',sans-serif;font-size:1.1rem;font-weight:700;text-transform:uppercase;letter-spacing:0.03em;margin-bottom:0.5rem}
-.step-text{font-size:0.85rem;color:var(--body);line-height:1.65}
-
-/* TAG ENGINE */
-.tag-block{display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;align-items:start}
-.tag-text p{font-size:0.95rem;color:var(--body);line-height:1.75;margin-bottom:1rem}
-.code-box{background:var(--ink);color:#D4D8D0;font-family:'IBM Plex Mono',monospace;font-size:0.8rem;line-height:1.7;padding:1.4rem 1.6rem;border-radius:3px;overflow-x:auto}
-.code-box .cm{color:#5F7A5F}
-.code-box .ck{color:var(--safety)}
-.code-box .cv{color:#8EC0B0}
-
-/* COMPARE TABLE */
-.compare-table{width:100%;border-collapse:collapse;font-size:0.88rem}
-.compare-table th{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;letter-spacing:0.05em;text-transform:uppercase;padding:0.7rem 1rem;border-bottom:2px solid var(--ink);text-align:left;background:var(--enclosure2)}
-.compare-table td{padding:0.65rem 1rem;border-bottom:1px solid var(--steel)}
-.compare-table tr:last-child td{border-bottom:none}
-.compare-table .hl{background:rgba(30,122,79,0.06)}
-.yes{color:var(--run);font-weight:600}
-.no{color:var(--bad)}
-
-/* FAQ */
-.faq-list{display:flex;flex-direction:column;gap:0}
-.faq-item{border-top:1px solid var(--steel)}
-.faq-item:last-child{border-bottom:1px solid var(--steel)}
-.faq-q{font-family:'Saira Condensed',sans-serif;font-size:1.05rem;font-weight:600;letter-spacing:0.02em;padding:1.1rem 0;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem}
-.faq-q:hover{color:var(--amber-ink)}
-.faq-q .icon{font-family:'IBM Plex Mono',monospace;font-size:1.1rem;flex-shrink:0;transition:transform 0.2s}
-.faq-a{font-size:0.9rem;color:var(--body);line-height:1.75;padding:0 0 1.1rem;display:none}
-.faq-item.open .faq-a{display:block}
-.faq-item.open .icon{transform:rotate(45deg)}
-
-/* CTA STRIP */
-.cta-strip{background:var(--ink);color:var(--safety);padding:3.5rem 3rem;text-align:center}
-.cta-strip h2{font-family:'Saira Condensed',sans-serif;font-size:2.2rem;font-weight:700;text-transform:uppercase;letter-spacing:0.03em;margin-bottom:0.6rem}
-.cta-strip p{font-size:0.95rem;color:var(--enclosure);margin-bottom:1.8rem;max-width:540px;margin-left:auto;margin-right:auto}
-.cta-strip .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.btn-cta-yellow{background:var(--safety);color:var(--ink);padding:0.8rem 2rem;border-radius:2px;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:1.1rem;letter-spacing:0.05em;text-transform:uppercase;text-decoration:none}
-.btn-cta-yellow:hover{background:#e09800}
-.btn-cta-outline{background:transparent;color:var(--safety);border:2px solid var(--safety);padding:0.7rem 1.8rem;border-radius:2px;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:1rem;letter-spacing:0.05em;text-transform:uppercase;text-decoration:none}
-
-/* FOOTER */
-footer{background:var(--ink);color:var(--steel);padding:2rem 3rem;display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap;font-family:'IBM Plex Mono',monospace;font-size:0.75rem}
-.footer-logo{font-family:'Saira Condensed',sans-serif;font-size:1.1rem;font-weight:700;color:#fff;letter-spacing:0.05em;text-transform:uppercase}
-footer a{color:var(--steel);text-decoration:none}
-footer a:hover{color:#fff}
-
-@media(max-width:768px){
-  nav{padding:0.75rem 1.2rem;flex-wrap:wrap;gap:0.5rem}
-  .nav-links{display:none}
-  .hero{padding:2.5rem 1.2rem 2rem}
-  .hero h1{font-size:2.2rem}
-  .section{padding:2.5rem 1.2rem}
-  .explainer-grid,.tag-block{grid-template-columns:1fr}
-  .widget-grid{grid-template-columns:1fr 1fr}
-  .steps{grid-template-columns:1fr 1fr}
-  .cta-strip{padding:2.5rem 1.2rem}
-  footer{padding:1.5rem 1.2rem;flex-direction:column;align-items:flex-start;gap:0.75rem}
-}
-@media(max-width:520px){
-  .widget-grid,.steps{grid-template-columns:1fr}
-}
-.dl-options{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1.8rem}
-@media(max-width:768px){.dl-options{grid-template-columns:1fr}}
-
-@media(max-width:680px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:nowrap;max-width:100%}}
+@media(max-width:680px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}td,th{white-space:normal;word-break:break-word}}
 
 @media(max-width:680px){nav{padding:0.7rem 1rem;gap:0.6rem}.nav-cta{padding:0.4rem 0.7rem;font-size:0.75rem}nav>div>a:first-child:not(.nav-cta){display:none}}
 
@@ -188,6 +191,8 @@ nav .nav-links.open{display:flex!important;flex-direction:column;position:absolu
 
 @media(max-width:768px){nav .nav-links.open a,nav .nav-links.open .nav-drop-label{white-space:normal!important;word-break:break-word}}
 
+@media(max-width:680px){pre,code{white-space:pre-wrap;word-break:break-word;max-width:100%;overflow-x:auto}}
+
 /* family slogan band, slim (2026-10-22) */
 .slogan-band.slim{background:var(--safety,#F2A900);border-bottom:2px solid var(--ink,#16181A);padding:0.5rem 1rem;text-align:center;color:var(--ink,#16181A);display:flex;gap:0.3rem 1rem;justify-content:center;align-items:baseline;flex-wrap:wrap}
 .slogan-band.slim .sb-main{font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:1.3rem;line-height:1.1;letter-spacing:0.05em;text-transform:uppercase}
@@ -195,6 +200,8 @@ nav .nav-links.open{display:flex!important;flex-direction:column;position:absolu
 .slogan-band.slim a{color:var(--ink,#16181A);font-weight:700}
 @media(max-width:768px){.slogan-band.slim .sb-main{font-size:1.05rem}.slogan-band.slim .sb-sub{display:none}}
 </style>
+
+<!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-42Q8HEKC0X"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -210,8 +217,22 @@ nav .nav-links.open{display:flex!important;flex-direction:column;position:absolu
   gtag('config', 'G-42Q8HEKC0X');
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ModbusManager","item":"https://modbusmanager.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://modbusmanager.com/modbus-device-guides.html"},{"@type":"ListItem","position":3,"name":"PowerFlex 525 Modbus Guide","item":"https://modbusmanager.com/powerflex-525-modbus.html"}]}
+{"@context": "https://schema.org","@type": "BreadcrumbList","itemListElement": [{"@type": "ListItem","position": 1,"name": "ModbusManager","item": "https://modbusmanager.com/"},{"@type": "ListItem","position": 2,"name": "Guides","item": "https://modbusmanager.com/modbus-device-guides.html"},{"@type": "ListItem","position": 3,"name": "Allen-Bradley PowerFlex 525 Modbus","item": "https://modbusmanager.com/powerflex-525-modbus.html"}]}
 </script>
+<style id="sf-css">
+footer.sf{display:block;text-align:left;padding:2.2rem 3rem 1.6rem;border-top:2px solid var(--ink,#16181A);background:var(--enclosure2,#E8EAE5);color:var(--muted,#5F5E5A);font-family:'Archivo',sans-serif;font-size:.92rem}
+footer.sf a{color:var(--muted,#5F5E5A);text-decoration:none}
+footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
+.sf-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.6rem 2rem;max-width:1100px}
+.sf-col{display:flex;flex-direction:column;gap:.45rem;min-width:0}
+.sf-h{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink,#16181A);font-weight:600;margin-bottom:.2rem}
+.sf-bot{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;align-items:baseline;justify-content:space-between;border-top:1px solid var(--steel,#B9BDB6);margin-top:1.8rem;padding-top:1rem;font-size:.85rem}
+.sf-logo{font-family:'Saira Condensed',sans-serif;color:var(--ink,#16181A);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+@media(max-width:768px){footer.sf{padding:1.8rem 1.2rem}.sf-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1100px){.sec-label,.eyebrow,.np-eyebrow,.np-specs span,.step-label,.def-label,.toc-label,.c-label,.q-k,.plan-label,.os-tag,.pro-tag,.ed,.sb-sub,.sb-sub a,.nd-head,.also-label,figcaption{font-size:11px!important}}
+.sf-swipe{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--amber-ink,#8A6200);text-align:right;margin:.3rem 0 .4rem}
+.sf-swipe[hidden]{display:none}
+</style>
 <style id="site-nav">
 /* site menu (tools/web-research/site-nav.js) */
 .nav-drop{position:relative;padding-bottom:0.6rem;margin-bottom:-0.6rem}
@@ -293,24 +314,9 @@ nav .nav-links.open .nav-search .ns-l{display:inline;margin-left:0.45rem;font-si
 .ns-drop .nd-all{border-top:1px solid var(--steel,#B9BDB6);margin-top:0.2rem;font:600 0.7rem 'IBM Plex Mono',monospace;text-transform:uppercase!important;letter-spacing:0.04em!important}
 @media(min-width:1240px){.nav-search .ns-form{display:block}.nav-search .ns-link{display:none}}
 </style>
-<style id="sf-css">
-footer.sf{display:block;text-align:left;padding:2.2rem 3rem 1.6rem;border-top:2px solid var(--ink,#16181A);background:var(--enclosure2,#E8EAE5);color:var(--muted,#5F5E5A);font-family:'Archivo',sans-serif;font-size:.92rem}
-footer.sf a{color:var(--muted,#5F5E5A);text-decoration:none}
-footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
-.sf-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.6rem 2rem;max-width:1100px}
-.sf-col{display:flex;flex-direction:column;gap:.45rem;min-width:0}
-.sf-h{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink,#16181A);font-weight:600;margin-bottom:.2rem}
-.sf-bot{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;align-items:baseline;justify-content:space-between;border-top:1px solid var(--steel,#B9BDB6);margin-top:1.8rem;padding-top:1rem;font-size:.85rem}
-.sf-logo{font-family:'Saira Condensed',sans-serif;color:var(--ink,#16181A);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
-@media(max-width:768px){footer.sf{padding:1.8rem 1.2rem}.sf-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:1100px){.sec-label,.eyebrow,.np-eyebrow,.np-specs span,.step-label,.def-label,.toc-label,.c-label,.q-k,.plan-label,.os-tag,.pro-tag,.ed,.sb-sub,.sb-sub a,.nd-head,.also-label,figcaption{font-size:11px!important}}
-.sf-swipe{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--amber-ink,#8A6200);text-align:right;margin:.3rem 0 .4rem}
-.sf-swipe[hidden]{display:none}
-</style>
 </head>
 <body>
 
-<div class="hazard"></div>
 <nav>
   <a href="/" class="logo">Modbus<span>Manager</span></a>
     <button class="nav-burger" aria-label="Menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
@@ -446,262 +452,286 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
     <li class="nav-search"><form class="ns-form" role="search" action="/search.html" method="get"><svg class="ns-i" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.6 15.6L21 21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><input class="ns-in" type="search" name="q" placeholder="Search devices…" autocomplete="off" spellcheck="false" aria-label="Search this site"><div class="ns-drop" role="listbox" hidden></div></form><a class="ns-link" href="/search.html" title="Search this site" aria-label="Search this site"><svg class="ns-i" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.6 15.6L21 21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><span class="ns-l">Search</span></a><script src="/search.js" defer></script></li>
   </ul>
   <div style="display:flex;gap:12px;align-items:center">
-    <a href="#download" data-dl="github.com/vend123/modbusmanager-downloads/releases/download/pro-v1.10.1/Modbus.Manager.Pro.Setup.1.10.1.exe" onclick="gtag('event', 'trial_download', {'event_category': 'Download', 'event_label': 'ModbusManagerPro-PF525-NavText', 'product': 'pro', 'value': 1})" style="font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--amber-ink);text-decoration:none;letter-spacing:0.04em">Pro trial &darr;</a>
-    <a href="/ModbusManager-Siemens-S7-1200-demo.zip" download class="nav-cta">Free demo &darr;</a>
+    <a href="#download" data-dl="github.com/vend123/modbusmanager-downloads/releases/download/pro-v1.10.1/Modbus.Manager.Pro.Setup.1.10.1.exe" class="nav-cta" onclick="gtag('event', 'trial_download', {'event_category': 'Download', 'event_label': 'ModbusManagerPro-PowerFlex525-Nav', 'product': 'pro', 'value': 1})">Download free Pro trial</a>
   </div>
 </nav>
 <div class="slogan-band slim">
   <span class="sb-main">Every device. One tool. Pay once.</span>
   <span class="sb-sub">Modbus &middot; BACnet &middot; Siemens S7 &middot; one-time licence &middot; also from us: <a href="https://bacmanager.com">BACManager&nbsp;&#8599;</a></span>
 </div>
-<!-- crumbs (site-crumbs.js) --><style>.sc-crumbs{max-width:1140px;margin:0 auto;padding:.75rem 3rem 0;font-family:'IBM Plex Mono',monospace;font-size:.72rem;line-height:1.5;color:var(--muted,#5F5E5A)}.sc-crumbs a{color:var(--muted,#5F5E5A);text-decoration:none;border-bottom:1px dotted currentColor}.sc-crumbs a:hover{color:var(--ink,#16181A)}.sc-crumbs .sep{margin:0 .45rem;opacity:.7}.sc-crumbs [aria-current]{color:var(--ink,#16181A)}@media(max-width:768px){.sc-crumbs{padding:.6rem 1.2rem 0}}</style><div class="sc-crumbs" role="navigation" aria-label="Breadcrumb"><a href="/">ModbusManager</a><span class="sep">&rsaquo;</span><a href="/modbus-device-guides.html">Guides</a><span class="sep">&rsaquo;</span><span aria-current="page">PowerFlex 525 Modbus Guide</span></div><!-- /crumbs -->
+<div class="hazard"></div>
 
-<section class="hero">
-  <div class="eyebrow">// Allen-Bradley PowerFlex 520-Series</div>
-  <h1>PowerFlex 525 <span class="accent">Modbus RTU</span><br>register addressing</h1>
-  <p class="hero-desc">You read the address straight out of the manual, and the value comes back wrong — or one register late. This is the single most common PowerFlex Modbus problem, and it is not a fault in the drive. Here is what actually happens, which function codes the drive answers, and how to settle it on a live drive in a few minutes.</p>
-  <div class="hero-ctas">
-    <a href="#download" data-dl="github.com/vend123/modbusmanager-downloads/releases/download/pro-v1.10.1/Modbus.Manager.Pro.Setup.1.10.1.exe" class="btn-primary" onclick="gtag('event', 'trial_download', {'event_category': 'Download', 'event_label': 'ModbusManagerPro-PF525-Hero', 'product': 'pro', 'value': 1})">Download Pro trial — free 14 days</a>
-    <a href="#verify" class="btn-ghost">Jump to the verification steps</a>
+<div class="article-wrap">
+
+  <div class="breadcrumb">
+    <a href="/">ModbusManager</a> &rsaquo; Guides &rsaquo; Allen-Bradley PowerFlex 525 Modbus
   </div>
-  <p class="hero-note">Windows 10/11 · RS-485 adapter · No PLC needed to test</p>
-  <a href="https://youtu.be/IZaWXzb5NAs" target="_blank" rel="noopener" onclick="gtag('event', 'tutorial_video_click', {'event_category': 'Video', 'event_label': 'PowerFlex525-Guide'})" style="display:flex;flex-wrap:wrap;align-items:center;gap:0 0.9rem;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate);max-width:560px;margin-top:1.4rem">
+
+  <h1>Allen-Bradley PowerFlex 525 Modbus RTU: Registers, P046 / P047 and the +1 Offset</h1>
+
+  <p class="lead">How to read and run a PowerFlex 525 or 523 over Modbus RTU on its RS-485 (DSI) port. The factory node address is <strong>100</strong>, not 1, at 9600 baud, 8-N-1. The command word is at <strong>2000H</strong> (8192) and the status word at <strong>2100H</strong> (8448), and your master may need them one higher. The drive obeys a command only with <strong>P046 = 3</strong> and uses your speed reference only with <strong>P047 = 3</strong>. <strong>2101H is the error code</strong>, not the output frequency, which is at 2103H. Every number on this page comes from Rockwell&rsquo;s PowerFlex 520-series user manual, 520-UM001O-EN-E (September 2025).</p>
+  <a href="https://youtu.be/B1VrV9SFZXM" target="_blank" rel="noopener" onclick="gtag('event', 'tutorial_video_click', {'event_category': 'Video', 'event_label': 'PowerFlex525-Guide'})" style="display:flex;flex-wrap:wrap;align-items:center;gap:0 0.9rem;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate);max-width:560px;margin-top:1.4rem">
     <div style="position:relative;flex-shrink:0;width:160px;aspect-ratio:16/9;background:#000">
-      <img src="https://i.ytimg.com/vi/IZaWXzb5NAs/hqdefault.jpg" alt="Allen-Bradley PowerFlex 525 over Modbus RTU in ModbusManager Pro: the status word at 2100H read as 8448, status 271 at speed shown in binary, and the output frequency 4500 = 45.00 Hz at 2101H" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">
+      <img src="https://i.ytimg.com/vi/B1VrV9SFZXM/hqdefault.jpg" alt="PowerFlex 525 over Modbus RTU in ModbusManager Pro: Logic Status 2100H at 8448, P046 and P047 set to 3 Serial/DSI, 45.00 Hz at 2103H with status 1807, fault 81 after five seconds of silence, and the free workspace dashboard" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">
       <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
         <div style="width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:1.5px solid #fff">
           <div style="width:0;height:0;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:10px solid #fff;margin-left:2px"></div>
         </div>
       </div>
     </div>
-    <div style="flex:1 1 220px;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink);padding:0.6rem 0.8rem">&#9654; Watch it in about three minutes &mdash; 2100H as 8448 confirmed by the Ready bit, a start acknowledged and ignored, P046 = 5 and the drive at 45 Hz</div>
+    <div style="flex:1 1 220px;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink);padding:0.6rem 0.8rem">&#9654; Watch it in about five minutes &mdash; node 100, the +1 offset, P046 = 3 and P047 = 3, 2101H error code vs 2103H frequency, and fault 81 after five quiet seconds</div>
   </a>
-</section>
 
-<div class="divider-line"></div>
+  <figure style="margin:1.8rem 0;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--ink)">
+    <img src="/powerflex-525-dashboard.png" width="1320" height="825" loading="lazy" decoding="async"
+         alt="ModbusManager Pro dashboard for an Allen-Bradley PowerFlex 525 on an exhaust fan, Modbus RTU node 100: running at 45.0 Hz, 3.1 A, 1.0 kW, frequency command 45.00 Hz at 2102H, Logic Status 2100H = 0x070F with Ready, Active, At reference and both comm bits set, error code 2101H No Fault, b012 control source Serial/DSI for start and frequency, P046 and P047 on Serial/DSI, node 100, 9600 baud, RTU 8-N-1, comm loss action Fault after 5.0 s, write mode Save (EEPROM), and a trend of output frequency and command"
+         style="width:100%;height:auto;display:block">
+    <figcaption style="font-family:'IBM Plex Mono',monospace;font-size:.68rem;color:var(--steel);padding:.6rem .9rem;background:var(--ink)">
+      The free workspace below on a simulated PowerFlex 525 with the register map on this page. The right column reads the drive&rsquo;s own start and speed sources and RS-485 settings, so a drive that ignores the network shows why at once.
+    </figcaption>
+  </figure>
 
-<section class="section">
-  <div class="sec-label">// the off-by-one problem</div>
-  <h2 class="sec-title">The drive is right. So is the manual.</h2>
-  <div class="explainer-grid">
-    <div class="explainer-text">
-      <p>Modbus has never agreed with itself about where counting starts. Some masters number holding registers from <strong>0</strong>, others from <strong>1</strong>. The wire protocol always sends the zero-based number, so the same physical register can legitimately be called 8192 or 8193 depending on which tool you are holding.</p>
-      <p>Rockwell says so plainly in the 520-series user manual: the addresses in the tables <em>may need to be offset by +1</em> depending on the master, and it gives the example that Logic Command is register 8192 on a ProSoft scanner but 8193 on a PanelView.</p>
-      <p>So when a colleague insists the command word is at 8193 and your gateway needs 8192, you are both right. What you need is not another opinion — it is one confirmed reading from the actual drive.</p>
-    </div>
+  <h2>Which Drives This Is About</h2>
+  <p>The PowerFlex 520 series is the PowerFlex 523 and the PowerFlex 525. Both have an RS-485 port (an RJ45 socket the manual calls DSI) that speaks Modbus RTU as a slave. The register map below is the same on both. The PowerFlex 523 has only the velocity bit definitions of the command and status words. On a 525, C122 [Cmd Stat Select] chooses velocity (0, factory) or position bits. This page uses the velocity bits.</p>
+  <p>For EtherNet/IP or an option card, see Rockwell&rsquo;s manuals for those. They are not Modbus.</p>
+
+  <h2>Connection Settings</h2>
+  <table>
+    <thead><tr><th>Setting</th><th>Parameter (= register)</th><th>Factory setting</th></tr></thead>
+    <tbody>
+      <tr><td>Node address</td><td>C124 [RS485 Node Addr] (124)</td><td><strong>100</strong> (1&ndash;247)</td></tr>
+      <tr><td>Data rate</td><td>C123 [RS485 Data Rate] (123)</td><td>3 = <strong>9600</strong> (0 = 1200 &hellip; 5 = 38 400)</td></tr>
+      <tr><td>Format</td><td>C127 [RS485 Format] (127)</td><td>0 = <strong>RTU 8-N-1</strong> (1 = 8-E-1, 2 = 8-O-1, 3 = 8-N-2, 4 = 8-E-2, 5 = 8-O-2)</td></tr>
+      <tr><td>Comm loss action</td><td>C125 [Comm Loss Action] (125)</td><td>0 = Fault (1 Coast Stop, 2 Stop, 3 Continue Last)</td></tr>
+      <tr><td>Comm loss time</td><td>C126 [Comm Loss Time] (126)</td><td>5.0 s (0.1&ndash;60.0 s)</td></tr>
+      <tr><td>Write mode</td><td>C121 [Comm Write Mode] (121)</td><td>0 = Save (EEPROM); 1 = RAM only</td></tr>
+    </tbody>
+  </table>
+  <div class="callout">
+    <strong>Node 100, not 1.</strong> A new PowerFlex 525 answers at address 100. A master that asks slave 1 gets a timeout and nothing else. C123, C124 and C127 take effect only after a reset or a power cycle: change them on the keypad, then cycle the power.
+  </div>
+
+  <h2>Wiring the RS-485 Port</h2>
+  <ul>
+    <li>Use <strong>pins 4 and 5</strong> of the RJ45 only (TxRxD+ and TxRxD&minus;). The other pins carry power for Rockwell&rsquo;s own peripherals and must not be connected. The AK-U0-RJ45-TB2P terminal adapter breaks them out.</li>
+    <li>Never plug a Power-over-Ethernet cable into this socket.</li>
+    <li>Put a 120 &Omega; resistor at both ends of the line. Connect each cable shield at one end only.</li>
+    <li>Rockwell notes there is no standard for &ldquo;+&rdquo; and &ldquo;&minus;&rdquo;. If the drive never answers, swap the two wires at the master first.</li>
+  </ul>
+
+  <h2>Function Codes and the +1 Offset</h2>
+  <p>The drive supports three Modbus functions: <strong>03</strong> Read Holding Registers, <strong>06</strong> Write Single Register and <strong>16</strong> Write Multiple Registers. FC04 (Input Registers) is not on that list, so expect an exception.</p>
+  <p>The manual warns that some masters count registers from 0 and others from 1, so the addresses &ldquo;may need to be offset by +1&rdquo;. Its own example: Logic Command is 8192 on a ProSoft 3150-MCM scanner and 8193 on a PanelView. The wire carries 8192 in both cases. Both are right.</p>
+  <table>
+    <thead><tr><th>Register</th><th>Hex (manual)</th><th>0-based (wire)</th><th>1-based</th><th>4xxxx form</th></tr></thead>
+    <tbody>
+      <tr><td>Logic Command</td><td>2000H</td><td>8192</td><td>8193</td><td>48193 (or 48192)</td></tr>
+      <tr><td>Logic Status</td><td>2100H</td><td>8448</td><td>8449</td><td>48449 (or 48448)</td></tr>
+      <tr><td>Output Frequency</td><td>2103H</td><td>8451</td><td>8452</td><td>48452 (or 48451)</td></tr>
+      <tr><td>Parameter P046</td><td>&mdash;</td><td>46</td><td>47</td><td>40047 (or 40046)</td></tr>
+    </tbody>
+  </table>
+  <p>Settle it with one read. A stopped, healthy drive with factory settings has a Logic Status of <strong>1</strong> (Ready only). If 8448 returns 1, your offset is right. If 8449 returns 1 instead, your master counts from 1.</p>
+
+  <h2>The Registers</h2>
+  <table>
+    <thead><tr><th>Register</th><th>Decimal</th><th>Function</th><th>Content</th><th>Unit</th></tr></thead>
+    <tbody>
+      <tr><td>2000H</td><td>8192</td><td>FC06</td><td>Logic Command (bits below)</td><td>&mdash;</td></tr>
+      <tr><td>2001H</td><td>8193</td><td>FC06</td><td>Comm Frequency Command</td><td>0.01 Hz</td></tr>
+      <tr><td>2100H</td><td>8448</td><td>FC03</td><td>Logic Status (bits below)</td><td>&mdash;</td></tr>
+      <tr><td><strong>2101H</strong></td><td>8449</td><td>FC03</td><td><strong>Drive Error Code</strong></td><td>code, 0 = no fault</td></tr>
+      <tr><td>2102H</td><td>8450</td><td>FC03</td><td>Frequency Command</td><td>0.01 Hz</td></tr>
+      <tr><td>2103H</td><td>8451</td><td>FC03</td><td>Output Frequency</td><td>0.01 Hz</td></tr>
+      <tr><td>2104H</td><td>8452</td><td>FC03</td><td>Output Current</td><td>0.01 A</td></tr>
+      <tr><td>2105H</td><td>8453</td><td>FC03</td><td>DC Bus Voltage</td><td>1 V</td></tr>
+      <tr><td>2106H</td><td>8454</td><td>FC03</td><td>Output Voltage</td><td>0.1 V</td></tr>
+    </tbody>
+  </table>
+  <div class="callout">
+    <strong>2101H is not the output frequency.</strong> It is easy to assume the speed sits right after the status word, as on some other drives. On the PowerFlex 520 series 2101H is the Drive Error Code. The output frequency is 2103H. A 4500 at 2103H is 45.00 Hz. One FC03 of seven registers from 8448 reads the whole block.
+  </div>
+
+  <h2>Parameters: the Register Is the Parameter Number</h2>
+  <p>Every parameter is a holding register with the same number: b001 [Output Freq] is register 1, P041 [Accel Time 1] is register 41, C124 [RS485 Node Addr] is register 124. The value is an integer in the parameter&rsquo;s display resolution, so check one against the keypad.</p>
+  <table>
+    <thead><tr><th>Register</th><th>Parameter</th><th>Resolution</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>b001 Output Freq</td><td>0.01 Hz</td></tr>
+      <tr><td>3</td><td>b003 Output Current</td><td>0.01 A</td></tr>
+      <tr><td>5</td><td>b005 DC Bus Voltage</td><td>1 V</td></tr>
+      <tr><td>7</td><td>b007 Fault 1 Code (the most recent)</td><td>code</td></tr>
+      <tr><td>12</td><td>b012 Control Source</td><td>digits, see below</td></tr>
+      <tr><td>17</td><td>b017 Output Power</td><td>0.01 kW</td></tr>
+      <tr><td>27</td><td>b027 Drive Temp</td><td>1 &deg;C</td></tr>
+      <tr><td>41 / 42</td><td>P041 / P042 Accel / Decel Time 1 (10.00 s)</td><td>0.01 s</td></tr>
+      <tr><td>44</td><td>P044 Maximum Freq (60.00 Hz)</td><td>0.01 Hz</td></tr>
+      <tr><td>46 / 47</td><td>P046 Start Source 1 / P047 Speed Reference1</td><td>option number</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Start Source and Speed Reference: P046 = 3 and P047 = 3</h2>
+  <p>Out of the box the drive starts from the keypad (P046 = 1 &ldquo;Keypad&rdquo;) and takes its speed from the potentiometer (P047 = 1 &ldquo;Drive Pot&rdquo;). The manual is plain: P046 &ldquo;must be set to 3 &lsquo;Serial/DSI&rsquo;&rdquo; for the drive to accept commands from the network. The speed reference needs the same, P047 = 3.</p>
+  <table>
+    <thead><tr><th>Option</th><th>P046 Start Source 1</th><th>P047 Speed Reference1</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Keypad (factory)</td><td>Drive Pot (factory)</td></tr>
+      <tr><td>2</td><td>DigIn TrmBlk</td><td>Keypad Freq</td></tr>
+      <tr><td><strong>3</strong></td><td><strong>Serial/DSI</strong></td><td><strong>Serial/DSI</strong></td></tr>
+      <tr><td>4</td><td>Network Opt</td><td>Network Opt</td></tr>
+      <tr><td>5</td><td>EtherNet/IP (525 only)</td><td>0-10V Input</td></tr>
+    </tbody>
+  </table>
+  <div class="callout">
+    <strong>Two settings, two different symptoms.</strong> With P046 still on Keypad, a start written to 2000H does nothing. With P046 = 3 but P047 still on Drive Pot, the motor starts but runs at the potentiometer&rsquo;s speed, and your 2001H is ignored. Serial/DSI is <strong>3</strong>. 5 is EtherNet/IP. The manual says nothing about the write being refused, so don&rsquo;t wait for an exception. Read the status word.
+  </div>
+  <p>b012 [Control Source] (register 12) shows which sources the drive is using right now. Read it as the keypad shows it. The last digit is the start source and the two digits before it are the frequency source. <strong>011</strong> is Keypad and Drive Pot (factory). <strong>033</strong> is Serial/DSI for both. Logic Status bits 9 and 10 say the same thing.</p>
+  <p>P046 can be changed only with the drive stopped. Set both on the keypad, or write registers 46 and 47 with FC06.</p>
+
+  <h2>Logic Command 2000H (Velocity Bits)</h2>
+  <table>
+    <thead><tr><th>Bit</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td>0</td><td>1 = Stop</td></tr>
+      <tr><td>1</td><td>1 = Start</td></tr>
+      <tr><td>2</td><td>1 = Jog</td></tr>
+      <tr><td>3</td><td>1 = Clear Faults</td></tr>
+      <tr><td>5, 4</td><td>01 = Forward, 10 = Reverse, 00 / 11 = no command</td></tr>
+      <tr><td>6</td><td>1 = Force Keypad Control</td></tr>
+      <tr><td>7 / 15</td><td>MOP Increment / Decrement</td></tr>
+      <tr><td>9, 8 / 11, 10</td><td>Accel / Decel rate 1 or 2</td></tr>
+      <tr><td>14, 13, 12</td><td>Frequency source: 001 = P047, 010 = P049, 011 = P051, 100&ndash;111 = Preset Freq 0&ndash;3</td></tr>
+    </tbody>
+  </table>
+  <p>Useful words: <strong>18</strong> (0x0012) = Start + Forward, <strong>1</strong> = Stop, <strong>8</strong> = Clear Faults. The speed goes to 2001H in 0.01 Hz: 4500 = 45.00 Hz.</p>
+
+  <h2>Logic Status 2100H (Velocity Bits)</h2>
+  <table>
+    <thead><tr><th>Bit</th><th>Meaning</th><th>Bit</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td>0</td><td>Ready</td><td>8</td><td>At Reference</td></tr>
+      <tr><td>1</td><td>Active (running)</td><td>9</td><td>Main frequency controlled by active comm</td></tr>
+      <tr><td>2</td><td>Command forward</td><td>10</td><td>Operation command controlled by active comm</td></tr>
+      <tr><td>3</td><td>Rotating forward</td><td>11</td><td>Parameters locked</td></tr>
+      <tr><td>4</td><td>Accelerating</td><td>12&ndash;15</td><td>Digital inputs 1&ndash;4 (terminals 05&ndash;08)</td></tr>
+      <tr><td>5</td><td>Decelerating</td><td>6</td><td>not used</td></tr>
+      <tr><td>7</td><td><strong>Faulted</strong></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+  <p>Worked values: <strong>1</strong> = stopped and ready. <strong>1807</strong> (0x070F) = running forward at reference with start and speed both from the network: bits 0, 1, 2, 3, 8, 9 and 10. Read the word in binary and the bits are obvious.</p>
+
+  <h2>Comm Loss: Fault 81 After Five Seconds</h2>
+  <p>When the drive is controlled through the RS-485 port, it watches the line. With the factory settings, C125 = 0 &ldquo;Fault&rdquo; and C126 = 5.0 s, a master that goes quiet for five seconds trips the drive with fault <strong>81 &ldquo;DSI Communication Loss&rdquo;</strong>. The motor stops. 2101H and b007 then read 81 and Logic Status bit 7 is set.</p>
+  <ul>
+    <li>Keep the master polling the drive. A master that stops asking for more than C126, such as a paused gateway or a PLC in program mode, trips it.</li>
+    <li>Clear the fault with a Logic Command that has bit 3 set (8), then start again.</li>
+    <li>If the process allows, set C125 to 1 &ldquo;Coast Stop&rdquo; or 2 &ldquo;Stop&rdquo;. C125 = 3 &ldquo;Continu Last&rdquo; keeps the motor running at the last speed with nobody in control.</li>
+  </ul>
+
+  <h2>Drive Error Codes (2101H)</h2>
+  <table>
+    <thead><tr><th>Code</th><th>Fault</th><th>Code</th><th>Fault</th></tr></thead>
+    <tbody>
+      <tr><td>0</td><td>No Fault</td><td>15</td><td>Load Loss</td></tr>
+      <tr><td>3</td><td>Power Loss</td><td>21</td><td>Output Phase Loss</td></tr>
+      <tr><td>4</td><td>Undervoltage</td><td>29</td><td>Analog Input Loss</td></tr>
+      <tr><td>5</td><td>Overvoltage</td><td>59</td><td>Safety Open</td></tr>
+      <tr><td>6</td><td>Motor Stalled</td><td>63</td><td>Software Overcurrent</td></tr>
+      <tr><td>7</td><td>Motor Overload</td><td>64</td><td>Drive Overload</td></tr>
+      <tr><td>8</td><td>Heatsink Overtemperature</td><td>71</td><td>DSI Network Loss</td></tr>
+      <tr><td>12</td><td>HW Overcurrent (300%)</td><td><strong>81</strong></td><td><strong>DSI Communication Loss</strong></td></tr>
+      <tr><td>13</td><td>Ground Fault</td><td>100</td><td>Parameter Checksum Error</td></tr>
+    </tbody>
+  </table>
+  <p>The full list (about fifty codes) is in Appendix C of the manual. The free workspace below names all of them.</p>
+
+  <h2>Writing Parameters Over Modbus</h2>
+  <p>C121 [Comm Write Mode] decides where a parameter written over the network goes. 0 &ldquo;Save&rdquo; (factory) stores it in the drive&rsquo;s non-volatile memory. 1 &ldquo;RAM only&rdquo; keeps it in volatile memory. Writing 2000H and 2001H is not a parameter write. A master that changes parameters such as P041 often should set C121 = 1: EEPROM has a limited number of write cycles.</p>
+
+  <h2>Common Mistakes</h2>
+  <ul>
+    <li><strong>Polling slave 1.</strong> The factory node address is 100.</li>
+    <li><strong>19200 baud.</strong> The factory rate is 9600, 8-N-1.</li>
+    <li><strong>Off by one.</strong> 2100H is 8448 on the wire. Some masters want 8449.</li>
+    <li><strong>FC04.</strong> The drive supports 03, 06 and 16 only.</li>
+    <li><strong>Speed from 2101H.</strong> That is the error code. The output frequency is 2103H.</li>
+    <li><strong>P046 = 5.</strong> That is EtherNet/IP. Serial/DSI is 3.</li>
+    <li><strong>Only P046 changed.</strong> The drive runs on the potentiometer until P047 = 3.</li>
+    <li><strong>A quiet master.</strong> Five seconds without a message is fault 81.</li>
+    <li><strong>All eight RJ45 pins wired.</strong> Pins 4 and 5 only.</li>
+  </ul>
+
+  <h2>Step-by-Step: a PowerFlex 525 with ModbusManager</h2>
+  <ol>
+    <li>Wire pins 4 and 5 of the RS-485 port to a USB RS-485 adapter. Terminate the line.</li>
+    <li>Open a Modbus RTU connection: 9600 baud, 8 data bits, no parity, 1 stop bit.</li>
+    <li>Add a poll window: slave 100, FC03, address 8448, quantity 7. Logic Status should be 1 on a stopped drive. If not, try 8449.</li>
+    <li>Read registers 46 and 47. Write 3 to both with FC06 (drive stopped), or set them on the keypad.</li>
+    <li>Write 4500 to 8193 (45.00 Hz), then 18 to 8192 (Start + Forward). Watch 2103H (8451) climb to 4500 and Logic Status reach 1807.</li>
+    <li>Write 1 to 8192 to stop. If the drive faulted with 81, write 8 first.</li>
+    <li>Open the workspace below to get the bits, the error code, the sources and the port settings named on one dashboard.</li>
+  </ol>
+
+  <h2>Download a Ready-Made Workspace</h2>
+  <ul>
+    <li>Six FC03 polls on registers the manual lists: the 2100H&ndash;2106H block every 0.5 s, b001&ndash;b007 and b012&ndash;b017 every second, b027, P041&ndash;P047 and C121&ndash;C127 every 5 s</li>
+    <li>26 tags: Logic Status, error code, frequency command and output, current, DC bus, output voltage, fault 1 code, control source, output speed and power, drive temperature, accel / decel / maximum frequency, P046, P047 and the RS-485 settings</li>
+    <li>A script that splits b012 into the start source and the frequency source in use</li>
+    <li>A dashboard: a drive faceplate, the 2100H bits by name, error and fault codes by name, the sources in use, the port settings and a frequency trend</li>
+  </ul>
+  <div class="callout">
+    <strong>Read-only, Modbus RTU node 100, velocity bits.</strong> Nothing is written: Start, Stop and the reference are not bound, because 2000H and 2001H are write registers in the manual. Write them from a poll window as in the steps above. For another node change the slave ID in the polls and tags. Tags, script and dashboard are ModbusManager Pro features. Standard opens the poll windows only.
+  </div>
+  <div class="download-box">
     <div>
-      <div class="definition-box">
-        <div class="def-label">The rule that ends the argument</div>
-        <p>Read a register whose value you can predict — the status word of a stopped, healthy drive. If the answer looks like a status word, your offset is right. If it is garbage or an exception, shift by one and read again.</p>
-      </div>
-      <div style="margin-top:1.2rem;background:var(--plate);border:2px solid var(--ink);border-radius:3px;padding:1.2rem 1.5rem">
-        <div style="font-family:'IBM Plex Mono',monospace;font-size:0.65rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.8rem">Same register, two names</div>
-        <table style="width:100%;border-collapse:collapse;font-family:'IBM Plex Mono',monospace;font-size:0.78rem">
-          <tr><td style="padding:.35rem 0;color:var(--body)">Hex, as documented</td><td style="text-align:right;color:var(--ink);font-weight:600">2000H</td></tr>
-          <tr><td style="padding:.35rem 0;color:var(--body)">Zero-based decimal</td><td style="text-align:right;color:var(--ink);font-weight:600">8192</td></tr>
-          <tr><td style="padding:.35rem 0;color:var(--body)">One-based decimal</td><td style="text-align:right;color:var(--ink);font-weight:600">8193</td></tr>
-          <tr><td style="padding:.35rem 0;color:var(--body)">5-digit convention</td><td style="text-align:right;color:var(--ink);font-weight:600">48193</td></tr>
-        </table>
-      </div>
+      <h3>PowerFlex_525_monitor.json</h3>
+      <p>Allen-Bradley PowerFlex 525 / 523 drive workspace (Modbus RTU). Open via Workspace &rsaquo; Open in ModbusManager Pro, or from the in-app Device library.</p>
     </div>
-  </div>
-</section>
-
-<div class="divider-line"></div>
-
-<section class="section">
-  <div class="sec-label">// what the drive answers</div>
-  <h2 class="sec-title">Function codes and the two words that matter</h2>
-  <p class="sec-sub">Before hunting for parameter addresses, get these four facts straight. They account for most of the failed first attempts.</p>
-  <table class="compare-table">
-    <thead><tr><th>Fact</th><th>Detail</th><th>What goes wrong without it</th></tr></thead>
-    <tbody>
-      <tr><td><strong>Read with FC03</strong></td><td>Read Holding Registers</td><td>FC04 (Input Registers) returns an illegal data address exception — drive parameters live in the holding register space</td></tr>
-      <tr><td><strong>Write with FC06 or FC16</strong></td><td>Single or multiple registers (16 decimal = 10 hex)</td><td>Other write codes are not supported by the drive's serial interface</td></tr>
-      <tr><td><strong>Logic Command</strong></td><td>Register 2000H</td><td>Writes are accepted but ignored unless the start source is set to Serial/DSI</td></tr>
-      <tr><td><strong>Logic Status</strong></td><td>Register 2100H (2101H one-based)</td><td>Reading the wrong word gives plausible-looking nonsense instead of an obvious error</td></tr>
-    </tbody>
-  </table>
-  <div class="tag-block" style="margin-top:1.6rem">
-    <div class="tag-text"><strong>The trap that costs the most time:</strong> a write to the command word returns a normal, successful Modbus response even when the drive is not configured to obey it. The bus says everything is fine; the motor does not move. If your writes acknowledge but nothing happens, the start source is the first thing to check — not the wiring, not the address.</div>
-  </div>
-</section>
-
-<div class="divider-line"></div>
-
-<!-- ADDRESS VARIANTS TABLE -->
-<section class="section">
-  <div class="sec-label">// every name for the same register</div>
-  <h2 class="sec-title">The same address, six ways</h2>
-  <p class="sec-sub">A PowerFlex register has one physical location and at least six written forms. Nothing below is a different register — they are all the same word, written the way a particular tool expects it. Find the column that matches your master and read across.</p>
-
-  <div style="overflow-x:auto">
-  <table class="compare-table" style="font-family:'IBM Plex Mono',monospace;font-size:0.82rem">
-    <thead>
-      <tr>
-        <th style="font-family:'Archivo',sans-serif">Register</th>
-        <th>Hex<br><span style="font-weight:400;font-size:0.72rem">as documented</span></th>
-        <th>Decimal<br><span style="font-weight:400;font-size:0.72rem">0-based</span></th>
-        <th>Decimal<br><span style="font-weight:400;font-size:0.72rem">1-based</span></th>
-        <th>5-digit<br><span style="font-weight:400;font-size:0.72rem">4xxxx</span></th>
-        <th>6-digit<br><span style="font-weight:400;font-size:0.72rem">4xxxxx</span></th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td style="font-family:'Archivo',sans-serif"><strong>Logic Command</strong><br><span style="font-size:0.74rem;color:var(--muted)">write, FC06/FC16</span></td>
-        <td>2000H</td><td>8192</td><td>8193</td><td>48193<br><span style="font-size:0.7rem;color:var(--muted)">or 48192</span></td><td>408193<br><span style="font-size:0.7rem;color:var(--muted)">or 408192</span></td>
-      </tr>
-      <tr>
-        <td style="font-family:'Archivo',sans-serif"><strong>Logic Status</strong><br><span style="font-size:0.74rem;color:var(--muted)">read, FC03</span></td>
-        <td>2100H</td><td>8448</td><td>8449</td><td>48449<br><span style="font-size:0.7rem;color:var(--muted)">or 48448</span></td><td>408449<br><span style="font-size:0.7rem;color:var(--muted)">or 408448</span></td>
-      </tr>
-    </tbody>
-  </table>
+    <a href="/PowerFlex_525_monitor.json" download>Download Workspace</a>
   </div>
 
-  <div class="tag-block" style="margin-top:1.4rem">
-    <div class="tag-text"><strong>Why two numbers in the 4-digit columns:</strong> the 4xxxx and 4xxxxx conventions are supposed to carry the one-based number, but plenty of vendor documentation and gateway configuration screens use the zero-based number instead. Published examples for these very registers exist in both forms. Treat both as candidates and let the drive decide which one answers.</div>
-  </div>
-
-  <h3 style="font-family:'Saira Condensed',sans-serif;font-size:1.3rem;font-weight:700;text-transform:uppercase;letter-spacing:0.03em;margin:2.2rem 0 0.8rem">Converting any address from the manual</h3>
-  <p style="color:var(--body);line-height:1.75;margin-bottom:1.2rem;max-width:70ch">The two registers above are the ones worth memorising. For everything else, the arithmetic is the same every time — this is the recipe, with 2000H worked through as the example.</p>
-
-  <div style="overflow-x:auto">
-  <table class="compare-table">
-    <thead><tr><th>Form</th><th>How to get there</th><th>Example: 2000H</th></tr></thead>
-    <tbody>
-      <tr><td>Hex, as printed in the manual</td><td>starting point</td><td class="mono">2000H</td></tr>
-      <tr><td>Decimal, zero-based</td><td>convert hex to decimal</td><td class="mono">8192</td></tr>
-      <tr><td>Decimal, one-based</td><td>add 1</td><td class="mono">8193</td></tr>
-      <tr><td>5-digit holding register</td><td>40000 + one-based</td><td class="mono">48193</td></tr>
-      <tr><td>6-digit holding register</td><td>400000 + one-based</td><td class="mono">408193</td></tr>
-      <tr><td>3xxxx or 3xxxxx</td><td class="no">do not use</td><td>input registers — the drive answers with an exception</td></tr>
-    </tbody>
-  </table>
-  </div>
-
-  <div style="margin-top:1.4rem;background:var(--plate);border:2px solid var(--ink);border-radius:3px;padding:1.3rem 1.6rem;max-width:820px">
-    <div style="font-family:'IBM Plex Mono',monospace;font-size:0.65rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.7rem">Reading a single bit</div>
-    <p style="color:var(--body);line-height:1.75;margin:0">The status and command words are bit-packed, so there is no separate address per bit. Read the whole 16-bit register and mask in software: <code class="mono">bit_n = (value &gt;&gt; n) &amp; 1</code>. Some masters also accept dotted notation such as <code class="mono">408449.7</code> to pull one bit out directly — convenient, but it is the same single read underneath. Viewing the register in binary is usually faster than either, because every bit is visible at once while you operate the drive.</p>
-  </div>
-</section>
-
-<div class="divider-line"></div>
-
-<section class="section" id="verify">
-  <div class="sec-label">// five minutes on a real drive</div>
-  <h2 class="sec-title">Settle it by reading, not by arguing</h2>
-  <p class="sec-sub">This is the fastest way to pin down addressing and scaling on the drive in front of you. No PLC program, no download to the controller — a laptop, an RS-485 adapter and a Modbus master.</p>
-  <div style="max-width:900px;margin:0 auto">
-    <div style="background:var(--plate);border:2px solid var(--ink);border-radius:3px;padding:1.5rem 1.8rem;margin-bottom:1.4rem;position:relative">
-      <div style="font-family:'Saira Condensed',sans-serif;font-size:2.6rem;font-weight:700;color:var(--enclosure2);position:absolute;top:0.4rem;right:1.2rem;line-height:1">1</div>
-      <div class="step-label">Step 1</div>
-      <div class="step-title">Match the serial settings</div>
-      <div class="step-text" style="max-width:62ch">Take the node address, baud rate and data format from the drive's communications parameters — the exact parameter numbers depend on the drive and firmware, so read them off the keypad or from 520-UM001 rather than assuming. Set your master to the same values. A mismatch here produces timeouts, not wrong values, which is a useful distinction: timeouts mean the settings; wrong values mean the address.</div>
-    </div>
-    <div style="background:var(--plate);border:2px solid var(--ink);border-radius:3px;padding:1.5rem 1.8rem;margin-bottom:1.4rem;position:relative">
-      <div style="font-family:'Saira Condensed',sans-serif;font-size:2.6rem;font-weight:700;color:var(--enclosure2);position:absolute;top:0.4rem;right:1.2rem;line-height:1">2</div>
-      <div class="step-label">Step 2</div>
-      <div class="step-title">Read the status word both ways</div>
-      <div class="step-text" style="max-width:62ch">With FC03, read one register at <code class="mono">8448</code> — then at <code class="mono">8449</code>. One of the two returns something that behaves like a status word: stable while the drive is idle, changing bits when you start or stop from the keypad. That single observation fixes your offset for every other address on the drive.</div>
-    </div>
-    <div style="background:var(--plate);border:2px solid var(--ink);border-radius:3px;padding:1.5rem 1.8rem;margin-bottom:1.4rem;position:relative">
-      <div style="font-family:'Saira Condensed',sans-serif;font-size:2.6rem;font-weight:700;color:var(--enclosure2);position:absolute;top:0.4rem;right:1.2rem;line-height:1">3</div>
-      <div class="step-label">Step 3</div>
-      <div class="step-title">Watch the bits move</div>
-      <div class="step-text" style="max-width:62ch">Poll that register continuously and operate the drive from the keypad. Bits toggle as the state changes — running, direction, fault. Reading the word in binary makes the mapping obvious without decoding tables, and it proves the link end to end before any control is attempted.</div>
-    </div>
-    <div style="background:var(--plate);border:2px solid var(--ink);border-radius:3px;padding:1.5rem 1.8rem;margin-bottom:1.4rem;position:relative">
-      <div style="font-family:'Saira Condensed',sans-serif;font-size:2.6rem;font-weight:700;color:var(--enclosure2);position:absolute;top:0.4rem;right:1.2rem;line-height:1">4</div>
-      <div class="step-label">Step 4</div>
-      <div class="step-title">Confirm the speed reference scaling</div>
-      <div class="step-text" style="max-width:62ch">Documented scaling for the speed reference varies between drive families and firmware revisions, and second-hand sources contradict each other. Do not trust a number from a forum: write a mid-range value, read the actual output frequency from the keypad, and calculate the factor from what the drive actually did. Two writes give you the scale and the offset with certainty.</div>
-    </div>
-    <div style="background:var(--plate);border:2px solid var(--ink);border-radius:3px;padding:1.5rem 1.8rem;margin-bottom:1.4rem;position:relative">
-      <div style="font-family:'Saira Condensed',sans-serif;font-size:2.6rem;font-weight:700;color:var(--enclosure2);position:absolute;top:0.4rem;right:1.2rem;line-height:1">5</div>
-      <div class="step-label">Step 5</div>
-      <div class="step-title">Only then write the command word</div>
-      <div class="step-text" style="max-width:62ch">With the offset known and the drive set to accept serial control, write the command word at 2000H. Because you already proved the status word reads correctly, a command that does nothing now has exactly one likely cause — the start source — instead of five. Keep the motor uncoupled or the drive in a safe state for this step.</div>
-    </div>
-  </div>
-  <div class="tag-block" style="margin-top:1.2rem">
-    <div class="tag-text">ModbusManager shows every register in decimal, hex and binary side by side, and switches between base 0 and base 1 with one dropdown — which is why the offset question takes seconds rather than a rebuild of the PLC program. The same window writes single registers, so steps 4 and 5 need no extra tooling.</div>
-  </div>
-</section>
-
-<div class="divider-line"></div>
-
-<section class="section">
-  <div class="sec-label">// honest limits</div>
-  <h2 class="sec-title">What this page deliberately does not give you</h2>
-  <div class="explainer-grid">
-    <div class="explainer-text">
-      <p>You will not find a full parameter-to-register table here, and that is on purpose. Parameter numbering differs across the 520-series and between firmware revisions, and the secondary sources that publish these tables disagree with each other — including on the speed reference address and its scaling.</p>
-      <p>The authoritative answer is in Rockwell's own documentation for your exact drive and firmware: the 520-series user manual (520-UM001) and the accompanying reference and programming manuals. Anything else, including this page, is a second opinion.</p>
-      <p>What a tool adds is not a better table. It is the ability to <strong>confirm</strong> the table you have against the drive on the bench, in minutes, before the number ends up in a PLC program that someone else will inherit.</p>
-    </div>
+  <div class="cta-box">
     <div>
-      <div class="definition-box">
-        <div class="def-label">Rule of thumb</div>
-        <p>Take addresses from the manual. Take the offset and the scaling from the drive. Never take either from a forum post — including this one.</p>
-      </div>
-      <div style="margin-top:1.2rem;background:var(--plate);border:2px solid var(--ink);border-radius:3px;padding:1.2rem 1.5rem">
-        <div style="font-family:'IBM Plex Mono',monospace;font-size:0.65rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.8rem">Also covered on this site</div>
-        <ul style="list-style:none;font-size:0.88rem;color:var(--body);line-height:1.9">
-          <li>→ <a href="/abb-acs580-modbus.html" style="color:var(--amber-ink)">ABB ACS580 Modbus registers</a></li>
-          <li>→ <a href="/abb-acs880-modbus.html" style="color:var(--amber-ink)">ABB ACS880 Modbus registers</a></li>
-          <li>→ <a href="/modbus-gateway-software.html" style="color:var(--amber-ink)">Combine several drives into one register map</a></li>
-          <li>→ <a href="/modbus-hmi-dashboard.html" style="color:var(--amber-ink)">Live dashboard for drive status</a></li>
-        </ul>
-      </div>
+      <h3>Try it with ModbusManager Pro</h3>
+      <p>Status bits, faults and sources on one dashboard, one Modbus TCP or MQTT map for every drive on the RS-485 line. Free 14-day trial. No credit card. Windows 10/11.</p>
     </div>
+    <a href="#download" data-dl="github.com/vend123/modbusmanager-downloads/releases/download/pro-v1.10.1/Modbus.Manager.Pro.Setup.1.10.1.exe" onclick="gtag('event', 'trial_download', {'event_category': 'Download', 'event_label': 'ModbusManagerPro-PowerFlex525-Body', 'product': 'pro', 'value': 1})">Download Pro Trial</a>
   </div>
-</section>
 
-<div class="divider-line"></div>
+  <p>Other drives: <a href="/abb-acs580-modbus.html">ABB ACS580</a>, <a href="/delta-vfd-ms300-modbus.html">Delta VFD-MS300</a>, <a href="/durapulse-gs20-modbus.html">DURApulse GS20</a> (the same 2000H / 2001H numbers with different meanings), <a href="/yaskawa-v1000-modbus.html">Yaskawa V1000</a>, <a href="/danfoss-vlt-fc102-fc302-modbus.html">Danfoss FC 102 / FC 302</a>. Several drives into one map: <a href="/modbus-gateway-software.html">Modbus gateway</a>. All guides: <a href="/modbus-device-guides.html">Modbus device guides</a>.</p>
 
-<section class="section">
-  <div class="sec-label">// frequently asked questions</div>
-  <h2 class="sec-title">PowerFlex 525 Modbus — FAQ</h2>
-  <div class="faq-list">
-    <div class="faq-item">
-      <div class="faq-q" onclick="toggleFaq(this)">Why are my reads exactly one register off?<span class="icon">+</span></div>
-      <div class="faq-a">Because masters disagree about whether counting starts at 0 or 1, while the wire protocol always carries the zero-based number. Rockwell's own 520-series manual warns that the listed addresses may need a +1 offset, and gives Logic Command as 8192 on one master and 8193 on another. Read a known register both ways once and the ambiguity is gone for good.</div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q" onclick="toggleFaq(this)">FC04 returns an exception. Is the drive faulty?<span class="icon">+</span></div>
-      <div class="faq-a">No — that is expected. Drive parameters sit in the holding register space, so reading them needs function code 03. Function code 04 addresses input registers, which the drive does not use for parameters, and it answers with an illegal data address exception. Switch to FC03 and the same addresses respond normally.</div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q" onclick="toggleFaq(this)">My write is acknowledged but the drive does not start.<span class="icon">+</span></div>
-      <div class="faq-a">The command word is only obeyed when the drive is told to take its start command from the serial interface. Until then the write completes successfully at protocol level and is discarded by the drive, which is why the bus gives no hint that anything is wrong. Check the start source setting before suspecting addresses or wiring.</div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q" onclick="toggleFaq(this)">What speed reference value equals 60 Hz?<span class="icon">+</span></div>
-      <div class="faq-a">That depends on the drive family, the maximum frequency setting and the firmware, and published sources contradict each other. Rather than trust a figure, write one value, read the resulting output frequency from the keypad, then write a second value and read again. Two data points give you the scale factor for that specific drive with no ambiguity left.</div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q" onclick="toggleFaq(this)">Can I do this without a PLC?<span class="icon">+</span></div>
-      <div class="faq-a">Yes, and it is usually faster. A Windows Modbus master on a USB RS-485 adapter reads the status word and writes the command word directly, so addressing and scaling are settled before any controller code exists. When the values are confirmed, the PLC program is written once with numbers you have already seen work.</div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q" onclick="toggleFaq(this)">I have several drives on one line. Does the PLC need to address each one?<span class="icon">+</span></div>
-      <div class="faq-a">Not necessarily. The gateway function collects the registers you choose from every drive and republishes them as one common register map, so the PLC reads a single Modbus TCP slave instead of configuring each drive. Setpoints written into that map are routed back to the correct drive.</div>
-    </div>
-  </div>
-</section>
+  <h2>Frequently Asked Questions</h2>
 
-<div class="cta-strip">
-  <h2>Confirm the addresses on your own drive</h2>
-  <p>Read the status word, watch the bits move, and write the command word — from a laptop, before the PLC program exists. Free for 14 days, no credit card.</p>
-  <div class="ctas">
-    <a href="#download" data-dl="github.com/vend123/modbusmanager-downloads/releases/download/pro-v1.10.1/Modbus.Manager.Pro.Setup.1.10.1.exe" class="btn-cta-yellow" onclick="gtag('event', 'trial_download', {'event_category': 'Download', 'event_label': 'ModbusManagerPro-PF525-CTA', 'product': 'pro', 'value': 1})">Download Pro trial</a>
-    <a href="#download" data-dl="github.com/vend123/modbusmanager-downloads/releases/download/v1.4.19/Modbus.Manager.Setup.1.4.19.exe" class="btn-cta-outline">Or the Standard edition</a>
-  </div>
-  <p style="margin-top:1rem;font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--steel)">Windows 10/11 · Modbus RTU, ASCII and TCP · One-time license</p>
+  <h3>What are the Modbus registers of a PowerFlex 525?</h3>
+  <p>Logic Command 2000H (8192) and Comm Frequency Command 2001H (8193, 0.01 Hz) are written with FC06. Logic Status 2100H (8448), Drive Error Code 2101H, Frequency Command 2102H, Output Frequency 2103H (0.01 Hz), Output Current 2104H (0.01 A), DC Bus Voltage 2105H and Output Voltage 2106H are read with FC03. Every parameter is the register with its own number, for example P041 = 41.</p>
+
+  <h3>Why does my PowerFlex 525 ignore the start command over Modbus?</h3>
+  <p>P046 [Start Source 1] must be 3 &ldquo;Serial/DSI&rdquo;. The factory setting is 1 &ldquo;Keypad&rdquo;. For the speed from 2001H, P047 [Speed Reference1] must also be 3. Otherwise the drive runs at the Drive Pot speed. b012 [Control Source] reads 033 when both come from the network.</p>
+
+  <h3>What is the default Modbus address of a PowerFlex 525?</h3>
+  <p>100. The factory settings are C124 node address 100, C123 data rate 9600 and C127 format RTU 8-N-1. A change takes effect after a reset or a power cycle.</p>
+
+  <h3>Is the PowerFlex 525 Modbus address 8192 or 8193?</h3>
+  <p>Both. The wire address of the Logic Command is 8192 (2000H). Masters that count from 1, such as a PanelView, call it 8193. Read the Logic Status at 8448 on a stopped drive: 1 means your offset is right.</p>
+
+  <h3>Why does the PowerFlex 525 trip with fault 81?</h3>
+  <p>F81 is DSI Communication Loss. While the drive is controlled through the RS-485 port, C125 = 0 &ldquo;Fault&rdquo; trips it when nothing arrives for C126 seconds (5.0 s factory). Keep the master polling, clear the fault with bit 3 of 2000H (write 8), or set C125 to a stop instead of a fault.</p>
+
+  <h2>Sources</h2>
+  <p style="font-size:0.85rem">Rockwell Automation, <em>PowerFlex 520-Series Adjustable Frequency AC Drive, User Manual</em>, publication 520-UM001O-EN-E, September 2025: Appendix C &ldquo;RS-485 (DSI) Protocol&rdquo; (network wiring p. 205&ndash;206, parameter configuration p. 206, function codes and the +1 offset p. 207, Logic Command p. 208&ndash;209, Comm Frequency Command p. 209, Logic Status p. 210, Drive Error Codes p. 211, operational values and parameter access p. 212); Basic Display group b001&ndash;b027 (p. 77&ndash;81); P041&ndash;P047 (p. 86&ndash;88); Communications group C121&ndash;C127 (p. 102&ndash;103). The dashboard picture is from a simulated drive. ModbusManager is not affiliated with Rockwell Automation; PowerFlex and Allen-Bradley are their trademarks.</p>
+
 </div>
 
+<div class="hazard"></div>
+<!-- GATEWAY CROSS-LINK -->
+<section class="section">
+  <div class="sec-label">// several drives on one line</div>
+  <h2 class="sec-title">Every drive in one map</h2>
+  <div style="max-width:820px;margin:0 auto;background:var(--plate);border:2px solid var(--ink);border-radius:3px;padding:1.5rem 1.8rem">
+    <p style="color:var(--body);line-height:1.75;margin:0 0 1.1rem">A panel often has PowerFlex drives next to ABB, Yaskawa or Delta drives on the same RS-485 line. ModbusManager Pro polls them all, names every status bit and fault code once, and republishes clean values as one Modbus TCP map for the SCADA or a PLC &mdash; or sends them to MQTT.</p>
+    <a href="/modbus-gateway-software.html" style="font-family:'IBM Plex Mono',monospace;font-size:0.8rem;font-weight:600;color:var(--amber-ink);text-decoration:none;letter-spacing:0.04em;text-transform:uppercase">Modbus gateway software &rarr;</a>
+  </div>
+</section>
 <footer class="sf" id="support">
   <div class="sf-cols">
     <div class="sf-col"><div class="sf-h">Features</div>
@@ -744,9 +774,6 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 })();</script>
 </footer>
-<script>
-function toggleFaq(el) { el.parentElement.classList.toggle('open'); }
-</script>
 
 
 <!-- Cookie consent (Google Analytics) -->
@@ -822,6 +849,7 @@ document.addEventListener('click', function (e) {
   window.location.href = 'https://' + dl;
 });
 </script>
+<script src="/open-in-app.js" defer></script>
 <script src="/count.js" defer></script>
 </body>
 </html>

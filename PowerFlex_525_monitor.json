@@ -1,0 +1,969 @@
+{
+  "version": 2,
+  "polls": [
+    {
+      "name": "Status 2100H-2106H (8448-8454)",
+      "fc": 3,
+      "addr": 8448,
+      "qty": 7,
+      "slaveId": 100,
+      "interval": 500,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 8448,
+      "chartName": "Status 2100H-2106H (8448-8454) [8448]",
+      "logFile": "log_Status_2100H_2106H_8448_8454_.txt"
+    },
+    {
+      "name": "Display b001-b007 (1-7)",
+      "fc": 3,
+      "addr": 1,
+      "qty": 7,
+      "slaveId": 100,
+      "interval": 1000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 1,
+      "chartName": "Display b001-b007 (1-7) [1]",
+      "logFile": "log_Display_b001_b007_1_7_.txt"
+    },
+    {
+      "name": "Display b012-b017 (12-17)",
+      "fc": 3,
+      "addr": 12,
+      "qty": 6,
+      "slaveId": 100,
+      "interval": 1000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 12,
+      "chartName": "Display b012-b017 (12-17) [12]",
+      "logFile": "log_Display_b012_b017_12_17_.txt"
+    },
+    {
+      "name": "Drive temp b027 (27)",
+      "fc": 3,
+      "addr": 27,
+      "qty": 1,
+      "slaveId": 100,
+      "interval": 5000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 27,
+      "chartName": "Drive temp b027 (27) [27]",
+      "logFile": "log_Drive_temp_b027_27_.txt"
+    },
+    {
+      "name": "Program P041-P047 (41-47)",
+      "fc": 3,
+      "addr": 41,
+      "qty": 7,
+      "slaveId": 100,
+      "interval": 5000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 41,
+      "chartName": "Program P041-P047 (41-47) [41]",
+      "logFile": "log_Program_P041_P047_41_47_.txt"
+    },
+    {
+      "name": "Comms C121-C127 (121-127)",
+      "fc": 3,
+      "addr": 121,
+      "qty": 7,
+      "slaveId": 100,
+      "interval": 5000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 121,
+      "chartName": "Comms C121-C127 (121-127) [121]",
+      "logFile": "log_Comms_C121_C127_121_127_.txt"
+    }
+  ],
+  "activePoll": 0,
+  "condColors": {},
+  "scaling": {},
+  "valueNames": {},
+  "chartSeries": [],
+  "slaveBlocks": [],
+  "dashTheme": "modern",
+  "dashFx": true,
+  "dashBgColor": "#0d1117",
+  "dashPages": [
+    {
+      "id": 1,
+      "name": "PowerFlex 525",
+      "elements": [
+        {
+          "id": 1,
+          "value": 0,
+          "type": "statictext",
+          "x": 20,
+          "y": 10,
+          "w": 840,
+          "h": 30,
+          "text": "Exhaust fan EF-3  ·  PowerFlex 525  ·  Modbus RTU node 100, read-only",
+          "fontSize": 20,
+          "bold": true,
+          "color": "#e6eef8"
+        },
+        {
+          "id": 2,
+          "value": 0,
+          "type": "drive",
+          "x": 20,
+          "y": 50,
+          "w": 300,
+          "h": 160,
+          "label": "EF-3 PowerFlex 525",
+          "unit": "Hz",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "powerUnit": "kW",
+          "fbTimeout": 10,
+          "startVal": 18,
+          "stopVal": 1,
+          "resetVal": 8,
+          "resetBack": "",
+          "resetMs": 1000,
+          "items": [
+            {
+              "role": "run",
+              "name": "RUN",
+              "sourceType": "register",
+              "slaveId": 100,
+              "regType": "holdingRegisters",
+              "address": 8448,
+              "bit": 1
+            },
+            {
+              "role": "ready",
+              "name": "READY",
+              "sourceType": "register",
+              "slaveId": 100,
+              "regType": "holdingRegisters",
+              "address": 8448,
+              "bit": 0
+            },
+            {
+              "role": "atSp",
+              "name": "AT REF",
+              "sourceType": "register",
+              "slaveId": 100,
+              "regType": "holdingRegisters",
+              "address": 8448,
+              "bit": 8
+            },
+            {
+              "role": "warn",
+              "name": "WARN"
+            },
+            {
+              "role": "fault",
+              "name": "FAULT",
+              "sourceType": "register",
+              "slaveId": 100,
+              "regType": "holdingRegisters",
+              "address": 8448,
+              "bit": 7
+            },
+            {
+              "role": "hand",
+              "name": "HAND"
+            },
+            {
+              "role": "faultCode",
+              "name": "CODE",
+              "sourceType": "tag",
+              "tagName": "Error_code"
+            },
+            {
+              "role": "freq",
+              "name": "HZ",
+              "sourceType": "tag",
+              "tagName": "Out_Hz"
+            },
+            {
+              "role": "current",
+              "name": "A",
+              "sourceType": "tag",
+              "tagName": "Out_A"
+            },
+            {
+              "role": "power",
+              "name": "P",
+              "sourceType": "tag",
+              "tagName": "Power_kW"
+            },
+            {
+              "role": "speedAct",
+              "name": "SPEED",
+              "sourceType": "tag",
+              "tagName": "Out_Hz"
+            },
+            {
+              "role": "ref",
+              "name": "REF"
+            },
+            {
+              "role": "hours",
+              "name": "H"
+            },
+            {
+              "role": "runCmd",
+              "name": "RUN CMD"
+            },
+            {
+              "role": "resetCmd",
+              "name": "RESET"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "value": 0,
+          "type": "text",
+          "x": 20,
+          "y": 218,
+          "w": 145,
+          "h": 64,
+          "label": "Freq. command 2102H",
+          "unit": "Hz",
+          "decimals": 2,
+          "fontSize": 20,
+          "color": "#9fb3cc",
+          "sourceType": "tag",
+          "tagName": "FreqCmd_Hz"
+        },
+        {
+          "id": 4,
+          "value": 0,
+          "type": "text",
+          "x": 175,
+          "y": 218,
+          "w": 145,
+          "h": 64,
+          "label": "Output voltage 2106H",
+          "unit": "V",
+          "decimals": 1,
+          "fontSize": 20,
+          "color": "#9fb3cc",
+          "sourceType": "tag",
+          "tagName": "Out_V"
+        },
+        {
+          "id": 5,
+          "value": 0,
+          "type": "text",
+          "x": 20,
+          "y": 290,
+          "w": 145,
+          "h": 64,
+          "label": "DC bus 2105H",
+          "unit": "V",
+          "decimals": 0,
+          "fontSize": 20,
+          "color": "#9fb3cc",
+          "sourceType": "tag",
+          "tagName": "DCbus_V"
+        },
+        {
+          "id": 6,
+          "value": 0,
+          "type": "text",
+          "x": 175,
+          "y": 290,
+          "w": 145,
+          "h": 64,
+          "label": "Drive temp b027",
+          "unit": "°C",
+          "decimals": 0,
+          "fontSize": 20,
+          "color": "#9fb3cc",
+          "sourceType": "tag",
+          "tagName": "Drive_temp"
+        },
+        {
+          "id": 7,
+          "value": 0,
+          "type": "bitword",
+          "x": 340,
+          "y": 50,
+          "w": 300,
+          "h": 170,
+          "label": "Logic Status 2100H",
+          "sourceType": "register",
+          "slaveId": 100,
+          "regType": "holdingRegisters",
+          "address": 8448,
+          "wsize": 16,
+          "wordOrder": "hl",
+          "view": "all",
+          "bitCols": 2,
+          "showNums": true,
+          "emptyText": "",
+          "bits": [
+            {
+              "bit": 0,
+              "name": "Ready",
+              "kind": "ok"
+            },
+            {
+              "bit": 1,
+              "name": "Active (run)",
+              "kind": "ok"
+            },
+            {
+              "bit": 2,
+              "name": "Cmd forward",
+              "kind": "info"
+            },
+            {
+              "bit": 3,
+              "name": "Rot. forward",
+              "kind": "info"
+            },
+            {
+              "bit": 4,
+              "name": "Accelerating",
+              "kind": "info"
+            },
+            {
+              "bit": 5,
+              "name": "Decelerating",
+              "kind": "info"
+            },
+            {
+              "bit": 7,
+              "name": "Faulted",
+              "kind": "alarm"
+            },
+            {
+              "bit": 8,
+              "name": "At reference",
+              "kind": "ok"
+            },
+            {
+              "bit": 9,
+              "name": "Freq by comm",
+              "kind": "info"
+            },
+            {
+              "bit": 10,
+              "name": "Cmd by comm",
+              "kind": "info"
+            },
+            {
+              "bit": 11,
+              "name": "Params locked",
+              "kind": "warn"
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "value": 0,
+          "type": "multistate",
+          "x": 340,
+          "y": 228,
+          "w": 145,
+          "h": 64,
+          "label": "Error code 2101H",
+          "states": "0=No Fault:#3fd28a,2=Auxiliary Input:#f85149,3=Power Loss:#f85149,4=Undervoltage:#f85149,5=Overvoltage:#f85149,6=Motor Stalled:#f85149,7=Motor Overload:#f85149,8=Heatsink Overtemp:#f85149,9=Control Overtemp:#f85149,12=HW Overcurrent:#f85149,13=Ground Fault:#f85149,15=Load Loss:#f85149,21=Output Phase Loss:#f85149,29=Analog Input Loss:#f85149,33=Auto Restart Tries:#f85149,38=Phase U to Ground:#f85149,39=Phase V to Ground:#f85149,40=Phase W to Ground:#f85149,41=Phase UV Short:#f85149,42=Phase UW Short:#f85149,43=Phase VW Short:#f85149,48=Params Defaulted:#f85149,59=Safety Open:#f85149,63=SW Overcurrent:#f85149,64=Drive Overload:#f85149,70=Power Unit Fail:#f85149,71=DSI Network Loss:#f85149,72=Opt Network Loss:#f85149,73=EN/IP Network Loss:#f85149,80=AutoTune Fail:#f85149,81=DSI Comm Loss:#f85149,82=Opt Comm Loss:#f85149,83=EN/IP Comm Loss:#f85149,91=Encoder Loss:#f85149,94=Function Loss:#f85149,100=Param Checksum:#f85149,101=External Storage:#f85149,105=C Connect Err:#f85149,106=Incompat C-P:#f85149,107=Unrecognized C-P:#f85149,109=Mismatched C-P:#f85149,110=Keypad Membrane:#f85149,111=Safety Hardware:#f85149,114=uP Failure:#f85149,122=I/O Board Fail:#f85149,125=Flash Update Req:#f85149,126=Non Recoverable:#f85149,127=DSI Flash Update Req:#f85149",
+          "sourceType": "tag",
+          "tagName": "Error_code"
+        },
+        {
+          "id": 9,
+          "value": 0,
+          "type": "multistate",
+          "x": 495,
+          "y": 228,
+          "w": 145,
+          "h": 64,
+          "label": "Fault 1 code b007",
+          "states": "0=No Fault:#3fd28a,2=Auxiliary Input:#f85149,3=Power Loss:#f85149,4=Undervoltage:#f85149,5=Overvoltage:#f85149,6=Motor Stalled:#f85149,7=Motor Overload:#f85149,8=Heatsink Overtemp:#f85149,9=Control Overtemp:#f85149,12=HW Overcurrent:#f85149,13=Ground Fault:#f85149,15=Load Loss:#f85149,21=Output Phase Loss:#f85149,29=Analog Input Loss:#f85149,33=Auto Restart Tries:#f85149,38=Phase U to Ground:#f85149,39=Phase V to Ground:#f85149,40=Phase W to Ground:#f85149,41=Phase UV Short:#f85149,42=Phase UW Short:#f85149,43=Phase VW Short:#f85149,48=Params Defaulted:#f85149,59=Safety Open:#f85149,63=SW Overcurrent:#f85149,64=Drive Overload:#f85149,70=Power Unit Fail:#f85149,71=DSI Network Loss:#f85149,72=Opt Network Loss:#f85149,73=EN/IP Network Loss:#f85149,80=AutoTune Fail:#f85149,81=DSI Comm Loss:#f85149,82=Opt Comm Loss:#f85149,83=EN/IP Comm Loss:#f85149,91=Encoder Loss:#f85149,94=Function Loss:#f85149,100=Param Checksum:#f85149,101=External Storage:#f85149,105=C Connect Err:#f85149,106=Incompat C-P:#f85149,107=Unrecognized C-P:#f85149,109=Mismatched C-P:#f85149,110=Keypad Membrane:#f85149,111=Safety Hardware:#f85149,114=uP Failure:#f85149,122=I/O Board Fail:#f85149,125=Flash Update Req:#f85149,126=Non Recoverable:#f85149,127=DSI Flash Update Req:#f85149",
+          "sourceType": "tag",
+          "tagName": "Fault1_code"
+        },
+        {
+          "id": 10,
+          "value": 0,
+          "type": "multistate",
+          "x": 340,
+          "y": 300,
+          "w": 145,
+          "h": 64,
+          "label": "Start in use b012",
+          "states": "1=Keypad:#f0c040,2=DigIn TrmBlk:#f0c040,3=Serial/DSI:#3fd28a,4=Network Opt:#f0c040,5=EtherNet/IP:#f0c040",
+          "sourceType": "tag",
+          "tagName": "Start_from"
+        },
+        {
+          "id": 11,
+          "value": 0,
+          "type": "multistate",
+          "x": 495,
+          "y": 300,
+          "w": 145,
+          "h": 64,
+          "label": "Freq. in use b012",
+          "states": "0=Other:#f0c040,1=Drive Pot:#f0c040,2=Keypad:#f0c040,3=Serial/DSI:#3fd28a,4=Network Opt:#f0c040,5=0-10V Input:#f0c040,6=4-20mA Input:#f0c040,7=Preset Freq:#f0c040,8=Anlg In Mult:#f0c040,9=MOP:#f0c040,10=Pulse Input:#f0c040,11=PID1 Output:#f0c040,12=PID2 Output:#f0c040,13=Step Logic:#f0c040,14=Encoder:#f0c040,15=EtherNet/IP:#f0c040,16=Positioning:#f0c040",
+          "sourceType": "tag",
+          "tagName": "Freq_from"
+        },
+        {
+          "id": 12,
+          "value": 0,
+          "type": "statictext",
+          "x": 660,
+          "y": 50,
+          "w": 200,
+          "h": 24,
+          "text": "Sources and RS-485 port",
+          "fontSize": 15,
+          "bold": true,
+          "color": "#9fb3cc"
+        },
+        {
+          "id": 13,
+          "value": 0,
+          "type": "multistate",
+          "x": 660,
+          "y": 78,
+          "w": 200,
+          "h": 42,
+          "label": "Start Source 1 P046",
+          "states": "1=Keypad:#f0c040,2=DigIn TrmBlk:#f0c040,3=Serial/DSI:#3fd28a,4=Network Opt:#f0c040,5=EtherNet/IP:#f0c040",
+          "sourceType": "tag",
+          "tagName": "Start_src"
+        },
+        {
+          "id": 14,
+          "value": 0,
+          "type": "multistate",
+          "x": 660,
+          "y": 122,
+          "w": 200,
+          "h": 42,
+          "label": "Speed Ref 1 P047",
+          "states": "0=Other:#f0c040,1=Drive Pot:#f0c040,2=Keypad:#f0c040,3=Serial/DSI:#3fd28a,4=Network Opt:#f0c040,5=0-10V Input:#f0c040,6=4-20mA Input:#f0c040,7=Preset Freq:#f0c040,8=Anlg In Mult:#f0c040,9=MOP:#f0c040,10=Pulse Input:#f0c040,11=PID1 Output:#f0c040,12=PID2 Output:#f0c040,13=Step Logic:#f0c040,14=Encoder:#f0c040,15=EtherNet/IP:#f0c040,16=Positioning:#f0c040",
+          "sourceType": "tag",
+          "tagName": "Speed_ref"
+        },
+        {
+          "id": 15,
+          "value": 0,
+          "type": "text",
+          "x": 660,
+          "y": 166,
+          "w": 95,
+          "h": 64,
+          "label": "Node C124",
+          "unit": "",
+          "decimals": 0,
+          "fontSize": 20,
+          "color": "#9fb3cc",
+          "sourceType": "tag",
+          "tagName": "Node_addr"
+        },
+        {
+          "id": 16,
+          "value": 0,
+          "type": "multistate",
+          "x": 765,
+          "y": 166,
+          "w": 95,
+          "h": 64,
+          "label": "Data rate C123",
+          "states": "0=1200:#9fb3cc,1=2400:#9fb3cc,2=4800:#9fb3cc,3=9600:#9fb3cc,4=19200:#9fb3cc,5=38400:#9fb3cc",
+          "sourceType": "tag",
+          "tagName": "Data_rate"
+        },
+        {
+          "id": 17,
+          "value": 0,
+          "type": "multistate",
+          "x": 660,
+          "y": 238,
+          "w": 200,
+          "h": 42,
+          "label": "Format C127",
+          "states": "0=RTU 8-N-1:#9fb3cc,1=RTU 8-E-1:#9fb3cc,2=RTU 8-O-1:#9fb3cc,3=RTU 8-N-2:#9fb3cc,4=RTU 8-E-2:#9fb3cc,5=RTU 8-O-2:#9fb3cc",
+          "sourceType": "tag",
+          "tagName": "Format"
+        },
+        {
+          "id": 18,
+          "value": 0,
+          "type": "multistate",
+          "x": 660,
+          "y": 282,
+          "w": 95,
+          "h": 64,
+          "label": "Comm loss C125",
+          "states": "0=Fault:#3fd28a,1=Coast Stop:#3fd28a,2=Stop:#3fd28a,3=Continu Last:#f0c040",
+          "sourceType": "tag",
+          "tagName": "Loss_action"
+        },
+        {
+          "id": 19,
+          "value": 0,
+          "type": "text",
+          "x": 765,
+          "y": 282,
+          "w": 95,
+          "h": 64,
+          "label": "After C126",
+          "unit": "s",
+          "decimals": 1,
+          "fontSize": 20,
+          "color": "#9fb3cc",
+          "sourceType": "tag",
+          "tagName": "Loss_time_s"
+        },
+        {
+          "id": 20,
+          "value": 0,
+          "type": "multistate",
+          "x": 660,
+          "y": 354,
+          "w": 200,
+          "h": 42,
+          "label": "Write mode C121",
+          "states": "0=Save (EEPROM):#f0c040,1=RAM only:#3fd28a",
+          "sourceType": "tag",
+          "tagName": "Write_mode"
+        },
+        {
+          "id": 21,
+          "value": 0,
+          "type": "multitend",
+          "x": 20,
+          "y": 404,
+          "w": 840,
+          "h": 140,
+          "label": "Output frequency 2103H and frequency command 2102H (Hz)",
+          "maxPoints": 1200,
+          "decimals": 2,
+          "sampleMs": 500,
+          "items": [
+            {
+              "name": "Output 2103H",
+              "sourceType": "tag",
+              "tagName": "Out_Hz",
+              "color": "#00d4aa",
+              "value": 0
+            },
+            {
+              "name": "Command 2102H",
+              "sourceType": "tag",
+              "tagName": "FreqCmd_Hz",
+              "color": "#f0c040",
+              "value": 0
+            }
+          ],
+          "yMin": 0,
+          "yMax": 60
+        }
+      ]
+    }
+  ],
+  "tags": [
+    {
+      "name": "Logic_status",
+      "type": "register",
+      "slaveId": 100,
+      "regType": "holdingRegisters",
+      "address": 8448,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "Logic Status, velocity bits: 0 Ready, 1 Active, 7 Faulted, 8 At Reference, 9 / 10 controlled by comm (2100H, decimal 8448)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Error_code",
+      "type": "register",
+      "slaveId": 100,
+      "regType": "holdingRegisters",
+      "address": 8449,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "Drive Error Code: 0 No Fault, 81 DSI Communication Loss (2101H, decimal 8449)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "FreqCmd_Hz",
+      "type": "register",
+      "slaveId": 100,
+      "regType": "holdingRegisters",
+      "address": 8450,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "Frequency Command, 0.01 Hz (2102H, decimal 8450)",
+      "scale": 0.01,
+      "offset": 0
+    },
+    {
+      "name": "Out_Hz",
+      "type": "register",
+      "slaveId": 100,
+      "regType": "holdingRegisters",
+      "address": 8451,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "Output Frequency, 0.01 Hz (2103H, decimal 8451)",
+      "scale": 0.01,
+      "offset": 0
+    },
+    {
+      "name": "Out_A",
+      "type": "register",
+      "slaveId": 100,
+      "regType": "holdingRegisters",
+      "address": 8452,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "Output Current, 0.01 A (2104H, decimal 8452)",
+      "scale": 0.01,
+      "offset": 0
+    },
+    {
+      "name": "DCbus_V",
+      "type": "register",
+      "slaveId": 100,
+      "regType": "holdingRegisters",
+      "address": 8453,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "DC-Bus Voltage, 1 V (2105H, decimal 8453)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Out_V",
+      "type": "register",
+      "slaveId": 100,
+      "regType": "holdingRegisters",
+      "address": 8454,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "Output Voltage, 0.1 V (2106H, decimal 8454)",
+      "scale": 0.1,
+      "offset": 0
+    },
+    {
+      "name": "Fault1_code",
+      "type": "register",
+      "slaveId": 100,
+      "regType": "holdingRegisters",
+      "address": 7,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "b007 Fault 1 Code, the most recent fault (register 7)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Ctrl_source",
+      "type": "register",
+      "slaveId": 100,
+      "regType": "holdingRegisters",
+      "address": 12,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "b012 Control Source: last digit start source, two before it frequency source (033 = Serial/DSI) (register 12)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Speed_pct",
+      "type": "register",
+      "slaveId": 100,
+      "regType": "holdingRegisters",
+      "address": 16,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "b016 Output Speed, 0.1 % of P044 (register 16)",
+      "scale": 0.1,
+      "offset": 0
+    },
+    {
+      "name": "Power_kW",
+      "type": "register",
+      "slaveId": 100,
+      "regType": "holdingRegisters",
+      "address": 17,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "b017 Output Power, 0.01 kW (register 17)",
+      "scale": 0.01,
+      "offset": 0
+    },
+    {
+      "name": "Drive_temp",
+      "type": "register",
+      "slaveId": 100,
+      "regType": "holdingRegisters",
+      "address": 27,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "b027 Drive Temp, 1 degC (register 27)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Accel_s",
+      "type": "register",
+      "slaveId": 100,
+      "regType": "holdingRegisters",
+      "address": 41,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "P041 Accel Time 1, 0.01 s (register 41)",
+      "scale": 0.01,
+      "offset": 0
+    },
+    {
+      "name": "Decel_s",
+      "type": "register",
+      "slaveId": 100,
+      "regType": "holdingRegisters",
+      "address": 42,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "P042 Decel Time 1, 0.01 s (register 42)",
+      "scale": 0.01,
+      "offset": 0
+    },
+    {
+      "name": "Max_Hz",
+      "type": "register",
+      "slaveId": 100,
+      "regType": "holdingRegisters",
+      "address": 44,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "P044 Maximum Freq, 0.01 Hz (register 44)",
+      "scale": 0.01,
+      "offset": 0
+    },
+    {
+      "name": "Start_src",
+      "type": "register",
+      "slaveId": 100,
+      "regType": "holdingRegisters",
+      "address": 46,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "P046 Start Source 1: 3 = Serial/DSI (register 46)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Speed_ref",
+      "type": "register",
+      "slaveId": 100,
+      "regType": "holdingRegisters",
+      "address": 47,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "P047 Speed Reference1: 3 = Serial/DSI (register 47)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Write_mode",
+      "type": "register",
+      "slaveId": 100,
+      "regType": "holdingRegisters",
+      "address": 121,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "C121 Comm Write Mode: 0 Save (EEPROM), 1 RAM only (register 121)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Data_rate",
+      "type": "register",
+      "slaveId": 100,
+      "regType": "holdingRegisters",
+      "address": 123,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "C123 RS485 Data Rate: 3 = 9600 (register 123)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Node_addr",
+      "type": "register",
+      "slaveId": 100,
+      "regType": "holdingRegisters",
+      "address": 124,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "C124 RS485 Node Addr (register 124)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Loss_action",
+      "type": "register",
+      "slaveId": 100,
+      "regType": "holdingRegisters",
+      "address": 125,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "C125 Comm Loss Action: 0 Fault (register 125)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Loss_time_s",
+      "type": "register",
+      "slaveId": 100,
+      "regType": "holdingRegisters",
+      "address": 126,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "C126 Comm Loss Time, 0.1 s (register 126)",
+      "scale": 0.1,
+      "offset": 0
+    },
+    {
+      "name": "Format",
+      "type": "register",
+      "slaveId": 100,
+      "regType": "holdingRegisters",
+      "address": 127,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "description": "C127 RS485 Format: 0 = RTU 8-N-1 (register 127)",
+      "scale": 1,
+      "offset": 0
+    },
+    {
+      "name": "Start_from",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "b012 last digit, by the script: the start source in use"
+    },
+    {
+      "name": "Freq_from",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "b012 digits 2-3, by the script: the frequency source in use"
+    },
+    {
+      "name": "Faulted",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "2100H bit 7, by the script"
+    }
+  ],
+  "script": "(* PowerFlex 525: b012 Control Source is read digit by digit.          *)\n(* Last digit = start source, the two before it = frequency source:    *)\n(* 011 = Keypad + Drive Pot (factory), 033 = Serial/DSI for both.       *)\nStart_from := Ctrl_source MOD 10;\nFreq_from := ((Ctrl_source MOD 1000) - Start_from) / 10;\n(* 2100H bit 7 = Faulted *)\nFaulted := ((Logic_status MOD 256) - (Logic_status MOD 128)) / 128;\n",
+  "scriptInterval": "1000",
+  "historianLogging": {
+    "registers": [],
+    "tags": []
+  },
+  "saved": "2026-12-15T12:00:00.000Z"
+}
