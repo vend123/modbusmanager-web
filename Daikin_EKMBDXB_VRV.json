@@ -1,0 +1,1327 @@
+{
+  "version": 2,
+  "polls": [
+    {
+      "name": "Interface status, connected, comm errors (30001-30009)",
+      "fc": 4,
+      "addr": 0,
+      "qty": 9,
+      "slaveId": 1,
+      "interval": 2000,
+      "disabled": false,
+      "addrBase": 0,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 0,
+      "chartName": "Interface status, connected, comm errors (30001-30009) [0]",
+      "logFile": "log_Interface_status_connected_comm_errors_30001_30009_.txt"
+    },
+    {
+      "name": "1-00, 1-01 capability and limits (31001-31006)",
+      "fc": 4,
+      "addr": 1000,
+      "qty": 6,
+      "slaveId": 1,
+      "interval": 30000,
+      "disabled": false,
+      "addrBase": 0,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 1000,
+      "chartName": "1-00, 1-01 capability and limits (31001-31006) [1000]",
+      "logFile": "log_1_00_1_01_capability_and_limits_31001_31006_.txt"
+    },
+    {
+      "name": "2-00 capability and limits (31049-31051)",
+      "fc": 4,
+      "addr": 1048,
+      "qty": 3,
+      "slaveId": 1,
+      "interval": 30000,
+      "disabled": false,
+      "addrBase": 0,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 1048,
+      "chartName": "2-00 capability and limits (31049-31051) [1048]",
+      "logFile": "log_2_00_capability_and_limits_31049_31051_.txt"
+    },
+    {
+      "name": "1-00, 1-01 status (32001-32012)",
+      "fc": 4,
+      "addr": 2000,
+      "qty": 12,
+      "slaveId": 1,
+      "interval": 1000,
+      "disabled": false,
+      "addrBase": 0,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 2000,
+      "chartName": "1-00, 1-01 status (32001-32012) [2000]",
+      "logFile": "log_1_00_1_01_status_32001_32012_.txt"
+    },
+    {
+      "name": "2-00 status (32097-32102)",
+      "fc": 4,
+      "addr": 2096,
+      "qty": 6,
+      "slaveId": 1,
+      "interval": 1000,
+      "disabled": false,
+      "addrBase": 0,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 2096,
+      "chartName": "2-00 status (32097-32102) [2096]",
+      "logFile": "log_2_00_status_32097_32102_.txt"
+    },
+    {
+      "name": "1-00, 1-01 error codes (33601-33604)",
+      "fc": 4,
+      "addr": 3600,
+      "qty": 4,
+      "slaveId": 1,
+      "interval": 2000,
+      "disabled": false,
+      "addrBase": 0,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 3600,
+      "chartName": "1-00, 1-01 error codes (33601-33604) [3600]",
+      "logFile": "log_1_00_1_01_error_codes_33601_33604_.txt"
+    },
+    {
+      "name": "2-00 error code (33633-33634)",
+      "fc": 4,
+      "addr": 3632,
+      "qty": 2,
+      "slaveId": 1,
+      "interval": 2000,
+      "disabled": false,
+      "addrBase": 0,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 3632,
+      "chartName": "2-00 error code (33633-33634) [3632]",
+      "logFile": "log_2_00_error_code_33633_33634_.txt"
+    },
+    {
+      "name": "Central forced off (41001)",
+      "fc": 3,
+      "addr": 1000,
+      "qty": 1,
+      "slaveId": 1,
+      "interval": 2000,
+      "disabled": false,
+      "addrBase": 0,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 1000,
+      "chartName": "Central forced off (41001) [1000]",
+      "logFile": "log_Central_forced_off_41001_.txt"
+    },
+    {
+      "name": "1-00, 1-01 commands (42001-42006)",
+      "fc": 3,
+      "addr": 2000,
+      "qty": 6,
+      "slaveId": 1,
+      "interval": 1000,
+      "disabled": false,
+      "addrBase": 0,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 2000,
+      "chartName": "1-00, 1-01 commands (42001-42006) [2000]",
+      "logFile": "log_1_00_1_01_commands_42001_42006_.txt"
+    },
+    {
+      "name": "2-00 commands (42049-42051)",
+      "fc": 3,
+      "addr": 2048,
+      "qty": 3,
+      "slaveId": 1,
+      "interval": 1000,
+      "disabled": false,
+      "addrBase": 0,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 2048,
+      "chartName": "2-00 commands (42049-42051) [2048]",
+      "logFile": "log_2_00_commands_42049_42051_.txt"
+    }
+  ],
+  "activePoll": 0,
+  "condColors": {},
+  "scaling": {},
+  "valueNames": {},
+  "chartSeries": [],
+  "slaveBlocks": [],
+  "dashTheme": "modern",
+  "dashFx": true,
+  "dashBgColor": "#0d1117",
+  "dashPages": [
+    {
+      "id": 1,
+      "name": "Daikin DIII",
+      "elements": [
+        {
+          "id": 1,
+          "value": 0,
+          "type": "statictext",
+          "x": 20,
+          "y": 10,
+          "w": 840,
+          "h": 30,
+          "text": "Daikin EKMBDXB7V1  ·  Modbus RTU slave 1  ·  DIII groups 1-00, 1-01, 2-00",
+          "fontSize": 20,
+          "bold": true,
+          "color": "#e6eef8"
+        },
+        {
+          "id": 2,
+          "value": 0,
+          "type": "indoor",
+          "x": 20,
+          "y": 48,
+          "w": 270,
+          "h": 214,
+          "label": "Office  ·  1-00",
+          "unit": "°C",
+          "decimals": 1,
+          "scale": 1,
+          "step": 0.5,
+          "min": 18,
+          "max": 32,
+          "modes": "0=Fan,1=Heat,2=Cool,3=Auto,7=Dry",
+          "fans": "",
+          "occs": "",
+          "onCmd": 1,
+          "offCmd": 0,
+          "items": [
+            {
+              "role": "onoff",
+              "name": "On/Off 32001.0",
+              "sourceType": "tag",
+              "tagName": "G1_00_On"
+            },
+            {
+              "role": "onoffCmd",
+              "name": "On/Off command 42001",
+              "sourceType": "tag",
+              "tagName": "G1_00_OnCmd"
+            },
+            {
+              "role": "temp",
+              "name": "Room 32005",
+              "sourceType": "tag",
+              "tagName": "G1_00_Room"
+            },
+            {
+              "role": "sp",
+              "name": "Setpoint 42003",
+              "sourceType": "tag",
+              "tagName": "G1_00_SPCmd"
+            },
+            {
+              "role": "mode",
+              "name": "Mode 32002 bits 3-0",
+              "sourceType": "tag",
+              "tagName": "G1_00_Mode"
+            },
+            {
+              "role": "modeCmd",
+              "name": "Mode command 42002",
+              "sourceType": "tag",
+              "tagName": "G1_00_ModeCmd"
+            },
+            {
+              "role": "alarm",
+              "name": "Error 33602.8",
+              "sourceType": "tag",
+              "tagName": "G1_00_Error"
+            },
+            {
+              "role": "filter",
+              "name": "Filter sign 32002 bits 7-4",
+              "sourceType": "tag",
+              "tagName": "G1_00_Filter"
+            },
+            {
+              "role": "thermo",
+              "name": "Thermo 32001.7",
+              "sourceType": "tag",
+              "tagName": "G1_00_Thermo"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "value": 0,
+          "type": "multistate",
+          "x": 20,
+          "y": 270,
+          "w": 130,
+          "h": 62,
+          "label": "Error code 33601",
+          "states": "12336=00 none:#3fd28a,17207=C7:#f85149",
+          "sourceType": "tag",
+          "tagName": "G1_00_ErrCode"
+        },
+        {
+          "id": 4,
+          "value": 0,
+          "type": "multistate",
+          "x": 160,
+          "y": 270,
+          "w": 130,
+          "h": 62,
+          "label": "Fan 32001 b14-12",
+          "states": "0=Auto:#9fb3cc,1=Low:#58a6ff,3=Medium:#58a6ff,5=High:#58a6ff",
+          "sourceType": "tag",
+          "tagName": "G1_00_Fan"
+        },
+        {
+          "id": 5,
+          "value": 0,
+          "type": "indoor",
+          "x": 305,
+          "y": 48,
+          "w": 270,
+          "h": 214,
+          "label": "Meeting room  ·  1-01",
+          "unit": "°C",
+          "decimals": 1,
+          "scale": 1,
+          "step": 0.5,
+          "min": 18,
+          "max": 32,
+          "modes": "0=Fan,1=Heat,2=Cool,3=Auto,7=Dry",
+          "fans": "",
+          "occs": "",
+          "onCmd": 1,
+          "offCmd": 0,
+          "items": [
+            {
+              "role": "onoff",
+              "name": "On/Off 32007.0",
+              "sourceType": "tag",
+              "tagName": "G1_01_On"
+            },
+            {
+              "role": "onoffCmd",
+              "name": "On/Off command 42004",
+              "sourceType": "tag",
+              "tagName": "G1_01_OnCmd"
+            },
+            {
+              "role": "temp",
+              "name": "Room 32011",
+              "sourceType": "tag",
+              "tagName": "G1_01_Room"
+            },
+            {
+              "role": "sp",
+              "name": "Setpoint 42006",
+              "sourceType": "tag",
+              "tagName": "G1_01_SPCmd"
+            },
+            {
+              "role": "mode",
+              "name": "Mode 32008 bits 3-0",
+              "sourceType": "tag",
+              "tagName": "G1_01_Mode"
+            },
+            {
+              "role": "modeCmd",
+              "name": "Mode command 42005",
+              "sourceType": "tag",
+              "tagName": "G1_01_ModeCmd"
+            },
+            {
+              "role": "alarm",
+              "name": "Error 33604.8",
+              "sourceType": "tag",
+              "tagName": "G1_01_Error"
+            },
+            {
+              "role": "filter",
+              "name": "Filter sign 32008 bits 7-4",
+              "sourceType": "tag",
+              "tagName": "G1_01_Filter"
+            },
+            {
+              "role": "thermo",
+              "name": "Thermo 32007.7",
+              "sourceType": "tag",
+              "tagName": "G1_01_Thermo"
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "value": 0,
+          "type": "multistate",
+          "x": 305,
+          "y": 270,
+          "w": 130,
+          "h": 62,
+          "label": "Error code 33603",
+          "states": "12336=00 none:#3fd28a,17207=C7:#f85149",
+          "sourceType": "tag",
+          "tagName": "G1_01_ErrCode"
+        },
+        {
+          "id": 7,
+          "value": 0,
+          "type": "multistate",
+          "x": 445,
+          "y": 270,
+          "w": 130,
+          "h": 62,
+          "label": "Fan 32007 b14-12",
+          "states": "0=Auto:#9fb3cc,1=Low:#58a6ff,3=Medium:#58a6ff,5=High:#58a6ff",
+          "sourceType": "tag",
+          "tagName": "G1_01_Fan"
+        },
+        {
+          "id": 8,
+          "value": 0,
+          "type": "indoor",
+          "x": 590,
+          "y": 48,
+          "w": 270,
+          "h": 214,
+          "label": "Server room  ·  2-00",
+          "unit": "°C",
+          "decimals": 1,
+          "scale": 1,
+          "step": 0.5,
+          "min": 18,
+          "max": 32,
+          "modes": "0=Fan,2=Cool,7=Dry",
+          "fans": "",
+          "occs": "",
+          "onCmd": 1,
+          "offCmd": 0,
+          "items": [
+            {
+              "role": "onoff",
+              "name": "On/Off 32097.0",
+              "sourceType": "tag",
+              "tagName": "G2_00_On"
+            },
+            {
+              "role": "onoffCmd",
+              "name": "On/Off command 42049",
+              "sourceType": "tag",
+              "tagName": "G2_00_OnCmd"
+            },
+            {
+              "role": "temp",
+              "name": "Room 32101",
+              "sourceType": "tag",
+              "tagName": "G2_00_Room"
+            },
+            {
+              "role": "sp",
+              "name": "Setpoint 42051",
+              "sourceType": "tag",
+              "tagName": "G2_00_SPCmd"
+            },
+            {
+              "role": "mode",
+              "name": "Mode 32098 bits 3-0",
+              "sourceType": "tag",
+              "tagName": "G2_00_Mode"
+            },
+            {
+              "role": "modeCmd",
+              "name": "Mode command 42050",
+              "sourceType": "tag",
+              "tagName": "G2_00_ModeCmd"
+            },
+            {
+              "role": "alarm",
+              "name": "Error 33634.8",
+              "sourceType": "tag",
+              "tagName": "G2_00_Error"
+            },
+            {
+              "role": "filter",
+              "name": "Filter sign 32098 bits 7-4",
+              "sourceType": "tag",
+              "tagName": "G2_00_Filter"
+            },
+            {
+              "role": "thermo",
+              "name": "Thermo 32097.7",
+              "sourceType": "tag",
+              "tagName": "G2_00_Thermo"
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "value": 0,
+          "type": "multistate",
+          "x": 590,
+          "y": 270,
+          "w": 130,
+          "h": 62,
+          "label": "Error code 33633",
+          "states": "12336=00 none:#3fd28a,17207=C7:#f85149",
+          "sourceType": "tag",
+          "tagName": "G2_00_ErrCode"
+        },
+        {
+          "id": 10,
+          "value": 0,
+          "type": "multistate",
+          "x": 730,
+          "y": 270,
+          "w": 130,
+          "h": 62,
+          "label": "Fan 32097 b14-12",
+          "states": "0=Auto:#9fb3cc,1=Low:#58a6ff,3=Medium:#58a6ff,5=High:#58a6ff",
+          "sourceType": "tag",
+          "tagName": "G2_00_Fan"
+        },
+        {
+          "id": 11,
+          "value": 0,
+          "type": "multistate",
+          "x": 20,
+          "y": 340,
+          "w": 200,
+          "h": 58,
+          "label": "Interface 30001 bit 0",
+          "states": "0=Busy (discovery):#f0c040,1=Ready:#3fd28a",
+          "sourceType": "tag",
+          "tagName": "IF_Ready"
+        },
+        {
+          "id": 12,
+          "value": 0,
+          "type": "multistate",
+          "x": 233,
+          "y": 340,
+          "w": 200,
+          "h": 58,
+          "label": "Other DIII device 30001 bit 1",
+          "states": "0=None:#3fd28a,1=Yes, no lock / forced off:#f0c040",
+          "sourceType": "tag",
+          "tagName": "Other_DIII"
+        },
+        {
+          "id": 13,
+          "value": 0,
+          "type": "multistate",
+          "x": 446,
+          "y": 340,
+          "w": 200,
+          "h": 58,
+          "label": "Central forced off 41001",
+          "states": "0=Not active:#3fd28a,1=Forced off:#f85149",
+          "sourceType": "tag",
+          "tagName": "Forced_Off"
+        },
+        {
+          "id": 14,
+          "value": 0,
+          "type": "multistate",
+          "x": 659,
+          "y": 340,
+          "w": 201,
+          "h": 58,
+          "label": "Comm. errors 30006 / 1-xx",
+          "states": "0=None:#3fd28a",
+          "sourceType": "tag",
+          "tagName": "CommErr_1"
+        },
+        {
+          "id": 15,
+          "value": 0,
+          "type": "multitend",
+          "x": 20,
+          "y": 406,
+          "w": 840,
+          "h": 134,
+          "label": "Room temperature 32005 / 32011 / 32101 (°C)",
+          "maxPoints": 1200,
+          "decimals": 1,
+          "sampleMs": 2000,
+          "items": [
+            {
+              "name": "Office 1-00",
+              "sourceType": "tag",
+              "tagName": "G1_00_Room",
+              "color": "#f0c040",
+              "value": 0
+            },
+            {
+              "name": "Meeting room 1-01",
+              "sourceType": "tag",
+              "tagName": "G1_01_Room",
+              "color": "#3fd28a",
+              "value": 0
+            },
+            {
+              "name": "Server room 2-00",
+              "sourceType": "tag",
+              "tagName": "G2_00_Room",
+              "color": "#58a6ff",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "tags": [
+    {
+      "name": "IF_Status",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 0,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "bit 0 interface 0 Busy / 1 Ready, bit 1 other DIII device exists (30001, wire 0)"
+    },
+    {
+      "name": "Connected_1",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 1,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "connected bits 1-00 (bit 0) .. 1-15 (bit 15) (30002, wire 1)"
+    },
+    {
+      "name": "Connected_2",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 2,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "connected bits 2-00 (bit 0) .. 2-15 (bit 15) (30003, wire 2)"
+    },
+    {
+      "name": "CommErr_1",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 5,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "communication error bits 1-00 .. 1-15 (30006, wire 5)"
+    },
+    {
+      "name": "CommErr_2",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 6,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "communication error bits 2-00 .. 2-15 (30007, wire 6)"
+    },
+    {
+      "name": "Forced_Off",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 1000,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "bit 0 central forced off for all units (only without another DIII device) (41001, wire 1000)"
+    },
+    {
+      "name": "IF_Ready",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "interface ready: 30001 bit 0"
+    },
+    {
+      "name": "Other_DIII",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "another DIII device (iTM ...) exists: 30001 bit 1; lock and forced off not available"
+    },
+    {
+      "name": "G1_00_Status",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 2000,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "1-00 Office: On/Off bit 0, thermo bit 7, fan direction 10-8, fan speed 14-12 (32001, wire 2000)"
+    },
+    {
+      "name": "G1_00_ModeReg",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 2001,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "1-00: mode setting bits 3-0, filter sign 7-4, operation status 11-8 (32002, wire 2001)"
+    },
+    {
+      "name": "G1_00_SP",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 2002,
+      "dataType": "int16",
+      "wordOrder": "big",
+      "scale": 0.1,
+      "offset": 0,
+      "description": "1-00: setpoint °C, x10 signed (32003, wire 2002)"
+    },
+    {
+      "name": "G1_00_Room",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 2004,
+      "dataType": "int16",
+      "wordOrder": "big",
+      "scale": 0.1,
+      "offset": 0,
+      "description": "1-00: room (suction) temperature °C, x10 signed (32005, wire 2004)"
+    },
+    {
+      "name": "G1_00_ErrCode",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 3600,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "1-00: error code as two ASCII characters, 12336 = \"00\" no error (33601, wire 3600)"
+    },
+    {
+      "name": "G1_00_ErrStat",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 3601,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "1-00: bit 8 error, bit 9 alarm, bit 10 warning (33602, wire 3601)"
+    },
+    {
+      "name": "G1_00_OnCmd",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 2000,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "1-00: write 1 On / 0 Off (fan control flag 0); sent only when the value changes (42001, wire 2000)"
+    },
+    {
+      "name": "G1_00_ModeCmd",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 2001,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "1-00: write the mode 0 Fan, 1 Heating, 2 Cooling, 3 Auto, 7 Dry (42002, wire 2001)"
+    },
+    {
+      "name": "G1_00_SPCmd",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 2002,
+      "dataType": "int16",
+      "wordOrder": "big",
+      "scale": 0.1,
+      "offset": 0,
+      "description": "1-00: write the setpoint °C (x10 on the wire), clamped to the unit limits (42003, wire 2002)"
+    },
+    {
+      "name": "G1_00_On",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "1-00: On/Off = 32001 bit 0"
+    },
+    {
+      "name": "G1_00_Fan",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "1-00: fan speed = 32001 bits 14-12 (3 step: 1 L, 3 M, 5 H)"
+    },
+    {
+      "name": "G1_00_Thermo",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "1-00: thermo on = 32001 bit 7"
+    },
+    {
+      "name": "G1_00_Mode",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "1-00: mode setting = 32002 bits 3-0"
+    },
+    {
+      "name": "G1_00_Filter",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "1-00: filter sign = 32002 bits 7-4 not 0"
+    },
+    {
+      "name": "G1_00_Error",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "1-00: error = 33602 bit 8"
+    },
+    {
+      "name": "G1_01_Status",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 2006,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "1-01 Meeting room: On/Off bit 0, thermo bit 7, fan direction 10-8, fan speed 14-12 (32007, wire 2006)"
+    },
+    {
+      "name": "G1_01_ModeReg",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 2007,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "1-01: mode setting bits 3-0, filter sign 7-4, operation status 11-8 (32008, wire 2007)"
+    },
+    {
+      "name": "G1_01_SP",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 2008,
+      "dataType": "int16",
+      "wordOrder": "big",
+      "scale": 0.1,
+      "offset": 0,
+      "description": "1-01: setpoint °C, x10 signed (32009, wire 2008)"
+    },
+    {
+      "name": "G1_01_Room",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 2010,
+      "dataType": "int16",
+      "wordOrder": "big",
+      "scale": 0.1,
+      "offset": 0,
+      "description": "1-01: room (suction) temperature °C, x10 signed (32011, wire 2010)"
+    },
+    {
+      "name": "G1_01_ErrCode",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 3602,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "1-01: error code as two ASCII characters, 12336 = \"00\" no error (33603, wire 3602)"
+    },
+    {
+      "name": "G1_01_ErrStat",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 3603,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "1-01: bit 8 error, bit 9 alarm, bit 10 warning (33604, wire 3603)"
+    },
+    {
+      "name": "G1_01_OnCmd",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 2003,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "1-01: write 1 On / 0 Off (fan control flag 0); sent only when the value changes (42004, wire 2003)"
+    },
+    {
+      "name": "G1_01_ModeCmd",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 2004,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "1-01: write the mode 0 Fan, 1 Heating, 2 Cooling, 3 Auto, 7 Dry (42005, wire 2004)"
+    },
+    {
+      "name": "G1_01_SPCmd",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 2005,
+      "dataType": "int16",
+      "wordOrder": "big",
+      "scale": 0.1,
+      "offset": 0,
+      "description": "1-01: write the setpoint °C (x10 on the wire), clamped to the unit limits (42006, wire 2005)"
+    },
+    {
+      "name": "G1_01_On",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "1-01: On/Off = 32001 bit 0"
+    },
+    {
+      "name": "G1_01_Fan",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "1-01: fan speed = 32001 bits 14-12 (3 step: 1 L, 3 M, 5 H)"
+    },
+    {
+      "name": "G1_01_Thermo",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "1-01: thermo on = 32001 bit 7"
+    },
+    {
+      "name": "G1_01_Mode",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "1-01: mode setting = 32002 bits 3-0"
+    },
+    {
+      "name": "G1_01_Filter",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "1-01: filter sign = 32002 bits 7-4 not 0"
+    },
+    {
+      "name": "G1_01_Error",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "1-01: error = 33602 bit 8"
+    },
+    {
+      "name": "G2_00_Status",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 2096,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "2-00 Server room: On/Off bit 0, thermo bit 7, fan direction 10-8, fan speed 14-12 (32097, wire 2096)"
+    },
+    {
+      "name": "G2_00_ModeReg",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 2097,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "2-00: mode setting bits 3-0, filter sign 7-4, operation status 11-8 (32098, wire 2097)"
+    },
+    {
+      "name": "G2_00_SP",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 2098,
+      "dataType": "int16",
+      "wordOrder": "big",
+      "scale": 0.1,
+      "offset": 0,
+      "description": "2-00: setpoint °C, x10 signed (32099, wire 2098)"
+    },
+    {
+      "name": "G2_00_Room",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 2100,
+      "dataType": "int16",
+      "wordOrder": "big",
+      "scale": 0.1,
+      "offset": 0,
+      "description": "2-00: room (suction) temperature °C, x10 signed (32101, wire 2100)"
+    },
+    {
+      "name": "G2_00_ErrCode",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 3632,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "2-00: error code as two ASCII characters, 12336 = \"00\" no error (33633, wire 3632)"
+    },
+    {
+      "name": "G2_00_ErrStat",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 3633,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "2-00: bit 8 error, bit 9 alarm, bit 10 warning (33634, wire 3633)"
+    },
+    {
+      "name": "G2_00_OnCmd",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 2048,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "2-00: write 1 On / 0 Off (fan control flag 0); sent only when the value changes (42049, wire 2048)"
+    },
+    {
+      "name": "G2_00_ModeCmd",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 2049,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "2-00: write the mode 0 Fan, 1 Heating, 2 Cooling, 3 Auto, 7 Dry (42050, wire 2049)"
+    },
+    {
+      "name": "G2_00_SPCmd",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 2050,
+      "dataType": "int16",
+      "wordOrder": "big",
+      "scale": 0.1,
+      "offset": 0,
+      "description": "2-00: write the setpoint °C (x10 on the wire), clamped to the unit limits (42051, wire 2050)"
+    },
+    {
+      "name": "G2_00_On",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "2-00: On/Off = 32001 bit 0"
+    },
+    {
+      "name": "G2_00_Fan",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "2-00: fan speed = 32001 bits 14-12 (3 step: 1 L, 3 M, 5 H)"
+    },
+    {
+      "name": "G2_00_Thermo",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "2-00: thermo on = 32001 bit 7"
+    },
+    {
+      "name": "G2_00_Mode",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "2-00: mode setting = 32002 bits 3-0"
+    },
+    {
+      "name": "G2_00_Filter",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "2-00: filter sign = 32002 bits 7-4 not 0"
+    },
+    {
+      "name": "G2_00_Error",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "2-00: error = 33602 bit 8"
+    }
+  ],
+  "script": "(* Daikin EKMBDXB: every state register is a bit field; take the bits apart here *)\nIF_Ready := IF_Status MOD 2;\nOther_DIII := Math.floor(IF_Status / 2) MOD 2;\n(* 1-00 Office *)\nG1_00_On := G1_00_Status MOD 2;\nG1_00_Thermo := Math.floor(G1_00_Status / 128) MOD 2;\nG1_00_Fan := Math.floor(G1_00_Status / 4096) MOD 8;\nG1_00_Mode := G1_00_ModeReg MOD 16;\nG1_00_Filter := Math.min(1, Math.floor(G1_00_ModeReg / 16) MOD 16);\nG1_00_Error := Math.floor(G1_00_ErrStat / 256) MOD 2;\n(* 1-01 Meeting room *)\nG1_01_On := G1_01_Status MOD 2;\nG1_01_Thermo := Math.floor(G1_01_Status / 128) MOD 2;\nG1_01_Fan := Math.floor(G1_01_Status / 4096) MOD 8;\nG1_01_Mode := G1_01_ModeReg MOD 16;\nG1_01_Filter := Math.min(1, Math.floor(G1_01_ModeReg / 16) MOD 16);\nG1_01_Error := Math.floor(G1_01_ErrStat / 256) MOD 2;\n(* 2-00 Server room *)\nG2_00_On := G2_00_Status MOD 2;\nG2_00_Thermo := Math.floor(G2_00_Status / 128) MOD 2;\nG2_00_Fan := Math.floor(G2_00_Status / 4096) MOD 8;\nG2_00_Mode := G2_00_ModeReg MOD 16;\nG2_00_Filter := Math.min(1, Math.floor(G2_00_ModeReg / 16) MOD 16);\nG2_00_Error := Math.floor(G2_00_ErrStat / 256) MOD 2;\n",
+  "scriptInterval": "1000",
+  "historianLogging": {
+    "registers": [],
+    "tags": []
+  },
+  "saved": "2026-12-19T12:00:00.000Z"
+}

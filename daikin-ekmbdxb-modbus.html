@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daikin Modbus Interface EKMBDXB: VRV Registers and the Copy Rule</title>
+<meta name="description" content="Daikin Modbus Interface DIII EKMBDXB7V1: one RTU slave for 64 VRV groups, 30001 = address 0, bit fields, x10 °C and the copy rule. Free workspace.">
+<meta name="keywords" content="Daikin Modbus, Daikin Modbus interface, Daikin Modbus registers, EKMBDXB, EKMBDXB7V1, Daikin VRV Modbus, Daikin DIII Modbus, Daikin Modbus RTU, Daikin Modbus adapter, Daikin Modbus address, DIII-NET Modbus, DTA116A51">
+<meta name="author" content="ModbusManager">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://modbusmanager.com/daikin-ekmbdxb-modbus.html">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+<meta property="og:site_name" content="ModbusManager">
+<meta property="og:title" content="Daikin Modbus Interface EKMBDXB: VRV Registers and the Copy Rule">
+<meta property="og:description" content="Read and control Daikin VRV and Sky Air indoor units over Modbus RTU with the Modbus Interface DIII EKMBDXB7V1, from Daikin's design guide 4P642495-1A: dipswitch settings (no address = no Modbus), one slave for 64 groups and the register formula, 30001 as wire address 0, the status bit fields, temperatures x10, ASCII error codes, the copy rule that silently drops a command, and the 7000 commands a year. Free ModbusManager workspace.">
+<meta property="og:url" content="https://modbusmanager.com/daikin-ekmbdxb-modbus.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://modbusmanager.com/og-daikin-ekmbdxb.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-12-19T00:00:00Z">
+<meta property="article:section" content="Guides">
+<meta property="article:tag" content="Daikin">
+<meta property="article:tag" content="Modbus">
+<meta property="article:tag" content="VRV">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Daikin Modbus Interface EKMBDXB: VRV Registers and the Copy Rule">
+<meta name="twitter:description" content="Read and control Daikin VRV and Sky Air indoor units over Modbus RTU with the Modbus Interface DIII EKMBDXB7V1, from Daikin's design guide 4P642495-1A: dipswitch settings (no address = no Modbus), one slave for 64 groups and the register formula, 30001 as wire address 0, the status bit fields, temperatures x10, ASCII error codes, the copy rule that silently drops a command, and the 7000 commands a year. Free ModbusManager workspace.">
+<meta name="twitter:image" content="https://modbusmanager.com/og-daikin-ekmbdxb.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Daikin Modbus Interface DIII (EKMBDXB): VRV Registers, Addresses and the Copy Rule",
+  "description": "Read and control Daikin VRV and Sky Air indoor units over Modbus RTU with the Modbus Interface DIII EKMBDXB7V1, from Daikin's design guide 4P642495-1A: dipswitch settings (no address = no Modbus), one slave for 64 groups and the register formula, 30001 as wire address 0, the status bit fields, temperatures x10, ASCII error codes, the copy rule that silently drops a command, and the 7000 commands a year. Free ModbusManager workspace.",
+  "url": "https://modbusmanager.com/daikin-ekmbdxb-modbus.html",
+  "image": "https://modbusmanager.com/og-daikin-ekmbdxb.png",
+  "datePublished": "2026-12-19",
+  "author": {
+    "@type": "Organization",
+    "name": "ModbusManager",
+    "url": "https://modbusmanager.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ModbusManager",
+    "url": "https://modbusmanager.com"
+  },
+  "keywords": "Daikin Modbus, Daikin Modbus interface, Daikin Modbus registers, EKMBDXB, EKMBDXB7V1, Daikin VRV Modbus, Daikin DIII Modbus, Daikin Modbus RTU, Daikin Modbus adapter, Daikin Modbus address, DIII-NET Modbus, DTA116A51"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What are the Daikin Modbus Interface DIII settings?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Modbus RTU on RS-485. DS1 pin 2 sets 9600 (Off) or 19200 baud (On). DS1 pins 3 and 4 set the parity: Off / Off is even with 1 stop bit. DS2 pins 1-4 set the slave address 1-15 in binary; with all of them Off there is no Modbus at all. The switches are read only at power-up."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does my Daikin unit ignore a Modbus command?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The interface sends a command only when the holding register's value changes. If the unit was switched off at its remote controller while 42001 still holds 1, writing 1 again sends nothing. Copy the state from 32001 into 42001 first, or write the opposite value before the one you want."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I find the Modbus register of a Daikin indoor unit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "register = base + ((upper address - 1) x 16 + lower address) x step. For group 2-00 the status is 32001 + 16 x 6 = 32097 and the On/Off command 42001 + 16 x 3 = 42049. Subtract 30001 or 40001 for the wire address: 2096 and 2048."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do all the Daikin Modbus registers read 0?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The interface is still discovering the units (30001 bit 0 = 0, Busy), or the group does not exist (its bit in 30002-30005 is 0). After power-on every register is 0 until discovery ends."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many Modbus commands can a Daikin indoor unit take?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The design guide limits it to 7000 control commands per indoor unit per year. Reading is not limited. Write only when a value has to change."
+      }
+    }
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+:root{--enclosure:#D8DAD5;--enclosure2:#E6E8E3;--plate:#F4F5F2;--ink:#16181A;--body:#3A3E40;--muted:#5F5E5A;--steel:#B9BDB6;--safety:#F2A900;--amber-ink:#9A6700;--run:#1E7A4F;--bad:#A32D2D}
+body{font-family:'Archivo',sans-serif;background:var(--enclosure);color:var(--ink);min-height:100vh}
+nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 2rem;border-bottom:2px solid var(--ink);position:sticky;top:0;background:var(--enclosure2);z-index:100}
+.logo{font-family:'Saira Condensed',sans-serif;font-size:1.25rem;font-weight:700;color:var(--ink);letter-spacing:0.05em;text-transform:uppercase;text-decoration:none}
+.logo span{color:var(--amber-ink)}
+.nav-links{display:flex;gap:1.1rem;list-style:none;font-family:'IBM Plex Mono',monospace;font-size:0.74rem;letter-spacing:0.04em;color:var(--muted);flex-wrap:wrap}
+.nav-links a{color:inherit;text-decoration:none;text-transform:uppercase;white-space:nowrap}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{background:var(--ink);color:var(--safety);padding:0.5rem 1.3rem;border-radius:2px;font-family:'Saira Condensed',sans-serif;font-size:0.95rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;text-decoration:none}
+.nav-cta:hover{color:#fff}
+.hazard{height:10px;background:repeating-linear-gradient(45deg,var(--safety) 0 14px,var(--ink) 14px 28px)}
+.article-wrap{max-width:860px;margin:0 auto;padding:3rem 2rem 5rem}
+.section{max-width:860px;margin:0 auto;padding:1rem 2rem 4.5rem}
+.sec-label{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.7rem}
+.sec-title{font-family:'Saira Condensed',sans-serif;font-size:2.2rem;font-weight:700;text-transform:uppercase;letter-spacing:0.02em;line-height:1.1;margin-bottom:1.4rem}
+@media(max-width:640px){.section{padding:0.5rem 1.2rem 3.5rem}.sec-title{font-size:1.7rem}}
+.breadcrumb{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;color:var(--muted);margin-bottom:2rem}
+.breadcrumb a{color:var(--muted);text-decoration:none}
+.breadcrumb a:hover{color:var(--ink)}
+h1{font-family:'Saira Condensed',sans-serif;font-size:2.6rem;font-weight:700;line-height:1.05;text-transform:uppercase;letter-spacing:0.01em;margin-bottom:1rem}
+h2{font-family:'Saira Condensed',sans-serif;font-size:1.5rem;font-weight:700;text-transform:uppercase;letter-spacing:0.03em;margin:2.5rem 0 0.8rem;padding-top:0.5rem;border-top:2px solid var(--ink)}
+h3{font-family:'Saira Condensed',sans-serif;font-size:1.1rem;font-weight:600;text-transform:uppercase;letter-spacing:0.03em;margin:1.5rem 0 0.5rem;color:var(--amber-ink)}
+p{font-size:0.93rem;color:var(--body);line-height:1.75;margin-bottom:1rem}
+ul{font-size:0.93rem;color:var(--body);line-height:1.75;margin:0 0 1rem 1.2rem;padding-left:0.6rem}
+li{margin-bottom:0.4rem}
+.lead{font-size:1.05rem;color:var(--ink);line-height:1.7;margin-bottom:2rem;border-left:3px solid var(--safety);padding-left:1rem}
+code{font-family:'IBM Plex Mono',monospace;font-size:0.82rem;background:#fff;border:1px solid var(--steel);padding:1px 5px;border-radius:2px}
+pre{font-family:'IBM Plex Mono',monospace;font-size:0.8rem;background:var(--ink);color:#E6E8E3;padding:1.2rem 1.4rem;border-radius:3px;overflow-x:auto;margin:1.2rem 0;line-height:1.6}
+pre .c{color:#888}
+pre .v{color:#F2A900}
+pre .k{color:#7ec8e3}
+table{width:100%;border-collapse:collapse;font-size:0.83rem;margin:1.2rem 0;background:var(--plate);border:2px solid var(--ink)}
+th{text-align:left;padding:0.65rem 0.9rem;border-bottom:2px solid var(--ink);background:var(--enclosure2);font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted)}
+td{padding:0.6rem 0.9rem;border-bottom:1px solid var(--steel);color:var(--body)}
+tr:hover td{background:#ECEEE9}
+td.mono{font-family:'IBM Plex Mono',monospace;font-size:0.78rem}
+td.formula{font-family:'IBM Plex Mono',monospace;font-size:0.78rem;color:var(--amber-ink)}
+.callout{background:var(--plate);border:1.5px solid var(--ink);border-left:4px solid var(--safety);padding:1rem 1.2rem;border-radius:2px;margin:1.5rem 0;font-size:0.88rem;color:var(--body);line-height:1.6}
+.callout strong{color:var(--ink)}
+.callout.tip{border-left-color:var(--run)}
+.callout.warn{border-left-color:var(--bad)}
+.step-num{display:inline-block;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:0.85rem;background:var(--ink);color:var(--safety);padding:2px 8px;border-radius:2px;margin-right:8px;letter-spacing:0.05em}
+.cta-box{background:var(--ink);color:var(--enclosure);padding:2rem 2.2rem;border-radius:3px;margin:3rem 0;display:flex;gap:2rem;align-items:center;flex-wrap:wrap}
+.cta-box h3{color:var(--safety);margin:0 0 0.4rem;font-size:1.2rem;border:none;padding:0}
+.cta-box p{color:#B9BDB6;font-size:0.85rem;margin:0}
+.cta-box a{background:var(--safety);color:var(--ink);padding:0.65rem 1.4rem;border-radius:2px;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:1rem;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.cta-box a:hover{background:#fff}
+.cta-strip{background:var(--plate);border:1.5px solid var(--ink);border-left:4px solid var(--safety);padding:1rem 1.2rem;border-radius:2px;margin:1.8rem 0;display:flex;gap:0.8rem 1rem;align-items:center;flex-wrap:wrap}
+.cta-strip p{margin:0;flex:1 1 320px;font-size:0.9rem;color:var(--body);line-height:1.55}
+.cta-strip p strong{color:var(--ink)}
+.cta-strip a{white-space:nowrap;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:0.95rem;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;padding:0.5rem 1rem;border-radius:2px;border:1.5px solid var(--ink);color:var(--ink);background:transparent}
+.cta-strip .acts{display:flex;gap:0.6rem;flex-wrap:wrap}
+.cta-strip a.go{background:var(--safety)}
+.cta-strip a:hover{background:#fff}
+.download-box{border:2px solid var(--ink);background:var(--enclosure2);padding:1.4rem 1.8rem;border-radius:3px;margin:2rem 0;display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.download-box h3{margin:0 0 0.3rem;font-size:1rem;border:none;padding:0;overflow-wrap:anywhere;font-family:'IBM Plex Mono',monospace;color:var(--ink)}
+.download-box p{margin:0;font-size:0.82rem;color:var(--muted);max-width:46ch}
+.download-box a{background:var(--ink);color:var(--enclosure);padding:0.6rem 1.3rem;border-radius:2px;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:0.95rem;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.download-box a:hover{background:var(--safety);color:var(--ink)}
+footer{border-top:2px solid var(--ink);padding:2rem 3rem;display:flex;justify-content:space-between;align-items:center;font-size:0.8rem;color:var(--muted);flex-wrap:wrap;gap:1rem;background:var(--enclosure2)}
+.footer-logo{font-family:'Saira Condensed',sans-serif;color:var(--ink);font-weight:700;text-transform:uppercase;letter-spacing:0.05em}
+footer a{color:var(--muted);text-decoration:none}
+footer a:hover{color:var(--ink)}
+@media(max-width:640px){nav .nav-links{display:none}.article-wrap{padding:2rem 1.2rem 4rem}h1{font-size:2rem}}
+
+@media(max-width:680px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}td,th{white-space:normal;word-break:break-word}}
+
+@media(max-width:680px){nav{padding:0.7rem 1rem;gap:0.6rem}.nav-cta{padding:0.4rem 0.7rem;font-size:0.75rem}nav>div>a:first-child:not(.nav-cta){display:none}}
+
+
+.nav-burger{display:none;background:none;border:none;font-size:1.5rem;color:var(--ink,#16181A);cursor:pointer;padding:0 0.3rem;line-height:1}
+@media(max-width:768px){
+.nav-burger{display:block;margin-left:auto}
+nav .nav-links.open{display:flex!important;flex-direction:column;position:absolute;top:100%;left:0;right:0;box-sizing:border-box;background:var(--enclosure2,#e8e9e4);border-bottom:2px solid var(--ink,#16181A);padding:0.8rem 1.2rem;gap:0.9rem;z-index:150;box-shadow:0 8px 20px rgba(0,0,0,0.15)}
+}
+
+@media(max-width:768px){nav>div>a:first-child:not(.nav-cta){display:none}.nav-cta{padding:0.4rem 0.7rem;font-size:0.75rem}.compare-table{min-width:0!important}}
+
+@media(max-width:768px){nav .nav-links.open a,nav .nav-links.open .nav-drop-label{white-space:normal!important;word-break:break-word}}
+
+@media(max-width:680px){pre,code{white-space:pre-wrap;word-break:break-word;max-width:100%;overflow-x:auto}}
+
+/* family slogan band, slim (2026-10-22) */
+.slogan-band.slim{background:var(--safety,#F2A900);border-bottom:2px solid var(--ink,#16181A);padding:0.5rem 1rem;text-align:center;color:var(--ink,#16181A);display:flex;gap:0.3rem 1rem;justify-content:center;align-items:baseline;flex-wrap:wrap}
+.slogan-band.slim .sb-main{font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:1.3rem;line-height:1.1;letter-spacing:0.05em;text-transform:uppercase}
+.slogan-band.slim .sb-sub{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;letter-spacing:0.05em;text-transform:uppercase}
+.slogan-band.slim a{color:var(--ink,#16181A);font-weight:700}
+@media(max-width:768px){.slogan-band.slim .sb-main{font-size:1.05rem}.slogan-band.slim .sb-sub{display:none}}
+</style>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-42Q8HEKC0X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    'ad_storage': 'denied',
+    'ad_user_data': 'denied',
+    'ad_personalization': 'denied',
+    'analytics_storage': 'denied'
+  });
+  try { if (localStorage.getItem('mm_consent') === 'granted') { gtag('consent', 'update', {'analytics_storage': 'granted'}); } } catch(e) {}
+  gtag('js', new Date());
+  gtag('config', 'G-42Q8HEKC0X');
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org","@type": "BreadcrumbList","itemListElement": [{"@type": "ListItem","position": 1,"name": "ModbusManager","item": "https://modbusmanager.com/"},{"@type": "ListItem","position": 2,"name": "Guides","item": "https://modbusmanager.com/modbus-device-guides.html"},{"@type": "ListItem","position": 3,"name": "Daikin Modbus Interface DIII","item": "https://modbusmanager.com/daikin-ekmbdxb-modbus.html"}]}
+</script>
+<style id="sf-css">
+footer.sf{display:block;text-align:left;padding:2.2rem 3rem 1.6rem;border-top:2px solid var(--ink,#16181A);background:var(--enclosure2,#E8EAE5);color:var(--muted,#5F5E5A);font-family:'Archivo',sans-serif;font-size:.92rem}
+footer.sf a{color:var(--muted,#5F5E5A);text-decoration:none}
+footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
+.sf-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.6rem 2rem;max-width:1100px}
+.sf-col{display:flex;flex-direction:column;gap:.45rem;min-width:0}
+.sf-h{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink,#16181A);font-weight:600;margin-bottom:.2rem}
+.sf-bot{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;align-items:baseline;justify-content:space-between;border-top:1px solid var(--steel,#B9BDB6);margin-top:1.8rem;padding-top:1rem;font-size:.85rem}
+.sf-logo{font-family:'Saira Condensed',sans-serif;color:var(--ink,#16181A);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+@media(max-width:768px){footer.sf{padding:1.8rem 1.2rem}.sf-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1100px){.sec-label,.eyebrow,.np-eyebrow,.np-specs span,.step-label,.def-label,.toc-label,.c-label,.q-k,.plan-label,.os-tag,.pro-tag,.ed,.sb-sub,.sb-sub a,.nd-head,.also-label,figcaption{font-size:11px!important}}
+.sf-swipe{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--amber-ink,#8A6200);text-align:right;margin:.3rem 0 .4rem}
+.sf-swipe[hidden]{display:none}
+</style>
+<style id="site-nav">
+/* site menu (tools/web-research/site-nav.js) */
+.nav-drop{position:relative;padding-bottom:0.6rem;margin-bottom:-0.6rem}
+.nav-drop-label{cursor:pointer;text-transform:uppercase;white-space:nowrap;color:inherit;display:inline-block}
+.nav-drop.nd-has>.nav-drop-label{color:var(--ink,#16181A);font-weight:600}
+.nav-drop-menu{position:absolute;top:100%;left:0;padding-top:0.6rem;display:none;z-index:200}
+.nav-drop:hover>.nav-drop-menu,.nav-drop:focus-within>.nav-drop-menu{display:block}
+.nd-box{display:flex;flex-direction:column;background:var(--enclosure2,#e8e9e4);border:1px solid var(--ink,#16181A);border-radius:3px;box-shadow:0 6px 20px rgba(0,0,0,0.18);padding:0.35rem 0;min-width:210px}
+.nav-drop-menu a,.nd-glabel{display:flex;align-items:center;gap:0.55rem;padding:0.45rem 1rem;white-space:nowrap;text-transform:none;font-family:'IBM Plex Mono',monospace;font-size:0.78rem;letter-spacing:0.02em;color:var(--ink,#16181A);text-decoration:none;background:none;border:none;text-align:left;cursor:pointer;width:100%;box-sizing:border-box}
+.nav-drop-menu a:hover,.nd-glabel:hover,.nd-group:hover>.nd-glabel,.nd-group.open>.nd-glabel{background:var(--safety,#F2A900);color:var(--ink,#16181A)}
+.nav-drop-menu .ni{display:inline-block;width:1.25rem;text-align:center;flex:none;font-size:0.9rem;line-height:1}
+.nav-drop-menu a.nd-sub{padding-left:2.1rem;font-size:0.75rem}
+.nav-drop-menu .nd-hot{color:#9A6700;font-weight:600}
+.nav-drop-menu a[aria-current="page"]{font-weight:700;box-shadow:inset 3px 0 0 var(--safety,#F2A900)}
+.nd-group.nd-has>.nd-glabel{font-weight:700}
+.nd-arrow{margin-left:auto;padding-left:1rem;font-size:0.7rem;color:var(--muted,#5F5E5A);display:inline-block;transform-origin:calc(50% + 0.5rem) 50%}
+.nd-group{position:relative}
+.nd-flyout{display:none;position:absolute;left:100%;top:-0.4rem;padding-left:0.25rem;z-index:210}
+.nd-group:hover>.nd-flyout,.nd-group:focus-within>.nd-flyout,.nd-group.open>.nd-flyout{display:block}
+/* long fly-outs (bm Device guides: 29 devices, 2026-12-14): the group's onmouseenter sets 1-3 columns from the room to the right and a max-height to the window bottom */
+.nd-flyout{max-height:calc(100vh - 7rem);overflow-y:auto;overscroll-behavior:contain}
+.nd-flyout .nd-box>*,.nd-sec{break-inside:avoid}
+.nd-flyout .nd-head{break-after:avoid}
+.nd-flyout .nd-box[style*="column-count"]{column-gap:0}
+.nd-head{font-family:'IBM Plex Mono',monospace;font-size:0.64rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted,#5F5E5A);padding:0.55rem 1rem 0.15rem;border-top:1px solid var(--steel,#B9BDB6);margin-top:0.25rem}
+.nd-box>.nd-head:first-child{border-top:none;margin-top:0}
+/* tablet (769-1100px): logo, six menu items and the button need ~840px; below that the menu
+   wrapped to two or three lines and the download button ran off the screen (2026-11-10).
+   769-900px gets the ☰ menu as on phones (the pages' own phone rules stop at 768px);
+   901-1100px keeps the row, tighter. The small text download link repeats the button,
+   so it goes in this range, as it already does on phones. */
+@media(min-width:769px) and (max-width:1100px){
+nav{gap:1rem!important;padding-left:1.2rem!important;padding-right:1.2rem!important}
+nav .nav-links{gap:1.1rem!important;letter-spacing:0.02em!important;white-space:nowrap}
+nav>div>a:not(.nav-cta){display:none!important}
+nav .nav-cta{white-space:nowrap;padding:0.45rem 0.9rem!important}
+}
+@media(min-width:769px) and (max-width:900px){
+nav .nav-burger{display:block!important;margin-left:auto}
+nav .nav-links{display:none!important}
+nav .nav-links.open{display:flex!important;flex-direction:column;position:absolute;top:100%;left:0;right:0;box-sizing:border-box;background:var(--enclosure2,#e8e9e4);border-bottom:2px solid var(--ink,#16181A);padding:0.8rem 1.2rem;gap:0.9rem;z-index:150;box-shadow:0 8px 20px rgba(0,0,0,0.15);white-space:normal;margin:0!important}
+}
+@media(max-width:900px){
+nav .nav-links.open{align-items:stretch;text-align:left}
+nav .nav-links.open .nav-drop{padding-bottom:0;margin-bottom:0}
+nav .nav-links.open .nav-drop-label{font-weight:700;color:var(--ink,#16181A)}
+nav .nav-links.open .nav-drop-menu{position:static;display:block;padding:0;margin:0.3rem 0 0.2rem}
+nav .nav-links.open .nd-box{border:none;box-shadow:none;background:none;padding:0;min-width:0}
+nav .nav-links.open .nav-drop-menu a,nav .nav-links.open .nd-glabel{padding:0.4rem 0;font-size:0.82rem;white-space:normal}
+nav .nav-links.open .nav-drop-menu a.nd-sub{padding-left:1.8rem}
+nav .nav-links.open .nd-flyout a[aria-current="page"]{padding-left:0.6rem}
+nav .nav-links.open .nd-flyout{position:static;padding:0 0 0.3rem 1.8rem;display:none;max-height:none!important;overflow:visible}
+nav .nav-links.open .nd-flyout .nd-box{column-count:auto!important;display:flex!important}
+nav .nav-links.open .nd-group:hover>.nd-flyout,nav .nav-links.open .nd-group:focus-within>.nd-flyout{display:none}
+nav .nav-links.open .nd-group.open>.nd-flyout{display:block}
+nav .nav-links.open .nd-group.open>.nd-glabel,nav .nav-links.open .nd-group:hover>.nd-glabel{background:none}
+nav .nav-links.open .nd-group.open .nd-arrow{transform:rotate(90deg)}
+nav .nav-links.open .nd-head{padding:0.45rem 0 0.1rem}
+}
+.nav-search{position:relative}
+.nav-search .ns-link{text-decoration:none;display:inline-flex;align-items:center;line-height:1}
+.nav-search .ns-i{display:block}
+.nav-search .ns-link:hover .ns-i,.nav-search .ns-link[aria-current="page"] .ns-i{color:var(--amber-ink,#9A6700)}
+.nav-search .ns-l{display:none}
+nav .nav-links.open .nav-search .ns-l{display:inline;margin-left:0.45rem;font-size:0.82rem}
+.nav-search .ns-form{display:none;position:relative;margin:0}
+.nav-search .ns-form .ns-i{position:absolute;left:0.55rem;top:50%;transform:translateY(-50%);color:var(--muted,#5F5E5A);pointer-events:none}
+.nav-search .ns-in{width:180px;box-sizing:border-box;font:500 0.76rem 'IBM Plex Mono',monospace;letter-spacing:0.02em;text-transform:none;padding:0.45rem 0.6rem 0.45rem 1.95rem;border:1.5px solid var(--ink,#16181A);border-radius:3px;background:var(--plate,#fff);color:var(--ink,#16181A)}
+.nav-search .ns-in:focus{outline:2px solid var(--safety,#F2A900);outline-offset:1px}
+.nav-search .ns-drop{position:absolute;right:0;top:calc(100% + 0.4rem);width:340px}
+.ns-drop{background:var(--enclosure2,#e8e9e4);border:1px solid var(--ink,#16181A);border-radius:3px;box-shadow:0 8px 22px rgba(0,0,0,0.2);z-index:300;padding:0.3rem 0;text-transform:none;letter-spacing:normal;white-space:normal;text-align:left}
+.ns-drop[hidden]{display:none}
+.nav-search .ns-drop a,.nav-search .ns-drop .nd-t,.nav-search .ns-drop .nd-u,.nav-search .ns-drop .nd-none{text-transform:none!important;letter-spacing:normal!important;white-space:normal!important;overflow-wrap:anywhere}
+.ns-drop a{display:block;padding:0.45rem 0.9rem;text-decoration:none;color:var(--ink,#16181A)}
+.ns-drop a.on,.ns-drop a:hover{background:var(--safety,#F2A900)}
+.ns-drop .nd-t{display:block;font:600 0.86rem 'Archivo',sans-serif;line-height:1.3}
+.ns-drop .nd-u{display:block;font:0.66rem 'IBM Plex Mono',monospace;color:var(--muted,#5F5E5A);margin-top:0.1rem}
+.ns-drop .nd-none{padding:0.55rem 0.9rem;font-size:0.82rem;line-height:1.45;color:var(--body,#3d3d3a)}
+.ns-drop .nd-all{border-top:1px solid var(--steel,#B9BDB6);margin-top:0.2rem;font:600 0.7rem 'IBM Plex Mono',monospace;text-transform:uppercase!important;letter-spacing:0.04em!important}
+@media(min-width:1240px){.nav-search .ns-form{display:block}.nav-search .ns-link{display:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="logo">Modbus<span>Manager</span></a>
+    <button class="nav-burger" aria-label="Menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+  <ul class="nav-links">
+    <li class="nav-drop">
+      <span class="nav-drop-label" tabindex="0">Features &#9662;</span>
+      <div class="nav-drop-menu"><div class="nd-box">
+        <a href="/modbus-scanner.html" class="nd-hot"><span class="ni">&#128269;&#65039;</span>Modbus Scanner</a>
+        <a href="/modbus-slave-simulator.html"><span class="ni">&#129514;&#65039;</span>Slave Simulator</a>
+        <a href="/modbus-rtu-over-tcp.html" class="nd-sub"><span class="ni">&#128257;&#65039;</span>RTU over TCP</a>
+        <a href="/modbus-tcp-security-tls.html" class="nd-sub"><span class="ni">&#128274;&#65039;</span>Modbus TCP Security (TLS)</a>
+        <a href="/modbus-hmi-dashboard.html"><span class="ni">&#128202;&#65039;</span>HMI Dashboard</a>
+        <a href="/modbus-hmi-runtime.html" class="nd-sub"><span class="ni">&#128421;&#65039;</span>HMI Runtime (OEM)</a>
+        <a href="/modbus-data-logger-software.html"><span class="ni">&#128200;&#65039;</span>Data Logger</a>
+        <a href="/modbus-rtu-rs485-data-logger.html" class="nd-sub"><span class="ni">&#128223;&#65039;</span>RTU / RS-485 Logging</a>
+        <a href="/modbus-logging-interval-deadband.html" class="nd-sub"><span class="ni">&#9201;&#65039;</span>Interval &amp; Deadband</a>
+        <a href="/modbus-to-csv-logging.html" class="nd-sub"><span class="ni">&#128196;&#65039;</span>CSV Export</a>
+        <a href="/modbus-alarm-software.html"><span class="ni">&#128276;&#65039;</span>Alarms</a>
+        <a href="/modbus-gateway-software.html"><span class="ni">&#128256;&#65039;</span>Gateway</a>
+        <a href="/modbus-to-mqtt.html" class="nd-sub"><span class="ni">&#128225;&#65039;</span>Modbus to MQTT</a>
+        <a href="/modbus-structured-text-scripting.html"><span class="ni">&#127991;&#65039;</span>Tags &amp; Structured Text</a>
+      </div></div>
+    </li>
+    <li class="nav-drop nd-has">
+      <span class="nav-drop-label" tabindex="0">Guides &#9662;</span>
+      <div class="nav-drop-menu"><div class="nd-box">
+        <a href="/modbus-device-guides.html"><span class="ni">&#128218;&#65039;</span>All guides</a>
+        <div class="nd-group" onmouseenter="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.querySelectorAll('a,.nd-head').length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d" onfocusin="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.children.length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#9728;&#65039;</span>Solar &amp; inverters<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/huawei-smartlogger-modbus.html">Huawei SmartLogger</a>
+            <a href="/huawei-sun2000-modbus.html">Huawei SUN2000</a>
+            <a href="/huawei-sun2000-home-assistant.html">SUN2000 &rarr; Home Assistant</a>
+            <a href="/sungrow-inverter-modbus.html">Sungrow Inverters</a>
+            <a href="/sunspec-modbus-sma-fronius-solaredge.html">SunSpec: SMA, Fronius, SolarEdge</a>
+            <a href="/fronius-gen24-modbus.html">Fronius GEN24 inverter</a>
+            <a href="/kostal-plenticore-modbus.html">KOSTAL PLENTICORE inverter</a>
+            <a href="/sma-sunny-tripower-modbus.html">SMA Sunny Tripower</a>
+            <a href="/solaredge-modbus.html">SolarEdge Inverters</a>
+            <a href="/victron-gx-modbus-tcp.html">Victron Cerbo GX</a>
+            <a href="/goodwe-et-hybrid-modbus.html">GoodWe ET Hybrid</a>
+            <a href="/solis-inverter-modbus.html">Solis inverter</a>
+            <a href="/deye-sunsynk-growatt-modbus.html">Deye, Sunsynk &amp; Growatt</a>
+            <a href="/lufft-ws-weather-sensor-modbus.html">Lufft WS weather sensors</a>
+          </div></div>
+        </div>
+        <div class="nd-group" onmouseenter="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.querySelectorAll('a,.nd-head').length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d" onfocusin="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.children.length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#128268;&#65039;</span>EV charging<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/alfen-eve-modbus.html">Alfen Eve EV charger</a>
+          </div></div>
+        </div>
+        <div class="nd-group" onmouseenter="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.querySelectorAll('a,.nd-head').length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d" onfocusin="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.children.length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#9889;&#65039;</span>Energy meters<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/schneider-powerlogic-pm5000-modbus.html">Schneider PM5000</a>
+            <a href="/schneider-pm3200-modbus.html">Schneider PM3250</a>
+            <a href="/schneider-iem3000-modbus.html">Schneider iEM3250</a>
+            <a href="/chint-dtsu666-modbus.html">Chint DTSU666 energy meter</a>
+            <a href="/eastron-sdm630-modbus.html">Eastron SDM630</a>
+            <a href="/eastron-sdm120-modbus.html">Eastron SDM120</a>
+            <a href="/eastron-sdm230-sdm72-modbus.html">Eastron SDM230 / SDM72</a>
+            <a href="/carlo-gavazzi-em24-em340-modbus.html">Carlo Gavazzi EM340 / EM24</a>
+            <a href="/janitza-umg-96-pa-modbus.html">Janitza UMG 96-PA</a>
+            <a href="/siemens-pac3200-modbus.html">Siemens SENTRON PAC3200</a>
+            <a href="/socomec-diris-a40-modbus.html">Socomec DIRIS A-40</a>
+            <a href="/wattnode-modbus.html">WattNode</a>
+            <a href="/abb-b23-b24-modbus.html">ABB B23 / B24</a>
+            <a href="/tuf2000-flow-meter-modbus.html">TUF-2000 flow meter</a>
+            <a href="/eh-promag-400-modbus.html">E+H Promag 400</a>
+            <a href="/siemens-fst030-modbus.html">Siemens SITRANS FST030</a>
+            <a href="/kamstrup-multical-modbus.html">Kamstrup MULTICAL</a>
+            <a href="/krohne-ifc300-modbus.html">KROHNE IFC 300</a>
+            <a href="/belimo-energy-valve-modbus.html">Belimo Energy Valve</a>
+          </div></div>
+        </div>
+        <div class="nd-group nd-has" onmouseenter="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.querySelectorAll('a,.nd-head').length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d" onfocusin="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.children.length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#9832;&#65039;</span>Heat pumps &amp; HVAC<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/nibe-s-series-modbus.html">NIBE S-series heat pumps</a>
+            <a href="/coolmaster-vrf-modbus.html">CoolMasterNet VRF</a>
+            <a href="/daikin-ekmbdxb-modbus.html" aria-current="page">Daikin Modbus Interface (VRV)</a>
+            <a href="/grundfos-magna3-cim-modbus.html">Grundfos MAGNA3 (CIM)</a>
+            <a href="/carel-pco-modbus.html">Carel pCO (chiller / AHU)</a>
+          </div></div>
+        </div>
+        <div class="nd-group" onmouseenter="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.querySelectorAll('a,.nd-head').length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d" onfocusin="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.children.length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#9881;&#65039;</span>Drives &amp; EC fans<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/abb-acs580-modbus.html">ABB ACS580</a>
+            <a href="/abb-acs880-modbus.html">ABB ACS880</a>
+            <a href="/abb-ach580-modbus.html">ABB ACH580</a>
+            <a href="/danfoss-vlt-fc102-fc302-modbus.html">Danfoss FC 102 / FC 302</a>
+            <a href="/schneider-altivar-atv320-atv630-modbus.html">Schneider ATV320 / ATV630</a>
+            <a href="/siemens-sinamics-g120-modbus.html">Siemens SINAMICS G120</a>
+            <a href="/powerflex-525-modbus.html">PowerFlex 525</a>
+            <a href="/durapulse-gs20-modbus.html">DURApulse GS20</a>
+            <a href="/delta-vfd-ms300-modbus.html">Delta MS300 / C2000</a>
+            <a href="/yaskawa-v1000-modbus.html">Yaskawa V1000</a>
+            <a href="/modbus-hmi-ebm-papst.html">ebm-papst EC Fan</a>
+            <a href="/ebm-papst-ec-fan-modbus.html">ebm-papst EC fan registers</a>
+            <a href="/modbus-vfd-speed-reference.html">VFD Speed Registers</a>
+          </div></div>
+        </div>
+        <div class="nd-group" onmouseenter="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.querySelectorAll('a,.nd-head').length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d" onfocusin="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.children.length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#127981;&#65039;</span>Siemens PLCs<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/modbus-hmi-siemens-s7-1200.html">Siemens S7-1200 HMI</a>
+            <a href="/siemens-s7-put-get.html">Siemens S7 PUT/GET</a>
+          </div></div>
+        </div>
+        <div class="nd-group" onmouseenter="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.querySelectorAll('a,.nd-head').length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d" onfocusin="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.children.length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#127899;&#65039;</span>Controllers<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/omron-e5cc-modbus.html">Omron E5CC temperature controller</a>
+            <a href="/danfoss-ak-cc-350-modbus.html">Danfoss AK-CC 350 case controller</a>
+            <a href="/danfoss-erc-21x-modbus.html">Danfoss ERC 21x refrigeration controller</a>
+            <a href="/deepsea-dse7320-modbus.html">Deep Sea DSE7320 generator</a>
+            <a href="/deepsea-dse8610-modbus.html">Deep Sea DSE8610 load share</a>
+            <a href="/woodward-easygen-3000-modbus.html">Woodward easYgen-3000 generator</a>
+            <a href="/smartgen-hgm6100-modbus.html">SmartGen HGM6120NC generator</a>
+          </div></div>
+        </div>
+        <a href="/register-map-service.html"><span class="ni">&#128203;&#65039;</span>Register Map from your PDF</a>
+        <a href="/workspace.html"><span class="ni">&#128190;&#65039;</span>Workspaces: open &amp; use</a>
+        <a href="/manual.html"><span class="ni">&#128214;&#65039;</span>Documentation</a>
+        <a href="/modbus-poll-alternative.html"><span class="ni">&#9878;&#65039;</span>vs Modbus Poll</a>
+      </div></div>
+    </li>
+    <li><a href="/#pro">Pro</a></li>
+    <li><a href="/#pricing">Pricing</a></li>
+    <li><a href="/#support">Support</a></li>
+    <li><a href="https://bacmanager.com">BACManager &#8599;</a></li>
+    <li class="nav-search"><form class="ns-form" role="search" action="/search.html" method="get"><svg class="ns-i" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.6 15.6L21 21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><input class="ns-in" type="search" name="q" placeholder="Search devices…" autocomplete="off" spellcheck="false" aria-label="Search this site"><div class="ns-drop" role="listbox" hidden></div></form><a class="ns-link" href="/search.html" title="Search this site" aria-label="Search this site"><svg class="ns-i" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.6 15.6L21 21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><span class="ns-l">Search</span></a><script src="/search.js" defer></script></li>
+  </ul>
+  <div style="display:flex;gap:12px;align-items:center">
+    <a href="#download" data-dl="github.com/vend123/modbusmanager-downloads/releases/download/pro-v1.10.2/Modbus.Manager.Pro.Setup.1.10.2.exe" class="nav-cta" onclick="gtag('event', 'trial_download', {'event_category': 'Download', 'event_label': 'ModbusManagerPro-DaikinEKMBDXB-Nav', 'product': 'pro', 'value': 1})">Download free Pro trial</a>
+  </div>
+</nav>
+<div class="slogan-band slim">
+  <span class="sb-main">Every device. One tool. Pay once.</span>
+  <span class="sb-sub">Modbus &middot; BACnet &middot; Siemens S7 &middot; one-time licence &middot; also from us: <a href="https://bacmanager.com">BACManager&nbsp;&#8599;</a></span>
+</div>
+<div class="hazard"></div>
+
+<div class="article-wrap">
+
+  <div class="breadcrumb">
+    <a href="/">ModbusManager</a> &rsaquo; Guides &rsaquo; Daikin Modbus Interface DIII
+  </div>
+
+  <h1>Daikin Modbus Interface DIII (EKMBDXB): VRV Registers, Addresses and the Copy Rule</h1>
+
+  <p class="lead">How to read and control Daikin VRV and Sky Air indoor units over Modbus RTU with the Daikin Modbus Interface DIII, <strong>EKMBDXB7V1</strong>. One interface on the DIII-NET (F1F2) is <strong>one Modbus slave for up to 64 indoor groups</strong>, and every group has its own block of registers. Register 30001 is <strong>address 0</strong> on the wire. Most values are <strong>bit fields</strong>, temperatures are <strong>&times;10</strong>, and a command reaches the unit <strong>only when the holding register&rsquo;s value changes</strong>. Every number on this page comes from Daikin&rsquo;s design guide for the EKMBDXB7V1, document 4P642495-1A (2022.02).</p>
+  <a href="https://youtu.be/BilRxkgWUDs" target="_blank" rel="noopener" onclick="gtag('event', 'tutorial_video_click', {'event_category': 'Video', 'event_label': 'Daikin-EKMBDXB-Guide'})" style="display:flex;flex-wrap:wrap;align-items:center;gap:0 0.9rem;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate);max-width:560px;margin-top:1.4rem">
+    <div style="position:relative;flex-shrink:0;width:160px;aspect-ratio:16/9;background:#000">
+      <img src="https://i.ytimg.com/vi/BilRxkgWUDs/hqdefault.jpg" alt="Daikin EKMBDXB7V1 over Modbus RTU in ModbusManager Pro: interface status 30001 at address 0, the 1-00 and 2-00 status blocks, a 33-register read refused, and the free workspace dashboard with three indoor faceplates" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
+        <div style="width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:1.5px solid #fff">
+          <div style="width:0;height:0;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:10px solid #fff;margin-left:2px"></div>
+        </div>
+      </div>
+    </div>
+    <div style="flex:1 1 220px;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink);padding:0.6rem 0.8rem">&#9654; Watch it in about six minutes &mdash; 30001 is address 0, 2-00 is not 1-16, the 32-register limit, a refused mode, and the copy rule that keeps a unit off</div>
+  </a>
+
+  <figure style="margin:1.8rem 0;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--ink)">
+    <img src="/daikin-ekmbdxb-dashboard.png" width="1320" height="825" loading="lazy" decoding="async"
+         alt="ModbusManager Pro dashboard for a Daikin Modbus Interface DIII EKMBDXB7V1 on Modbus RTU slave 1 with three VRV indoor groups: Office 1-00 on in Cool at 23.8 °C with setpoint 24.0 °C, Meeting room 1-01 off at 26.3 °C, Server room 2-00 on in Cool at 21.0 °C with a filter sign, error codes 33601, 33603 and 33633 all 00, fan speeds Medium, Low and High from 32001 bits 14-12, interface 30001 Ready, no other DIII device, central forced off 41001 not active, no communication errors, and a trend of the three room temperatures"
+         style="width:100%;height:auto;display:block">
+    <figcaption style="font-family:'IBM Plex Mono',monospace;font-size:.68rem;color:var(--steel);padding:.6rem .9rem;background:var(--ink)">
+      The free workspace below on a simulated EKMBDXB7V1 with three indoor groups. Each faceplate reads the unit&rsquo;s state from the input registers and writes its commands to the holding registers, as the design guide asks.
+    </figcaption>
+  </figure>
+
+  <h2>Which Interface This Is About</h2>
+  <p>The Modbus Interface DIII, <strong>EKMBDXB7V1</strong>, connects to the Daikin DIII-NET (terminals F1F2) and gives a building management system (BMS) Modbus RTU on RS-485. The design guide lists VRV, Sky Air, split units (through KRP928), VAM / VKM ventilation, VRV Hydrobox, air curtains, the ERQ control box, heating and applied units. This page uses the registers of the indoor units: on/off, mode, setpoint, room temperature, fan, filter and errors.</p>
+  <ul>
+    <li>Up to <strong>64 indoor units (groups)</strong> and 10 outdoor units, DIII group addresses <strong>1-00 to 4-15</strong>. The group address is set on the indoor unit or group with the Daikin user interface.</li>
+    <li>RS-485, 2 wires, up to 500 m. Supply 220&ndash;240 V AC.</li>
+  </ul>
+  <p>In North America Daikin sells the <strong>DTA116A51</strong> DIII-NET/Modbus adapter (up to 16 indoor and 2 outdoor units, slave address 1&ndash;15, 9600 or 19200 baud). It works on the same DIII-NET idea, but it has its own documentation. Use this page for the EKMBDXB7V1.</p>
+
+  <h2>Connection Settings (Dipswitches)</h2>
+  <table>
+    <thead><tr><th>Setting</th><th>Switch</th><th>Values</th></tr></thead>
+    <tbody>
+      <tr><td>Baud rate</td><td>DS1 pin 2</td><td>Off = <strong>9600</strong>, On = 19200</td></tr>
+      <tr><td>Parity / stop bits</td><td>DS1 pins 3 / 4</td><td>Off / Off = <strong>Even, 1 stop</strong>; Off / On = Odd, 1 stop; On / Off = None, 2 stop; On / On = None, 1 stop</td></tr>
+      <tr><td>Slave address</td><td>DS2 pins 1&ndash;4</td><td>1&ndash;15 in binary (Off / Off / Off / On = 1, On / On / On / On = 15). <strong>All Off = no address: Modbus is off</strong></td></tr>
+      <tr><td>Termination</td><td>SS2 / SS3</td><td>Both Off = none (factory); SS2 On = 120 &Omega;; SS3 On = 100 &Omega;; never both On</td></tr>
+    </tbody>
+  </table>
+  <div class="callout">
+    <strong>No address, no Modbus.</strong> With every DS2 pin Off the interface has no Modbus address and does not answer on RS-485. Set an address from 1 to 15. The switches are read only when the interface powers up: <strong>after changing a switch, switch the power off and on.</strong> With every switch Off the line settings are 9600 baud, 8 data bits, even parity, 1 stop bit.
+  </div>
+
+  <h2>Function Codes and Register Numbers</h2>
+  <p>The interface supports <strong>03</strong> Read Holding Registers, <strong>04</strong> Read Input Registers, <strong>06</strong> Write Single Register and <strong>16</strong> Write Multiple Registers. Any other function code gets exception 01. A register that is not assigned gets exception 02, and a value the unit cannot take gets exception 03.</p>
+  <p>The design guide names input registers 30001&ndash;39999 and holding registers 40001&ndash;49999, and says plainly: &ldquo;register 30001 is addressed as 0&rdquo;. The same is true for 40001. So the address on the wire is the register number minus 30001 or minus 40001.</p>
+  <table>
+    <thead><tr><th>Register (guide)</th><th>Function</th><th>Wire address</th></tr></thead>
+    <tbody>
+      <tr><td>30001</td><td>FC04</td><td>0</td></tr>
+      <tr><td>31001</td><td>FC04</td><td>1000</td></tr>
+      <tr><td>32001</td><td>FC04</td><td>2000</td></tr>
+      <tr><td>33601</td><td>FC04</td><td>3600</td></tr>
+      <tr><td>41001</td><td>FC03 / FC06</td><td>1000</td></tr>
+      <tr><td>42001</td><td>FC03 / FC06</td><td>2000</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li>FC04 reads <strong>at most 32 registers</strong> in one request. FC16 writes at most 30.</li>
+    <li>The interface answers 20 ms after the silent interval (5 ms at 9600 baud, 2.5 ms at 19200). Wait at least that long after a reply before the next request.</li>
+  </ul>
+
+  <h2>One Slave Address, 64 Groups: Finding a Unit&rsquo;s Registers</h2>
+  <p>Every indoor group has a block in each register range. The design guide gives the formula:</p>
+  <p><strong>register = base + ((upper address &minus; 1) &times; 16 + lower address) &times; step</strong></p>
+  <p>The step is 3 for the capability block (Cap., from 31001) and the command block (Cmd, from 42001), 6 for the status block (from 32001) and 2 for the error codes (from 33601: 1-01 is 33603, 2-00 is 33633). For group 1-00 the upper address is 1 and the lower address is 00. Daikin&rsquo;s own example: the capability register of 4-15 is 31001 + ((4 &minus; 1) &times; 16 + 15) &times; 3 = <strong>31190</strong>.</p>
+  <table>
+    <thead><tr><th>Group</th><th>Cap.</th><th>Status</th><th>Cmd</th></tr></thead>
+    <tbody>
+      <tr><td>1-00</td><td>31001</td><td>32001</td><td>42001</td></tr>
+      <tr><td>1-01</td><td>31004</td><td>32007</td><td>42004</td></tr>
+      <tr><td>1-15</td><td>31046</td><td>32091</td><td>42046</td></tr>
+      <tr><td>2-00</td><td>31049</td><td>32097</td><td>42049</td></tr>
+      <tr><td>4-15</td><td>31190</td><td>32379</td><td>42190</td></tr>
+    </tbody>
+  </table>
+  <div class="callout">
+    <strong>2-00 is not 1-16.</strong> The lower address runs 00 to 15 only. Group 2-00 is the 17th block, so its status starts at 32097, not at 32007 + 6. Read the group addresses from 30002&ndash;30005 first: they show which groups exist.
+  </div>
+
+  <h2>Start-Up: Busy, Then Ready</h2>
+  <p>After power-on every input and holding register is 0 while the interface discovers the units on the DIII-NET. Register 30001 bit 0 is 0 (Busy) during that time and 1 (Ready) when it is done. Then the &ldquo;connected&rdquo; bits are set and the holding registers of each connected unit are filled with the unit&rsquo;s actual values, <strong>once</strong>. The guide adds that this does not happen again, not even at a later rediscovery.</p>
+  <table>
+    <thead><tr><th>Register</th><th>Content</th></tr></thead>
+    <tbody>
+      <tr><td>30001</td><td>bit 0: 0 Busy, 1 Ready. bit 1: another DIII device (an iTM, a central remote controller) exists</td></tr>
+      <tr><td>30002 / 30003 / 30004 / 30005</td><td>Connected: one bit per group, 1-00 (bit 0) to 1-15 (bit 15), then 2-xx, 3-xx, 4-xx</td></tr>
+      <tr><td>30006 / 30007 / 30008 / 30009</td><td>Communication error, same layout: 0 normal, 1 error. A lost unit can take up to 10 minutes to show</td></tr>
+    </tbody>
+  </table>
+  <p>A BMS should wait for Ready, read the connected bits, then read the units. All zeros right after a power cut means the interface is still busy, not that every unit is off.</p>
+
+  <h2>Input Registers: the Unit&rsquo;s State</h2>
+  <table>
+    <thead><tr><th>Register (1-00)</th><th>Step</th><th>Content</th></tr></thead>
+    <tbody>
+      <tr><td>31001</td><td>3</td><td>Capability bits: 15 fan speed, 14&ndash;12 fan speed steps, 11 fan direction, 10&ndash;8 direction steps, 4 dry, 3 auto, 2 heating, 1 cooling, 0 fan mode</td></tr>
+      <tr><td>31002 / 31003</td><td>3</td><td>Cooling / heating setpoint limits: high byte lower limit, low byte upper limit, signed &deg;C</td></tr>
+      <tr><td><strong>32001</strong></td><td>6</td><td>bit 0 On/Off, bit 2 forced off, bit 3 normal operation (0 = error), bit 5 fan, bit 6 heater, bit 7 thermo, bits 10&ndash;8 fan direction, bits 14&ndash;12 fan speed</td></tr>
+      <tr><td><strong>32002</strong></td><td>6</td><td>bits 3&ndash;0 mode setting (0 Fan, 1 Heating, 2 Cooling, 3 Auto, 4 Ventilation, 7 Dry), bits 7&ndash;4 filter sign (not 0 = on), bits 11&ndash;8 operation status (0 Fan, 1 Heating, 2 Cooling), bit 13 defrost / hot start</td></tr>
+      <tr><td>32003</td><td>6</td><td>Setpoint, signed, <strong>&times;10</strong> (0.1 &deg;C)</td></tr>
+      <tr><td>32005</td><td>6</td><td>Room temperature (suction, or the remote controller sensor), signed, <strong>&times;10</strong></td></tr>
+      <tr><td>33601</td><td>2</td><td>Error code as two ASCII characters: &ldquo;00&rdquo; = no error</td></tr>
+      <tr><td>33602</td><td>2</td><td>bit 8 error, bit 9 alarm, bit 10 warning, bits 15&ndash;12 unit number, bits 5&ndash;0 sub code</td></tr>
+    </tbody>
+  </table>
+  <p>Worked value: 32001 = <strong>14249</strong> (0x37A9) is bit 0 On, bit 3 normal, bit 5 fan on, bit 7 thermo on, bits 10&ndash;8 = 7 (swing) and bits 14&ndash;12 = 3. On a unit with three fan steps 3 is Medium (0 Auto, 1 Low, 3 Medium, 5 High). 32003 = 240 is 24.0 &deg;C. 33601 = 12336 (0x3030) is &ldquo;00&rdquo;, no error. Daikin&rsquo;s example 0x4337 is &ldquo;C7&rdquo;.</p>
+
+  <h2>Holding Registers: Commands</h2>
+  <table>
+    <thead><tr><th>Register (1-00)</th><th>Step</th><th>Content</th></tr></thead>
+    <tbody>
+      <tr><td>41001</td><td>&ndash;</td><td>bit 0: central forced off for all connected units</td></tr>
+      <tr><td><strong>42001</strong></td><td>3</td><td>bit 0 On/Off, bits 7&ndash;4 fan control flag (6 = apply fan speed and direction, 0 = leave the fan alone), bits 10&ndash;8 fan direction, bits 14&ndash;12 fan speed</td></tr>
+      <tr><td><strong>42002</strong></td><td>3</td><td>bits 3&ndash;0 mode (0 Fan, 1 Heating, 2 Cooling, 3 Auto, 4 Ventilation, 6 Setpoint/Dependent, 7 Dry), bits 7&ndash;4 filter sign reset (15 = reset)</td></tr>
+      <tr><td><strong>42003</strong></td><td>3</td><td>Setpoint, signed, &times;10</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li><strong>On / Off:</strong> write 1 or 0 to 42001 (wire 2000). The fan control flag is then 0 and the fan keeps its speed.</li>
+    <li><strong>On with a fan speed:</strong> add the flag 6 in bits 7&ndash;4 (96). On, fan 3 (Medium) and swing (7): 3 &times; 4096 + 7 &times; 256 + 96 + 1 = <strong>14177</strong>.</li>
+    <li><strong>Mode:</strong> a mode the unit cannot do (heating on a cooling-only unit) is refused with exception 03. Check the capability bits in 31001 first.</li>
+    <li><strong>Setpoint:</strong> 225 = 22.5 &deg;C. A value outside the unit&rsquo;s range is set to the nearest limit. Read the result back from 32003.</li>
+    <li><strong>Filter sign reset:</strong> write 15 in bits 7&ndash;4 together with the mode, then write the mode alone again. The guide warns that otherwise the filter sign never appears again.</li>
+  </ul>
+
+  <h2>The Copy Rule: Why a Command Sometimes Does Nothing</h2>
+  <p>This is the trap of the EKMBDXB. The interface sends a command to a unit <strong>only when the value of a holding register changes</strong>. The holding registers are not updated when somebody uses the unit&rsquo;s own remote controller, and reading them does not give the unit&rsquo;s state (&ldquo;Holding Registers will not reflect the actual value&rdquo;).</p>
+  <p>Daikin&rsquo;s own example: the BMS switched the unit on, so 42001 holds 1. Somebody switches it off at the remote controller. 42001 still holds 1. The BMS now writes 1 to switch it on again: the value has not changed, so the interface sends nothing and the unit stays off. No exception, no error.</p>
+  <div class="callout">
+    <strong>Copy before you command.</strong> The design guide asks the BMS to read the input registers and copy the unit&rsquo;s state into the holding registers: 32001 bit 0 (and bits 14&ndash;12, 10&ndash;8) into 42001, 32002 bits 3&ndash;0 into 42002, 32003 into 42003. Then every command is a change. A simpler rule that works for on/off: when the state in 32001 differs from what you want, write the opposite value first, then the one you want. Keep at least 0.5 s between two writes to the same register.
+  </div>
+
+  <h2>7000 Commands a Year</h2>
+  <p>The design guide limits the control commands to <strong>7000 per indoor unit per year</strong>, about 19 a day. A program that writes the setpoint or the mode every few minutes, or copies values that have not changed, can use that up. Write only when something has to change, and read as often as you like.</p>
+
+  <h2>Another DIII Device on the Same Line</h2>
+  <p>The interface can share the DIII-NET with an Intelligent Touch Manager (DCM601A51), an Intelligent Touch Controller (DCS601C51), a central remote controller (DCS302CA61) or a unified ON/OFF controller (DCS301BA61). It cannot share it with the BACnet or LonWorks interfaces, the Intelligent Tablet Controller, the residential central remote controller or the schedule timer.</p>
+  <p>There is no priority between them: the last command wins. When 30001 bit 1 says another DIII device exists, <strong>central forced off (41001) and the user-interface locks are not available</strong>. It can take up to 10 minutes for that bit to change after a device is added or removed.</p>
+
+  <h2>Common Mistakes</h2>
+  <ul>
+    <li><strong>All DS2 switches Off.</strong> No address, no Modbus answer.</li>
+    <li><strong>Switches changed with the power on.</strong> They are read only at power-up.</li>
+    <li><strong>No parity.</strong> The setting with every DS1 switch Off is even parity, 1 stop bit.</li>
+    <li><strong>Off by one.</strong> 30001 is address 0. 32001 is 2000 on the wire.</li>
+    <li><strong>One slave per unit.</strong> All 64 groups share one slave address; the register tells the units apart.</li>
+    <li><strong>2-00 counted as 1-16.</strong> Each upper address has 16 blocks, 00 to 15.</li>
+    <li><strong>Reading 32001 as a number.</strong> It is a set of bits. 14249 does not mean anything until you split it.</li>
+    <li><strong>22 instead of 220.</strong> Temperatures are &times;10.</li>
+    <li><strong>Writing the same value again.</strong> The copy rule: no change, no command.</li>
+    <li><strong>FC04 for 40 registers.</strong> 32 at most in one request.</li>
+    <li><strong>Polling right after a power cut.</strong> Wait for 30001 bit 0 = Ready.</li>
+  </ul>
+
+  <h2>Step-by-Step: an EKMBDXB7V1 with ModbusManager</h2>
+  <ol>
+    <li>Set DS2 to an address (for example Off / Off / Off / On = 1) and cycle the power. Wire RS-485 to a USB RS-485 adapter and terminate the line.</li>
+    <li>Open a Modbus RTU connection: 9600 baud, 8 data bits, even parity, 1 stop bit.</li>
+    <li>Add a poll window: slave 1, FC04, address 0, quantity 9. 30001 should read 1 (Ready). 30002 shows the groups 1-00 to 1-15 that exist, as bits.</li>
+    <li>Add a poll window for each group&rsquo;s status: FC04, address 2000 + 6 &times; index, quantity 6 (index 0 for 1-00, 1 for 1-01, 16 for 2-00).</li>
+    <li>Read 42001&ndash;42003 (FC03, address 2000, quantity 3). Write 0 to 2000 with FC06 and watch 32001 bit 0 go to 0, then write 1.</li>
+    <li>Write 230 to 2002 (23.0 &deg;C) and read 32003 to see what the unit took.</li>
+    <li>Open the workspace below to get every bit split and named on one dashboard.</li>
+  </ol>
+
+  <h2>Download a Ready-Made Workspace</h2>
+  <ul>
+    <li>Ten polls for groups 1-00, 1-01 and 2-00: interface status 30001&ndash;30009, capabilities and limits, the status blocks every second (FC04), error codes, central forced off 41001 and the command registers 42001&ndash;42006 and 42049&ndash;42051 (FC03)</li>
+    <li>53 tags with the guide&rsquo;s register numbers in their descriptions, and a script that splits the bit fields: On/Off, thermo, fan speed, mode, filter sign, error, Ready and &ldquo;other DIII device&rdquo;</li>
+    <li>A dashboard: three indoor-unit faceplates, the error codes and fan speeds by name, the interface state and a room temperature trend</li>
+  </ul>
+  <div class="callout">
+    <strong>What the faceplates write, Modbus RTU slave 1.</strong> In Runtime each faceplate writes 1 or 0 to 42001 (it asks first), the mode to 42002 and the setpoint to 42003. It shows the state from 32001 and 32002, so you can see at once if a command did not arrive. The fan speed is shown, not written. For another group change the addresses with the formula above. Tags, script and dashboard are ModbusManager Pro features. Standard opens the poll windows only.
+  </div>
+  <div class="download-box">
+    <div>
+      <h3>Daikin_EKMBDXB_VRV.json</h3>
+      <p>Daikin Modbus Interface DIII EKMBDXB7V1 workspace (Modbus RTU, slave 1, groups 1-00, 1-01, 2-00). Open via Workspace &rsaquo; Open in ModbusManager Pro, or from the in-app Device library.</p>
+    </div>
+    <a href="/Daikin_EKMBDXB_VRV.json" download>Download Workspace</a>
+  </div>
+
+  <div class="cta-box">
+    <div>
+      <h3>Try it with ModbusManager Pro</h3>
+      <p>Every indoor group on one dashboard, one Modbus TCP or MQTT map for the whole VRV system. Free 14-day trial. No credit card. Windows 10/11.</p>
+    </div>
+    <a href="#download" data-dl="github.com/vend123/modbusmanager-downloads/releases/download/pro-v1.10.2/Modbus.Manager.Pro.Setup.1.10.2.exe" onclick="gtag('event', 'trial_download', {'event_category': 'Download', 'event_label': 'ModbusManagerPro-DaikinEKMBDXB-Body', 'product': 'pro', 'value': 1})">Download Pro Trial</a>
+  </div>
+
+  <p>Other air conditioning: <a href="/coolmaster-vrf-modbus.html">CoolMasterNet VRF</a> (Daikin, Mitsubishi, LG and others through one gateway), <a href="/nibe-s-series-modbus.html">NIBE S-series heat pumps</a>, <a href="/carel-pco-modbus.html">Carel pCO</a>. On BACnet: <a href="https://bacmanager.com/daikin-itm-bacnet.html">Daikin iTM BACnet</a>. Several systems into one map: <a href="/modbus-gateway-software.html">Modbus gateway</a>. All guides: <a href="/modbus-device-guides.html">Modbus device guides</a>.</p>
+
+  <h2>Frequently Asked Questions</h2>
+
+  <h3>What are the Daikin Modbus Interface DIII settings?</h3>
+  <p>Modbus RTU on RS-485. DS1 pin 2 sets 9600 (Off) or 19200 baud (On). DS1 pins 3 and 4 set the parity: Off / Off is even with 1 stop bit. DS2 pins 1&ndash;4 set the slave address 1&ndash;15 in binary; with all of them Off there is no Modbus at all. The switches are read only at power-up.</p>
+
+  <h3>Why does my Daikin unit ignore a Modbus command?</h3>
+  <p>The interface sends a command only when the holding register&rsquo;s value changes. If the unit was switched off at its remote controller while 42001 still holds 1, writing 1 again sends nothing. Copy the state from 32001 into 42001 first, or write the opposite value before the one you want.</p>
+
+  <h3>How do I find the Modbus register of a Daikin indoor unit?</h3>
+  <p>register = base + ((upper address &minus; 1) &times; 16 + lower address) &times; step. For group 2-00 the status is 32001 + 16 &times; 6 = 32097 and the On/Off command 42001 + 16 &times; 3 = 42049. Subtract 30001 or 40001 for the wire address: 2096 and 2048.</p>
+
+  <h3>Why do all the Daikin Modbus registers read 0?</h3>
+  <p>The interface is still discovering the units (30001 bit 0 = 0, Busy), or the group does not exist (its bit in 30002&ndash;30005 is 0). After power-on every register is 0 until discovery ends.</p>
+
+  <h3>How many Modbus commands can a Daikin indoor unit take?</h3>
+  <p>The design guide limits it to 7000 control commands per indoor unit per year. Reading is not limited. Write only when a value has to change.</p>
+
+  <h2>Sources</h2>
+  <p style="font-size:0.85rem">Daikin, <em>Modbus Interface DIII EKMBDXB7V1, Design guide</em>, 4P642495-1A, 2022.02: system layout and limitations (p. 3&ndash;4), termination and dipswitches (p. 6&ndash;7), compatible DIII devices (p. 8&ndash;9), Modbus settings and function codes (p. 10&ndash;13), timing (p. 14), start-up, the copy rule and other DIII devices (p. 15&ndash;20), input registers (p. 21&ndash;31), holding registers (p. 32&ndash;38). Daikin Comfort Technologies, <em>DTA116A51 DIII-NET/Modbus Adapter</em> product sheet. The dashboard picture is from a simulated interface. ModbusManager is not affiliated with Daikin; Daikin and VRV are their trademarks.</p>
+
+</div>
+
+<div class="hazard"></div>
+<!-- GATEWAY CROSS-LINK -->
+<section class="section">
+  <div class="sec-label">// the whole VRV system in one map</div>
+  <h2 class="sec-title">Every indoor unit in one map</h2>
+  <div style="max-width:820px;margin:0 auto;background:var(--plate);border:2px solid var(--ink);border-radius:3px;padding:1.5rem 1.8rem">
+    <p style="color:var(--body);line-height:1.75;margin:0 0 1.1rem">ModbusManager Pro reads all 64 groups of an EKMBDXB, splits every status bit once and republishes clean values (On/Off, mode, setpoint, room temperature, errors) as one Modbus TCP map for the SCADA or a PLC &mdash; or sends them to MQTT and Home Assistant.</p>
+    <a href="/modbus-gateway-software.html" style="font-family:'IBM Plex Mono',monospace;font-size:0.8rem;font-weight:600;color:var(--amber-ink);text-decoration:none;letter-spacing:0.04em;text-transform:uppercase">Modbus gateway software &rarr;</a>
+  </div>
+</section>
+<footer class="sf" id="support">
+  <div class="sf-cols">
+    <div class="sf-col"><div class="sf-h">Features</div>
+      <a href="/modbus-hmi-dashboard.html">HMI Dashboard</a>
+      <a href="/modbus-data-logger-software.html">Data Logger</a>
+      <a href="/modbus-rtu-rs485-data-logger.html">RTU logging</a>
+      <a href="/modbus-to-csv-logging.html">CSV export</a>
+      <a href="/modbus-alarm-software.html">Alarms</a>
+      <a href="/modbus-slave-simulator.html">Slave simulator</a>
+      <a href="/modbus-gateway-software.html">Gateway</a>
+      <a href="/modbus-to-mqtt.html">Modbus to MQTT</a>
+      <a href="/modbus-structured-text-scripting.html">Tags &amp; scripting</a>
+    </div>
+    <div class="sf-col"><div class="sf-h">Devices</div>
+      <a href="/eastron-sdm630-modbus.html">Energy meters</a>
+      <a href="/modbus-vfd-speed-reference.html">VFD drives</a>
+      <a href="/huawei-smartlogger-modbus.html">Solar / inverters</a>
+    </div>
+    <div class="sf-col"><div class="sf-h">Help</div>
+      <a href="/manual.html">Documentation</a>
+      <a href="/#install">Install notes</a>
+      <a href="/linux-mac.html">Linux / Pi / Mac waitlist</a>
+      <a href="mailto:support@modbusmanager.com">Support</a>
+    </div>
+    <div class="sf-col"><div class="sf-h">Company</div>
+      <a href="/">Home</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/license-terms.html">License terms</a>
+      <a href="https://bacmanager.com">BACManager (BACnet) &#8599;</a>
+    </div>
+  </div>
+  <div class="sf-bot"><span class="sf-logo">ModbusManager</span><span>Every device. One tool. Pay once.</span><span>&copy; 2026 E-Netter O&Uuml;</span><a href="mailto:support@modbusmanager.com">support@modbusmanager.com</a></div>
+<script id="sf-js">(function(){
+  function box(t){for(var e=t,i=0;e&&i<3;e=e.parentElement,i++){var o=getComputedStyle(e).overflowX;if(o==='auto'||o==='scroll')return e}return null}
+  function check(b){var h=b.previousElementSibling,wide=b.scrollWidth>b.clientWidth+4;
+    if(!h||!h.classList.contains('sf-swipe')){if(!wide)return;h=document.createElement('div');h.className='sf-swipe';h.textContent='Table continues \u2014 swipe sideways \u2192';b.parentNode.insertBefore(h,b);
+      b.addEventListener('scroll',function(){if(b.scrollLeft>20)h.hidden=true},{passive:true})}
+    if(!wide)h.hidden=true;else if(b.scrollLeft<=20)h.hidden=false}
+  function run(){var seen=[];document.querySelectorAll('table').forEach(function(t){var b=box(t);if(b&&seen.indexOf(b)<0){seen.push(b);check(b);if(window.ResizeObserver)new ResizeObserver(function(){check(b)}).observe(b)}})}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();</script>
+</footer>
+
+
+<!-- Cookie consent (Google Analytics) -->
+<style>
+#mm-consent{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:var(--ink,#16181A);color:#E6E8E3;border-top:3px solid var(--safety,#F2A900);padding:1rem 1.4rem;display:none;font-family:'Archivo',sans-serif;font-size:0.88rem;line-height:1.5}
+#mm-consent.show{display:flex;gap:1rem 1.4rem;align-items:center;flex-wrap:wrap;justify-content:center}
+#mm-consent p{margin:0;max-width:720px}
+#mm-consent a{color:var(--safety,#F2A900);text-decoration:underline}
+#mm-consent .mm-btns{display:flex;gap:.6rem;flex-shrink:0}
+#mm-consent button{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;padding:.6rem 1.1rem;border:2px solid var(--safety,#F2A900);border-radius:3px;cursor:pointer}
+#mm-consent .mm-accept{background:var(--safety,#F2A900);color:var(--ink,#16181A);font-weight:600}
+#mm-consent .mm-decline{background:transparent;color:var(--safety,#F2A900)}
+</style>
+<div id="mm-consent" role="dialog" aria-label="Cookie consent">
+  <p>We use Google Analytics cookies to see how the site is used. You can accept or decline &mdash; declining keeps analytics off. See our <a href="/privacy.html">Privacy Policy</a>.</p>
+  <div class="mm-btns">
+    <button class="mm-decline" type="button" onclick="mmConsent(false)">Decline</button>
+    <button class="mm-accept" type="button" onclick="mmConsent(true)">Accept</button>
+  </div>
+</div>
+<script>
+(function(){
+  function apply(g){ if(typeof gtag==='function'){ gtag('consent','update',{'analytics_storage': g?'granted':'denied'}); } }
+  window.mmConsent=function(ok){
+    try{ localStorage.setItem('mm_consent', ok?'granted':'denied'); }catch(e){}
+    apply(ok);
+    var b=document.getElementById('mm-consent'); if(b){ b.classList.remove('show'); }
+  };
+  function init(){
+    var c=null; try{ c=localStorage.getItem('mm_consent'); }catch(e){}
+    if(c==='granted'){ apply(true); }
+    else if(c==='denied'){ apply(false); }
+    else { var b=document.getElementById('mm-consent'); if(b){ b.classList.add('show'); } }
+  }
+  if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', init); } else { init(); }
+})();
+</script>
+
+<script src="/email-capture.js" defer></script>
+
+<script>
+/* Download buttons (2026-10-26): the installer is fetched on a click, not
+   through the link's href, so crawlers that follow every link no longer count
+   as downloads on GitHub. data-dl is the address without https://.
+   Each click is also counted in our own Google Sheet (Apps Script), cookie
+   consent or not: site, product, version, page, referrer, language, time
+   zone. No cookies, no IP address. The download never waits for it.
+   A workspace (.json or .zip on this site) is counted as product "Workspace" with
+   the file name as its version, a manual (.pdf) as product "Manual"; both
+   download as before. */
+function dlCount(product, version) {
+  try {
+    navigator.sendBeacon('https://script.google.com/macros/s/AKfycbyx9RacY_l5KDK0RBBmLk41uKv3McyR_UJmCTWqnRqklh6fYgeXvYecddcQDGzRx5-F/exec', JSON.stringify({
+      site: location.hostname, product: product, version: version,
+      source: /[?&]utm_medium=update_notice(&|$)/.test(location.search) ? 'app-update' : '',
+      page: location.pathname, referrer: document.referrer, lang: navigator.language,
+      tz: (window.Intl && Intl.DateTimeFormat().resolvedOptions().timeZone) || ''
+    }));
+  } catch (err) {}
+}
+document.addEventListener('click', function (e) {
+  if (!e.target.closest) return;
+  var w = e.target.closest('a[href$=".json"], a[href$=".zip"], a[href$=".zap15_1"]');
+  if (w) { dlCount('Workspace', (w.getAttribute('href').match(/([^\/]+)\.(?:json|zip|zap15_1)$/) || [])[1] || ''); return; }
+  var m = e.target.closest('a[href$=".pdf"]');
+  if (m) { dlCount('Manual', (m.getAttribute('href').match(/([^\/]+)\.pdf$/) || [])[1] || ''); return; }
+  var a = e.target.closest('a[data-dl]');
+  if (!a || e.defaultPrevented) return;
+  e.preventDefault();
+  var dl = a.getAttribute('data-dl');
+  dlCount(/bacmanager/i.test(dl) ? 'BACManager' : (/Pro\.Setup|pro-v/i.test(dl) ? 'ModbusManager Pro' : 'ModbusManager Standard'),
+    (dl.match(/(\d+(?:\.\d+)+)\.exe$/) || [])[1] || '');
+  window.location.href = 'https://' + dl;
+});
+</script>
+<script src="/open-in-app.js" defer></script>
+<script src="/count.js" defer></script>
+</body>
+</html>

@@ -100,6 +100,7 @@ ModbusManager is a native Windows desktop application from E-Netter OÜ (Estonia
 - [Carel pCO](https://modbusmanager.com/carel-pco-modbus.html): Carel variables to Modbus addresses, the threshold
 - [NIBE S-series heat pumps](https://modbusmanager.com/nibe-s-series-modbus.html): S1155 / S1255, degree minutes
 - [CoolMasterNet VRF](https://modbusmanager.com/coolmaster-vrf-modbus.html): virtual addresses, unit ID 80
+- [Daikin Modbus Interface DIII (EKMBDXB7V1)](https://modbusmanager.com/daikin-ekmbdxb-modbus.html): one RTU slave for 64 VRV groups, register formula, 30001 = address 0, bit fields, x10 temperatures, the copy rule, 7000 commands a year
 - [Grundfos MAGNA3 with CIM 200 / 500](https://modbusmanager.com/grundfos-magna3-cim-modbus.html): register X = wire X-1, remote access bit
 - [Danfoss AK-CC 350](https://modbusmanager.com/danfoss-ak-cc-350-modbus.html) and [ERC 21x](https://modbusmanager.com/danfoss-erc-21x-modbus.html): refrigeration controllers, PNU minus one
 - [Omron E5CC](https://modbusmanager.com/omron-e5cc-modbus.html): temperature controller, decimal point monitor

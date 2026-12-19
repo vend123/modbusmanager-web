@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Modbus Device Guides: Inverters, Meters, Drives, PLCs</title>
-<meta name="description" content="64 Modbus guides: Huawei, Sungrow, Victron, Eastron, Schneider, ABB, Danfoss, Siemens and more — register maps from vendor documents, traps, free workspaces.">
+<meta name="description" content="65 Modbus guides: Huawei, Sungrow, Victron, Eastron, Schneider, ABB, Danfoss, Siemens and more — register maps from vendor documents, traps, free workspaces.">
 <meta name="keywords" content="Modbus device guides, Modbus register map, Modbus inverter, Modbus energy meter, Modbus VFD, Modbus PLC">
 <meta name="author" content="ModbusManager">
 <meta name="robots" content="index, follow">
@@ -348,6 +348,7 @@ nav .nav-links.open .nav-search .ns-l{display:inline;margin-left:0.45rem;font-si
           <div class="nd-flyout"><div class="nd-box">
             <a href="/nibe-s-series-modbus.html">NIBE S-series heat pumps</a>
             <a href="/coolmaster-vrf-modbus.html">CoolMasterNet VRF</a>
+            <a href="/daikin-ekmbdxb-modbus.html">Daikin Modbus Interface (VRV)</a>
             <a href="/grundfos-magna3-cim-modbus.html">Grundfos MAGNA3 (CIM)</a>
             <a href="/carel-pco-modbus.html">Carel pCO (chiller / AHU)</a>
           </div></div>
@@ -419,7 +420,7 @@ nav .nav-links.open .nav-search .ns-l{display:inline;margin-left:0.45rem;font-si
 
   <h1>Modbus Device Guides and How-tos</h1>
 
-  <p class="lead">Every guide on this site in one place: 64 pages on reading real devices over Modbus &mdash; inverters, energy meters, drives, PLCs &mdash; and on the protocol details that trip people up. Each device guide has its register map from the vendor's own documents, the traps an integrator meets, and most come with a free ModbusManager workspace you can open and point at your device &mdash; <a href="/workspace.html">how workspaces work</a>.</p>
+  <p class="lead">Every guide on this site in one place: 65 pages on reading real devices over Modbus &mdash; inverters, energy meters, drives, PLCs &mdash; and on the protocol details that trip people up. Each device guide has its register map from the vendor's own documents, the traps an integrator meets, and most come with a free ModbusManager workspace you can open and point at your device &mdash; <a href="/workspace.html">how workspaces work</a>.</p>
 <!-- site-search-box (build-search.js) -->
 <style>
 .hub-search{max-width:640px;margin:1.4rem 0 1.6rem;text-align:left}
@@ -496,6 +497,7 @@ nav .nav-links.open .nav-search .ns-l{display:inline;margin-left:0.45rem;font-si
   <div class="gh-grid">
       <a class="gh-card" href="/nibe-s-series-modbus.html"><span class="gh-name">NIBE S-series heat pumps</span><span class="gh-ws">free workspace</span><span class="gh-desc">NIBE S1155/S1255 Modbus TCP: switch it on in menu 7.5.9, port 502, FC04 measurements, FC03 settings, degree minutes, 20-register limit. Free workspace.</span></a>
       <a class="gh-card" href="/coolmaster-vrf-modbus.html"><span class="gh-name">CoolMasterNet VRF</span><span class="gh-ws">free workspace</span><span class="gh-desc">CoolMasterNet Modbus for Daikin, Mitsubishi, LG VRF: Virtual Addresses, unit ID 80, the 16-address block per indoor unit, fault 65535. Free workspace.</span></a>
+      <a class="gh-card" href="/daikin-ekmbdxb-modbus.html"><span class="gh-name">Daikin Modbus Interface (VRV)</span><span class="gh-ws">free workspace</span><span class="gh-desc">Daikin Modbus Interface DIII EKMBDXB7V1: one RTU slave for 64 VRV groups, 30001 = address 0, bit fields, x10 °C and the copy rule. Free workspace.</span></a>
       <a class="gh-card" href="/grundfos-magna3-cim-modbus.html"><span class="gh-name">Grundfos MAGNA3 (CIM)</span><span class="gh-ws">free workspace</span><span class="gh-desc">Grundfos MAGNA3 Modbus via CIM 200 (RTU 19200 8E1) or CIM 500 (TCP): register X = wire X-1, remote access bit, setpoint in %. Free workspace.</span></a>
       <a class="gh-card" href="/carel-pco-modbus.html"><span class="gh-name">Carel pCO (chiller / AHU)</span><span class="gh-ws">free workspace</span><span class="gh-desc">Carel pCO Modbus: D[n] = coil n, A[n] = register n x 10, I[n] = register 128 + n, the threshold, n or n+1, and a chiller example. Free workspace.</span></a>
   </div>

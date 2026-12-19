@@ -309,6 +309,15 @@
       "page": "coolmaster-vrf-modbus.html"
     },
     {
+      "id": "daikin-ekmbdxb",
+      "name": "Daikin Modbus Interface DIII (EKMBDXB, VRV)",
+      "cat": "hvac",
+      "proto": "Modbus RTU",
+      "desc": "One slave for 64 VRV groups: On/Off, mode, setpoint, room, fan, filter and error codes; commands to 42001-42003",
+      "ws": "Daikin_EKMBDXB_VRV.json",
+      "page": "daikin-ekmbdxb-modbus.html"
+    },
+    {
       "id": "grundfos-magna3",
       "name": "Grundfos MAGNA3 (CIM 200 / 500)",
       "cat": "pumps",
