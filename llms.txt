@@ -8,7 +8,7 @@ ModbusManager is a native Windows desktop application from E-Netter OÜ (Estonia
 
 - Standard, $49 one-time: Modbus RTU, ASCII and TCP master; RTU over TCP / UDP; Modbus TCP Security (TLS); slave simulator (TCP and RTU, up to 247 slave IDs); slave and address scan; Serial Monitor and Test Center; 32/64-bit and float formats; workspaces.
 - Pro, $119 one-time: everything in Standard plus auto-detect of baud rate, parity and slave IDs, tags and Structured Text scripting, drag-and-drop HMI dashboard (Classic and Modern themes, device elements such as drives, meters, generators, chillers), Historian with CSV export, alarms with e-mail / Telegram / webhook notifications, Modbus gateway (one register map for a PLC), MQTT output with Home Assistant discovery, Siemens S7 PUT/GET tags and an S7 server.
-- Runtime, $39 per machine: a dashboard designed in Pro, run full screen on OEM machines (kiosk mode, no editor).
+- Runtime, $59 per machine: a dashboard designed in Pro, run full screen on OEM machines (kiosk mode, no editor).
 - Licence: perpetual, one machine, 12 months of free updates, 30-day money-back guarantee. Volume pricing from 5 seats.
 - Trial: 14 days, all Pro features, no credit card.
 - Languages: English, German, Spanish, French, Portuguese, Ukrainian (Russian in Standard), Chinese, Polish, Estonian.
@@ -32,7 +32,7 @@ ModbusManager is a native Windows desktop application from E-Netter OÜ (Estonia
 - [Modbus RTU over TCP](https://modbusmanager.com/modbus-rtu-over-tcp.html): RTU over TCP vs Modbus TCP, and which a serial device server needs
 - [Modbus TCP Security (TLS)](https://modbusmanager.com/modbus-tcp-security-tls.html): Modbus over TLS on port 802 with X.509 certificates
 - [HMI dashboard](https://modbusmanager.com/modbus-hmi-dashboard.html): drag-and-drop gauges, trends, lamps and device elements
-- [HMI Runtime for OEM machines](https://modbusmanager.com/modbus-hmi-runtime.html): $39 per machine, kiosk mode
+- [HMI Runtime for OEM machines](https://modbusmanager.com/modbus-hmi-runtime.html): $59 per machine, kiosk mode
 - [Tags and Structured Text](https://modbusmanager.com/modbus-structured-text-scripting.html): compute values a device does not report
 - [Data logger](https://modbusmanager.com/modbus-data-logger-software.html): log registers and tags to a local database, trends and CSV
 - [RS-485 data logging](https://modbusmanager.com/modbus-rtu-rs485-data-logger.html): realistic polling intervals and frame timing on RTU lines
