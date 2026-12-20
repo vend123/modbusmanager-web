@@ -477,21 +477,21 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
 
 <!-- VIDEO -->
 <section class="section">
-  <div class="sec-label">// five minutes, on a real meter</div>
+  <div class="sec-label">// two and a half minutes, step by step</div>
   <h2 class="sec-title">Watch it happen</h2>
   <figure style="margin:1.4rem 0 0;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--ink);max-width:900px">
     <div id="tagVideo" style="position:relative;cursor:pointer;line-height:0" onclick="tagPlayVideo()"
          role="button" tabindex="0" aria-label="Play the Tags and Structured Text walkthrough"
          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();tagPlayVideo();}">
-      <img src="/tags-video-thumb.jpg" width="1600" height="1000" loading="lazy" decoding="async"
-           alt="ModbusManager Pro Tags tab: eight tags with live values, a Structured Text script computing kilowatts, and the script log showing the two values it wrote"
+      <img src="/st-tutorial-thumb.jpg" width="1600" height="1000" loading="lazy" decoding="async"
+           alt="ModbusManager Pro Tags tab: four scaled register tags, the internal tag p_kw computed live by a Structured Text script with a TON timer"
            style="width:100%;height:auto;display:block">
       <span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(22,24,26,.35)">
         <span style="display:flex;align-items:center;justify-content:center;width:78px;height:78px;border-radius:50%;background:var(--safety);color:var(--ink);font-size:30px;padding-left:6px">&#9654;</span>
       </span>
-      <span style="position:absolute;right:10px;bottom:10px;background:rgba(22,24,26,.85);color:#E6E8E3;font-family:'IBM Plex Mono',monospace;font-size:.72rem;padding:2px 7px;border-radius:2px">5:34</span>
+      <span style="position:absolute;right:10px;bottom:10px;background:rgba(22,24,26,.85);color:#E6E8E3;font-family:'IBM Plex Mono',monospace;font-size:.72rem;padding:2px 7px;border-radius:2px">2:36</span>
     </div>
-    <figcaption style="font-family:'IBM Plex Mono',monospace;font-size:.68rem;color:var(--steel);padding:.6rem .9rem;background:var(--ink)">Naming registers, the 32-bit energy counter read as one number instead of two, and a Structured Text loop producing kilowatts from a meter that reports none.</figcaption>
+    <figcaption style="font-family:'IBM Plex Mono',monospace;font-size:.68rem;color:var(--steel);padding:.6rem .9rem;background:var(--ink)">Step by step: tags with a scale, the 32-bit energy counter as one tag instead of two, and a Structured Text loop with a TON timer producing kilowatts from a meter that reports none.</figcaption>
   </figure>
   <p class="hero-note" style="margin-top:0.8rem">Nothing is requested from YouTube until you press play.</p>
 </section>
@@ -720,8 +720,8 @@ function tagPlayVideo() {
   if (!box || box.dataset.loaded) return;
   box.dataset.loaded = "1";
   box.innerHTML = '<div style="position:relative;padding-top:62.5%">' +
-    '<iframe src="https://www.youtube-nocookie.com/embed/igjH7twe3xM?autoplay=1&rel=0" ' +
-    'title="Tags and Structured Text: the Modbus register your meter does not have" ' +
+    '<iframe src="https://www.youtube-nocookie.com/embed/YFOZsmIEi1Q?autoplay=1&rel=0" ' +
+    'title="Tags and Structured Text, step by step: kW from a meter that has none" ' +
     'style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen ' +
     'allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture"></iframe></div>';
 }
