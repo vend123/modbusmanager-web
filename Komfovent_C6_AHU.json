@@ -181,13 +181,13 @@
           "airUnit": "m³/h",
           "decimals": 1,
           "c1Type": "reheat",
-          "faultText": "Alarm",
+          "faultText": "F alarm",
           "items": [
             {
               "role": "fault",
-              "name": "Active alarms 600 > 0",
+              "name": "F alarm 900 bit 11",
               "sourceType": "tag",
-              "tagName": "Alarm"
+              "tagName": "AlarmF"
             },
             {
               "role": "inT",
@@ -773,7 +773,7 @@
       "description": "AHU consumption today Wh, UInt32 high word first (register 927, wire 926)"
     },
     {
-      "name": "Alarm",
+      "name": "AlarmF",
       "type": "internal",
       "slaveId": 0,
       "regType": "holdingRegisters",
@@ -781,7 +781,7 @@
       "dataType": "float32",
       "wordOrder": "big",
       "value": 0,
-      "description": "1 while any alarm is active (600 > 0)"
+      "description": "F alarm active, the unit stops: 900 bit 11"
     },
     {
       "name": "AlarmW",
@@ -795,7 +795,7 @@
       "description": "warning alarm active: 900 bit 12"
     }
   ],
-  "script": "(* Komfovent C6: alarm flags from the active alarm count and the status bits *)\nIF AlarmCount > 0 THEN Alarm := 1; ELSE Alarm := 0; END_IF;\nAlarmW := Math.floor(StatusBits / 4096) MOD 2;\n",
+  "script": "(* Komfovent C6: alarm flags from the status bits; a W alarm (warning) does not stop the unit *)\nAlarmF := Math.floor(StatusBits / 2048) MOD 2;\nAlarmW := Math.floor(StatusBits / 4096) MOD 2;\n",
   "scriptInterval": "1000",
   "historianLogging": {
     "registers": [],
