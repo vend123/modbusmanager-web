@@ -101,6 +101,7 @@ ModbusManager is a native Windows desktop application from E-Netter OÜ (Estonia
 - [NIBE S-series heat pumps](https://modbusmanager.com/nibe-s-series-modbus.html): S1155 / S1255, degree minutes
 - [CoolMasterNet VRF](https://modbusmanager.com/coolmaster-vrf-modbus.html): virtual addresses, unit ID 80
 - [Daikin Modbus Interface DIII (EKMBDXB7V1)](https://modbusmanager.com/daikin-ekmbdxb-modbus.html): one RTU slave for 64 VRV groups, register formula, 30001 = address 0, bit fields, x10 temperatures, the copy rule, 7000 commands a year
+- [Komfovent C6 / C6M Modbus](https://modbusmanager.com/komfovent-c6-modbus.html): Modbus RTU 19200 8E1 ID 254 and TCP 192.168.0.60:502, register 1 = address 0, FC03 only, 32-bit flows high word first, modes written 1-4, a setpoint per mode, alarm reset 39366
 - [Grundfos MAGNA3 with CIM 200 / 500](https://modbusmanager.com/grundfos-magna3-cim-modbus.html): register X = wire X-1, remote access bit
 - [Danfoss AK-CC 350](https://modbusmanager.com/danfoss-ak-cc-350-modbus.html) and [ERC 21x](https://modbusmanager.com/danfoss-erc-21x-modbus.html): refrigeration controllers, PNU minus one
 - [Omron E5CC](https://modbusmanager.com/omron-e5cc-modbus.html): temperature controller, decimal point monitor

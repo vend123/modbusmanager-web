@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Komfovent C6 Modbus: Registers, Address Offset and Modes</title>
+<meta name="description" content="Komfovent C6 / C6M Modbus RTU and TCP: register 1 is address 0, FC03 only, 32-bit flows, modes written 1-4, alarm reset 39366. Free workspace.">
+<meta name="keywords" content="Komfovent Modbus, Komfovent C6 Modbus, Komfovent C6M Modbus, Komfovent Modbus registers, Komfovent Modbus TCP, Komfovent Modbus RTU, Komfovent Home Assistant Modbus, C6 controller Modbus register list">
+<meta name="author" content="ModbusManager">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://modbusmanager.com/komfovent-c6-modbus.html">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+<meta property="og:site_name" content="ModbusManager">
+<meta property="og:title" content="Komfovent C6 Modbus: Registers, Address Offset and Modes">
+<meta property="og:description" content="Read and control a Komfovent air handling unit with the C6 / C6M controller over Modbus RTU or Modbus TCP, from Komfovent's register description M-C6 / C6M_26-07: 19200 8E1 ID 254 and 192.168.0.60:502, register numbers one higher than the address, FC03 only, 32-bit flows high word first, temperatures x10, the current mode written 1-4 only, a setpoint per mode and the alarm reset 39366. Free ModbusManager workspace.">
+<meta property="og:url" content="https://modbusmanager.com/komfovent-c6-modbus.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://modbusmanager.com/og-komfovent-c6.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-12-20T00:00:00Z">
+<meta property="article:section" content="Guides">
+<meta property="article:tag" content="Komfovent">
+<meta property="article:tag" content="Modbus">
+<meta property="article:tag" content="AHU">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Komfovent C6 Modbus: Registers, Address Offset and Modes">
+<meta name="twitter:description" content="Read and control a Komfovent air handling unit with the C6 / C6M controller over Modbus RTU or Modbus TCP, from Komfovent's register description M-C6 / C6M_26-07: 19200 8E1 ID 254 and 192.168.0.60:502, register numbers one higher than the address, FC03 only, 32-bit flows high word first, temperatures x10, the current mode written 1-4 only, a setpoint per mode and the alarm reset 39366. Free ModbusManager workspace.">
+<meta name="twitter:image" content="https://modbusmanager.com/og-komfovent-c6.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Komfovent C6 / C6M Modbus: Registers, the Address Offset, Modes and Alarms",
+  "description": "Read and control a Komfovent air handling unit with the C6 / C6M controller over Modbus RTU or Modbus TCP, from Komfovent's register description M-C6 / C6M_26-07: 19200 8E1 ID 254 and 192.168.0.60:502, register numbers one higher than the address, FC03 only, 32-bit flows high word first, temperatures x10, the current mode written 1-4 only, a setpoint per mode and the alarm reset 39366. Free ModbusManager workspace.",
+  "url": "https://modbusmanager.com/komfovent-c6-modbus.html",
+  "image": "https://modbusmanager.com/og-komfovent-c6.png",
+  "datePublished": "2026-12-20",
+  "author": {
+    "@type": "Organization",
+    "name": "ModbusManager",
+    "url": "https://modbusmanager.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "ModbusManager",
+    "url": "https://modbusmanager.com"
+  },
+  "keywords": "Komfovent Modbus, Komfovent C6 Modbus, Komfovent C6M Modbus, Komfovent Modbus registers, Komfovent Modbus TCP, Komfovent Modbus RTU, Komfovent Home Assistant Modbus, C6 controller Modbus register list"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What are the Komfovent C6 Modbus settings?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Modbus RTU on RS-485: 19200 baud, 8 data bits, even parity, 1 stop bit, slave ID 254. Modbus TCP: IP 192.168.0.60, port 502. Both are changed in the controller's website under Settings, Connectivity. Function codes 03, 06 and 16 only."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why are my Komfovent Modbus values in the wrong place?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The register numbers in Komfovent's table are one higher than the address on the wire. Register 1 (ON/OFF) is address 0, register 902 (supply temperature) is address 901. A tool that sends the printed number reads the next register."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why can't I set Kitchen or Fireplace mode over Modbus?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Register 5 reads 0 to 10 but takes only 1 Away, 2 Normal, 3 Intensive and 4 Boost. Kitchen, Fireplace, Override, Holiday and the others come from the unit's inputs, schedule or panel."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I reset Komfovent alarms over Modbus?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Write 39366 (hex 0x99C6) to register 600, the active alarm count. The manual says this resets the active alarms and restores the previous mode. Writing 0 is not the reset."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I read the Komfovent air flow over Modbus?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The flows are 32-bit numbers in two registers: current supply flow 906-907, extract 908-909. Read both registers with FC03 and join them as one unsigned 32-bit value, high word first. The unit is m3/h or l/s, as register 28 says."
+      }
+    }
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+:root{--enclosure:#D8DAD5;--enclosure2:#E6E8E3;--plate:#F4F5F2;--ink:#16181A;--body:#3A3E40;--muted:#5F5E5A;--steel:#B9BDB6;--safety:#F2A900;--amber-ink:#9A6700;--run:#1E7A4F;--bad:#A32D2D}
+body{font-family:'Archivo',sans-serif;background:var(--enclosure);color:var(--ink);min-height:100vh}
+nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 2rem;border-bottom:2px solid var(--ink);position:sticky;top:0;background:var(--enclosure2);z-index:100}
+.logo{font-family:'Saira Condensed',sans-serif;font-size:1.25rem;font-weight:700;color:var(--ink);letter-spacing:0.05em;text-transform:uppercase;text-decoration:none}
+.logo span{color:var(--amber-ink)}
+.nav-links{display:flex;gap:1.1rem;list-style:none;font-family:'IBM Plex Mono',monospace;font-size:0.74rem;letter-spacing:0.04em;color:var(--muted);flex-wrap:wrap}
+.nav-links a{color:inherit;text-decoration:none;text-transform:uppercase;white-space:nowrap}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{background:var(--ink);color:var(--safety);padding:0.5rem 1.3rem;border-radius:2px;font-family:'Saira Condensed',sans-serif;font-size:0.95rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;text-decoration:none}
+.nav-cta:hover{color:#fff}
+.hazard{height:10px;background:repeating-linear-gradient(45deg,var(--safety) 0 14px,var(--ink) 14px 28px)}
+.article-wrap{max-width:860px;margin:0 auto;padding:3rem 2rem 5rem}
+.section{max-width:860px;margin:0 auto;padding:1rem 2rem 4.5rem}
+.sec-label{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.7rem}
+.sec-title{font-family:'Saira Condensed',sans-serif;font-size:2.2rem;font-weight:700;text-transform:uppercase;letter-spacing:0.02em;line-height:1.1;margin-bottom:1.4rem}
+@media(max-width:640px){.section{padding:0.5rem 1.2rem 3.5rem}.sec-title{font-size:1.7rem}}
+.breadcrumb{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;color:var(--muted);margin-bottom:2rem}
+.breadcrumb a{color:var(--muted);text-decoration:none}
+.breadcrumb a:hover{color:var(--ink)}
+h1{font-family:'Saira Condensed',sans-serif;font-size:2.6rem;font-weight:700;line-height:1.05;text-transform:uppercase;letter-spacing:0.01em;margin-bottom:1rem}
+h2{font-family:'Saira Condensed',sans-serif;font-size:1.5rem;font-weight:700;text-transform:uppercase;letter-spacing:0.03em;margin:2.5rem 0 0.8rem;padding-top:0.5rem;border-top:2px solid var(--ink)}
+h3{font-family:'Saira Condensed',sans-serif;font-size:1.1rem;font-weight:600;text-transform:uppercase;letter-spacing:0.03em;margin:1.5rem 0 0.5rem;color:var(--amber-ink)}
+p{font-size:0.93rem;color:var(--body);line-height:1.75;margin-bottom:1rem}
+ul{font-size:0.93rem;color:var(--body);line-height:1.75;margin:0 0 1rem 1.2rem;padding-left:0.6rem}
+li{margin-bottom:0.4rem}
+.lead{font-size:1.05rem;color:var(--ink);line-height:1.7;margin-bottom:2rem;border-left:3px solid var(--safety);padding-left:1rem}
+code{font-family:'IBM Plex Mono',monospace;font-size:0.82rem;background:#fff;border:1px solid var(--steel);padding:1px 5px;border-radius:2px}
+pre{font-family:'IBM Plex Mono',monospace;font-size:0.8rem;background:var(--ink);color:#E6E8E3;padding:1.2rem 1.4rem;border-radius:3px;overflow-x:auto;margin:1.2rem 0;line-height:1.6}
+pre .c{color:#888}
+pre .v{color:#F2A900}
+pre .k{color:#7ec8e3}
+table{width:100%;border-collapse:collapse;font-size:0.83rem;margin:1.2rem 0;background:var(--plate);border:2px solid var(--ink)}
+th{text-align:left;padding:0.65rem 0.9rem;border-bottom:2px solid var(--ink);background:var(--enclosure2);font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted)}
+td{padding:0.6rem 0.9rem;border-bottom:1px solid var(--steel);color:var(--body)}
+tr:hover td{background:#ECEEE9}
+td.mono{font-family:'IBM Plex Mono',monospace;font-size:0.78rem}
+td.formula{font-family:'IBM Plex Mono',monospace;font-size:0.78rem;color:var(--amber-ink)}
+.callout{background:var(--plate);border:1.5px solid var(--ink);border-left:4px solid var(--safety);padding:1rem 1.2rem;border-radius:2px;margin:1.5rem 0;font-size:0.88rem;color:var(--body);line-height:1.6}
+.callout strong{color:var(--ink)}
+.callout.tip{border-left-color:var(--run)}
+.callout.warn{border-left-color:var(--bad)}
+.step-num{display:inline-block;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:0.85rem;background:var(--ink);color:var(--safety);padding:2px 8px;border-radius:2px;margin-right:8px;letter-spacing:0.05em}
+.cta-box{background:var(--ink);color:var(--enclosure);padding:2rem 2.2rem;border-radius:3px;margin:3rem 0;display:flex;gap:2rem;align-items:center;flex-wrap:wrap}
+.cta-box h3{color:var(--safety);margin:0 0 0.4rem;font-size:1.2rem;border:none;padding:0}
+.cta-box p{color:#B9BDB6;font-size:0.85rem;margin:0}
+.cta-box a{background:var(--safety);color:var(--ink);padding:0.65rem 1.4rem;border-radius:2px;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:1rem;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.cta-box a:hover{background:#fff}
+.cta-strip{background:var(--plate);border:1.5px solid var(--ink);border-left:4px solid var(--safety);padding:1rem 1.2rem;border-radius:2px;margin:1.8rem 0;display:flex;gap:0.8rem 1rem;align-items:center;flex-wrap:wrap}
+.cta-strip p{margin:0;flex:1 1 320px;font-size:0.9rem;color:var(--body);line-height:1.55}
+.cta-strip p strong{color:var(--ink)}
+.cta-strip a{white-space:nowrap;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:0.95rem;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;padding:0.5rem 1rem;border-radius:2px;border:1.5px solid var(--ink);color:var(--ink);background:transparent}
+.cta-strip .acts{display:flex;gap:0.6rem;flex-wrap:wrap}
+.cta-strip a.go{background:var(--safety)}
+.cta-strip a:hover{background:#fff}
+.download-box{border:2px solid var(--ink);background:var(--enclosure2);padding:1.4rem 1.8rem;border-radius:3px;margin:2rem 0;display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.download-box h3{margin:0 0 0.3rem;font-size:1rem;border:none;padding:0;overflow-wrap:anywhere;font-family:'IBM Plex Mono',monospace;color:var(--ink)}
+.download-box p{margin:0;font-size:0.82rem;color:var(--muted);max-width:46ch}
+.download-box a{background:var(--ink);color:var(--enclosure);padding:0.6rem 1.3rem;border-radius:2px;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:0.95rem;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.download-box a:hover{background:var(--safety);color:var(--ink)}
+footer{border-top:2px solid var(--ink);padding:2rem 3rem;display:flex;justify-content:space-between;align-items:center;font-size:0.8rem;color:var(--muted);flex-wrap:wrap;gap:1rem;background:var(--enclosure2)}
+.footer-logo{font-family:'Saira Condensed',sans-serif;color:var(--ink);font-weight:700;text-transform:uppercase;letter-spacing:0.05em}
+footer a{color:var(--muted);text-decoration:none}
+footer a:hover{color:var(--ink)}
+@media(max-width:640px){nav .nav-links{display:none}.article-wrap{padding:2rem 1.2rem 4rem}h1{font-size:2rem}}
+
+@media(max-width:680px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}td,th{white-space:normal;word-break:break-word}}
+
+@media(max-width:680px){nav{padding:0.7rem 1rem;gap:0.6rem}.nav-cta{padding:0.4rem 0.7rem;font-size:0.75rem}nav>div>a:first-child:not(.nav-cta){display:none}}
+
+
+.nav-burger{display:none;background:none;border:none;font-size:1.5rem;color:var(--ink,#16181A);cursor:pointer;padding:0 0.3rem;line-height:1}
+@media(max-width:768px){
+.nav-burger{display:block;margin-left:auto}
+nav .nav-links.open{display:flex!important;flex-direction:column;position:absolute;top:100%;left:0;right:0;box-sizing:border-box;background:var(--enclosure2,#e8e9e4);border-bottom:2px solid var(--ink,#16181A);padding:0.8rem 1.2rem;gap:0.9rem;z-index:150;box-shadow:0 8px 20px rgba(0,0,0,0.15)}
+}
+
+@media(max-width:768px){nav>div>a:first-child:not(.nav-cta){display:none}.nav-cta{padding:0.4rem 0.7rem;font-size:0.75rem}.compare-table{min-width:0!important}}
+
+@media(max-width:768px){nav .nav-links.open a,nav .nav-links.open .nav-drop-label{white-space:normal!important;word-break:break-word}}
+
+@media(max-width:680px){pre,code{white-space:pre-wrap;word-break:break-word;max-width:100%;overflow-x:auto}}
+
+/* family slogan band, slim (2026-10-22) */
+.slogan-band.slim{background:var(--safety,#F2A900);border-bottom:2px solid var(--ink,#16181A);padding:0.5rem 1rem;text-align:center;color:var(--ink,#16181A);display:flex;gap:0.3rem 1rem;justify-content:center;align-items:baseline;flex-wrap:wrap}
+.slogan-band.slim .sb-main{font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:1.3rem;line-height:1.1;letter-spacing:0.05em;text-transform:uppercase}
+.slogan-band.slim .sb-sub{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;letter-spacing:0.05em;text-transform:uppercase}
+.slogan-band.slim a{color:var(--ink,#16181A);font-weight:700}
+@media(max-width:768px){.slogan-band.slim .sb-main{font-size:1.05rem}.slogan-band.slim .sb-sub{display:none}}
+</style>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-42Q8HEKC0X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    'ad_storage': 'denied',
+    'ad_user_data': 'denied',
+    'ad_personalization': 'denied',
+    'analytics_storage': 'denied'
+  });
+  try { if (localStorage.getItem('mm_consent') === 'granted') { gtag('consent', 'update', {'analytics_storage': 'granted'}); } } catch(e) {}
+  gtag('js', new Date());
+  gtag('config', 'G-42Q8HEKC0X');
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org","@type": "BreadcrumbList","itemListElement": [{"@type": "ListItem","position": 1,"name": "ModbusManager","item": "https://modbusmanager.com/"},{"@type": "ListItem","position": 2,"name": "Guides","item": "https://modbusmanager.com/modbus-device-guides.html"},{"@type": "ListItem","position": 3,"name": "Komfovent C6 Modbus","item": "https://modbusmanager.com/komfovent-c6-modbus.html"}]}
+</script>
+<style id="sf-css">
+footer.sf{display:block;text-align:left;padding:2.2rem 3rem 1.6rem;border-top:2px solid var(--ink,#16181A);background:var(--enclosure2,#E8EAE5);color:var(--muted,#5F5E5A);font-family:'Archivo',sans-serif;font-size:.92rem}
+footer.sf a{color:var(--muted,#5F5E5A);text-decoration:none}
+footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
+.sf-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.6rem 2rem;max-width:1100px}
+.sf-col{display:flex;flex-direction:column;gap:.45rem;min-width:0}
+.sf-h{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink,#16181A);font-weight:600;margin-bottom:.2rem}
+.sf-bot{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;align-items:baseline;justify-content:space-between;border-top:1px solid var(--steel,#B9BDB6);margin-top:1.8rem;padding-top:1rem;font-size:.85rem}
+.sf-logo{font-family:'Saira Condensed',sans-serif;color:var(--ink,#16181A);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+@media(max-width:768px){footer.sf{padding:1.8rem 1.2rem}.sf-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1100px){.sec-label,.eyebrow,.np-eyebrow,.np-specs span,.step-label,.def-label,.toc-label,.c-label,.q-k,.plan-label,.os-tag,.pro-tag,.ed,.sb-sub,.sb-sub a,.nd-head,.also-label,figcaption{font-size:11px!important}}
+.sf-swipe{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--amber-ink,#8A6200);text-align:right;margin:.3rem 0 .4rem}
+.sf-swipe[hidden]{display:none}
+</style>
+<style id="site-nav">
+/* site menu (tools/web-research/site-nav.js) */
+.nav-drop{position:relative;padding-bottom:0.6rem;margin-bottom:-0.6rem}
+.nav-drop-label{cursor:pointer;text-transform:uppercase;white-space:nowrap;color:inherit;display:inline-block}
+.nav-drop.nd-has>.nav-drop-label{color:var(--ink,#16181A);font-weight:600}
+.nav-drop-menu{position:absolute;top:100%;left:0;padding-top:0.6rem;display:none;z-index:200}
+.nav-drop:hover>.nav-drop-menu,.nav-drop:focus-within>.nav-drop-menu{display:block}
+.nd-box{display:flex;flex-direction:column;background:var(--enclosure2,#e8e9e4);border:1px solid var(--ink,#16181A);border-radius:3px;box-shadow:0 6px 20px rgba(0,0,0,0.18);padding:0.35rem 0;min-width:210px}
+.nav-drop-menu a,.nd-glabel{display:flex;align-items:center;gap:0.55rem;padding:0.45rem 1rem;white-space:nowrap;text-transform:none;font-family:'IBM Plex Mono',monospace;font-size:0.78rem;letter-spacing:0.02em;color:var(--ink,#16181A);text-decoration:none;background:none;border:none;text-align:left;cursor:pointer;width:100%;box-sizing:border-box}
+.nav-drop-menu a:hover,.nd-glabel:hover,.nd-group:hover>.nd-glabel,.nd-group.open>.nd-glabel{background:var(--safety,#F2A900);color:var(--ink,#16181A)}
+.nav-drop-menu .ni{display:inline-block;width:1.25rem;text-align:center;flex:none;font-size:0.9rem;line-height:1}
+.nav-drop-menu a.nd-sub{padding-left:2.1rem;font-size:0.75rem}
+.nav-drop-menu .nd-hot{color:#9A6700;font-weight:600}
+.nav-drop-menu a[aria-current="page"]{font-weight:700;box-shadow:inset 3px 0 0 var(--safety,#F2A900)}
+.nd-group.nd-has>.nd-glabel{font-weight:700}
+.nd-arrow{margin-left:auto;padding-left:1rem;font-size:0.7rem;color:var(--muted,#5F5E5A);display:inline-block;transform-origin:calc(50% + 0.5rem) 50%}
+.nd-group{position:relative}
+.nd-flyout{display:none;position:absolute;left:100%;top:-0.4rem;padding-left:0.25rem;z-index:210}
+.nd-group:hover>.nd-flyout,.nd-group:focus-within>.nd-flyout,.nd-group.open>.nd-flyout{display:block}
+/* long fly-outs (bm Device guides: 29 devices, 2026-12-14): the group's onmouseenter sets 1-3 columns from the room to the right and a max-height to the window bottom */
+.nd-flyout{max-height:calc(100vh - 7rem);overflow-y:auto;overscroll-behavior:contain}
+.nd-flyout .nd-box>*,.nd-sec{break-inside:avoid}
+.nd-flyout .nd-head{break-after:avoid}
+.nd-flyout .nd-box[style*="column-count"]{column-gap:0}
+.nd-head{font-family:'IBM Plex Mono',monospace;font-size:0.64rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted,#5F5E5A);padding:0.55rem 1rem 0.15rem;border-top:1px solid var(--steel,#B9BDB6);margin-top:0.25rem}
+.nd-box>.nd-head:first-child{border-top:none;margin-top:0}
+/* tablet (769-1100px): logo, six menu items and the button need ~840px; below that the menu
+   wrapped to two or three lines and the download button ran off the screen (2026-11-10).
+   769-900px gets the ☰ menu as on phones (the pages' own phone rules stop at 768px);
+   901-1100px keeps the row, tighter. The small text download link repeats the button,
+   so it goes in this range, as it already does on phones. */
+@media(min-width:769px) and (max-width:1100px){
+nav{gap:1rem!important;padding-left:1.2rem!important;padding-right:1.2rem!important}
+nav .nav-links{gap:1.1rem!important;letter-spacing:0.02em!important;white-space:nowrap}
+nav>div>a:not(.nav-cta){display:none!important}
+nav .nav-cta{white-space:nowrap;padding:0.45rem 0.9rem!important}
+}
+@media(min-width:769px) and (max-width:900px){
+nav .nav-burger{display:block!important;margin-left:auto}
+nav .nav-links{display:none!important}
+nav .nav-links.open{display:flex!important;flex-direction:column;position:absolute;top:100%;left:0;right:0;box-sizing:border-box;background:var(--enclosure2,#e8e9e4);border-bottom:2px solid var(--ink,#16181A);padding:0.8rem 1.2rem;gap:0.9rem;z-index:150;box-shadow:0 8px 20px rgba(0,0,0,0.15);white-space:normal;margin:0!important}
+}
+@media(max-width:900px){
+nav .nav-links.open{align-items:stretch;text-align:left}
+nav .nav-links.open .nav-drop{padding-bottom:0;margin-bottom:0}
+nav .nav-links.open .nav-drop-label{font-weight:700;color:var(--ink,#16181A)}
+nav .nav-links.open .nav-drop-menu{position:static;display:block;padding:0;margin:0.3rem 0 0.2rem}
+nav .nav-links.open .nd-box{border:none;box-shadow:none;background:none;padding:0;min-width:0}
+nav .nav-links.open .nav-drop-menu a,nav .nav-links.open .nd-glabel{padding:0.4rem 0;font-size:0.82rem;white-space:normal}
+nav .nav-links.open .nav-drop-menu a.nd-sub{padding-left:1.8rem}
+nav .nav-links.open .nd-flyout a[aria-current="page"]{padding-left:0.6rem}
+nav .nav-links.open .nd-flyout{position:static;padding:0 0 0.3rem 1.8rem;display:none;max-height:none!important;overflow:visible}
+nav .nav-links.open .nd-flyout .nd-box{column-count:auto!important;display:flex!important}
+nav .nav-links.open .nd-group:hover>.nd-flyout,nav .nav-links.open .nd-group:focus-within>.nd-flyout{display:none}
+nav .nav-links.open .nd-group.open>.nd-flyout{display:block}
+nav .nav-links.open .nd-group.open>.nd-glabel,nav .nav-links.open .nd-group:hover>.nd-glabel{background:none}
+nav .nav-links.open .nd-group.open .nd-arrow{transform:rotate(90deg)}
+nav .nav-links.open .nd-head{padding:0.45rem 0 0.1rem}
+}
+.nav-search{position:relative}
+.nav-search .ns-link{text-decoration:none;display:inline-flex;align-items:center;line-height:1}
+.nav-search .ns-i{display:block}
+.nav-search .ns-link:hover .ns-i,.nav-search .ns-link[aria-current="page"] .ns-i{color:var(--amber-ink,#9A6700)}
+.nav-search .ns-l{display:none}
+nav .nav-links.open .nav-search .ns-l{display:inline;margin-left:0.45rem;font-size:0.82rem}
+.nav-search .ns-form{display:none;position:relative;margin:0}
+.nav-search .ns-form .ns-i{position:absolute;left:0.55rem;top:50%;transform:translateY(-50%);color:var(--muted,#5F5E5A);pointer-events:none}
+.nav-search .ns-in{width:180px;box-sizing:border-box;font:500 0.76rem 'IBM Plex Mono',monospace;letter-spacing:0.02em;text-transform:none;padding:0.45rem 0.6rem 0.45rem 1.95rem;border:1.5px solid var(--ink,#16181A);border-radius:3px;background:var(--plate,#fff);color:var(--ink,#16181A)}
+.nav-search .ns-in:focus{outline:2px solid var(--safety,#F2A900);outline-offset:1px}
+.nav-search .ns-drop{position:absolute;right:0;top:calc(100% + 0.4rem);width:340px}
+.ns-drop{background:var(--enclosure2,#e8e9e4);border:1px solid var(--ink,#16181A);border-radius:3px;box-shadow:0 8px 22px rgba(0,0,0,0.2);z-index:300;padding:0.3rem 0;text-transform:none;letter-spacing:normal;white-space:normal;text-align:left}
+.ns-drop[hidden]{display:none}
+.nav-search .ns-drop a,.nav-search .ns-drop .nd-t,.nav-search .ns-drop .nd-u,.nav-search .ns-drop .nd-none{text-transform:none!important;letter-spacing:normal!important;white-space:normal!important;overflow-wrap:anywhere}
+.ns-drop a{display:block;padding:0.45rem 0.9rem;text-decoration:none;color:var(--ink,#16181A)}
+.ns-drop a.on,.ns-drop a:hover{background:var(--safety,#F2A900)}
+.ns-drop .nd-t{display:block;font:600 0.86rem 'Archivo',sans-serif;line-height:1.3}
+.ns-drop .nd-u{display:block;font:0.66rem 'IBM Plex Mono',monospace;color:var(--muted,#5F5E5A);margin-top:0.1rem}
+.ns-drop .nd-none{padding:0.55rem 0.9rem;font-size:0.82rem;line-height:1.45;color:var(--body,#3d3d3a)}
+.ns-drop .nd-all{border-top:1px solid var(--steel,#B9BDB6);margin-top:0.2rem;font:600 0.7rem 'IBM Plex Mono',monospace;text-transform:uppercase!important;letter-spacing:0.04em!important}
+@media(min-width:1240px){.nav-search .ns-form{display:block}.nav-search .ns-link{display:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="logo">Modbus<span>Manager</span></a>
+    <button class="nav-burger" aria-label="Menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+  <ul class="nav-links">
+    <li class="nav-drop">
+      <span class="nav-drop-label" tabindex="0">Features &#9662;</span>
+      <div class="nav-drop-menu"><div class="nd-box">
+        <a href="/modbus-scanner.html" class="nd-hot"><span class="ni">&#128269;&#65039;</span>Modbus Scanner</a>
+        <a href="/modbus-slave-simulator.html"><span class="ni">&#129514;&#65039;</span>Slave Simulator</a>
+        <a href="/modbus-rtu-over-tcp.html" class="nd-sub"><span class="ni">&#128257;&#65039;</span>RTU over TCP</a>
+        <a href="/modbus-tcp-security-tls.html" class="nd-sub"><span class="ni">&#128274;&#65039;</span>Modbus TCP Security (TLS)</a>
+        <a href="/modbus-hmi-dashboard.html"><span class="ni">&#128202;&#65039;</span>HMI Dashboard</a>
+        <a href="/modbus-hmi-runtime.html" class="nd-sub"><span class="ni">&#128421;&#65039;</span>HMI Runtime (OEM)</a>
+        <a href="/modbus-data-logger-software.html"><span class="ni">&#128200;&#65039;</span>Data Logger</a>
+        <a href="/modbus-rtu-rs485-data-logger.html" class="nd-sub"><span class="ni">&#128223;&#65039;</span>RTU / RS-485 Logging</a>
+        <a href="/modbus-logging-interval-deadband.html" class="nd-sub"><span class="ni">&#9201;&#65039;</span>Interval &amp; Deadband</a>
+        <a href="/modbus-to-csv-logging.html" class="nd-sub"><span class="ni">&#128196;&#65039;</span>CSV Export</a>
+        <a href="/modbus-alarm-software.html"><span class="ni">&#128276;&#65039;</span>Alarms</a>
+        <a href="/modbus-gateway-software.html"><span class="ni">&#128256;&#65039;</span>Gateway</a>
+        <a href="/modbus-to-mqtt.html" class="nd-sub"><span class="ni">&#128225;&#65039;</span>Modbus to MQTT</a>
+        <a href="/modbus-structured-text-scripting.html"><span class="ni">&#127991;&#65039;</span>Tags &amp; Structured Text</a>
+      </div></div>
+    </li>
+    <li class="nav-drop nd-has">
+      <span class="nav-drop-label" tabindex="0">Guides &#9662;</span>
+      <div class="nav-drop-menu"><div class="nd-box">
+        <a href="/modbus-device-guides.html"><span class="ni">&#128218;&#65039;</span>All guides</a>
+        <div class="nd-group" onmouseenter="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.querySelectorAll('a,.nd-head').length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d" onfocusin="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.children.length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#9728;&#65039;</span>Solar &amp; inverters<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/huawei-smartlogger-modbus.html">Huawei SmartLogger</a>
+            <a href="/huawei-sun2000-modbus.html">Huawei SUN2000</a>
+            <a href="/huawei-sun2000-home-assistant.html">SUN2000 &rarr; Home Assistant</a>
+            <a href="/sungrow-inverter-modbus.html">Sungrow Inverters</a>
+            <a href="/sunspec-modbus-sma-fronius-solaredge.html">SunSpec: SMA, Fronius, SolarEdge</a>
+            <a href="/fronius-gen24-modbus.html">Fronius GEN24 inverter</a>
+            <a href="/kostal-plenticore-modbus.html">KOSTAL PLENTICORE inverter</a>
+            <a href="/sma-sunny-tripower-modbus.html">SMA Sunny Tripower</a>
+            <a href="/solaredge-modbus.html">SolarEdge Inverters</a>
+            <a href="/victron-gx-modbus-tcp.html">Victron Cerbo GX</a>
+            <a href="/goodwe-et-hybrid-modbus.html">GoodWe ET Hybrid</a>
+            <a href="/solis-inverter-modbus.html">Solis inverter</a>
+            <a href="/deye-sunsynk-growatt-modbus.html">Deye, Sunsynk &amp; Growatt</a>
+            <a href="/lufft-ws-weather-sensor-modbus.html">Lufft WS weather sensors</a>
+          </div></div>
+        </div>
+        <div class="nd-group" onmouseenter="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.querySelectorAll('a,.nd-head').length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d" onfocusin="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.children.length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#128268;&#65039;</span>EV charging<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/alfen-eve-modbus.html">Alfen Eve EV charger</a>
+          </div></div>
+        </div>
+        <div class="nd-group" onmouseenter="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.querySelectorAll('a,.nd-head').length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d" onfocusin="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.children.length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#9889;&#65039;</span>Energy meters<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/schneider-powerlogic-pm5000-modbus.html">Schneider PM5000</a>
+            <a href="/schneider-pm3200-modbus.html">Schneider PM3250</a>
+            <a href="/schneider-iem3000-modbus.html">Schneider iEM3250</a>
+            <a href="/chint-dtsu666-modbus.html">Chint DTSU666 energy meter</a>
+            <a href="/eastron-sdm630-modbus.html">Eastron SDM630</a>
+            <a href="/eastron-sdm120-modbus.html">Eastron SDM120</a>
+            <a href="/eastron-sdm230-sdm72-modbus.html">Eastron SDM230 / SDM72</a>
+            <a href="/carlo-gavazzi-em24-em340-modbus.html">Carlo Gavazzi EM340 / EM24</a>
+            <a href="/janitza-umg-96-pa-modbus.html">Janitza UMG 96-PA</a>
+            <a href="/siemens-pac3200-modbus.html">Siemens SENTRON PAC3200</a>
+            <a href="/socomec-diris-a40-modbus.html">Socomec DIRIS A-40</a>
+            <a href="/wattnode-modbus.html">WattNode</a>
+            <a href="/abb-b23-b24-modbus.html">ABB B23 / B24</a>
+            <a href="/tuf2000-flow-meter-modbus.html">TUF-2000 flow meter</a>
+            <a href="/eh-promag-400-modbus.html">E+H Promag 400</a>
+            <a href="/siemens-fst030-modbus.html">Siemens SITRANS FST030</a>
+            <a href="/kamstrup-multical-modbus.html">Kamstrup MULTICAL</a>
+            <a href="/krohne-ifc300-modbus.html">KROHNE IFC 300</a>
+            <a href="/belimo-energy-valve-modbus.html">Belimo Energy Valve</a>
+          </div></div>
+        </div>
+        <div class="nd-group nd-has" onmouseenter="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.querySelectorAll('a,.nd-head').length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d" onfocusin="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.children.length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#9832;&#65039;</span>Heat pumps &amp; HVAC<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/nibe-s-series-modbus.html">NIBE S-series heat pumps</a>
+            <a href="/coolmaster-vrf-modbus.html">CoolMasterNet VRF</a>
+            <a href="/daikin-ekmbdxb-modbus.html">Daikin Modbus Interface (VRV)</a>
+            <a href="/komfovent-c6-modbus.html" aria-current="page">Komfovent C6 / C6M (AHU)</a>
+            <a href="/grundfos-magna3-cim-modbus.html">Grundfos MAGNA3 (CIM)</a>
+            <a href="/carel-pco-modbus.html">Carel pCO (chiller / AHU)</a>
+          </div></div>
+        </div>
+        <div class="nd-group" onmouseenter="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.querySelectorAll('a,.nd-head').length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d" onfocusin="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.children.length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#9881;&#65039;</span>Drives &amp; EC fans<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/abb-acs580-modbus.html">ABB ACS580</a>
+            <a href="/abb-acs880-modbus.html">ABB ACS880</a>
+            <a href="/abb-ach580-modbus.html">ABB ACH580</a>
+            <a href="/danfoss-vlt-fc102-fc302-modbus.html">Danfoss FC 102 / FC 302</a>
+            <a href="/schneider-altivar-atv320-atv630-modbus.html">Schneider ATV320 / ATV630</a>
+            <a href="/siemens-sinamics-g120-modbus.html">Siemens SINAMICS G120</a>
+            <a href="/powerflex-525-modbus.html">PowerFlex 525</a>
+            <a href="/durapulse-gs20-modbus.html">DURApulse GS20</a>
+            <a href="/delta-vfd-ms300-modbus.html">Delta MS300 / C2000</a>
+            <a href="/yaskawa-v1000-modbus.html">Yaskawa V1000</a>
+            <a href="/modbus-hmi-ebm-papst.html">ebm-papst EC Fan</a>
+            <a href="/ebm-papst-ec-fan-modbus.html">ebm-papst EC fan registers</a>
+            <a href="/modbus-vfd-speed-reference.html">VFD Speed Registers</a>
+          </div></div>
+        </div>
+        <div class="nd-group" onmouseenter="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.querySelectorAll('a,.nd-head').length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d" onfocusin="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.children.length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#127981;&#65039;</span>Siemens PLCs<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/modbus-hmi-siemens-s7-1200.html">Siemens S7-1200 HMI</a>
+            <a href="/siemens-s7-put-get.html">Siemens S7 PUT/GET</a>
+          </div></div>
+        </div>
+        <div class="nd-group" onmouseenter="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.querySelectorAll('a,.nd-head').length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d" onfocusin="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.children.length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#127899;&#65039;</span>Controllers<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/omron-e5cc-modbus.html">Omron E5CC temperature controller</a>
+            <a href="/danfoss-ak-cc-350-modbus.html">Danfoss AK-CC 350 case controller</a>
+            <a href="/danfoss-erc-21x-modbus.html">Danfoss ERC 21x refrigeration controller</a>
+            <a href="/deepsea-dse7320-modbus.html">Deep Sea DSE7320 generator</a>
+            <a href="/deepsea-dse8610-modbus.html">Deep Sea DSE8610 load share</a>
+            <a href="/woodward-easygen-3000-modbus.html">Woodward easYgen-3000 generator</a>
+            <a href="/smartgen-hgm6100-modbus.html">SmartGen HGM6120NC generator</a>
+          </div></div>
+        </div>
+        <a href="/register-map-service.html"><span class="ni">&#128203;&#65039;</span>Register Map from your PDF</a>
+        <a href="/workspace.html"><span class="ni">&#128190;&#65039;</span>Workspaces: open &amp; use</a>
+        <a href="/manual.html"><span class="ni">&#128214;&#65039;</span>Documentation</a>
+        <a href="/modbus-poll-alternative.html"><span class="ni">&#9878;&#65039;</span>vs Modbus Poll</a>
+      </div></div>
+    </li>
+    <li><a href="/#pro">Pro</a></li>
+    <li><a href="/#pricing">Pricing</a></li>
+    <li><a href="/#support">Support</a></li>
+    <li><a href="https://bacmanager.com">BACManager &#8599;</a></li>
+    <li class="nav-search"><form class="ns-form" role="search" action="/search.html" method="get"><svg class="ns-i" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.6 15.6L21 21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><input class="ns-in" type="search" name="q" placeholder="Search devices…" autocomplete="off" spellcheck="false" aria-label="Search this site"><div class="ns-drop" role="listbox" hidden></div></form><a class="ns-link" href="/search.html" title="Search this site" aria-label="Search this site"><svg class="ns-i" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.6 15.6L21 21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><span class="ns-l">Search</span></a><script src="/search.js" defer></script></li>
+  </ul>
+  <div style="display:flex;gap:12px;align-items:center">
+    <a href="#download" data-dl="github.com/vend123/modbusmanager-downloads/releases/download/pro-v1.10.2/Modbus.Manager.Pro.Setup.1.10.2.exe" class="nav-cta" onclick="gtag('event', 'trial_download', {'event_category': 'Download', 'event_label': 'ModbusManagerPro-KomfoventC6-Nav', 'product': 'pro', 'value': 1})">Download free Pro trial</a>
+  </div>
+</nav>
+<div class="slogan-band slim">
+  <span class="sb-main">Every device. One tool. Pay once.</span>
+  <span class="sb-sub">Modbus &middot; BACnet &middot; Siemens S7 &middot; one-time licence &middot; also from us: <a href="https://bacmanager.com">BACManager&nbsp;&#8599;</a></span>
+</div>
+<div class="hazard"></div>
+
+<div class="article-wrap">
+
+  <div class="breadcrumb">
+    <a href="/">ModbusManager</a> &rsaquo; Guides &rsaquo; Komfovent C6 Modbus
+  </div>
+
+  <h1>Komfovent C6 / C6M Modbus: Registers, the Address Offset, Modes and Alarms</h1>
+
+  <p class="lead">How to read and control a Komfovent air handling unit with the <strong>C6 or C6M controller</strong> over Modbus RTU or Modbus TCP. The controller answers <strong>function codes 03, 06 and 16 only</strong>, its register numbers are <strong>one higher than the address on the wire</strong>, the air flows are <strong>32-bit numbers in two registers</strong>, the current mode can be written <strong>1&ndash;4 only</strong>, and the alarms are reset by writing <strong>39366</strong>. Every register on this page comes from Komfovent&rsquo;s register description for the C6 / C6M, document M-C6 / C6M_26-07.</p>
+
+  <figure style="margin:1.8rem 0;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--ink)">
+    <img src="/komfovent-c6-dashboard.png" width="1320" height="825" loading="lazy" decoding="async"
+         alt="ModbusManager Pro dashboard for a Komfovent air handling unit with the C6 controller on Modbus TCP unit 254: AHU-1 running in Normal mode, outdoor air -3.7 °C, supply air 21.3 °C, supply flow 895 m³/h from registers 906-907, electric heater 38 %, extract air 22.5 °C, supply fan 60 %, heat exchanger 100 %, filters 23 %, the mode selector Away, Normal, Intensive, Boost for register 5, an ON/OFF switch for register 1, a reset button writing 39366 to register 600, the NORMAL setpoint 21 °C in register 110, no active alarms and a trend of supply, setpoint and extract temperature"
+         style="width:100%;height:auto;display:block">
+    <figcaption style="font-family:'IBM Plex Mono',monospace;font-size:.68rem;color:var(--steel);padding:.6rem .9rem;background:var(--ink)">
+      The free workspace below on a simulated C6 over Modbus TCP. Every element names the register from Komfovent&rsquo;s table; the address on the wire is one lower.
+    </figcaption>
+  </figure>
+
+  <h2>Which Units This Is About</h2>
+  <p>The C6 and C6M are Komfovent&rsquo;s air handling unit controllers, used with the C6.1 touch panel. Both speak <strong>Modbus RTU</strong> on RS-485 and <strong>Modbus TCP</strong> on the controller&rsquo;s Ethernet port at the same time. The register description used here is for controller firmware X.X.X.18 and later. The older C5 controller is not covered here.</p>
+
+  <h2>Connection Settings</h2>
+  <table>
+    <thead><tr><th>Setting</th><th>Factory value</th><th>Where to change it</th></tr></thead>
+    <tbody>
+      <tr><td>RS-485 line</td><td><strong>19200 baud, 8 data bits, even parity, 1 stop bit</strong></td><td>Controller website: Settings &rsaquo; Connectivity</td></tr>
+      <tr><td>Modbus RTU ID</td><td><strong>254</strong></td><td>Same page</td></tr>
+      <tr><td>Modbus TCP</td><td><strong>192.168.0.60, port 502</strong></td><td>Website, or C6.1 panel: Menu, hold Settings for 5 s, Advanced settings, Connectivity</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li>RS-485: Modbus A and B go to terminals 1 and 2 of the connector for external elements on the C6 (on the C6M they are the terminals marked A and B, 19 and 20). Twisted pair, up to 150 m. If the two RS-485 devices are more than 10 m apart, connect their ground points too.</li>
+    <li>Ethernet: RJ-45 on the controller, CAT5 cable, up to 100 m. To reach the website from a laptop, give the laptop a static address in the same subnet, for example 192.168.0.61 / 255.255.255.0.</li>
+    <li>Every unit leaves the factory with <strong>the same IP address and the same RTU ID</strong>. Change them before a second unit goes on the same network or line.</li>
+  </ul>
+  <div class="callout">
+    <strong>Even parity, not none.</strong> Most Modbus masters start at 9600 baud and no parity. The C6 is 19200 and <strong>even</strong> from the factory. A wrong parity looks exactly like a missing device: no answer at all.
+  </div>
+
+  <h2>Function Codes: FC03 for Everything</h2>
+  <p>Komfovent lists three function codes: <strong>03</strong> Read Holding Registers, <strong>06</strong> Preset Single Register and <strong>16</strong> Preset Multiple Registers. There are no input registers. The read-only values (temperatures, flows, alarms) are holding registers too, so a master that reads measured values with FC04 gets an exception and nothing else.</p>
+  <div class="callout">
+    <strong>Poll 500 ms or slower.</strong> The manual asks for a polling time of at least 500 ms, and at least 1 s when several air handling units share one Modbus network. Read whole blocks (1&ndash;18, 900&ndash;928) in one request each, not every register on its own.
+  </div>
+
+  <h2>Register 1 Is Address 0</h2>
+  <p>Komfovent&rsquo;s table numbers the registers from 1: register 1 is ON/OFF, 5 is the current mode, 902 is the supply temperature. The manual does not say how those numbers map to the address in the Modbus frame. Working integrations, for example the Home Assistant integration <em>hass-komfovent</em>, read and write every register at <strong>its number minus 1</strong>.</p>
+  <table>
+    <thead><tr><th>Register (manual)</th><th>Content</th><th>Address on the wire</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>ON/OFF status</td><td>0</td></tr>
+      <tr><td>5</td><td>Current mode</td><td>4</td></tr>
+      <tr><td>110</td><td>NORMAL setpoint</td><td>109</td></tr>
+      <tr><td>600</td><td>Active alarms count</td><td>599</td></tr>
+      <tr><td>902</td><td>Supply temperature</td><td>901</td></tr>
+      <tr><td>906&ndash;907</td><td>Current supply flow</td><td>905&ndash;906</td></tr>
+    </tbody>
+  </table>
+  <p>Send the printed number and every value moves one register: address 1 is register 2 (auto mode control, 0 or 1) where you expected ON/OFF, address 902 is register 903, the extract temperature, where you expected the supply. Both look plausible, which is why this mistake survives commissioning. In ModbusManager the poll window&rsquo;s Address field is always the wire address; set the window to <strong>Base 1</strong> and its rows are labelled with the manual&rsquo;s numbers.</p>
+
+  <h2>Main Registers</h2>
+  <table>
+    <thead><tr><th>Register</th><th>Access</th><th>Content</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>R/W</td><td>ON/OFF status: 0 Off, 1 On</td></tr>
+      <tr><td>3 / 4</td><td>R/W</td><td>ECO mode / AUTO mode: 0 Off, 1 On</td></tr>
+      <tr><td><strong>5</strong></td><td>R/W</td><td>Current mode: reads 0 Standby, 1 Away, 2 Normal, 3 Intensive, 4 Boost, 5 Kitchen, 6 Fireplace, 7 Override, 8 Holiday, 9 Air quality, 10 Off. <strong>Writes 1 Away, 2 Normal, 3 Intensive, 4 Boost only</strong></td></tr>
+      <tr><td>11</td><td>R/W</td><td>Temperature control: 0 Supply, 1 Extract, 2 Balance, 3 Room</td></tr>
+      <tr><td>12</td><td>R/W</td><td>Flow control: 0 CAV, 1 VAV, 2 DCV</td></tr>
+      <tr><td>13&ndash;14</td><td>RO</td><td>Maximum supply flow, unsigned 32-bit</td></tr>
+      <tr><td>28</td><td>R/W</td><td>Flow units: 0 m&sup3;/h, 1 l/s</td></tr>
+      <tr><td>600</td><td>R/W</td><td>Active alarms count 0&ndash;10; <strong>write 39366 to reset</strong></td></tr>
+      <tr><td>601&ndash;610</td><td>RO</td><td>Active alarm codes, newest first</td></tr>
+      <tr><td>900</td><td>RO</td><td>Status bits: 2 fan, 3 rotor, 4 heating, 5 cooling, 11 alarm F, 12 alarm W</td></tr>
+      <tr><td>902 / 903 / 904</td><td>RO</td><td>Supply / extract / outdoor temperature, signed, <strong>&times;10 &deg;C</strong></td></tr>
+      <tr><td><strong>906&ndash;907 / 908&ndash;909</strong></td><td>RO</td><td>Current supply / extract flow, <strong>unsigned 32-bit</strong>, m&sup3;/h or l/s</td></tr>
+      <tr><td>910 / 911</td><td>RO</td><td>Supply / extract fan intensity, &times;10 %</td></tr>
+      <tr><td>912 / 913</td><td>RO</td><td>Heat exchanger / electric heater level, &times;10 %</td></tr>
+      <tr><td>917</td><td>RO</td><td>Filters impurity, %</td></tr>
+      <tr><td>921 / 923 / 924</td><td>RO</td><td>Power consumption W / heat exchanger recovery W / heat exchanger efficiency %</td></tr>
+      <tr><td>927&ndash;928</td><td>RO</td><td>AHU consumption today, Wh, unsigned 32-bit</td></tr>
+      <tr><td>962</td><td>RO</td><td>Extract humidity %, signed (&minus;100 = value undefined, &minus;32768 = no sensor)</td></tr>
+    </tbody>
+  </table>
+  <p>Worked values: 902 = 213 is 21.3 &deg;C; 904 = 65499 read as a signed number is &minus;37, so &minus;3.7 &deg;C; 910 = 600 is 60.0 %.</p>
+
+  <h2>32-Bit Flows in Two Registers</h2>
+  <p>The flows are &ldquo;unsigned int&rdquo; in Komfovent&rsquo;s table: 0 to 200000, in two registers. 906 holds the high word and 907 the low word, the order the Home Assistant integration uses (the manual does not print it). A flow of 900 m&sup3;/h reads 906 = 0, 907 = 900, so a reader that shows only one register sees the right number until the flow passes 65535 &mdash; on a large unit in l/s that never happens, in m&sup3;/h on a big C6M it does. Read the pair as <strong>one UInt32, high word first</strong>. The same goes for the maximum flows 13&ndash;16, every mode&rsquo;s flow settings (100&ndash;101 and on) and the energy counters from 927.</p>
+  <p>The number is in m&sup3;/h or l/s, whichever register 28 says. Changing the flow unit on the panel changes what the same registers mean.</p>
+
+  <h2>Modes: Read 0&ndash;10, Write 1&ndash;4</h2>
+  <p>Register 5 shows what the unit is doing and also takes a new mode, but not every value it shows can be written. Away (1), Normal (2), Intensive (3) and Boost (4) are the operation modes a BMS chooses. Kitchen, Fireplace and Override come from the unit&rsquo;s inputs, Holiday and Air quality from its own functions, and Standby and Off from the ON/OFF state. Writing 6 to register 5 does not start Fireplace mode.</p>
+  <p>On BACnet the same list is the Multi-state Value 1 and starts at 1 = Stand by, so every state there is one higher than on Modbus. A gateway that maps one to the other has to add 1. See <a href="https://bacmanager.com/komfovent-c6-bacnet.html">Komfovent C6 on BACnet</a>.</p>
+
+  <h2>A Setpoint and Flows for Every Mode</h2>
+  <p>Each mode has its own block of six registers: supply flow (32-bit), extract flow (32-bit), temperature setpoint (&times;10 &deg;C) and heating on/off.</p>
+  <table>
+    <thead><tr><th>Mode</th><th>Supply flow</th><th>Extract flow</th><th>Setpoint</th><th>Heating</th></tr></thead>
+    <tbody>
+      <tr><td>Away</td><td>100&ndash;101</td><td>102&ndash;103</td><td>104</td><td>105</td></tr>
+      <tr><td>Normal</td><td>106&ndash;107</td><td>108&ndash;109</td><td>110</td><td>111</td></tr>
+      <tr><td>Intensive</td><td>112&ndash;113</td><td>114&ndash;115</td><td>116</td><td>117</td></tr>
+      <tr><td>Boost</td><td>118&ndash;119</td><td>120&ndash;121</td><td>122</td><td>123</td></tr>
+    </tbody>
+  </table>
+  <p>The setpoint range is 50&ndash;400, so 5.0 to 40.0 &deg;C: write 215 for 21.5 &deg;C. Writing NORMAL&rsquo;s setpoint while the unit runs in Away is accepted and stored, but nothing on the unit changes until it is in Normal again. Which air the setpoint controls &mdash; supply, extract, balance or room &mdash; is register 11.</p>
+
+  <h2>Alarms and the Reset Value</h2>
+  <p>Register 600 counts the active alarms (0&ndash;10) and 601&ndash;610 hold their codes, newest first. A code below 128 is an F alarm, which stops the unit (F1 supply flow not reached, F4 low supply air temperature, ...). A code of 128 and above is a warning: 129 is W1, change the air filter. The status bits in 900 say the same in short: bit 11 an F alarm, bit 12 a W alarm.</p>
+  <div class="callout">
+    <strong>Reset = 39366, not 0.</strong> To reset the active alarms write <strong>39366</strong> (hex 0x99C6) to register 600. The manual adds that this restores the previous mode. Writing 0 to an alarm counter is the usual habit; here it does not reset anything. A reset does not fix the cause: a clogged filter comes back as W1 until register 1051 &ldquo;clean filters calibration&rdquo; is written with 1 after the filter change.
+  </div>
+
+  <h2>Common Mistakes</h2>
+  <ul>
+    <li><strong>No parity.</strong> The line is 19200 baud, even parity, 1 stop bit, ID 254.</li>
+    <li><strong>Off by one.</strong> Register 1 is address 0: subtract 1.</li>
+    <li><strong>FC04.</strong> There are no input registers. Read everything with FC03.</li>
+    <li><strong>One register for a flow.</strong> 906&ndash;907 is one 32-bit value, high word first.</li>
+    <li><strong>213 &deg;C.</strong> Temperatures are &times;10; fan, heat exchanger and heater levels too.</li>
+    <li><strong>Writing Kitchen or Fireplace.</strong> Register 5 takes 1&ndash;4 only.</li>
+    <li><strong>Changing the wrong mode&rsquo;s setpoint.</strong> 110 is NORMAL&rsquo;s; the unit uses the setpoint of the mode it is in.</li>
+    <li><strong>Writing 0 to reset alarms.</strong> The reset value is 39366.</li>
+    <li><strong>Polling every 100 ms.</strong> 500 ms at least, 1 s with several units.</li>
+    <li><strong>Two units at 192.168.0.60.</strong> Change the IP (and the RTU ID) of each unit first.</li>
+  </ul>
+
+  <h2>Step-by-Step: a Komfovent C6 with ModbusManager</h2>
+  <ol>
+    <li>Connect the laptop to the controller&rsquo;s Ethernet port, set the laptop to 192.168.0.61 / 255.255.255.0, and open a Modbus TCP connection to 192.168.0.60, port 502. (For RTU: 19200, 8 data bits, even, 1 stop, slave 254.)</li>
+    <li>Add a poll window: slave 254, FC03, address 0, quantity 18. Address 0 should be 1 (On) and address 4 the current mode, for example 2 (Normal).</li>
+    <li>Add a poll window FC03, address 899, quantity 29. Address 901 is the supply temperature &times;10, 905&ndash;906 the supply flow as two words: set them to UInt32 big-endian.</li>
+    <li>Write 1 (Away) to address 4 with FC06 and watch the supply flow fall to Away&rsquo;s flow. Write 2 to go back to Normal. Try 6: the controller refuses it.</li>
+    <li>Write 215 to address 109 (NORMAL setpoint 21.5 &deg;C) and watch the supply temperature follow.</li>
+    <li>Open the workspace below to get every register named, scaled and on one dashboard.</li>
+  </ol>
+
+  <h2>Download a Ready-Made Workspace</h2>
+  <ul>
+    <li>Five polls (FC03): control 1&ndash;18 every second, flow units 28, the Away to Boost settings 100&ndash;123, active alarms 600&ndash;610 and monitoring 900&ndash;928</li>
+    <li>31 tags with the manual&rsquo;s register numbers and the wire addresses in their descriptions: temperatures and levels scaled &times;0.1, the flows and the energy as UInt32 high word first, and two alarm flags made by a short script</li>
+    <li>A dashboard: the AHU with outdoor, supply and flow values, the current mode, a mode selector that offers 1&ndash;4 only, ON/OFF, the NORMAL setpoint, the alarm count with the 39366 reset button, and a supply / setpoint / extract trend</li>
+  </ul>
+  <div class="callout">
+    <strong>What the dashboard writes, unit 254.</strong> In Runtime the switch writes 1 or 0 to register 1, the mode selector 1&ndash;4 to register 5, the setpoint &times;10 to register 110, and the reset button 39366 to register 600 (it asks first). For Modbus RTU keep the slave ID 254; for TCP the workspace uses the same ID. Tags, script and dashboard are ModbusManager Pro features. Standard opens the poll windows only.
+  </div>
+  <div class="download-box">
+    <div>
+      <h3>Komfovent_C6_AHU.json</h3>
+      <p>Komfovent C6 / C6M air handling unit workspace (Modbus TCP or RTU, unit 254). Open via Workspace &rsaquo; Open in ModbusManager Pro, or from the in-app Device library.</p>
+    </div>
+    <a href="/Komfovent_C6_AHU.json" download>Download Workspace</a>
+  </div>
+
+  <div class="cta-box">
+    <div>
+      <h3>Try it with ModbusManager Pro</h3>
+      <p>Every air handling unit on one dashboard, one Modbus TCP or MQTT map for the whole building. Free 14-day trial. No credit card. Windows 10/11.</p>
+    </div>
+    <a href="#download" data-dl="github.com/vend123/modbusmanager-downloads/releases/download/pro-v1.10.2/Modbus.Manager.Pro.Setup.1.10.2.exe" onclick="gtag('event', 'trial_download', {'event_category': 'Download', 'event_label': 'ModbusManagerPro-KomfoventC6-Body', 'product': 'pro', 'value': 1})">Download Pro Trial</a>
+  </div>
+
+  <p>Other ventilation and HVAC: <a href="/daikin-ekmbdxb-modbus.html">Daikin Modbus Interface DIII</a>, <a href="/nibe-s-series-modbus.html">NIBE S-series heat pumps</a>, <a href="/carel-pco-modbus.html">Carel pCO</a>, <a href="/ebm-papst-ec-fan-modbus.html">ebm-papst EC fans</a>. The same controller on BACnet/IP: <a href="https://bacmanager.com/komfovent-c6-bacnet.html">Komfovent C6 BACnet</a>. Several units into one map: <a href="/modbus-gateway-software.html">Modbus gateway</a>. All guides: <a href="/modbus-device-guides.html">Modbus device guides</a>.</p>
+
+  <h2>Frequently Asked Questions</h2>
+
+  <h3>What are the Komfovent C6 Modbus settings?</h3>
+  <p>Modbus RTU on RS-485: 19200 baud, 8 data bits, even parity, 1 stop bit, slave ID 254. Modbus TCP: IP 192.168.0.60, port 502. Both are changed in the controller&rsquo;s website under Settings, Connectivity. Function codes 03, 06 and 16 only.</p>
+
+  <h3>Why are my Komfovent Modbus values in the wrong place?</h3>
+  <p>The register numbers in Komfovent&rsquo;s table are one higher than the address on the wire. Register 1 (ON/OFF) is address 0, register 902 (supply temperature) is address 901. A tool that sends the printed number reads the next register.</p>
+
+  <h3>Why can&rsquo;t I set Kitchen or Fireplace mode over Modbus?</h3>
+  <p>Register 5 reads 0 to 10 but takes only 1 Away, 2 Normal, 3 Intensive and 4 Boost. Kitchen, Fireplace, Override, Holiday and the others come from the unit&rsquo;s inputs, schedule or panel.</p>
+
+  <h3>How do I reset Komfovent alarms over Modbus?</h3>
+  <p>Write 39366 (hex 0x99C6) to register 600, the active alarm count. The manual says this resets the active alarms and restores the previous mode. Writing 0 is not the reset.</p>
+
+  <h3>How do I read the Komfovent air flow over Modbus?</h3>
+  <p>The flows are 32-bit numbers in two registers: current supply flow 906&ndash;907, extract 908&ndash;909. Read both registers with FC03 and join them as one unsigned 32-bit value, high word first. The unit is m&sup3;/h or l/s, as register 28 says.</p>
+
+  <h2>Sources</h2>
+  <p style="font-size:0.85rem">Komfovent, <em>Description of C6 / C6M controller Modbus</em>, M-C6 / C6M_26-07: function codes, polling time and RS-485 defaults (p. 2), wiring (p. 3&ndash;4), Modbus TCP and the C6.1 panel (p. 4), main control and mode settings (p. 6&ndash;8), alarms (p. 20), monitoring, efficiency and consumption (p. 28&ndash;29), filter calibration and alarm codes (p. 30&ndash;31). Komfovent, <em>BACnet connection C6 / C6M</em>, BACnet-C6_26-08 (factory Modbus ID 254). The address offset and the word order of the 32-bit registers: the Home Assistant integration hass-komfovent (GitHub, lnagel), which uses address = register &minus; 1 and the high word first. The dashboard picture is from a simulated controller. ModbusManager is not affiliated with Komfovent; Komfovent is their trademark.</p>
+
+</div>
+
+<div class="hazard"></div>
+<!-- GATEWAY CROSS-LINK -->
+<section class="section">
+  <div class="sec-label">// every air handler in one map</div>
+  <h2 class="sec-title">All your AHUs in one place</h2>
+  <div style="max-width:820px;margin:0 auto;background:var(--plate);border:2px solid var(--ink);border-radius:3px;padding:1.5rem 1.8rem">
+    <p style="color:var(--body);line-height:1.75;margin:0 0 1.1rem">ModbusManager Pro polls every Komfovent unit on the line at the 1 s the manual asks for, joins the 32-bit flows once and republishes clean values (mode, temperatures, flows, alarms) as one Modbus TCP map for the SCADA or a PLC &mdash; or sends them to MQTT and Home Assistant.</p>
+    <a href="/modbus-gateway-software.html" style="font-family:'IBM Plex Mono',monospace;font-size:0.8rem;font-weight:600;color:var(--amber-ink);text-decoration:none;letter-spacing:0.04em;text-transform:uppercase">Modbus gateway software &rarr;</a>
+  </div>
+</section>
+<footer class="sf" id="support">
+  <div class="sf-cols">
+    <div class="sf-col"><div class="sf-h">Features</div>
+      <a href="/modbus-hmi-dashboard.html">HMI Dashboard</a>
+      <a href="/modbus-data-logger-software.html">Data Logger</a>
+      <a href="/modbus-rtu-rs485-data-logger.html">RTU logging</a>
+      <a href="/modbus-to-csv-logging.html">CSV export</a>
+      <a href="/modbus-alarm-software.html">Alarms</a>
+      <a href="/modbus-slave-simulator.html">Slave simulator</a>
+      <a href="/modbus-gateway-software.html">Gateway</a>
+      <a href="/modbus-to-mqtt.html">Modbus to MQTT</a>
+      <a href="/modbus-structured-text-scripting.html">Tags &amp; scripting</a>
+    </div>
+    <div class="sf-col"><div class="sf-h">Devices</div>
+      <a href="/eastron-sdm630-modbus.html">Energy meters</a>
+      <a href="/modbus-vfd-speed-reference.html">VFD drives</a>
+      <a href="/huawei-smartlogger-modbus.html">Solar / inverters</a>
+    </div>
+    <div class="sf-col"><div class="sf-h">Help</div>
+      <a href="/manual.html">Documentation</a>
+      <a href="/#install">Install notes</a>
+      <a href="/linux-mac.html">Linux / Pi / Mac waitlist</a>
+      <a href="mailto:support@modbusmanager.com">Support</a>
+    </div>
+    <div class="sf-col"><div class="sf-h">Company</div>
+      <a href="/">Home</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/license-terms.html">License terms</a>
+      <a href="https://bacmanager.com">BACManager (BACnet) &#8599;</a>
+    </div>
+  </div>
+  <div class="sf-bot"><span class="sf-logo">ModbusManager</span><span>Every device. One tool. Pay once.</span><span>&copy; 2026 E-Netter O&Uuml;</span><a href="mailto:support@modbusmanager.com">support@modbusmanager.com</a></div>
+<script id="sf-js">(function(){
+  function box(t){for(var e=t,i=0;e&&i<3;e=e.parentElement,i++){var o=getComputedStyle(e).overflowX;if(o==='auto'||o==='scroll')return e}return null}
+  function check(b){var h=b.previousElementSibling,wide=b.scrollWidth>b.clientWidth+4;
+    if(!h||!h.classList.contains('sf-swipe')){if(!wide)return;h=document.createElement('div');h.className='sf-swipe';h.textContent='Table continues \u2014 swipe sideways \u2192';b.parentNode.insertBefore(h,b);
+      b.addEventListener('scroll',function(){if(b.scrollLeft>20)h.hidden=true},{passive:true})}
+    if(!wide)h.hidden=true;else if(b.scrollLeft<=20)h.hidden=false}
+  function run(){var seen=[];document.querySelectorAll('table').forEach(function(t){var b=box(t);if(b&&seen.indexOf(b)<0){seen.push(b);check(b);if(window.ResizeObserver)new ResizeObserver(function(){check(b)}).observe(b)}})}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();</script>
+</footer>
+
+
+<!-- Cookie consent (Google Analytics) -->
+<style>
+#mm-consent{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:var(--ink,#16181A);color:#E6E8E3;border-top:3px solid var(--safety,#F2A900);padding:1rem 1.4rem;display:none;font-family:'Archivo',sans-serif;font-size:0.88rem;line-height:1.5}
+#mm-consent.show{display:flex;gap:1rem 1.4rem;align-items:center;flex-wrap:wrap;justify-content:center}
+#mm-consent p{margin:0;max-width:720px}
+#mm-consent a{color:var(--safety,#F2A900);text-decoration:underline}
+#mm-consent .mm-btns{display:flex;gap:.6rem;flex-shrink:0}
+#mm-consent button{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;padding:.6rem 1.1rem;border:2px solid var(--safety,#F2A900);border-radius:3px;cursor:pointer}
+#mm-consent .mm-accept{background:var(--safety,#F2A900);color:var(--ink,#16181A);font-weight:600}
+#mm-consent .mm-decline{background:transparent;color:var(--safety,#F2A900)}
+</style>
+<div id="mm-consent" role="dialog" aria-label="Cookie consent">
+  <p>We use Google Analytics cookies to see how the site is used. You can accept or decline &mdash; declining keeps analytics off. See our <a href="/privacy.html">Privacy Policy</a>.</p>
+  <div class="mm-btns">
+    <button class="mm-decline" type="button" onclick="mmConsent(false)">Decline</button>
+    <button class="mm-accept" type="button" onclick="mmConsent(true)">Accept</button>
+  </div>
+</div>
+<script>
+(function(){
+  function apply(g){ if(typeof gtag==='function'){ gtag('consent','update',{'analytics_storage': g?'granted':'denied'}); } }
+  window.mmConsent=function(ok){
+    try{ localStorage.setItem('mm_consent', ok?'granted':'denied'); }catch(e){}
+    apply(ok);
+    var b=document.getElementById('mm-consent'); if(b){ b.classList.remove('show'); }
+  };
+  function init(){
+    var c=null; try{ c=localStorage.getItem('mm_consent'); }catch(e){}
+    if(c==='granted'){ apply(true); }
+    else if(c==='denied'){ apply(false); }
+    else { var b=document.getElementById('mm-consent'); if(b){ b.classList.add('show'); } }
+  }
+  if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', init); } else { init(); }
+})();
+</script>
+
+<script src="/email-capture.js" defer></script>
+
+<script>
+/* Download buttons (2026-10-26): the installer is fetched on a click, not
+   through the link's href, so crawlers that follow every link no longer count
+   as downloads on GitHub. data-dl is the address without https://.
+   Each click is also counted in our own Google Sheet (Apps Script), cookie
+   consent or not: site, product, version, page, referrer, language, time
+   zone. No cookies, no IP address. The download never waits for it.
+   A workspace (.json or .zip on this site) is counted as product "Workspace" with
+   the file name as its version, a manual (.pdf) as product "Manual"; both
+   download as before. */
+function dlCount(product, version) {
+  try {
+    navigator.sendBeacon('https://script.google.com/macros/s/AKfycbyx9RacY_l5KDK0RBBmLk41uKv3McyR_UJmCTWqnRqklh6fYgeXvYecddcQDGzRx5-F/exec', JSON.stringify({
+      site: location.hostname, product: product, version: version,
+      source: /[?&]utm_medium=update_notice(&|$)/.test(location.search) ? 'app-update' : '',
+      page: location.pathname, referrer: document.referrer, lang: navigator.language,
+      tz: (window.Intl && Intl.DateTimeFormat().resolvedOptions().timeZone) || ''
+    }));
+  } catch (err) {}
+}
+document.addEventListener('click', function (e) {
+  if (!e.target.closest) return;
+  var w = e.target.closest('a[href$=".json"], a[href$=".zip"], a[href$=".zap15_1"]');
+  if (w) { dlCount('Workspace', (w.getAttribute('href').match(/([^\/]+)\.(?:json|zip|zap15_1)$/) || [])[1] || ''); return; }
+  var m = e.target.closest('a[href$=".pdf"]');
+  if (m) { dlCount('Manual', (m.getAttribute('href').match(/([^\/]+)\.pdf$/) || [])[1] || ''); return; }
+  var a = e.target.closest('a[data-dl]');
+  if (!a || e.defaultPrevented) return;
+  e.preventDefault();
+  var dl = a.getAttribute('data-dl');
+  dlCount(/bacmanager/i.test(dl) ? 'BACManager' : (/Pro\.Setup|pro-v/i.test(dl) ? 'ModbusManager Pro' : 'ModbusManager Standard'),
+    (dl.match(/(\d+(?:\.\d+)+)\.exe$/) || [])[1] || '');
+  window.location.href = 'https://' + dl;
+});
+</script>
+<script src="/open-in-app.js" defer></script>
+<script src="/count.js" defer></script>
+</body>
+</html>

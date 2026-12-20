@@ -1,6 +1,6 @@
 {
   "about": "The device library ModbusManager and BACManager read (Device library, Open in app). One entry per ready workspace on this site.",
-  "updated": "2026-12-13",
+  "updated": "2026-12-20",
   "devices": [
     {
       "id": "eastron-sdm630",
@@ -316,6 +316,15 @@
       "desc": "One slave for 64 VRV groups: On/Off, mode, setpoint, room, fan, filter and error codes; commands to 42001-42003",
       "ws": "Daikin_EKMBDXB_VRV.json",
       "page": "daikin-ekmbdxb-modbus.html"
+    },
+    {
+      "id": "komfovent-c6",
+      "name": "Komfovent C6 / C6M air handling unit",
+      "cat": "hvac",
+      "proto": "Modbus TCP / RTU",
+      "desc": "Mode (writes 1-4), ON/OFF, NORMAL setpoint, temperatures, 32-bit flows, heat recovery, filters and alarms with the 39366 reset",
+      "ws": "Komfovent_C6_AHU.json",
+      "page": "komfovent-c6-modbus.html"
     },
     {
       "id": "grundfos-magna3",
