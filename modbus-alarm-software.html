@@ -234,13 +234,13 @@ nav .nav-links.open{display:flex!important;flex-direction:column;position:absolu
 {
   "@context": "https://schema.org",
   "@type": "VideoObject",
-  "name": "The alarm that cried wolf: hysteresis on a Modbus threshold",
-  "description": "A drive running at its rated speed jitters a few rpm either side of 1500. A threshold at 1500 with no hysteresis trips 23 times in thirty seconds; one setting reduces the same signal to a single alarm. Then the other kind: a bearing temperature crossing a warning limit and escalating to critical, acknowledging, and the alarm history.",
-  "thumbnailUrl": "https://modbusmanager.com/alarms-video-thumb.jpg",
-  "uploadDate": "2026-09-16T12:00:00+03:00",
+  "name": "Modbus alarms: hysteresis that stops flapping, and e-mail, Telegram and webhook notifications",
+  "description": "A tank temperature thermostat hunting half a degree around a 70 \u00b0C alarm limit raises and clears the alarm five times in half a minute; 2 \u00b0C of hysteresis turns the same signal into one alarm. Then notifications: e-mail, Telegram and webhook settings, test messages, and a stuck heater sending the warning, the escalation to critical and the back-to-normal message.",
+  "thumbnailUrl": "https://modbusmanager.com/alarms-tutorial-thumb.jpg",
+  "uploadDate": "2026-12-20T19:30:00+02:00",
   "duration": "PT3M59S",
-  "embedUrl": "https://www.youtube-nocookie.com/embed/2kxppR82puk",
-  "contentUrl": "https://www.youtube.com/watch?v=2kxppR82puk",
+  "embedUrl": "https://www.youtube-nocookie.com/embed/d2LR-PovkLE",
+  "contentUrl": "https://www.youtube.com/watch?v=d2LR-PovkLE",
   "publisher": {"@type": "Organization", "name": "ModbusManager", "url": "https://modbusmanager.com"}
 }
 </script>
@@ -516,8 +516,8 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
     <div id="alVideo" style="position:relative;cursor:pointer;line-height:0" onclick="alPlayVideo()"
          role="button" tabindex="0" aria-label="Play the Modbus alarms walkthrough"
          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();alPlayVideo();}">
-      <img src="/alarms-video-thumb.jpg" width="1600" height="1000" loading="lazy" decoding="async"
-           alt="ModbusManager Pro Alarms tab: a bearing temperature alarm active at critical and acknowledged, an overspeed warning below it, and both definitions with their warning and critical limits"
+      <img src="/alarms-tutorial-thumb.jpg" width="1600" height="1000" loading="lazy" decoding="async"
+           alt="ModbusManager Pro Alarms tab: a tank temperature alarm active, and the e-mail, Telegram and webhook messages the notifications sent"
            style="width:100%;height:auto;display:block">
       <span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(22,24,26,.35)">
         <span style="display:flex;align-items:center;justify-content:center;width:78px;height:78px;border-radius:50%;background:var(--safety);color:var(--ink);font-size:30px;padding-left:6px">&#9654;</span>
@@ -525,7 +525,7 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
       <span style="position:absolute;right:10px;bottom:10px;background:rgba(22,24,26,.85);color:#E6E8E3;font-family:'IBM Plex Mono',monospace;font-size:.72rem;padding:2px 7px;border-radius:2px">3:59</span>
     </div>
     <figcaption style="font-family:'IBM Plex Mono',monospace;font-size:.68rem;color:var(--steel);padding:.6rem .9rem;background:var(--ink)">
-      A threshold with no hysteresis trips 23 times in thirty seconds on a drive that is running perfectly normally &mdash; then one setting, and the same signal raises one alarm.
+      A thermostat hunting around the limit raises and clears an alarm with no hysteresis five times in half a minute &mdash; 2 &deg;C of hysteresis makes it one alarm. Then e-mail, Telegram and webhook notifications for warning, critical and back to normal.
     </figcaption>
   </figure>
   <script>
@@ -536,8 +536,8 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
     // nocookie, and only now — before this click the page has asked YouTube
     // for nothing at all.
     box.innerHTML = '<div style="position:relative;padding-top:62.5%">' +
-      '<iframe src="https://www.youtube-nocookie.com/embed/2kxppR82puk?autoplay=1&rel=0" ' +
-      'title="The alarm that cried wolf: hysteresis on a Modbus threshold" ' +
+      '<iframe src="https://www.youtube-nocookie.com/embed/d2LR-PovkLE?autoplay=1&rel=0" ' +
+      'title="Modbus alarms: hysteresis that stops flapping, and e-mail, Telegram and webhook notifications" ' +
       'style="position:absolute;inset:0;width:100%;height:100%;border:0" ' +
       'allow="accelerometer; autoplay; encrypted-media; picture-in-picture" ' +
       'allowfullscreen></iframe></div>';
