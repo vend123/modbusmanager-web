@@ -212,20 +212,6 @@ nav .nav-links.open{display:flex!important;flex-direction:column;position:absolu
 <script type="application/ld+json">
 {"@context": "https://schema.org","@type": "BreadcrumbList","itemListElement": [{"@type": "ListItem","position": 1,"name": "ModbusManager","item": "https://modbusmanager.com/"},{"@type": "ListItem","position": 2,"name": "Guides","item": "https://modbusmanager.com/modbus-device-guides.html"},{"@type": "ListItem","position": 3,"name": "Fronius GEN24 Modbus","item": "https://modbusmanager.com/fronius-gen24-modbus.html"}]}
 </script>
-<style id="sf-css">
-footer.sf{display:block;text-align:left;padding:2.2rem 3rem 1.6rem;border-top:2px solid var(--ink,#16181A);background:var(--enclosure2,#E8EAE5);color:var(--muted,#5F5E5A);font-family:'Archivo',sans-serif;font-size:.92rem}
-footer.sf a{color:var(--muted,#5F5E5A);text-decoration:none}
-footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
-.sf-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.6rem 2rem;max-width:1100px}
-.sf-col{display:flex;flex-direction:column;gap:.45rem;min-width:0}
-.sf-h{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink,#16181A);font-weight:600;margin-bottom:.2rem}
-.sf-bot{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;align-items:baseline;justify-content:space-between;border-top:1px solid var(--steel,#B9BDB6);margin-top:1.8rem;padding-top:1rem;font-size:.85rem}
-.sf-logo{font-family:'Saira Condensed',sans-serif;color:var(--ink,#16181A);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
-@media(max-width:768px){footer.sf{padding:1.8rem 1.2rem}.sf-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:1100px){.sec-label,.eyebrow,.np-eyebrow,.np-specs span,.step-label,.def-label,.toc-label,.c-label,.q-k,.plan-label,.os-tag,.pro-tag,.ed,.sb-sub,.sb-sub a,.nd-head,.also-label,figcaption{font-size:11px!important}}
-.sf-swipe{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--amber-ink,#8A6200);text-align:right;margin:.3rem 0 .4rem}
-.sf-swipe[hidden]{display:none}
-</style>
 <style id="site-nav">
 /* site menu (tools/web-research/site-nav.js) */
 .nav-drop{position:relative;padding-bottom:0.6rem;margin-bottom:-0.6rem}
@@ -307,11 +293,25 @@ nav .nav-links.open .nav-search .ns-l{display:inline;margin-left:0.45rem;font-si
 .ns-drop .nd-all{border-top:1px solid var(--steel,#B9BDB6);margin-top:0.2rem;font:600 0.7rem 'IBM Plex Mono',monospace;text-transform:uppercase!important;letter-spacing:0.04em!important}
 @media(min-width:1240px){.nav-search .ns-form{display:block}.nav-search .ns-link{display:none}}
 </style>
+<style id="sf-css">
+footer.sf{display:block;text-align:left;padding:2.2rem 3rem 1.6rem;border-top:2px solid var(--ink,#16181A);background:var(--enclosure2,#E8EAE5);color:var(--muted,#5F5E5A);font-family:'Archivo',sans-serif;font-size:.92rem}
+footer.sf a{color:var(--muted,#5F5E5A);text-decoration:none}
+footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
+.sf-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.6rem 2rem;max-width:1100px}
+.sf-col{display:flex;flex-direction:column;gap:.45rem;min-width:0}
+.sf-h{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink,#16181A);font-weight:600;margin-bottom:.2rem}
+.sf-bot{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;align-items:baseline;justify-content:space-between;border-top:1px solid var(--steel,#B9BDB6);margin-top:1.8rem;padding-top:1rem;font-size:.85rem}
+.sf-logo{font-family:'Saira Condensed',sans-serif;color:var(--ink,#16181A);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+@media(max-width:768px){footer.sf{padding:1.8rem 1.2rem}.sf-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1100px){.sec-label,.eyebrow,.np-eyebrow,.np-specs span,.step-label,.def-label,.toc-label,.c-label,.q-k,.plan-label,.os-tag,.pro-tag,.ed,.sb-sub,.sb-sub a,.nd-head,.also-label,figcaption{font-size:11px!important}}
+.sf-swipe{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--amber-ink,#8A6200);text-align:right;margin:.3rem 0 .4rem}
+.sf-swipe[hidden]{display:none}
+</style>
 </head>
 <body>
 
 <nav>
-  <a href="/" class="logo">Modbus<span>Manager</span></a>
+  <a href="/" class="logo">Modbus<span>Manager</span><sup style="font-size:.5em;margin-left:.1em">&trade;</sup></a>
     <button class="nav-burger" aria-label="Menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
   <ul class="nav-links">
     <li class="nav-drop">
@@ -741,7 +741,7 @@ nav .nav-links.open .nav-search .ns-l{display:inline;margin-left:0.45rem;font-si
       <a href="https://bacmanager.com">BACManager (BACnet) &#8599;</a>
     </div>
   </div>
-  <div class="sf-bot"><span class="sf-logo">ModbusManager</span><span>Every device. One tool. Pay once.</span><span>&copy; 2026 E-Netter O&Uuml;</span><a href="mailto:support@modbusmanager.com">support@modbusmanager.com</a></div>
+  <div class="sf-bot"><span class="sf-logo">ModbusManager&trade;</span><span>Every device. One tool. Pay once.</span><span>&copy; 2026 E-Netter O&Uuml;. ModbusManager&trade; and BACManager&trade; are trademarks of E-Netter O&Uuml;.</span><a href="mailto:support@modbusmanager.com">support@modbusmanager.com</a></div>
 <script id="sf-js">(function(){
   function box(t){for(var e=t,i=0;e&&i<3;e=e.parentElement,i++){var o=getComputedStyle(e).overflowX;if(o==='auto'||o==='scroll')return e}return null}
   function check(b){var h=b.previousElementSibling,wide=b.scrollWidth>b.clientWidth+4;
