@@ -1,0 +1,1153 @@
+{
+  "version": 2,
+  "polls": [
+    {
+      "name": "Charging state 1000",
+      "fc": 3,
+      "addr": 1000,
+      "qty": 2,
+      "slaveId": 255,
+      "interval": 1000,
+      "disabled": false,
+      "addrBase": 0,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 1000,
+      "chartName": "Charging state 1000 [1000]",
+      "logFile": "log_Charging_state_1000.txt"
+    },
+    {
+      "name": "Cable state 1004",
+      "fc": 3,
+      "addr": 1004,
+      "qty": 2,
+      "slaveId": 255,
+      "interval": 1000,
+      "disabled": false,
+      "addrBase": 0,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 1004,
+      "chartName": "Cable state 1004 [1004]",
+      "logFile": "log_Cable_state_1004.txt"
+    },
+    {
+      "name": "Error code 1006",
+      "fc": 3,
+      "addr": 1006,
+      "qty": 2,
+      "slaveId": 255,
+      "interval": 2000,
+      "disabled": false,
+      "addrBase": 0,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 1006,
+      "chartName": "Error code 1006 [1006]",
+      "logFile": "log_Error_code_1006.txt"
+    },
+    {
+      "name": "Current L1 1008",
+      "fc": 3,
+      "addr": 1008,
+      "qty": 2,
+      "slaveId": 255,
+      "interval": 1000,
+      "disabled": false,
+      "addrBase": 0,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 1008,
+      "chartName": "Current L1 1008 [1008]",
+      "logFile": "log_Current_L1_1008.txt"
+    },
+    {
+      "name": "Current L2 1010",
+      "fc": 3,
+      "addr": 1010,
+      "qty": 2,
+      "slaveId": 255,
+      "interval": 1000,
+      "disabled": false,
+      "addrBase": 0,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 1010,
+      "chartName": "Current L2 1010 [1010]",
+      "logFile": "log_Current_L2_1010.txt"
+    },
+    {
+      "name": "Current L3 1012",
+      "fc": 3,
+      "addr": 1012,
+      "qty": 2,
+      "slaveId": 255,
+      "interval": 1000,
+      "disabled": false,
+      "addrBase": 0,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 1012,
+      "chartName": "Current L3 1012 [1012]",
+      "logFile": "log_Current_L3_1012.txt"
+    },
+    {
+      "name": "Active power 1020",
+      "fc": 3,
+      "addr": 1020,
+      "qty": 2,
+      "slaveId": 255,
+      "interval": 1000,
+      "disabled": false,
+      "addrBase": 0,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 1020,
+      "chartName": "Active power 1020 [1020]",
+      "logFile": "log_Active_power_1020.txt"
+    },
+    {
+      "name": "Total energy 1036",
+      "fc": 3,
+      "addr": 1036,
+      "qty": 2,
+      "slaveId": 255,
+      "interval": 5000,
+      "disabled": false,
+      "addrBase": 0,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 1036,
+      "chartName": "Total energy 1036 [1036]",
+      "logFile": "log_Total_energy_1036.txt"
+    },
+    {
+      "name": "Voltage U1 1040",
+      "fc": 3,
+      "addr": 1040,
+      "qty": 2,
+      "slaveId": 255,
+      "interval": 2000,
+      "disabled": false,
+      "addrBase": 0,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 1040,
+      "chartName": "Voltage U1 1040 [1040]",
+      "logFile": "log_Voltage_U1_1040.txt"
+    },
+    {
+      "name": "Voltage U2 1042",
+      "fc": 3,
+      "addr": 1042,
+      "qty": 2,
+      "slaveId": 255,
+      "interval": 2000,
+      "disabled": false,
+      "addrBase": 0,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 1042,
+      "chartName": "Voltage U2 1042 [1042]",
+      "logFile": "log_Voltage_U2_1042.txt"
+    },
+    {
+      "name": "Voltage U3 1044",
+      "fc": 3,
+      "addr": 1044,
+      "qty": 2,
+      "slaveId": 255,
+      "interval": 2000,
+      "disabled": false,
+      "addrBase": 0,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 1044,
+      "chartName": "Voltage U3 1044 [1044]",
+      "logFile": "log_Voltage_U3_1044.txt"
+    },
+    {
+      "name": "Power factor 1046",
+      "fc": 3,
+      "addr": 1046,
+      "qty": 2,
+      "slaveId": 255,
+      "interval": 2000,
+      "disabled": false,
+      "addrBase": 0,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 1046,
+      "chartName": "Power factor 1046 [1046]",
+      "logFile": "log_Power_factor_1046.txt"
+    },
+    {
+      "name": "Max charging current 1100",
+      "fc": 3,
+      "addr": 1100,
+      "qty": 2,
+      "slaveId": 255,
+      "interval": 1000,
+      "disabled": false,
+      "addrBase": 0,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 1100,
+      "chartName": "Max charging current 1100 [1100]",
+      "logFile": "log_Max_charging_current_1100.txt"
+    },
+    {
+      "name": "Max supported current 1110",
+      "fc": 3,
+      "addr": 1110,
+      "qty": 2,
+      "slaveId": 255,
+      "interval": 5000,
+      "disabled": false,
+      "addrBase": 0,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 1110,
+      "chartName": "Max supported current 1110 [1110]",
+      "logFile": "log_Max_supported_current_1110.txt"
+    },
+    {
+      "name": "Charged energy 1502",
+      "fc": 3,
+      "addr": 1502,
+      "qty": 2,
+      "slaveId": 255,
+      "interval": 2000,
+      "disabled": false,
+      "addrBase": 0,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 1502,
+      "chartName": "Charged energy 1502 [1502]",
+      "logFile": "log_Charged_energy_1502.txt"
+    },
+    {
+      "name": "Phase switching state 1552",
+      "fc": 3,
+      "addr": 1552,
+      "qty": 2,
+      "slaveId": 255,
+      "interval": 5000,
+      "disabled": false,
+      "addrBase": 0,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 1552,
+      "chartName": "Phase switching state 1552 [1552]",
+      "logFile": "log_Phase_switching_state_1552.txt"
+    }
+  ],
+  "activePoll": 0,
+  "condColors": {},
+  "scaling": {},
+  "valueNames": {},
+  "chartSeries": [],
+  "slaveBlocks": [],
+  "dashTheme": "modern",
+  "dashFx": true,
+  "dashBgColor": "#0d1117",
+  "dashPages": [
+    {
+      "id": 1,
+      "name": "KEBA KeContact",
+      "elements": [
+        {
+          "id": 1,
+          "value": 0,
+          "type": "statictext",
+          "x": 20,
+          "y": 10,
+          "w": 840,
+          "h": 30,
+          "text": "KEBA KeContact P30  ·  Modbus TCP 502  ·  unit ID 255  ·  one register per request",
+          "fontSize": 20,
+          "bold": true,
+          "color": "#e6eef8"
+        },
+        {
+          "id": 2,
+          "value": 0,
+          "type": "evcharger",
+          "x": 20,
+          "y": 50,
+          "w": 250,
+          "h": 180,
+          "label": "EV-1 KEBA P30",
+          "items": [
+            {
+              "role": "connected",
+              "name": "Cable 1004",
+              "sourceType": "tag",
+              "tagName": "Connected"
+            },
+            {
+              "role": "charging",
+              "name": "State 1000 = 3",
+              "sourceType": "tag",
+              "tagName": "Charging"
+            },
+            {
+              "role": "fault",
+              "name": "State 1000 = 4",
+              "sourceType": "tag",
+              "tagName": "Fault"
+            },
+            {
+              "role": "power",
+              "name": "kW (1020)",
+              "sourceType": "tag",
+              "tagName": "Power_kW"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "value": 0,
+          "type": "multistate",
+          "x": 290,
+          "y": 50,
+          "w": 300,
+          "h": 66,
+          "label": "Charging state (1000)",
+          "states": "0=Start-up:#8892a4,1=Not ready:#8892a4,2=Ready, waits for EV:#58a6ff,3=Charging:#3fd28a,4=Error:#f85149,5=Suspended:#f0c040",
+          "sourceType": "tag",
+          "tagName": "State"
+        },
+        {
+          "id": 4,
+          "value": 0,
+          "type": "multistate",
+          "x": 600,
+          "y": 50,
+          "w": 260,
+          "h": 66,
+          "label": "Cable state (1004)",
+          "states": "0=No cable:#8892a4,1=At station:#9fb3cc,3=At station, locked:#9fb3cc,5=Station + EV:#58a6ff,7=Station + EV, locked:#3fd28a",
+          "sourceType": "tag",
+          "tagName": "Cable"
+        },
+        {
+          "id": 5,
+          "value": 0,
+          "type": "text",
+          "x": 290,
+          "y": 126,
+          "w": 120,
+          "h": 66,
+          "label": "U1 1040",
+          "unit": "V",
+          "decimals": 0,
+          "fontSize": 22,
+          "color": "#9fb3cc",
+          "sourceType": "tag",
+          "tagName": "U1"
+        },
+        {
+          "id": 6,
+          "value": 0,
+          "type": "text",
+          "x": 420,
+          "y": 126,
+          "w": 120,
+          "h": 66,
+          "label": "U2 1042",
+          "unit": "V",
+          "decimals": 0,
+          "fontSize": 22,
+          "color": "#9fb3cc",
+          "sourceType": "tag",
+          "tagName": "U2"
+        },
+        {
+          "id": 7,
+          "value": 0,
+          "type": "text",
+          "x": 550,
+          "y": 126,
+          "w": 120,
+          "h": 66,
+          "label": "U3 1044",
+          "unit": "V",
+          "decimals": 0,
+          "fontSize": 22,
+          "color": "#9fb3cc",
+          "sourceType": "tag",
+          "tagName": "U3"
+        },
+        {
+          "id": 8,
+          "value": 0,
+          "type": "text",
+          "x": 680,
+          "y": 126,
+          "w": 180,
+          "h": 66,
+          "label": "Power factor 1046",
+          "unit": "%",
+          "decimals": 1,
+          "fontSize": 22,
+          "color": "#9fb3cc",
+          "sourceType": "tag",
+          "tagName": "PF"
+        },
+        {
+          "id": 9,
+          "value": 0,
+          "type": "text",
+          "x": 290,
+          "y": 202,
+          "w": 120,
+          "h": 66,
+          "label": "I1 1008",
+          "unit": "A",
+          "decimals": 2,
+          "fontSize": 22,
+          "color": "#58a6ff",
+          "sourceType": "tag",
+          "tagName": "I1"
+        },
+        {
+          "id": 10,
+          "value": 0,
+          "type": "text",
+          "x": 420,
+          "y": 202,
+          "w": 120,
+          "h": 66,
+          "label": "I2 1010",
+          "unit": "A",
+          "decimals": 2,
+          "fontSize": 22,
+          "color": "#58a6ff",
+          "sourceType": "tag",
+          "tagName": "I2"
+        },
+        {
+          "id": 11,
+          "value": 0,
+          "type": "text",
+          "x": 550,
+          "y": 202,
+          "w": 120,
+          "h": 66,
+          "label": "I3 1012",
+          "unit": "A",
+          "decimals": 2,
+          "fontSize": 22,
+          "color": "#58a6ff",
+          "sourceType": "tag",
+          "tagName": "I3"
+        },
+        {
+          "id": 12,
+          "value": 0,
+          "type": "text",
+          "x": 680,
+          "y": 202,
+          "w": 180,
+          "h": 66,
+          "label": "Power 1020",
+          "unit": "kW",
+          "decimals": 2,
+          "fontSize": 22,
+          "color": "#3fd28a",
+          "sourceType": "tag",
+          "tagName": "Power_kW"
+        },
+        {
+          "id": 13,
+          "value": 0,
+          "type": "text",
+          "x": 20,
+          "y": 242,
+          "w": 125,
+          "h": 66,
+          "label": "Total 1036",
+          "unit": "kWh",
+          "decimals": 1,
+          "fontSize": 22,
+          "color": "#f0c040",
+          "sourceType": "tag",
+          "tagName": "Total_kWh"
+        },
+        {
+          "id": 14,
+          "value": 0,
+          "type": "text",
+          "x": 150,
+          "y": 242,
+          "w": 120,
+          "h": 66,
+          "label": "Session 1502",
+          "unit": "kWh",
+          "decimals": 2,
+          "fontSize": 22,
+          "color": "#f0c040",
+          "sourceType": "tag",
+          "tagName": "Session_kWh"
+        },
+        {
+          "id": 15,
+          "value": 0,
+          "type": "text",
+          "x": 290,
+          "y": 278,
+          "w": 180,
+          "h": 66,
+          "label": "Max current 1100",
+          "unit": "A",
+          "decimals": 1,
+          "fontSize": 22,
+          "color": "#3fd28a",
+          "sourceType": "tag",
+          "tagName": "MaxCurrent_A"
+        },
+        {
+          "id": 16,
+          "value": 0,
+          "type": "multistate",
+          "x": 480,
+          "y": 278,
+          "w": 190,
+          "h": 66,
+          "label": "Error code (1006)",
+          "states": "0=No error:#3fd28a,262144=Group 4 (0x40000):#f85149",
+          "sourceType": "tag",
+          "tagName": "ErrorCode"
+        },
+        {
+          "id": 17,
+          "value": 0,
+          "type": "text",
+          "x": 680,
+          "y": 278,
+          "w": 180,
+          "h": 66,
+          "label": "Phases 1552",
+          "unit": "",
+          "decimals": 0,
+          "fontSize": 22,
+          "color": "#9fb3cc",
+          "sourceType": "tag",
+          "tagName": "Phases"
+        },
+        {
+          "id": 18,
+          "value": 0,
+          "type": "button",
+          "x": 20,
+          "y": 354,
+          "w": 128,
+          "h": 56,
+          "label": "6 A (5004)",
+          "btnMode": "fixed",
+          "writeVal": 6000,
+          "btnAsk": true,
+          "color": "#2f6fb5",
+          "colorOn": "#2f6fb5",
+          "colorOff": "#2f6fb5",
+          "sourceType": "tag",
+          "tagName": "SetCurrent",
+          "pts": {
+            "fb": {
+              "src": "tag",
+              "tagName": "MaxCurrent_A"
+            }
+          }
+        },
+        {
+          "id": 19,
+          "value": 0,
+          "type": "button",
+          "x": 158,
+          "y": 354,
+          "w": 128,
+          "h": 56,
+          "label": "10 A (5004)",
+          "btnMode": "fixed",
+          "writeVal": 10000,
+          "btnAsk": true,
+          "color": "#2f6fb5",
+          "colorOn": "#2f6fb5",
+          "colorOff": "#2f6fb5",
+          "sourceType": "tag",
+          "tagName": "SetCurrent",
+          "pts": {
+            "fb": {
+              "src": "tag",
+              "tagName": "MaxCurrent_A"
+            }
+          }
+        },
+        {
+          "id": 20,
+          "value": 0,
+          "type": "button",
+          "x": 296,
+          "y": 354,
+          "w": 128,
+          "h": 56,
+          "label": "16 A (5004)",
+          "btnMode": "fixed",
+          "writeVal": 16000,
+          "btnAsk": true,
+          "color": "#2f6fb5",
+          "colorOn": "#2f6fb5",
+          "colorOff": "#2f6fb5",
+          "sourceType": "tag",
+          "tagName": "SetCurrent",
+          "pts": {
+            "fb": {
+              "src": "tag",
+              "tagName": "MaxCurrent_A"
+            }
+          }
+        },
+        {
+          "id": 21,
+          "value": 0,
+          "type": "button",
+          "x": 440,
+          "y": 354,
+          "w": 205,
+          "h": 56,
+          "label": "Stop: 0 to 5014",
+          "btnMode": "fixed",
+          "writeVal": 0,
+          "btnAsk": true,
+          "color": "#f85149",
+          "colorOn": "#f85149",
+          "colorOff": "#3a4a5c",
+          "sourceType": "tag",
+          "tagName": "Enable",
+          "pts": {
+            "fb": {
+              "src": "tag",
+              "tagName": "Charging"
+            }
+          }
+        },
+        {
+          "id": 22,
+          "value": 0,
+          "type": "button",
+          "x": 655,
+          "y": 354,
+          "w": 205,
+          "h": 56,
+          "label": "Start: 1 to 5014",
+          "btnMode": "fixed",
+          "writeVal": 1,
+          "btnAsk": true,
+          "color": "#3fd28a",
+          "colorOn": "#3a4a5c",
+          "colorOff": "#3a4a5c",
+          "sourceType": "tag",
+          "tagName": "Enable",
+          "pts": {
+            "fb": {
+              "src": "tag",
+              "tagName": "State"
+            }
+          }
+        },
+        {
+          "id": 23,
+          "value": 0,
+          "type": "multitend",
+          "x": 20,
+          "y": 420,
+          "w": 840,
+          "h": 120,
+          "label": "Max current 1100 and current L1 1008 (A)",
+          "maxPoints": 1200,
+          "decimals": 1,
+          "sampleMs": 1000,
+          "items": [
+            {
+              "name": "Max current 1100",
+              "sourceType": "tag",
+              "tagName": "MaxCurrent_A",
+              "color": "#9fb3cc",
+              "value": 0
+            },
+            {
+              "name": "I L1 1008",
+              "sourceType": "tag",
+              "tagName": "I1",
+              "color": "#58a6ff",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "tags": [
+    {
+      "name": "State",
+      "type": "register",
+      "slaveId": 255,
+      "regType": "holdingRegisters",
+      "address": 1000,
+      "dataType": "uint32",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "charging state 0 start-up, 1 not ready, 2 ready, 3 charging, 4 error, 5 interrupted / suspended (register 1000 = wire address 1000)"
+    },
+    {
+      "name": "Cable",
+      "type": "register",
+      "slaveId": 255,
+      "regType": "holdingRegisters",
+      "address": 1004,
+      "dataType": "uint32",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "cable state 0 none, 1 station, 3 station locked, 5 station + EV, 7 station + EV locked (register 1004 = wire address 1004)"
+    },
+    {
+      "name": "ErrorCode",
+      "type": "register",
+      "slaveId": 255,
+      "regType": "holdingRegisters",
+      "address": 1006,
+      "dataType": "uint32",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "EVSE error code, decimal: convert to hex (262144 = 0x40000 = group 4) (register 1006 = wire address 1006)"
+    },
+    {
+      "name": "I1",
+      "type": "register",
+      "slaveId": 255,
+      "regType": "holdingRegisters",
+      "address": 1008,
+      "dataType": "uint32",
+      "wordOrder": "big",
+      "scale": 0.001,
+      "offset": 0,
+      "description": "current L1, mA -> A (register 1008 = wire address 1008)"
+    },
+    {
+      "name": "I2",
+      "type": "register",
+      "slaveId": 255,
+      "regType": "holdingRegisters",
+      "address": 1010,
+      "dataType": "uint32",
+      "wordOrder": "big",
+      "scale": 0.001,
+      "offset": 0,
+      "description": "current L2, mA -> A (register 1010 = wire address 1010)"
+    },
+    {
+      "name": "I3",
+      "type": "register",
+      "slaveId": 255,
+      "regType": "holdingRegisters",
+      "address": 1012,
+      "dataType": "uint32",
+      "wordOrder": "big",
+      "scale": 0.001,
+      "offset": 0,
+      "description": "current L3, mA -> A (register 1012 = wire address 1012)"
+    },
+    {
+      "name": "Power_kW",
+      "type": "register",
+      "slaveId": 255,
+      "regType": "holdingRegisters",
+      "address": 1020,
+      "dataType": "uint32",
+      "wordOrder": "big",
+      "scale": 0.000001,
+      "offset": 0,
+      "description": "active power, mW -> kW (register 1020 = wire address 1020)"
+    },
+    {
+      "name": "Total_kWh",
+      "type": "register",
+      "slaveId": 255,
+      "regType": "holdingRegisters",
+      "address": 1036,
+      "dataType": "uint32",
+      "wordOrder": "big",
+      "scale": 0.0001,
+      "offset": 0,
+      "description": "total energy, 0.1 Wh -> kWh (P40 software below 1.2.1: Wh, scale 0.001) (register 1036 = wire address 1036)"
+    },
+    {
+      "name": "U1",
+      "type": "register",
+      "slaveId": 255,
+      "regType": "holdingRegisters",
+      "address": 1040,
+      "dataType": "uint32",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "voltage phase 1, V (register 1040 = wire address 1040)"
+    },
+    {
+      "name": "U2",
+      "type": "register",
+      "slaveId": 255,
+      "regType": "holdingRegisters",
+      "address": 1042,
+      "dataType": "uint32",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "voltage phase 2, V (register 1042 = wire address 1042)"
+    },
+    {
+      "name": "U3",
+      "type": "register",
+      "slaveId": 255,
+      "regType": "holdingRegisters",
+      "address": 1044,
+      "dataType": "uint32",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "voltage phase 3, V (register 1044 = wire address 1044)"
+    },
+    {
+      "name": "PF",
+      "type": "register",
+      "slaveId": 255,
+      "regType": "holdingRegisters",
+      "address": 1046,
+      "dataType": "uint32",
+      "wordOrder": "big",
+      "scale": 0.1,
+      "offset": 0,
+      "description": "power factor, 0.1 % -> % (register 1046 = wire address 1046)"
+    },
+    {
+      "name": "MaxCurrent_A",
+      "type": "register",
+      "slaveId": 255,
+      "regType": "holdingRegisters",
+      "address": 1100,
+      "dataType": "uint32",
+      "wordOrder": "big",
+      "scale": 0.001,
+      "offset": 0,
+      "description": "max charging current the station uses now, mA -> A (register 1100 = wire address 1100)"
+    },
+    {
+      "name": "HwMax_A",
+      "type": "register",
+      "slaveId": 255,
+      "regType": "holdingRegisters",
+      "address": 1110,
+      "dataType": "uint32",
+      "wordOrder": "big",
+      "scale": 0.001,
+      "offset": 0,
+      "description": "max supported current (DIP switches, cable, temperature), mA -> A (register 1110 = wire address 1110)"
+    },
+    {
+      "name": "Session_kWh",
+      "type": "register",
+      "slaveId": 255,
+      "regType": "holdingRegisters",
+      "address": 1502,
+      "dataType": "uint32",
+      "wordOrder": "big",
+      "scale": 0.0001,
+      "offset": 0,
+      "description": "charged energy this session, 0.1 Wh -> kWh (register 1502 = wire address 1502)"
+    },
+    {
+      "name": "Phases",
+      "type": "register",
+      "slaveId": 255,
+      "regType": "holdingRegisters",
+      "address": 1552,
+      "dataType": "uint32",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "phase switching state 1 single-phase, 3 three-phase (register 1552 = wire address 1552)"
+    },
+    {
+      "name": "SetCurrent",
+      "type": "register",
+      "slaveId": 255,
+      "regType": "holdingRegisters",
+      "address": 5004,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "WRITE ONLY, FC06: charging current mA, P30 6000-63000, P40 0 or 6000-32000; read 1100 to see it (register 5004 = wire address 5004)"
+    },
+    {
+      "name": "Enable",
+      "type": "register",
+      "slaveId": 255,
+      "regType": "holdingRegisters",
+      "address": 5014,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "WRITE ONLY, FC06: 0 disable (suspended), 1 enable (register 5014 = wire address 5014)"
+    },
+    {
+      "name": "FailsafeTimeout",
+      "type": "register",
+      "slaveId": 255,
+      "regType": "holdingRegisters",
+      "address": 5018,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "WRITE ONLY, FC06: 0 off, 5-600 s (register 5018 = wire address 5018)"
+    },
+    {
+      "name": "Connected",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "1 when the cable is at the station and the EV (1004 = 5 or 7)"
+    },
+    {
+      "name": "Charging",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "1 in charging state 3"
+    },
+    {
+      "name": "Fault",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "1 in charging state 4"
+    }
+  ],
+  "script": "(* KEBA KeContact: flags for the charger symbol from 1000 / 1004 *)\nIF Cable >= 5 THEN Connected := 1; ELSE Connected := 0; END_IF;\nIF State = 3 THEN Charging := 1; ELSE Charging := 0; END_IF;\nIF State = 4 THEN Fault := 1; ELSE Fault := 0; END_IF;\n",
+  "scriptInterval": "1000",
+  "historianLogging": {
+    "registers": [],
+    "tags": []
+  },
+  "saved": "2026-12-21T12:00:00.000Z"
+}

@@ -62,6 +62,7 @@ ModbusManager is a native Windows desktop application from E-Netter OÜ (Estonia
 - [Victron Cerbo GX](https://modbusmanager.com/victron-gx-modbus-tcp.html): unit IDs 100 and 227, scale factors
 - [Lufft WS weather sensors](https://modbusmanager.com/lufft-ws-weather-sensor-modbus.html): UMB to Modbus, 65535 = not fitted
 - [Alfen Eve EV charger](https://modbusmanager.com/alfen-eve-modbus.html): unit 200 station / 1 socket, FLOAT32, max current rewritten within 60 s
+- [KEBA KeContact P30 / P40 EV charger](https://modbusmanager.com/keba-kecontact-modbus.html): unit ID 255, one register per request, UINT32 in mA / mW / 0.1 Wh, write-only 5004 read back in 1100
 
 ## Device guides: energy meters
 

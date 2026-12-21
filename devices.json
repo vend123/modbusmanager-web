@@ -291,6 +291,15 @@
       "page": "alfen-eve-modbus.html"
     },
     {
+      "id": "keba-kecontact",
+      "name": "KEBA KeContact P30 / P40 (EV charger)",
+      "cat": "solar",
+      "proto": "Modbus TCP",
+      "desc": "Unit 255, one register per poll: state, cable, currents, power, energy; 6 / 10 / 16 A and Stop / Start buttons",
+      "ws": "KEBA_KeContact_P30.json",
+      "page": "keba-kecontact-modbus.html"
+    },
+    {
       "id": "nibe-s",
       "name": "NIBE S-series heat pump",
       "cat": "hvac",
