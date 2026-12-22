@@ -525,6 +525,7 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
       <span class="nav-drop-label" tabindex="0">Guides &#9662;</span>
       <div class="nav-drop-menu"><div class="nd-box">
         <a href="/modbus-device-guides.html"><span class="ni">&#128218;&#65039;</span>All guides</a>
+        <a href="/modbus-videos.html"><span class="ni">&#127909;&#65039;</span>Video tutorials</a>
         <div class="nd-group" onmouseenter="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.querySelectorAll('a,.nd-head').length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d" onfocusin="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.children.length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d">
           <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#9728;&#65039;</span>Solar &amp; inverters<span class="nd-arrow">&#9656;</span></button>
           <div class="nd-flyout"><div class="nd-box">
@@ -743,6 +744,145 @@ document.addEventListener('keydown', function(e){
 </script>
 
 <div class="divider-line"></div>
+<!-- try-panel (tools/web-research/try-panel.html) -->
+<section class="section" id="try">
+  <div class="sec-label">// try it here</div>
+  <h2 class="sec-title">The device answers. The value is nonsense.</h2>
+  <p class="sec-sub">It is nearly always one of three settings. Fix them here, on three real register maps, then do the same with your own device.</p>
+  <style>
+#tp-bench{--tp-id:#8FB8DE;--tp-fc:#F2A900;--tp-ad:#C9A6E8;--tp-da:#5FD39B;--tp-crc:#8D959A;font-family:'Archivo',Arial,sans-serif;line-height:1.6}
+#tp-bench button{font-family:inherit;font-size:1rem}
+#tp-bench :focus-visible{outline:3px solid var(--safety);outline-offset:-3px}
+.tp-bench{background:var(--ink);color:#E6E8E3;border-radius:6px;border-top:6px solid var(--safety);box-shadow:0 22px 44px rgba(22,24,26,.28);overflow:hidden}
+.tp-tabs{display:flex;border-bottom:1px solid #34393C}
+.tp-tabs button{flex:1;background:none;border:0;border-right:1px solid #34393C;text-align:left;padding:14px 20px;cursor:pointer;color:#A9AFA9;min-width:0}
+.tp-tabs button:last-child{border-right:0}
+.tp-tabs button b{display:block;font-family:'Saira Condensed',sans-serif;font-size:1.18rem;font-weight:600;color:inherit;line-height:1.2}
+.tp-tabs button span{font-size:.84rem}
+.tp-tabs button[aria-selected=true]{background:#23282B;color:#fff;box-shadow:inset 0 -3px var(--safety)}
+.tp-tabs .tp-ok{color:var(--tp-da);font-weight:600}
+.tp-tabs button:focus-visible{outline-offset:-4px}
+.tp-floor{display:grid;grid-template-columns:270px minmax(0,1fr) 330px}
+.tp-floor>div{padding:22px 22px 24px;min-width:0}
+.tp-floor>div+div{border-left:1px solid #34393C}
+.tp-cap{font-size:.86rem;color:#A9AFA9;margin-bottom:14px}
+.tp-knob{margin-bottom:16px}
+.tp-knob .tp-l{display:block;font-size:.86rem;color:#C9CEC8;margin-bottom:6px}
+.tp-seg{display:flex;border:1px solid #565D60;border-radius:4px;overflow:hidden}
+#tp-bench .tp-seg button{flex:1;background:#1E2225;border:0;padding:9px 6px;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:.82rem;color:#C9CEC8;min-height:40px}
+.tp-seg button+button{border-left:1px solid #565D60}
+.tp-seg button:hover{background:#2C3235}
+.tp-seg button[aria-pressed=true]{background:var(--safety);color:var(--ink);font-weight:600}
+.tp-seg output{flex:1.3;display:grid;place-items:center;font-family:'IBM Plex Mono',monospace;font-size:1rem;border-left:1px solid #565D60;font-weight:600;color:#fff}
+.tp-seg output+button{border-left:1px solid #565D60}
+.tp-fr{margin-bottom:22px}
+.tp-fr>p{font-size:.86rem;color:#C9CEC8;margin-bottom:8px}
+.tp-bytes{display:flex;flex-wrap:wrap;gap:10px 8px}
+.tp-grp{display:flex;flex-direction:column;gap:5px}
+.tp-grp div{display:flex;gap:3px}
+.tp-grp i{font-style:normal;font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:1.06rem;background:#23282B;border-bottom:3px solid var(--c);padding:6px 7px;border-radius:3px 3px 0 0;color:#fff;font-variant-numeric:tabular-nums}
+.tp-grp span{font-size:.76rem;color:var(--c)}
+.tp-grp.tp-ch i{animation:tpPop .5s}
+@keyframes tpPop{from{background:var(--c);color:var(--ink)}}
+.tp-read{display:flex;flex-direction:column}
+.tp-val{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:3rem;line-height:1.05;letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums;min-height:3.3rem;color:#FF9C8A}
+.tp-val small{font-size:1.15rem;letter-spacing:0;font-weight:500;margin-left:.35em}
+.tp-solved .tp-val{color:var(--tp-da)}
+.tp-lamps{display:grid;grid-template-columns:1fr 1fr;gap:7px 14px;min-height:3.3rem;font-size:.9rem}
+.tp-lamps span{display:flex;align-items:center;gap:8px;color:#8A918C;white-space:nowrap}
+.tp-lamps span::before{content:'';width:12px;height:12px;border-radius:50%;background:#34393C;flex:none}
+.tp-lamps .tp-on{color:#fff}.tp-lamps .tp-on::before{background:var(--tp-da);box-shadow:0 0 8px var(--tp-da)}
+.tp-lamps .tp-on.tp-trip{color:#FF9C8A}.tp-lamps .tp-on.tp-trip::before{background:#FF5A45;box-shadow:0 0 8px #FF5A45}
+.tp-verdict{margin-top:14px;font-size:.95rem;line-height:1.5;color:#D5D9D2}
+.tp-verdict b{display:block;font-family:'Saira Condensed',sans-serif;font-size:1.3rem;font-weight:600;line-height:1.2;margin-bottom:4px;color:#FF9C8A}
+.tp-solved .tp-verdict b{color:var(--tp-da)}
+.tp-read .tp-go{margin-top:auto;padding-top:14px;font-size:.92rem}
+.tp-read .tp-go a{color:var(--safety);text-underline-offset:4px}
+.tp-foot{border-top:1px solid #34393C;padding:12px 22px;font-size:.88rem;color:#A9AFA9;display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap}
+.tp-foot b{color:#fff;font-weight:600}
+@media(max-width:1080px){.tp-floor{grid-template-columns:250px minmax(0,1fr)}.tp-floor .tp-read{grid-column:1/-1;border-left:0!important;border-top:1px solid #34393C}}
+@media(max-width:640px){.tp-floor{grid-template-columns:1fr!important}.tp-floor>div{padding:18px}.tp-floor>div+div{border-left:0;border-top:1px solid #34393C}.tp-floor .tp-read{order:-1;border-top:0!important;border-bottom:1px solid #34393C}
+.tp-tabs button{padding:12px 10px}.tp-tabs button b{font-size:1rem}.tp-tabs button span{font-size:.76rem;display:block;line-height:1.3}.tp-val{font-size:2.6rem}.tp-grp i{font-size:.95rem;padding:5px}}
+  </style>
+  <div class="tp-bench" id="tp-bench">
+    <div class="tp-tabs" role="tablist" aria-label="Device"></div>
+    <div class="tp-floor">
+      <div><p class="tp-cap">Your poll settings</p>
+        <div class="tp-knob"><span class="tp-l" id="tp-lfc">Function code</span><div class="tp-seg" role="group" aria-labelledby="tp-lfc"><button data-k="fc" data-v="3">03 holding</button><button data-k="fc" data-v="4">04 input</button></div></div>
+        <div class="tp-knob"><span class="tp-l" id="tp-lad">Start address</span><div class="tp-seg" role="group" aria-labelledby="tp-lad"><button data-step="-1" aria-label="One lower">&minus;</button><output id="tp-addr">0</output><button data-step="1" aria-label="One higher">+</button></div></div>
+        <div class="tp-knob" id="tp-kwo"><span class="tp-l" id="tp-lwo">Word order</span><div class="tp-seg" role="group" aria-labelledby="tp-lwo"><button data-k="wo" data-v="hi">high first</button><button data-k="wo" data-v="lo">low first</button></div></div>
+      </div>
+      <div><p class="tp-cap">On the RS-485 line</p>
+        <div class="tp-fr"><p>Request, from the PC</p><div class="tp-bytes" id="tp-tx"></div></div>
+        <div class="tp-fr" style="margin:0"><p>Response, from the device</p><div class="tp-bytes" id="tp-rx"></div></div>
+      </div>
+      <div class="tp-read" id="tp-read"><p class="tp-cap" id="tp-what"></p><div id="tp-out"></div><div class="tp-verdict" id="tp-verdict" aria-live="polite"></div><p class="tp-go" id="tp-go"></p></div>
+    </div>
+    <div class="tp-foot"><span id="tp-score"></span><span>Simulated in your browser. The registers and frames follow our device guides.</span></div>
+  </div>
+  <noscript><p class="sec-sub">The panel needs JavaScript. The same three cases are explained in the guides for the <a href="/tuf2000-flow-meter-modbus.html">TUF-2000</a>, <a href="/eastron-sdm630-modbus.html">Eastron SDM630</a> and <a href="/abb-acs580-modbus.html">ABB ACS580</a>.</p></noscript>
+  <script>
+(function(){
+const $=s=>document.querySelector(s), hex=(n,w=2)=>n.toString(16).toUpperCase().padStart(w,'0');
+function crc(b){let c=0xFFFF;for(const x of b){c^=x;for(let i=0;i<8;i++)c=c&1?(c>>1)^0xA001:c>>1}return[c&255,c>>8]}
+function words(f){const d=new DataView(new ArrayBuffer(4));d.setFloat32(0,f);return[d.getUint16(0),d.getUint16(2)]}
+function flt(h,l){const d=new DataView(new ArrayBuffer(4));d.setUint16(0,h);d.setUint16(2,l);return d.getFloat32(0)}
+const wob=(b,a)=>b+a*Math.sin(Date.now()/2300)+a*.4*Math.sin(Date.now()/700);
+// each bench starts with the mistake people make most with that device
+const B=[
+ {name:'TUF-2000',kind:'flow meter',id:1,n:2,unit:'m³/h',what:'Flow rate, REG0001, a 32-bit float',s:{fc:3,ad:0,wo:'hi'},dec:2,
+  reg(fc,a){if(fc!==3)return 0;const fl=words(this.live),en=words(0.52);return({0:fl[1],1:fl[0],2:en[1],3:en[0]})[a]||0},tick(){this.live=wob(12.4,.06)},live:12.4,
+  ok:s=>s.fc===3&&s.ad===0&&s.wo==='lo',
+  good:['That is the flow','This meter sends the low word first. The bytes never changed, only how you read them.'],
+  bad:s=>s.fc!==3?['Wrong table','The TUF-2000 keeps its values in holding registers, function code 03.']:s.ad!==0?['Wrong start address','REG0001 is address 0 on the wire: the register number minus one.']:['The answer is valid. The value is not.','No fault, no error code. Try the other word order.'],
+  url:'tuf2000-flow-meter-modbus.html'},
+ {name:'Eastron SDM630',kind:'energy meter',id:1,n:2,unit:'V',what:'Voltage L1 to N, 30001, a 32-bit float',s:{fc:3,ad:0,wo:'hi'},dec:1,
+  reg(fc,a){const t=fc===4?[this.live,this.live+.9,this.live-1.2]:[60,60,60];const w=words(t[a>>1]||0);return w[a&1]},tick(){this.live=wob(230.6,.5)},live:230.6,
+  ok:s=>s.fc===4&&s.ad===0&&s.wo==='hi',
+  good:['That is the voltage','Measurements are input registers, function code 04. Code 03 reads the settings at the same address.'],
+  bad:s=>s.fc!==4?['It looks like a number, but not a voltage','This is the demand time, a setting. Measurements are in the other table.']:s.ad!==0?['Wrong start address','30001 is address 0 on the wire.']:['The words are swapped','The SDM630 sends the high word first.'],
+  url:'eastron-sdm630-modbus.html'},
+ {name:'ABB ACS580',kind:'drive',id:1,n:1,bits:[['Ready to switch on',0],['Ready to run',1],['Running',2],['Tripped',3],['At setpoint',8],['Remote',9]],what:'Status word, register 40004',s:{fc:3,ad:4,wo:'hi'},
+  reg(fc,a){return fc===3?({0:0x047F,1:15000,3:0x0337,4:this.live})[a]||0:0},tick(){this.live=15000},live:15000,
+  ok:s=>s.fc===3&&s.ad===3,
+  good:['The drive is running, no trip','Register 40004 is address 3: count from 40001, starting at zero.'],
+  bad:s=>s.fc!==3?['Wrong table','4xxxx numbers are holding registers, function code 03.']:s.ad===4?['Tripped? The motor is turning.','You are one register too far: this is the speed, read as if it were status bits.']:['Not the status word','40001 is address 0. So where is 40004?'],
+  url:'abb-acs580-modbus.html'}];
+let cur=0;const done=new Set();
+$('.tp-tabs').innerHTML=B.map((d,i)=>`<button role="tab" data-i="${i}"><b>${d.name}</b><span>${d.kind}</span></button>`).join('');
+const last={};
+function grp(el,gs){el.innerHTML=gs.map((g,i)=>{const k=el.id+i,v=g[0].map(x=>hex(x)).join(' ');const ch=last[k]!==undefined&&last[k]!==v;last[k]=v;return`<div class="tp-grp${ch&&gs.flash?' tp-ch':''}" style="--c:var(--tp-${g[2]})"><div>${g[0].map(x=>`<i>${hex(x)}</i>`).join('')}</div><span>${g[1]}</span></div>`}).join('')}
+function draw(user){
+  const d=B[cur],s=d.s,ok=d.ok(s);
+  if(ok&&user&&!done.has(cur)){done.add(cur);if(typeof gtag==='function')gtag('event','try_panel_solved',{event_category:'Try panel',event_label:d.name})}
+  document.querySelectorAll('.tp-tabs button').forEach((b,i)=>{b.setAttribute('aria-selected',i===cur);b.querySelector('span').innerHTML=B[i].kind+(done.has(i)?' <span class="tp-ok">✓ solved</span>':'')});
+  document.querySelectorAll('#tp-bench [data-k]').forEach(b=>b.setAttribute('aria-pressed',String(s[b.dataset.k])===b.dataset.v));
+  $('#tp-addr').textContent=s.ad;$('#tp-kwo').style.display=d.n===1?'none':'';
+  const q=[d.id,s.fc,s.ad>>8,s.ad&255,0,d.n],tx=[[[d.id],'unit','id'],[[s.fc],'function','fc'],[q.slice(2,4),'address','ad'],[q.slice(4),'count','ad'],[crc(q),'CRC','crc']];
+  tx.flash=user;grp($('#tp-tx'),tx);
+  const w=[];for(let i=0;i<d.n;i++)w.push(d.reg(s.fc,s.ad+i));
+  const r=[d.id,s.fc,d.n*2];w.forEach(x=>r.push(x>>8,x&255));
+  const rx=[[[d.id],'unit','id'],[[s.fc],'function','fc'],[[d.n*2],'bytes','ad'],...w.map((x,i)=>[[x>>8,x&255],d.n>1?'word '+(i+1):'register','da']),[crc(r),'CRC','crc']];
+  rx.flash=user;grp($('#tp-rx'),rx);
+  $('#tp-what').textContent=d.what;$('#tp-read').classList.toggle('tp-solved',ok);
+  if(d.bits)$('#tp-out').innerHTML='<div class="tp-lamps">'+d.bits.map(([n,b])=>`<span class="${w[0]>>b&1?'tp-on':''}${b===3?' tp-trip':''}">${n}</span>`).join('')+'</div>';
+  else{const f=s.wo==='hi'?flt(w[0],w[1]):flt(w[1],w[0]);const t=f!==0&&(Math.abs(f)>=1e5||Math.abs(f)<1e-3)?f.toExponential(1).replace('e+','e'):f.toFixed(d.dec);$('#tp-out').innerHTML=`<div class="tp-val">${t}<small>${d.unit}</small></div>`}
+  const m=ok?d.good:d.bad(s),h=`<b>${m[0]}</b>${m[1]}`;if($('#tp-verdict').dataset.h!==h){$('#tp-verdict').innerHTML=h;$('#tp-verdict').dataset.h=h}
+  $('#tp-go').innerHTML=ok?(done.size===3?'<a href="#pricing">Now try it with your own device</a>':`<a>${d.name} guide</a>`):'';
+  const ga=$('#tp-go a:not([href])');if(ga)ga.setAttribute('href','/'+d.url);
+  $('#tp-score').innerHTML=done.size===3?'<b>3 of 3 solved.</b> These same settings are on every poll window in the app.':`<b>${done.size} of 3 solved.</b> Change the settings until the reading makes sense.`;
+}
+$('#tp-bench').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=B[cur].s;
+  if(b.dataset.i!==undefined){cur=+b.dataset.i;draw();return}
+  if(b.dataset.k)s[b.dataset.k]=b.dataset.k==='fc'?+b.dataset.v:b.dataset.v;
+  if(b.dataset.step)s.ad=Math.max(0,Math.min(9,s.ad+ +b.dataset.step));
+  draw(true)});
+draw();let seen=true;if(window.IntersectionObserver)new IntersectionObserver(e=>{seen=e[0].isIntersecting}).observe($('#tp-bench'));setInterval(()=>{if(!seen||document.hidden)return;B[cur].tick();draw()},1200);
+})();
+  </script>
+</section>
+<!-- /try-panel -->
+<div class="divider-line"></div>
 <section class="section" id="features">
   <div class="sec-label">// features</div>
   <h2 class="sec-title">Everything you need</h2>
@@ -773,1378 +913,29 @@ document.addEventListener('keydown', function(e){
 <section class="section" id="video-tutorials">
   <div class="sec-label">// watch it in action</div>
   <h2 class="sec-title">Video tutorials</h2>
-  <p class="sec-sub">A few minutes each — see the actual tool, not a slide deck.</p>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.3rem;margin-top:1.6rem">
-
-    <a href="https://youtu.be/GjtKhG4yYSI" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/GjtKhG4yYSI/hqdefault.jpg" alt="BACnet EDE export in BACManager: the simulated air handler AHU-1 is discovered, the EDE button exports its 16 objects, the real AHU-1_EDE.csv is shown with its header block, the five mandatory columns, settable and unit codes, then the plain CSV export and the Gap setting for a slow device" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; BACnet EDE export: a device&#39;s object list to an EDE 2.3 file in one click</div>
-    </a>
-
-    <a href="https://youtu.be/HErlgmnD0es" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/HErlgmnD0es/hqdefault.jpg" alt="BACnet COV subscriptions in BACManager: with Poll off three objects of the simulated controller AHU-1 are subscribed with the antenna icon, each change arrives as a COV notification in the activity log, a tag follows between its polls, the Traffic view shows SubscribeCOV and the notifications, cov-increment is written, and the subscriptions come back after reopening" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; BACnet COV subscriptions: live values without polling, lifetime, renewal and COV increment</div>
-    </a>
-
-    <a href="https://youtu.be/G-nY2-vzjog" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/G-nY2-vzjog/hqdefault.jpg" alt="KEBA KeContact P30 over Modbus TCP in ModbusManager Pro: the charging state at address 1000 with unit ID 255, a block read refused, the current in mA and the power in mW across two words, register 5004 write-only, 10 A written and read back in register 1100, and the free workspace dashboard of the wallbox" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; KEBA KeContact P30 / P40 Modbus TCP: unit ID 255, one register per request, write-only 5004</div>
-    </a>
-
-    <a href="https://youtu.be/eSGFryLfibg" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/eSGFryLfibg/hqdefault.jpg" alt="Komfovent C6 over Modbus TCP in ModbusManager Pro: ON/OFF and the current mode at addresses 0 and 4, FC04 refused, the monitoring block with the 32-bit supply flow, mode 6 refused, the alarm reset 39366, and the free workspace dashboard of the air handling unit" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Komfovent C6 Modbus: register 1 = address 0, modes 1-4 and the 39366 alarm reset</div>
-    </a>
-
-    <a href="https://youtu.be/0SONQ834OlQ" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/0SONQ834OlQ/hqdefault.jpg" alt="BACManager dashboard of Honeywell TB3026B fan-coil thermostats on BACnet MS/TP behind a router: two rooms, BV-40 priorities, a factory-new unit with BV-2 and valve stroke time" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Honeywell TB3026B on BACnet MS/TP: device 9999, 480-byte APDU, OE outputs, BV-40 priority</div>
-    </a>
-
-    <a href="https://youtu.be/_Oqaw71YISE" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/_Oqaw71YISE/hqdefault.jpg" alt="BACManager dashboard of a Komfovent C6 air handling unit over BACnet/IP: supply and extract fans, temperatures, mode, Normal setpoint and flow, alarm reset" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Komfovent C6 on BACnet: device ID 60, Positive Integer Value flows, mode 2-5, reset 39366</div>
-    </a>
-
-    <a href="https://youtu.be/BilRxkgWUDs" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/BilRxkgWUDs/hqdefault.jpg" alt="Daikin EKMBDXB7V1 over Modbus RTU in ModbusManager Pro: interface status 30001 at address 0, the 1-00 and 2-00 status blocks, a 33-register read refused, and the free workspace dashboard with three indoor faceplates" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Daikin EKMBDXB Modbus: 30001 = address 0, 64 groups and the copy rule</div>
-    </a>
-
-    <a href="https://youtu.be/B1VrV9SFZXM" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/B1VrV9SFZXM/hqdefault.jpg" alt="PowerFlex 525 over Modbus RTU in ModbusManager Pro: Logic Status 2100H at 8448, P046 and P047 set to 3 Serial/DSI, 45.00 Hz at 2103H with status 1807, fault 81 after five seconds of silence, and the free workspace dashboard" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; PowerFlex 525 Modbus RTU: node 100, P046 = 3, P047 = 3 and fault 81</div>
-    </a>
-
-    <a href="https://youtu.be/xSzpIEilVso" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/xSzpIEilVso/hqdefault.jpg" alt="KOSTAL PLENTICORE dashboard in ModbusManager Pro: energy flow between PV, battery, house and grid, inverter state, byte order, string and battery values, power limit and minimum SOC" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; KOSTAL PLENTICORE Modbus TCP: port 1502, unit 71 and CDAB floats</div>
-    </a>
-
-    <a href="https://youtu.be/bE7M5XquG9s" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/bE7M5XquG9s/hqdefault.jpg" alt="BACManager dashboard of three Samsung DVM S indoor units through the DMS 2.5 BACnet Gateway: room temperature, set temperature, mode, fan, error code and energy" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Samsung DVM S on BACnet: one device per indoor unit, Device ID from the address (DMS 2.5)</div>
-    </a>
-
-    <a href="https://youtu.be/xZrwmYxka1c" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/xZrwmYxka1c/hqdefault.jpg" alt="SmartGen HGM6120NC genset dashboard in ModbusManager Pro: generator and transfer switch, mode, genset status, engine values, run hours and the power trend" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; SmartGen HGM6120NC Modbus: running hours split in decimal, and remote start over FC05</div>
-    </a>
-
-    <a href="https://youtu.be/VVyBHptfxq8" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/VVyBHptfxq8/hqdefault.jpg" alt="TUF-2000 flow and heat meter dashboard in ModbusManager Pro: flow, heat power, supply and return, totals, signal quality, travel-time ratio and error code" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; TUF-2000 Modbus: REAL4 low word first, REG0001 is address 0, and heat power in GJ/h</div>
-    </a>
-
-    <a href="https://youtu.be/QbwBmyW5SYU" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/QbwBmyW5SYU/hqdefault.jpg" alt="ebm-papst EC fan dashboard in ModbusManager Pro: speed and setpoint, power and energy, DC link, set value source, motor status and warning bits" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; ebm-papst EC fan Modbus: D010 is 53264, speed out of 64000, and exception 04 without the password</div>
-    </a>
-
-    <a href="https://youtu.be/gpVjh3fFc7o" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/gpVjh3fFc7o/hqdefault.jpg" alt="ABB B23 energy meter dashboard in ModbusManager Pro: voltage, current and power per phase, import energy, quadrant and power trend" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; ABB B23 / B24 Modbus: 5B00h is the address, and minus one reads 429 million volts</div>
-    </a>
-
-    <a href="https://youtu.be/xWDtBgCjEaM" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/xWDtBgCjEaM/hqdefault.jpg" alt="Delta VFD-MS300 dashboard in ModbusManager Pro: output and command frequency, current, status bits decoded, error code and communication parameters" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Delta VFD-MS300 Modbus: 00-20 is 0014h, 20 registers per read, and 2001h for the frequency</div>
-    </a>
-
-    <a href="https://youtu.be/TgQnCBXF0Zg" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/TgQnCBXF0Zg/hqdefault.jpg" alt="BACManager dashboard of LG Multi V indoor units through the ACP BACnet gateway: room temperature, setpoint, mode, fan, lock and error code" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; LG Multi V BACnet: instance = address × 256 + point, and Heat is mode 5</div>
-    </a>
-
-    <a href="https://youtu.be/u_VRrEs3W58" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/u_VRrEs3W58/hqdefault.jpg" alt="BACManager dashboard of a Viessmann Vitocrossal 200 CI2: temperatures, burner modulation, both burners, circuits and the three BMS writes" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Viessmann Vitocrossal BACnet: write MV-1 = 3, and keep writing it</div>
-    </a>
-
-    <a href="https://youtu.be/A2pFBgO_9CY" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/A2pFBgO_9CY/hqdefault.jpg" alt="BACManager dashboard of a Veris E51H2 meter: voltage, current and power per phase, demand, energy, CT size and the alarm bitmap" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Veris E51 BACnet: AV1 always reads 0, and kvarh that says kWh</div>
-    </a>
-
-    <a href="https://youtu.be/Go94SlfP9U4" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/Go94SlfP9U4/hqdefault.jpg" alt="BACManager dashboard of a Schneider SE8300 room controller on a fan coil: room, setpoints, occupancy, fan outputs and the AV40 priority array" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Schneider SE8300 BACnet: write Relinquish_Default, not Present_Value</div>
-    </a>
-
-    <a href="https://youtu.be/MEIonHXhuWo" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/MEIonHXhuWo/hqdefault.jpg" alt="BACManager dashboard of an AERCO Benchmark 3000 boiler: temperatures, valve position, flame, unit status and the four BMS writes" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; AERCO Benchmark BACnet: two settings before the BMS setpoint counts</div>
-    </a>
-
-    <a href="https://youtu.be/9-Rzb-r_pfk" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/9-Rzb-r_pfk/hqdefault.jpg" alt="Endress+Hauser Promag 400 dashboard in ModbusManager Pro: volume flow, mass flow, conductivity, totalizer with overflow, diagnostic, units and line settings" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Endress+Hauser Promag 400 Modbus: slave 247, byte order 1-0-3-2, and register 3874 is address 3873</div>
-    </a>
-
-    <a href="https://youtu.be/1p4OVN0lK0A" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/1p4OVN0lK0A/hqdefault.jpg" alt="Siemens SITRANS FST030 dashboard in ModbusManager Pro: volume flow, velocity, temperature, totalizer, sound velocity, path state, alarms and path 1 signal quality" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Siemens SITRANS FST030 Modbus: float high word first, unit codes, and path diagnostics</div>
-    </a>
-
-    <a href="https://youtu.be/0ohR-mVMJSY" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/0ohR-mVMJSY/hqdefault.jpg" alt="Deep Sea DSE7320 over Modbus RTU in ModbusManager Pro: control mode 772 = Auto, oil pressure, battery 27.4 V and 1499 rpm from page 4, the mains currents at 65535, and the generator and transfer switch dashboard" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Deep Sea DSE7320 Modbus (GenComm): page x 256, and 65535 is no value</div>
-    </a>
-
-    <a href="https://youtu.be/ExQQ9mofO-w" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/ExQQ9mofO-w/hqdefault.jpg" alt="Carel pCO chiller over Modbus RTU in ModbusManager Pro: coil D1 unit on, A11 cooling set point 7.0 degrees as register 11, I12 unit status at register 140, and the chiller dashboard with water out and return" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Carel pCO Modbus: A, I and D variables, and the integer threshold</div>
-    </a>
-
-    <a href="https://youtu.be/u-eYAtwCK34" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/u-eYAtwCK34/hqdefault.jpg" alt="ModbusManager Pro gateway reading a Huawei SUN2000 over Modbus TCP on port 502 and publishing to MQTT: rows with topic, unit and Home Assistant device class, connected to the broker, PV power 7.561 kW" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Huawei SUN2000 to Home Assistant over Modbus and MQTT, no cloud</div>
-    </a>
-
-    <a href="https://youtu.be/3NQXmC9uL20" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/3NQXmC9uL20/hqdefault.jpg" alt="Alfen Eve over Modbus TCP in ModbusManager Pro: station maximum 16.0 A as a 32-bit float on unit 200, the Mode 3 state C2 in the ASCII column on unit 1, and the charger dashboard with three phase currents" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Alfen Eve Modbus TCP: unit 200 or 1, FLOAT32, and the 60 s validity</div>
-    </a>
-
-    <a href="https://youtu.be/iby8mSWUE9k" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/iby8mSWUE9k/hqdefault.jpg" alt="Fronius Symo GEN24 over Modbus TCP in ModbusManager Pro: SunS in the ASCII column at 40000, model 113 floats with AC power 1855 W, the Smart Meter on unit 200 at -2617 W, and the PV, battery and grid energy flow" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Fronius GEN24 Modbus TCP: 40001 is 40000, and the meter on unit 200</div>
-    </a>
-
-    <a href="https://youtu.be/okYtxn5ZrDs" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/okYtxn5ZrDs/hqdefault.jpg" alt="Danfoss AK-CC 350 over Modbus RTU in ModbusManager Pro: air temperature u17 at address 2531, the evaporator register 65516 read as signed -7.8 degrees, and the display case dashboard with relays, state and alarms" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Danfoss AK-CC 350 Modbus RTU: PNU minus one, and 65516 is -7.8 °C</div>
-    </a>
-
-    <a href="https://youtu.be/eiuRU07h_KQ" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/eiuRU07h_KQ/hqdefault.jpg" alt="Schneider Altivar ATV320 in ModbusManager Pro: port settings from 6001 as codes, the scanner at 12741 shown as 0x31C5 with ETA 0x0637 and 1376 rpm, and the drive faceplate dashboard" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Schneider Altivar ATV320 / ATV630 Modbus: address OFF, no minus one</div>
-    </a>
-
-    <a href="https://youtu.be/U8plSAf3fiY" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/U8plSAf3fiY/hqdefault.jpg" alt="Siemens SINAMICS G120 in ModbusManager Pro: ZSW1 0xE337 and the main actual value 13001 at address 109, the diagnostics from 40340 with 39.65 Hz, and the fan drive faceplate dashboard" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Siemens SINAMICS G120 Modbus RTU: 40110 is 109, and ZSW1 bit by bit</div>
-    </a>
-
-    <a href="https://youtu.be/20edm3n5muM" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/20edm3n5muM/hqdefault.jpg" alt="SMA Sunny Tripower over Modbus TCP in ModbusManager Pro: AC power 42456 W at 30775 on unit 3, the L1 voltage 277.62 V, condition 307 Ok, and the dashboard with phase values and six DC inputs" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; SMA Sunny Tripower Modbus TCP: unit ID 3, 32-bit, and NaN at night</div>
-    </a>
-
-    <a href="https://youtu.be/WBnX8XDn4-o" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/WBnX8XDn4-o/hqdefault.jpg" alt="SolarEdge inverter over Modbus TCP in ModbusManager Pro: SunS at 40000, model 103 with AC power 7781 and its scale factor 0, and the dashboard with the PV, house and grid energy flow and the export meter" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; SolarEdge Modbus TCP: port 1502, one client, and the scale factors</div>
-    </a>
-
-    <a href="https://youtu.be/5gwCODbAY8w" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/5gwCODbAY8w/hqdefault.jpg" alt="Woodward easYgen-3000 over Modbus in ModbusManager Pro: data protocol 5010 read from address 50000, generator frequency 49.98 Hz, state 13211 emergency run, and the genset dashboard with breakers and engine values" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Woodward easYgen-3000 Modbus: 450001 is 50000, data protocol 5010</div>
-    </a>
-
-    <a href="https://youtu.be/xJNClKo9ZLU" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/xJNClKo9ZLU/hqdefault.jpg" alt="NIBE S1255 heat pump over Modbus TCP in ModbusManager Pro: the outdoor temperature BT1 read as 65497 and as -3.9 degrees with Signed, degree minutes -526 with Swap, and the heat pump dashboard" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; NIBE S1255 Modbus TCP: 65497 is -3.9 degrees, 20 registers max</div>
-    </a>
-
-    <a href="https://youtu.be/DEYb_f9Pyxo" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/DEYb_f9Pyxo/hqdefault.jpg" alt="Carlo Gavazzi EM340 over Modbus in ModbusManager Pro: the voltages from address 0 read high word first as 151257088, then with Swap as 230.4 V, the L1 current 14.351 A and the three-phase meter dashboard" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Carlo Gavazzi EM340 Modbus: low word first, 300001 is address 0</div>
-    </a>
-
-    <a href="https://youtu.be/YwBMGrFSp3A" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/YwBMGrFSp3A/hqdefault.jpg" alt="Siemens SENTRON PAC3200 over Modbus TCP in ModbusManager Pro: voltage L1-N 231.0 V as a Float at address 1, the energy counter at 801 as a Double, 612850.6 kWh, and the feeder dashboard" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Siemens PAC3200 Modbus TCP: offset 1 is address 1, energy as Double</div>
-    </a>
-
-    <a href="https://youtu.be/fSY8LzxSxz8" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/fSY8LzxSxz8/hqdefault.jpg" alt="GoodWe ET hybrid inverter over Modbus in ModbusManager Pro: unit 247 read from 35103, PV1 412.6 V and 2960 W, battery mode 3 charging, SOC 64 percent, and the energy flow dashboard" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; GoodWe ET Modbus: address 247, not 1, and which way the battery runs</div>
-    </a>
-
-    <a href="https://youtu.be/qAg9iH3JQqo" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/qAg9iH3JQqo/hqdefault.jpg" alt="Eastron SDM120 over Modbus RTU at 2400 baud in ModbusManager Pro: input registers from address 0 as Floats, 230.8 V, 6.43 A and 1433 W, total energy 20634.0 kWh, and the meter dashboard" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Eastron SDM120 Modbus RTU: 2400 baud, FC04, and FC03&#39;s wrong value</div>
-    </a>
-
-    <a href="https://youtu.be/Z4HadRizg1w" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/Z4HadRizg1w/hqdefault.jpg" alt="ModbusManager Pro Slave tab: slave ID 1 with holding registers 0-19 simulating a sine voltage, a counter, a ramp, a cold store and a PID loop, the TCP server on port 5020 and the link panel naming the master" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Modbus slave simulator: test the PLC master before the device exists</div>
-    </a>
-
-    <a href="https://youtu.be/SzF-y2pxluw" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/SzF-y2pxluw/hqdefault.jpg" alt="ModbusManager Pro Serial Monitor on an RS-485 converter: the Modbus TCP header sent without a CRC, then the RTU over TCP frame 01 03 with two CRC bytes and the meter answering 2317" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Modbus RTU over TCP vs Modbus TCP: why the converter never answers</div>
-    </a>
-
-    <a href="https://youtu.be/IkYd-4z6kwE" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/IkYd-4z6kwE/hqdefault.jpg" alt="ModbusManager Pro TCP-SEC tab: a meter on Modbus/TCP Security with the client certificate, private key and CA certificate loaded, connected over TLS and reading 2300, tenths of a volt" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Modbus TCP Security (TLS, port 802): certificates on both sides</div>
-    </a>
-
-    <a href="https://youtu.be/f6xVS2XuYn0" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/f6xVS2XuYn0/hqdefault.jpg" alt="ModbusManager Pro reading a Siemens S7 PLC over PUT/GET: the PLC added at rack 0 slot 1, a test read of DB1,REAL0 returning 21.502443, and the supply temperature loop on a dashboard" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Siemens S7 PUT/GET from a PC: allow it, and no optimized DBs</div>
-    </a>
-
-    <a href="https://youtu.be/5YWKIarhUvg" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/5YWKIarhUvg/hqdefault.jpg" alt="ModbusManager Pro gateway rows publishing an Eastron SDM630 over MQTT: voltages, currents and power as FLOAT32 input registers with destination MQTT, and a panel showing the topics the broker receives" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Modbus to MQTT: an SDM630 into Home Assistant, and writes back</div>
-    </a>
-
-    <a href="https://youtu.be/4JkyKRUmZxs" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/4JkyKRUmZxs/hqdefault.jpg" alt="ModbusManager Pro CSV export: a tank level from the Historian exported one row per sample with local time, UTC, milliseconds, scaled and raw values, with semicolons and decimal commas for European Excel" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Modbus to CSV: a register snapshot, a logged history, Excel in Europe</div>
-    </a>
-
-    <a href="https://youtu.be/ktpgbx6g6BY" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/ktpgbx6g6BY/hqdefault.jpg" alt="BACManager dashboard of a Trane Precedent rooftop unit with Symbio 700: filter, DX coil and supply fan, two compressors, capacity, space temperature and active setpoint, and BAS commands at priority 8" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Trane Symbio 700 BACnet: why the RTU ignores the BAS setpoint</div>
-    </a>
-
-    <a href="https://youtu.be/aV0a3EWsDfU" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/aV0a3EWsDfU/hqdefault.jpg" alt="BACManager gateway running: a Modbus TCP energy meter and the BACnet rooftop unit RTU-12 as sources, five mapping rows with their directions and live values in volts, kilowatts and degrees Fahrenheit" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; BACnet to Modbus gateway: both directions from one PC</div>
-    </a>
-
-    <a href="https://youtu.be/ug-ugPrEPwE" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/ug-ugPrEPwE/hqdefault.jpg" alt="BACManager dashboard of an ABB ACH580 running an AHU supply fan: output frequency, motor speed, current and power, run status, and the BMS commands Run and Input Reference at 80 percent with Fault reset" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; ABB ACH580 BACnet: why the drive trips on 6681 EFB comm loss</div>
-    </a>
-
-    <a href="https://youtu.be/M-Qmd2WoRls" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/M-Qmd2WoRls/hqdefault.jpg" alt="BACManager dashboard of a Daikin MicroTech III chiller: evaporator and condenser water circuits with pumps, compressor capacity at 80 percent, network commands at priority 8 and a cool setpoint of 42 °F" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Daikin MicroTech III BACnet: why the chiller setpoint does not stick</div>
-    </a>
-
-    <a href="https://youtu.be/lLi6eWBjwog" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/lLi6eWBjwog/hqdefault.jpg" alt="BACManager MS/TP bus view at 38400 baud with MAC 1: this PC and FCU-12 with their token and frame counts, the token round time, bad-CRC frames, and the list of frames between the two stations" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; BACnet MS/TP on RS-485: a duplicate MAC breaks the token ring</div>
-    </a>
-
-    <a href="https://youtu.be/dRRzVt-flp4" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/dRRzVt-flp4/hqdefault.jpg" alt="BACManager after registering as a foreign device with a BBMD, TTL 300 and registered: Discover has found AHU-9 in building B, device 7400, with its supply and return air temperatures, setpoint and fan status" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; BACnet BBMD and foreign device: Discover across a router</div>
-    </a>
-
-    <a href="https://youtu.be/zJMkEg7cois" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/zJMkEg7cois/hqdefault.jpg" alt="BACManager dashboard of a Lennox rooftop unit with the CORE controller in mode of operation Backup: space temperature, setpoint in force, occupancy, and network commands with the cooling occupied setpoint at 73" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Lennox CORE BACnet: write it again within five minutes</div>
-    </a>
-
-    <a href="https://youtu.be/m7hC8rf5_2o" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/m7hC8rf5_2o/hqdefault.jpg" alt="BACManager dashboard of a Siemens SINAMICS G120P running a supply fan: the drive faceplate with frequency, speed and setpoint in percent, current and power, and the control-word bits override, OFF2, OFF3 and enable" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Siemens G120P BACnet: why Start alone does not run the fan</div>
-    </a>
-
-    <a href="https://youtu.be/N2sqn8YT4rE" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/N2sqn8YT4rE/hqdefault.jpg" alt="Schneider PM3200 over Modbus RTU in ModbusManager Pro: phase currents from address 2999, the power factor decoded next to the raw register, and both energy counters on the dashboard" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Schneider PM3200 Modbus: register 3000 is address 2999, and a power factor of 1.08</div>
-    </a>
-
-    <a href="https://youtu.be/9kmIntbPvK0" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/9kmIntbPvK0/hqdefault.jpg" alt="Schneider iEM3255 over Modbus RTU in ModbusManager Pro: currents, voltages and power per phase, the decoded power factor and the energy counters on the dashboard" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Schneider iEM3000 Modbus: which model has which registers, and kWh vs Wh</div>
-    </a>
-
-    <a href="https://youtu.be/44Sgtk7jGXI" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/44Sgtk7jGXI/hqdefault.jpg" alt="Socomec DIRIS A-40 over Modbus TCP in ModbusManager Pro: voltages, currents, power, power factor, distortion and energy in real units on the dashboard" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Socomec DIRIS A-40 Modbus: two maps, two scales, no floats</div>
-    </a>
-
-    <a href="https://youtu.be/3u5k4Ip_5_8" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/3u5k4Ip_5_8/hqdefault.jpg" alt="Solis three-phase inverter over Modbus RTU in ModbusManager Pro: power, both strings, the grid side, energy and the status as text on the dashboard" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Solis inverter Modbus: address 254 finds it, and 3004 is signed 32-bit</div>
-    </a>
-
-    <a href="https://youtu.be/wn4Lavi5uXY" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/wn4Lavi5uXY/hqdefault.jpg" alt="Deep Sea DSE8610 MKII in ModbusManager Pro: the set, the bus load, the engine values and the named alarms as words on the dashboard" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Deep Sea DSE8610 MKII Modbus: the bus, FFFF for no mains, and function 16 only</div>
-    </a>
-
-    <a href="https://youtu.be/SCBNknJn314" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/SCBNknJn314/hqdefault.jpg" alt="Chint DTSU666 over Modbus RTU in ModbusManager Pro: three phases in volts, amps and kilowatts, both energy counters and the meter&#39;s settings on the dashboard" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Chint DTSU666 Modbus: 2000H is 8192, and a float that is still not volts</div>
-    </a>
-
-    <a href="https://youtu.be/bDlJ2Pl3xZ0" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/bDlJ2Pl3xZ0/hqdefault.jpg" alt="Deye hybrid inverter over Modbus in ModbusManager Pro: PV power, the battery and its charge, the grid buying and selling, the day&#39;s energy and the power flow over time" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Deye / Sunsynk inverter Modbus: +1000 temperatures, signed grid power, low word first</div>
-    </a>
-
-    <a href="https://youtu.be/5zkIQvW26Vo" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/5zkIQvW26Vo/hqdefault.jpg" alt="Grundfos MAGNA3 with CIM 200 over Modbus RTU in ModbusManager Pro: the pump symbol with speed and power, who has control, the setpoint, liquid temperature, and flow and head over time" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Grundfos MAGNA3 CIM 200 Modbus: why the pump ignores your setpoint</div>
-    </a>
-
-    <a href="https://youtu.be/L8yxE3Q1hsw" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/L8yxE3Q1hsw/hqdefault.jpg" alt="Omron E5CC over Modbus RTU in ModbusManager Pro: a PID faceplate with the process value climbing to the new set point, the heating output, RUN or STOP and the alarm" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Omron E5CC Modbus: exception 04 on a write, and where the decimal point is</div>
-    </a>
-
-    <a href="https://youtu.be/KbknI9OOltI" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/KbknI9OOltI/hqdefault.jpg" alt="CoolMasterNet VRF gateway in ModbusManager Pro: every indoor unit with its mode, fan, setpoint and room, its malfunction code, the offline one marked, and the room temperatures over time" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; CoolMasterNet VRF Modbus: address 80, VA x 16, and 65535 for a lost unit</div>
-    </a>
-
-    <a href="https://youtu.be/qPCdvEtMrss" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/qPCdvEtMrss/hqdefault.jpg" alt="Eastron SDM72 and SDM230 over Modbus RTU in ModbusManager Pro: the house main meter with three phases, the heat-pump values beside it and both in one trend" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Eastron SDM230 and SDM72 Modbus: pairs of registers, 60 at most</div>
-    </a>
-
-    <a href="https://youtu.be/qe-TGizZ9ME" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/qe-TGizZ9ME/hqdefault.jpg" alt="ABB ACS880 over Modbus RTU in ModbusManager Pro: ready and running from the status word bits, output frequency, motor current and the fault lamp on the dashboard" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; ABB ACS880 Modbus: the control word sequence, and why reads do not stop a 6681 trip</div>
-    </a>
-
-    <a href="https://youtu.be/GX6HJyFf3io" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/GX6HJyFf3io/hqdefault.jpg" alt="ABB ACH580 over Modbus in ModbusManager Pro: the drive faceplate, status word bits, inputs with the start interlock, warning and fault codes, and frequency with current in one trend" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; ABB ACH580 Modbus: reading parameters, and the low word comes first</div>
-    </a>
-
-    <a href="https://youtu.be/E-jww9dtG70" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/E-jww9dtG70/hqdefault.jpg" alt="A SunSpec inverter over Modbus TCP in ModbusManager Pro: AC power, operating state, lifetime energy, voltages, currents, DC side and heat sink, and DC against AC power in one trend" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; SunSpec Modbus: find SunS, walk the models, apply every scale factor</div>
-    </a>
-
-    <a href="https://youtu.be/LjcspEHmJ28" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/LjcspEHmJ28/hqdefault.jpg" alt="Lufft WS501 weather sensor over Modbus RTU in ModbusManager Pro: a wind compass, global radiation, the outdoor values, dew point and wind chill, and the rain sensor shown as not fitted" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Lufft WS weather sensor Modbus: Reg. No. or Reg. Addr., and 65535 is not rain</div>
-    </a>
-
-    <a href="https://youtu.be/6SJQC8vhI7E" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/6SJQC8vhI7E/hqdefault.jpg" alt="Danfoss ERC 214 in ModbusManager Pro: the cold room with air and evaporator temperatures, the compressor, defrost, fan and alarm relays, the controller status and a trend" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Danfoss ERC 214 Modbus: the PNU minus one, and a Float that is one register</div>
-    </a>
-
-    <a href="https://youtu.be/GJMuOV9oV_Q" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/GJMuOV9oV_Q/hqdefault.jpg" alt="Sixteen ebm-papst EC fans in ModbusManager Pro: every fan with its speed, power and status, fan 3 faster than the rest" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; ebm-papst EC fans Modbus: D010 is 53264, and divide by 640, not 655.35</div>
-    </a>
-
-    <a href="https://youtu.be/6M-gVIyGBkA" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/6M-gVIyGBkA/hqdefault.jpg" alt="BACManager dashboard of a Belimo Energy Valve on a chilled-water coil: flow, position, setpoint source, control mode and the bus watchdog" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Belimo Energy Valve BACnet: why the valve ignores SpRel, and the bus watchdog</div>
-    </a>
-
-    <a href="https://youtu.be/PJeK8cyx2PE" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/PJeK8cyx2PE/hqdefault.jpg" alt="BACManager dashboard of a Carrier 30RC chiller: network commands, setpoints, both refrigerant circuits, the leaving water and the alarm" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Carrier 30RC chiller BACnet: write _wr, read _rd, and why it ignores the BMS</div>
-    </a>
-
-    <a href="https://youtu.be/sUp3S39ZiJU" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/sUp3S39ZiJU/hqdefault.jpg" alt="BACManager dashboard of a Mitsubishi AE-200 with three groups of indoor units: on/off, set points, modes and room temperatures" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Mitsubishi AE-200 BACnet: the instance number rule, and Setup vs State</div>
-    </a>
-
-    <a href="https://youtu.be/iQw9a1ZO1Sg" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/iQw9a1ZO1Sg/hqdefault.jpg" alt="BACManager dashboard of a Daikin iTM with three rooms and the System Control device: occupancy mode, set points and room temperatures" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Daikin iTM BACnet: a router with a device per indoor unit, and no on/off object</div>
-    </a>
-
-    <a href="https://youtu.be/nSIRetiNkUE" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/nSIRetiNkUE/hqdefault.jpg" alt="BACManager dashboard of a Swegon GOLD air handler with its fans, heat recovery wheel, filters, operation level and supply air set point" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Swegon GOLD BACnet: device ID 0, write 793 but read 592</div>
-    </a>
-
-    <a href="https://youtu.be/ua1PbJmQSls" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/ua1PbJmQSls/hqdefault.jpg" alt="BACManager dashboard of a KMC Conquest VAV box: the room, the damper and airflow, occupancy and the setpoints a BMS writes" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; KMC Conquest VAV BACnet: which setpoint to write, and which one is in force</div>
-    </a>
-
-    <a href="https://youtu.be/qG2HKFE37Ik" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/qG2HKFE37Ik/hqdefault.jpg" alt="BACManager dashboard of a Lochinvar Crest boiler: firing rate, temperatures, pumps and the three BMS writes" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Lochinvar Crest BACnet: why the boiler ignores AV 2, and the BAS timer</div>
-    </a>
-
-    <a href="https://youtu.be/lskPJVT2eyE" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/lskPJVT2eyE/hqdefault.jpg" alt="BACManager dashboard of a Vertiv Liebert DS with iCOM: the unit, its compressors, the room and rack inlet, and the three set points" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Vertiv Liebert iCOM BACnet: data IDs as names, and NULL does not release</div>
-    </a>
-
-    <a href="https://youtu.be/kACKxEHHmws" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/kACKxEHHmws/hqdefault.jpg" alt="BACManager dashboard of an Accuenergy Acuvim II: three phases with volts, amps, power and power factor, the total power, neutral current and unbalance" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Accuenergy Acuvim II BACnet: setting S38, read only, and poll it</div>
-    </a>
-
-    <a href="https://youtu.be/3_F-R_J8cXQ" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/3_F-R_J8cXQ/hqdefault.jpg" alt="BACManager dashboard of an AAON rooftop unit with VCCX2: the air path, both compressors, the setpoints and the overrides a BMS uses" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; AAON VCCX2 BACnet: no priority array, and an override stays until Auto</div>
-    </a>
-
-    <a href="https://youtu.be/yInnUxdna0c" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/yInnUxdna0c/hqdefault.jpg" alt="BACManager dashboard of a Grundfos MAGNA3 with CIM 300: the pump, its values, the control source and the writes in the order the profile asks for" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Grundfos MAGNA3 CIM 300 BACnet: the write order that keeps the pump running</div>
-    </a>
-
-    <a href="https://youtu.be/bmkKavh3M9o" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/bmkKavh3M9o/hqdefault.jpg" alt="BACManager dashboard of a Wilo-Stratos MAXO pump: the pump, its values, the control function, the duty point and the bus command timer" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Wilo-Stratos MAXO BACnet: the bus command timer, SET or local</div>
-    </a>
-
-    <a href="https://youtu.be/N8gdHqwud7k" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/N8gdHqwud7k/hqdefault.jpg" alt="BACManager dashboard of a Schneider ATV630 on a chilled-water pump: the pump, frequency, speed, current, power and the BMS commands" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Schneider ATV630 BACnet: Start accepted and the pump stays still</div>
-    </a>
-
-    <a href="https://youtu.be/gLLksuEZVS8" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/gLLksuEZVS8/hqdefault.jpg" alt="BACManager dashboard of a BASrouter plant: a drive, a valve and a boiler on MS/TP behind one router, written from BACnet/IP" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; BASrouter BACnet/IP to MS/TP: one Who-Is finds the whole trunk</div>
-    </a>
-
-    <a href="https://youtu.be/kCkEh4dhyyE" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/kCkEh4dhyyE/hqdefault.jpg" alt="BACManager dashboard of a Danfoss FC 102 on a supply fan: a drive faceplate, the fan, frequency, speed, current and the protection points" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Danfoss FC 102 BACnet: terminal 27, bus control, and the 8-03 timeout</div>
-    </a>
-
-    <a href="https://youtu.be/zwHPNs63-IA" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/zwHPNs63-IA/hqdefault.jpg" alt="BACManager dashboard of a Systemair Geniox air handler: the unit, both fans, the heat exchanger and the commands at priority 8" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Systemair Access BACnet: unit code 95, and a service stop alarm</div>
-    </a>
-
-    <a href="https://youtu.be/J4tqDxVGoeU" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/J4tqDxVGoeU/hqdefault.jpg" alt="BACManager dashboard of a York YLAA chiller: both refrigerant systems, their operational codes, the setpoint and the BMS commands" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; York YLAA chiller BACnet: LOCAL ignores the BMS, and the operational codes</div>
-    </a>
-
-    <a href="https://youtu.be/q-k9fHu0DNw" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/q-k9fHu0DNw/hqdefault.jpg" alt="BACManager dashboard of a Yaskawa HV600 on an exhaust fan: a drive faceplate, the fan, ramps, status bits and the communication error" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Yaskawa HV600 BACnet: run from the network, and CE does not stop the fan</div>
-    </a>
-
-    <a href="https://youtu.be/FJOlI2sasUk" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/FJOlI2sasUk/hqdefault.jpg" alt="BACManager gateway rows from an air handler on BACnet/IP to MQTT topics with Home Assistant discovery, and a setpoint written back from MQTT" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; BACnet to MQTT and Home Assistant: discovery, write back, offline</div>
-    </a>
-
-    <a href="https://youtu.be/TcElmCq6RfU" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/TcElmCq6RfU/hqdefault.jpg" alt="Yaskawa V1000 over MEMOBUS / Modbus RTU in ModbusManager Pro: slave 31, exception 1 for FC06, the run command and reference written with FC16, and the V1000 dashboard" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Yaskawa V1000 Modbus (MEMOBUS): slave 31, FC06 refused, write with FC16</div>
-    </a>
-
-    <a href="https://youtu.be/VDgrZxGXbPM" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/VDgrZxGXbPM/hqdefault.jpg" alt="Danfoss VLT FC 102 over Modbus RTU in ModbusManager Pro: exception 2 at 16130, Base 1, output frequency 42.5 Hz, the status word 50200 bit by bit and the control word 047C hex" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Danfoss FC 102 Modbus RTU: register 16130 is 16129, and bit 10</div>
-    </a>
-
-    <a href="https://youtu.be/QMTys76t-mo" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/QMTys76t-mo/hqdefault.jpg" alt="Janitza UMG 96-PA over Modbus RTU in ModbusManager Pro: phase voltages at 19000 read as 32-bit floats, the little-endian block at 51768 turned back with Swap, power, cos phi and frequency" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Janitza UMG 96-PA Modbus: every value is a float, 19000 onwards</div>
-    </a>
-
-    <a href="https://youtu.be/s0BdL6ab0_g" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/s0BdL6ab0_g/hqdefault.jpg" alt="ModbusManager Pro gateway: two energy meters on one RS-485 line and a boiler on Modbus TCP mapped into slave 10, read by a PLC on port 1502, with one meter timed out in red" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Modbus gateway: RS-485 meters and a TCP boiler into one PLC map</div>
-    </a>
-
-    <a href="https://youtu.be/RCOptFcqzyY" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/RCOptFcqzyY/hqdefault.jpg" alt="BACManager Traffic view: Who-Is and I-Am, ReadPropertyMultiple with its milliseconds, reject-unrecognized-service errors by name, and the MS/TP bus view with the token" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; BACnet traffic analyzer: why did that read fail? No Wireshark</div>
-    </a>
-
-    <a href="https://youtu.be/xpTGx_9LjFU" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/xpTGx_9LjFU/hqdefault.jpg" alt="BACManager on BACnet/SC: the certificate store with this computer's certificate and the site CA, connected to the primary hub, then moved to the failover hub" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; BACnet/SC (Secure Connect): certificates, hub, failover, read</div>
-    </a>
-
-    <a href="https://youtu.be/T3aIjo9fBtI" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/T3aIjo9fBtI/hqdefault.jpg" alt="BACManager schedule editor: the weekly schedule of an air handler fan with On and Off times, Monday copied to Tuesday to Friday, and the Holidays calendar" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; BACnet schedules and holiday calendar: edit them in the controller</div>
-    </a>
-
-    <a href="https://youtu.be/XtbeP1ZCrks" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/XtbeP1ZCrks/hqdefault.jpg" alt="BACManager active alarms from a BACnet controller: a critical supply air temperature alarm at priority 40 and a filter warning at priority 160, each with an Ack button" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; BACnet device alarms: read and acknowledge them in the controller</div>
-    </a>
-
-    <a href="https://youtu.be/ZsF_ssfM5Rk" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/ZsF_ssfM5Rk/hqdefault.jpg" alt="BACManager priority overview: 21 commandable points of a building controller with who holds each one, three of them held at priority 8 with a release button" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; BACnet priority array: who holds the point, and how to release it</div>
-    </a>
-
-    <a href="https://youtu.be/-tUbsnmQlnI" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/-tUbsnmQlnI/hqdefault.jpg" alt="Schneider PM5000 over Modbus RTU: register 3000 is address 2999, Float32 measurements, and the power factor 1.05 that is 0.95 leading" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Schneider PM5000 Modbus: register 3000 vs 2999, Float32, power factor</div>
-    </a>
-
-    <a href="https://youtu.be/2RwZZo2Frrw" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/2RwZZo2Frrw/hqdefault.jpg" alt="Victron Cerbo GX over Modbus TCP: exception 11 on unit ID 1, the system values on unit ID 100 with scale factors, and the MultiPlus on unit ID 227" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Victron Cerbo GX Modbus TCP: Unit-ID 100, 227 and scale factors</div>
-    </a>
-
-    <a href="https://youtu.be/utVbj9qZhXc" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/utVbj9qZhXc/hqdefault.jpg" alt="Eastron SDM630 over Modbus RTU: function code 4 from 30001, Float32 high word first, and function code 3 answering the demand time" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Eastron SDM630 on Modbus RTU: FC04, Float32 and the FC03 trap</div>
-    </a>
-
-    <a href="https://youtu.be/qtEnMGiOQ2s" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/qtEnMGiOQ2s/hqdefault.jpg" alt="BACnet Trend Log in BACManager: the log a controller kept, read with ReadRange, charted and kept in History" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; BACManager: read a BACnet Trend Log the controller already kept</div>
-    </a>
-
-    <a href="https://youtu.be/-1cUgIW9x_k" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/-1cUgIW9x_k/hqdefault.jpg" alt="Sungrow inverter over Modbus TCP: the documented address minus one, FC04 input registers and 32-bit values low word first" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Sungrow inverter Modbus TCP: address minus one, FC04, word order</div>
-    </a>
-
-    <a href="https://youtu.be/-dvQdsa_oDw" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/-dvQdsa_oDw/hqdefault.jpg" alt="Huawei SUN2000 over Modbus TCP: exception 02 on an undefined block, 32-bit register pairs and the device status register" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Huawei SUN2000 Modbus TCP: exception 02, 32-bit pairs and status</div>
-    </a>
-
-    <a href="https://youtu.be/NTEPKFdQpTc" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/NTEPKFdQpTc/hqdefault.jpg" alt="ABB ACS580 on Modbus RTU: fault 6681 while the master keeps reading, the fault reset, and the faceplate holding the command" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; ABB ACS580 on Modbus RTU: fault 6681 and how to keep it running</div>
-    </a>
-
-    <a href="https://youtu.be/szRmw1vP85A" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/szRmw1vP85A/hqdefault.jpg" alt="Modbus data logger: a deadband turns 52 rows into 6, the same line on the chart" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Data logger: a deadband turns 52 rows into 6</div>
-    </a>
-
-    <a href="https://youtu.be/9ux-IB1ksv0" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/9ux-IB1ksv0/hqdefault.jpg" alt="Modbus HMI dashboard: a live pump station with tank, pump, flowing pipes, KPI cards and a high-level alarm, no SCADA" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; HMI Dashboard: a live pump station, no SCADA</div>
-    </a>
-
-    <a href="https://youtu.be/d2LR-PovkLE" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/d2LR-PovkLE/hqdefault.jpg" alt="ModbusManager Pro alarms: hysteresis that stops flapping, and e-mail, Telegram and webhook notifications" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Alarms: hysteresis, then e-mail, Telegram and webhook</div>
-    </a>
-
-    <a href="https://youtu.be/YFOZsmIEi1Q" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/YFOZsmIEi1Q/hqdefault.jpg" alt="Tags and Structured Text step by step: scaled tags, a 32-bit energy counter and kilowatts computed from a Modbus meter that has no power register" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Tags &amp; Structured Text, step by step: kW from a meter that has none</div>
-    </a>
-
-    <a href="https://youtu.be/ki6C6pywbcc" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/ki6C6pywbcc/hqdefault.jpg" alt="Huawei SmartLogger Modbus: 24 SUN2000 inverters behind one device ID" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">&#9654; Huawei SmartLogger: 24 inverters, one device ID</div>
-    </a>
-
-    <a href="https://youtu.be/KA_0kcAG_Ug" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/KA_0kcAG_Ug/hqdefault.jpg" alt="ModbusManager Pro licence window: trial status, Machine ID, Buy, the key field and Activate license" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">▶ Trial and licence: Machine ID, Buy, 7 more days, activate the key</div>
-    </a>
-
-    <a href="https://youtu.be/UKZlqAwFkOQ" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/UKZlqAwFkOQ/hqdefault.jpg" alt="ModbusManager Pro Slave Scan finds slave IDs 1, 17 and 32 on an RS-485 line; Address Scan lists the registers each device has" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">▶ Slave Scan &amp; Address Scan: every device on an RS-485 line and its registers, step by step</div>
-    </a>
-
-    <a href="https://youtu.be/gsVLXao-IxQ" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/gsVLXao-IxQ/hqdefault.jpg" alt="Auto-detect finds slave ID, baud rate and parity; Diagnose explains connection errors" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">▶ Unknown device? Auto-detect + Diagnose, step by step</div>
-    </a>
-
-    <a href="https://youtu.be/9i6cqY3fyUA" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/9i6cqY3fyUA/hqdefault.jpg" alt="ModbusManager Pro gateway tutorial: two RS-485 meters and a Modbus TCP boiler into one PLC map" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">▶ Gateway step by step: RTU + TCP into one PLC map</div>
-    </a>
-
-    <a href="https://youtu.be/emUcO6zWEzk" target="_blank" rel="noopener" style="display:block;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate)">
-      <div style="position:relative;aspect-ratio:16/9;background:#000">
-        <img src="https://i.ytimg.com/vi/emUcO6zWEzk/hqdefault.jpg" alt="Modbus HMI dashboard step by step: gauge, lamp, tank, trend and a setpoint" style="width:100%;height:100%;object-fit:cover;display:block">
-        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
-          <div style="width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:2px solid #fff">
-            <div style="width:0;height:0;border-top:10px solid transparent;border-bottom:10px solid transparent;border-left:16px solid #fff;margin-left:4px"></div>
-          </div>
-        </div>
-      </div>
-      <div style="padding:0.7rem 0.9rem;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink)">▶ Dashboard HMI tutorial, step by step</div>
-    </a>
-
-  </div>
+  <p class="sec-sub">A few minutes each &mdash; see the actual tool, not a slide deck. These six are the place to start.</p>
+  <style id="vp-css">
+  .vp-grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.5rem 1.3rem}
+  .vp-card[hidden],.vp-sec[hidden]{display:none}
+  .vp-a{display:block;text-decoration:none;color:var(--ink)}
+  .vp-th{position:relative;display:block;aspect-ratio:16/9;background:#0a1220;border:2px solid var(--ink);border-radius:3px;overflow:hidden}
+  .vp-th img{width:100%;height:100%;object-fit:cover;display:block}
+  .vp-th::after{content:'';position:absolute;right:10px;bottom:10px;width:36px;height:36px;border-radius:50%;background:var(--safety) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M16 12l13 8-13 8z' fill='%2316181A'/%3E%3C/svg%3E") center/100%}
+  .vp-t{display:block;margin-top:.6rem;font-size:.95rem;font-weight:500;line-height:1.4}
+  .vp-a:hover .vp-t{text-decoration:underline;text-underline-offset:4px}
+  .vp-g{display:inline-block;margin-top:.3rem;font-size:.88rem;color:var(--amber-ink)}
+  .vp-all{display:inline-block;margin-top:1.8rem;border:2px solid var(--ink);border-radius:2px;padding:.65rem 1.3rem;font-family:'Saira Condensed',sans-serif;font-weight:600;font-size:1.05rem;letter-spacing:.03em;text-decoration:none;color:var(--ink);background:var(--plate)}
+  .vp-all:hover{background:#fff}
+  </style>
+  <ul class="vp-grid">
+    <li class="vp-card" data-t="unknown device? auto-detect + diagnose, step by step"><a class="vp-a" href="https://youtu.be/gsVLXao-IxQ" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/gsVLXao-IxQ/mqdefault.jpg" width="320" height="180" alt="Auto-detect finds slave ID, baud rate and parity; Diagnose explains connection errors" loading="lazy"></span><span class="vp-t">Unknown device? Auto-detect + Diagnose, step by step</span></a></li>
+    <li class="vp-card" data-t="slave scan &amp; address scan: every device on an rs-485 line and its registers, step by step"><a class="vp-a" href="https://youtu.be/UKZlqAwFkOQ" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/UKZlqAwFkOQ/mqdefault.jpg" width="320" height="180" alt="ModbusManager Pro Slave Scan finds slave IDs 1, 17 and 32 on an RS-485 line; Address Scan lists the registers each device has" loading="lazy"></span><span class="vp-t">Slave Scan &amp; Address Scan: every device on an RS-485 line and its registers, step by step</span></a></li>
+    <li class="vp-card" data-t="dashboard hmi tutorial, step by step"><a class="vp-a" href="https://youtu.be/emUcO6zWEzk" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/emUcO6zWEzk/mqdefault.jpg" width="320" height="180" alt="Modbus HMI dashboard step by step: gauge, lamp, tank, trend and a setpoint" loading="lazy"></span><span class="vp-t">Dashboard HMI tutorial, step by step</span></a></li>
+    <li class="vp-card" data-t="gateway step by step: rtu + tcp into one plc map"><a class="vp-a" href="https://youtu.be/9i6cqY3fyUA" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/9i6cqY3fyUA/mqdefault.jpg" width="320" height="180" alt="ModbusManager Pro gateway tutorial: two RS-485 meters and a Modbus TCP boiler into one PLC map" loading="lazy"></span><span class="vp-t">Gateway step by step: RTU + TCP into one PLC map</span></a></li>
+    <li class="vp-card" data-t="alarms: hysteresis, then e-mail, telegram and webhook"><a class="vp-a" href="https://youtu.be/d2LR-PovkLE" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/d2LR-PovkLE/mqdefault.jpg" width="320" height="180" alt="ModbusManager Pro alarms: hysteresis that stops flapping, and e-mail, Telegram and webhook notifications" loading="lazy"></span><span class="vp-t">Alarms: hysteresis, then e-mail, Telegram and webhook</span></a></li>
+    <li class="vp-card" data-t="data logger: a deadband turns 52 rows into 6"><a class="vp-a" href="https://youtu.be/szRmw1vP85A" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/szRmw1vP85A/mqdefault.jpg" width="320" height="180" alt="Modbus data logger: a deadband turns 52 rows into 6, the same line on the chart" loading="lazy"></span><span class="vp-t">Data logger: a deadband turns 52 rows into 6</span></a></li>
+  </ul>
+  <a class="vp-all" href="/modbus-videos.html">All 114 videos, sorted by device</a>
 </section>
 
 

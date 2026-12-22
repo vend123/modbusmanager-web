@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modbus and BACnet Video Tutorials: Devices, Setup, Dashboards</title>
+<meta name="description" content="114 short videos: read a meter, inverter, drive or chiller over Modbus or BACnet, find unknown devices, build a dashboard, set alarms. Sorted by device.">
+<meta name="keywords" content="Modbus video, Modbus tutorial video, BACnet video, Modbus RTU tutorial, Modbus TCP tutorial, BACnet tutorial">
+<meta name="author" content="ModbusManager">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://modbusmanager.com/modbus-videos.html">
+<meta property="og:title" content="Modbus and BACnet Video Tutorials: Devices, Setup, Dashboards">
+<meta property="og:site_name" content="ModbusManager">
+<meta property="og:description" content="114 short videos: read a meter, inverter, drive or chiller over Modbus or BACnet, find unknown devices, build a dashboard, set alarms. Sorted by device.">
+<meta property="og:url" content="https://modbusmanager.com/modbus-videos.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://modbusmanager.com/og-modbus-videos.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Modbus and BACnet Video Tutorials: Devices, Setup, Dashboards">
+<meta name="twitter:description" content="114 short videos: read a meter, inverter, drive or chiller over Modbus or BACnet, find unknown devices, build a dashboard, set alarms. Sorted by device.">
+<meta name="twitter:image" content="https://modbusmanager.com/og-modbus-videos.png">
+
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Modbus and BACnet Video Tutorials",
+  "description": "114 short videos: read a meter, inverter, drive or chiller over Modbus or BACnet, find unknown devices, build a dashboard, set alarms. Sorted by device.",
+  "url": "https://modbusmanager.com/modbus-videos.html",
+  "publisher": {
+   "@type": "Organization",
+   "name": "ModbusManager",
+   "url": "https://modbusmanager.com"
+  }
+ }
+]
+</script>
+<style>
+:root{--enclosure:#D8DAD5;--enclosure2:#E6E8E3;--plate:#F4F5F2;--ink:#16181A;--body:#3A3E40;--muted:#5F5E5A;--steel:#B9BDB6;--safety:#F2A900;--amber-ink:#9A6700;--run:#1E7A4F;--bad:#A32D2D}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Archivo',sans-serif;background:var(--enclosure);color:var(--ink);min-height:100vh}
+.mono{font-family:'IBM Plex Mono',monospace}
+
+/* NAV */
+nav{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;padding:1rem 2rem;border-bottom:2px solid var(--ink);position:sticky;top:0;background:var(--enclosure2);z-index:100}
+.logo{font-family:'Saira Condensed',sans-serif;font-size:1.25rem;font-weight:700;color:var(--ink);letter-spacing:0.05em;text-transform:uppercase;text-decoration:none}
+.logo span{color:var(--amber-ink)}
+.nav-links{display:flex;gap:1.5rem;list-style:none;font-family:'IBM Plex Mono',monospace;font-size:0.78rem;letter-spacing:0.05em;color:var(--muted)}
+.nav-links a{color:inherit;text-decoration:none;text-transform:uppercase;white-space:nowrap}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{background:var(--ink);color:var(--safety);padding:0.5rem 1.3rem;border-radius:2px;font-family:'Saira Condensed',sans-serif;font-size:0.95rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;text-decoration:none}
+.nav-cta:hover{color:#fff}
+
+/* HAZARD STRIPE */
+.hazard{height:10px;background:repeating-linear-gradient(45deg,var(--safety) 0 14px,var(--ink) 14px 28px)}
+
+/* HERO */
+.hero{padding:4rem 3rem 3.5rem;max-width:1140px;margin:0 auto}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.9rem}
+.hero h1{font-family:'Saira Condensed',sans-serif;font-size:3rem;font-weight:700;line-height:1;color:var(--ink);margin-bottom:1rem;letter-spacing:0.01em;text-transform:uppercase;max-width:720px}
+.hero h1 .accent{color:var(--amber-ink)}
+.hero-desc{font-size:1rem;color:var(--body);line-height:1.7;margin-bottom:1.8rem;max-width:640px}
+.hero-ctas{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.btn-primary{background:var(--run);color:#fff;padding:0.75rem 1.8rem;border-radius:2px;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:1rem;letter-spacing:0.05em;text-transform:uppercase;text-decoration:none}
+.btn-primary:hover{background:#186040}
+.btn-ghost{background:transparent;color:var(--ink);border:2px solid var(--ink);padding:0.65rem 1.4rem;border-radius:2px;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:1rem;letter-spacing:0.05em;text-transform:uppercase;text-decoration:none}
+.btn-ghost:hover{background:var(--ink);color:var(--safety)}
+.hero-note{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--muted);margin-top:0.7rem}
+
+/* SECTION */
+.section{padding:3.5rem 3rem;max-width:1140px;margin:0 auto}
+.sec-label{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.7rem}
+.sec-title{font-family:'Saira Condensed',sans-serif;font-size:2.2rem;font-weight:700;text-transform:uppercase;letter-spacing:0.02em;margin-bottom:0.6rem}
+.sec-sub{font-size:0.95rem;color:var(--body);line-height:1.7;margin-bottom:2rem;max-width:680px}
+.divider-line{border:none;border-top:2px solid var(--ink)}
+
+/* WHAT IS HMI */
+.explainer-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.explainer-text p{font-size:0.95rem;color:var(--body);line-height:1.75;margin-bottom:1rem}
+.definition-box{background:var(--plate);border:2px solid var(--ink);border-radius:3px;padding:1.5rem 1.8rem}
+.definition-box .def-label{font-family:'IBM Plex Mono',monospace;font-size:0.65rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.5rem}
+.definition-box p{font-size:0.9rem;color:var(--body);line-height:1.7}
+
+/* WIDGET GRID */
+.widget-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.widget-card{background:var(--plate);border:2px solid var(--ink);border-radius:3px;padding:1.4rem 1.6rem}
+.widget-icon{font-size:1.6rem;margin-bottom:0.7rem}
+.widget-name{font-family:'Saira Condensed',sans-serif;font-size:1.1rem;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:0.4rem}
+.widget-desc{font-size:0.85rem;color:var(--body);line-height:1.65}
+
+/* STEPS */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;counter-reset:step}
+.step{background:var(--plate);border:2px solid var(--ink);border-radius:3px;padding:1.4rem 1.6rem;position:relative}
+.step::before{counter-increment:step;content:counter(step);font-family:'Saira Condensed',sans-serif;font-size:2.5rem;font-weight:700;color:var(--enclosure2);position:absolute;top:0.5rem;right:1rem;line-height:1}
+.step-label{font-family:'IBM Plex Mono',monospace;font-size:0.62rem;color:var(--amber-ink);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.4rem}
+.step-title{font-family:'Saira Condensed',sans-serif;font-size:1.1rem;font-weight:700;text-transform:uppercase;letter-spacing:0.03em;margin-bottom:0.5rem}
+.step-text{font-size:0.85rem;color:var(--body);line-height:1.65}
+
+/* TAG ENGINE */
+.tag-block{display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;align-items:start}
+.tag-text p{font-size:0.95rem;color:var(--body);line-height:1.75;margin-bottom:1rem}
+.code-box{background:var(--ink);color:#D4D8D0;font-family:'IBM Plex Mono',monospace;font-size:0.8rem;line-height:1.7;padding:1.4rem 1.6rem;border-radius:3px;overflow-x:auto}
+.code-box .cm{color:#5F7A5F}
+.code-box .ck{color:var(--safety)}
+.code-box .cv{color:#8EC0B0}
+
+/* COMPARE TABLE */
+.compare-table{width:100%;border-collapse:collapse;font-size:0.88rem}
+.compare-table th{font-family:'IBM Plex Mono',monospace;font-size:0.72rem;letter-spacing:0.05em;text-transform:uppercase;padding:0.7rem 1rem;border-bottom:2px solid var(--ink);text-align:left;background:var(--enclosure2)}
+.compare-table td{padding:0.65rem 1rem;border-bottom:1px solid var(--steel)}
+.compare-table tr:last-child td{border-bottom:none}
+.compare-table .hl{background:rgba(30,122,79,0.06)}
+.yes{color:var(--run);font-weight:600}
+.no{color:var(--bad)}
+
+/* FAQ */
+.faq-list{display:flex;flex-direction:column;gap:0}
+.faq-item{border-top:1px solid var(--steel)}
+.faq-item:last-child{border-bottom:1px solid var(--steel)}
+.faq-q{font-family:'Saira Condensed',sans-serif;font-size:1.05rem;font-weight:600;letter-spacing:0.02em;padding:1.1rem 0;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.faq-q:hover{color:var(--amber-ink)}
+.faq-q .icon{font-family:'IBM Plex Mono',monospace;font-size:1.1rem;flex-shrink:0;transition:transform 0.2s}
+.faq-a{font-size:0.9rem;color:var(--body);line-height:1.75;padding:0 0 1.1rem;display:none}
+.faq-item.open .faq-a{display:block}
+.faq-item.open .icon{transform:rotate(45deg)}
+
+/* CTA STRIP */
+.cta-strip{background:var(--ink);color:var(--safety);padding:3.5rem 3rem;text-align:center}
+.cta-strip h2{font-family:'Saira Condensed',sans-serif;font-size:2.2rem;font-weight:700;text-transform:uppercase;letter-spacing:0.03em;margin-bottom:0.6rem}
+.cta-strip p{font-size:0.95rem;color:var(--enclosure);margin-bottom:1.8rem;max-width:540px;margin-left:auto;margin-right:auto}
+.cta-strip .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-cta-yellow{background:var(--safety);color:var(--ink);padding:0.8rem 2rem;border-radius:2px;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:1.1rem;letter-spacing:0.05em;text-transform:uppercase;text-decoration:none}
+.btn-cta-yellow:hover{background:#e09800}
+.btn-cta-outline{background:transparent;color:var(--safety);border:2px solid var(--safety);padding:0.7rem 1.8rem;border-radius:2px;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:1rem;letter-spacing:0.05em;text-transform:uppercase;text-decoration:none}
+
+/* FOOTER */
+footer{background:var(--ink);color:var(--steel);padding:2rem 3rem;display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap;font-family:'IBM Plex Mono',monospace;font-size:0.75rem}
+.footer-logo{font-family:'Saira Condensed',sans-serif;font-size:1.1rem;font-weight:700;color:#fff;letter-spacing:0.05em;text-transform:uppercase}
+footer a{color:var(--steel);text-decoration:none}
+footer a:hover{color:#fff}
+
+@media(max-width:768px){
+  nav{padding:0.75rem 1.2rem;flex-wrap:wrap;gap:0.5rem}
+  .nav-links{display:none}
+  .hero{padding:2.5rem 1.2rem 2rem}
+  .hero h1{font-size:2.2rem}
+  .section{padding:2.5rem 1.2rem}
+  .explainer-grid,.tag-block{grid-template-columns:1fr}
+  .widget-grid{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .cta-strip{padding:2.5rem 1.2rem}
+  footer{padding:1.5rem 1.2rem;flex-direction:column;align-items:flex-start;gap:0.75rem}
+}
+@media(max-width:520px){
+  .widget-grid,.steps{grid-template-columns:1fr}
+}
+
+@media(max-width:680px){nav{padding:0.7rem 1rem;gap:0.6rem}.nav-cta{padding:0.4rem 0.7rem;font-size:0.75rem}nav>div>a:first-child:not(.nav-cta){display:none}table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:nowrap;max-width:100%}}
+
+
+.nav-burger{display:none;background:none;border:none;font-size:1.5rem;color:var(--ink,#16181A);cursor:pointer;padding:0 0.3rem;line-height:1}
+@media(max-width:768px){
+.nav-burger{display:block;margin-left:auto}
+nav .nav-links.open{display:flex!important;flex-direction:column;position:absolute;top:100%;left:0;right:0;box-sizing:border-box;background:var(--enclosure2,#e8e9e4);border-bottom:2px solid var(--ink,#16181A);padding:0.8rem 1.2rem;gap:0.9rem;z-index:150;box-shadow:0 8px 20px rgba(0,0,0,0.15)}
+}
+
+@media(max-width:768px){nav>div>a:first-child:not(.nav-cta){display:none}.nav-cta{padding:0.4rem 0.7rem;font-size:0.75rem}.compare-table{min-width:0!important}}
+
+@media(max-width:768px){nav .nav-links.open a,nav .nav-links.open .nav-drop-label{white-space:normal!important;word-break:break-word}}
+
+/* family slogan band, slim (2026-10-22) */
+.slogan-band.slim{background:var(--safety,#F2A900);border-bottom:2px solid var(--ink,#16181A);padding:0.5rem 1rem;text-align:center;color:var(--ink,#16181A);display:flex;gap:0.3rem 1rem;justify-content:center;align-items:baseline;flex-wrap:wrap}
+.slogan-band.slim .sb-main{font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:1.3rem;line-height:1.1;letter-spacing:0.05em;text-transform:uppercase}
+.slogan-band.slim .sb-sub{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;letter-spacing:0.05em;text-transform:uppercase}
+.slogan-band.slim a{color:var(--ink,#16181A);font-weight:700}
+@media(max-width:768px){.slogan-band.slim .sb-main{font-size:1.05rem}.slogan-band.slim .sb-sub{display:none}}
+</style>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-42Q8HEKC0X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    'ad_storage': 'denied',
+    'ad_user_data': 'denied',
+    'ad_personalization': 'denied',
+    'analytics_storage': 'denied'
+  });
+  try { if (localStorage.getItem('mm_consent') === 'granted') { gtag('consent', 'update', {'analytics_storage': 'granted'}); } } catch(e) {}
+  gtag('js', new Date());
+  gtag('config', 'G-42Q8HEKC0X');
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "ModbusManager",
+   "item": "https://modbusmanager.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Video Tutorials",
+   "item": "https://modbusmanager.com/modbus-videos.html"
+  }
+ ]
+}
+</script>
+<style id="site-nav">
+/* site menu (tools/web-research/site-nav.js) */
+.nav-drop{position:relative;padding-bottom:0.6rem;margin-bottom:-0.6rem}
+.nav-drop-label{cursor:pointer;text-transform:uppercase;white-space:nowrap;color:inherit;display:inline-block}
+.nav-drop.nd-has>.nav-drop-label{color:var(--ink,#16181A);font-weight:600}
+.nav-drop-menu{position:absolute;top:100%;left:0;padding-top:0.6rem;display:none;z-index:200}
+.nav-drop:hover>.nav-drop-menu,.nav-drop:focus-within>.nav-drop-menu{display:block}
+.nd-box{display:flex;flex-direction:column;background:var(--enclosure2,#e8e9e4);border:1px solid var(--ink,#16181A);border-radius:3px;box-shadow:0 6px 20px rgba(0,0,0,0.18);padding:0.35rem 0;min-width:210px}
+.nav-drop-menu a,.nd-glabel{display:flex;align-items:center;gap:0.55rem;padding:0.45rem 1rem;white-space:nowrap;text-transform:none;font-family:'IBM Plex Mono',monospace;font-size:0.78rem;letter-spacing:0.02em;color:var(--ink,#16181A);text-decoration:none;background:none;border:none;text-align:left;cursor:pointer;width:100%;box-sizing:border-box}
+.nav-drop-menu a:hover,.nd-glabel:hover,.nd-group:hover>.nd-glabel,.nd-group.open>.nd-glabel{background:var(--safety,#F2A900);color:var(--ink,#16181A)}
+.nav-drop-menu .ni{display:inline-block;width:1.25rem;text-align:center;flex:none;font-size:0.9rem;line-height:1}
+.nav-drop-menu a.nd-sub{padding-left:2.1rem;font-size:0.75rem}
+.nav-drop-menu .nd-hot{color:#9A6700;font-weight:600}
+.nav-drop-menu a[aria-current="page"]{font-weight:700;box-shadow:inset 3px 0 0 var(--safety,#F2A900)}
+.nd-group.nd-has>.nd-glabel{font-weight:700}
+.nd-arrow{margin-left:auto;padding-left:1rem;font-size:0.7rem;color:var(--muted,#5F5E5A);display:inline-block;transform-origin:calc(50% + 0.5rem) 50%}
+.nd-group{position:relative}
+.nd-flyout{display:none;position:absolute;left:100%;top:-0.4rem;padding-left:0.25rem;z-index:210}
+.nd-group:hover>.nd-flyout,.nd-group:focus-within>.nd-flyout,.nd-group.open>.nd-flyout{display:block}
+/* long fly-outs (bm Device guides: 29 devices, 2026-12-14): the group's onmouseenter sets 1-3 columns from the room to the right and a max-height to the window bottom */
+.nd-flyout{max-height:calc(100vh - 7rem);overflow-y:auto;overscroll-behavior:contain}
+.nd-flyout .nd-box>*,.nd-sec{break-inside:avoid}
+.nd-flyout .nd-head{break-after:avoid}
+.nd-flyout .nd-box[style*="column-count"]{column-gap:0}
+.nd-head{font-family:'IBM Plex Mono',monospace;font-size:0.64rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted,#5F5E5A);padding:0.55rem 1rem 0.15rem;border-top:1px solid var(--steel,#B9BDB6);margin-top:0.25rem}
+.nd-box>.nd-head:first-child{border-top:none;margin-top:0}
+/* tablet (769-1100px): logo, six menu items and the button need ~840px; below that the menu
+   wrapped to two or three lines and the download button ran off the screen (2026-11-10).
+   769-900px gets the ☰ menu as on phones (the pages' own phone rules stop at 768px);
+   901-1100px keeps the row, tighter. The small text download link repeats the button,
+   so it goes in this range, as it already does on phones. */
+@media(min-width:769px) and (max-width:1100px){
+nav{gap:1rem!important;padding-left:1.2rem!important;padding-right:1.2rem!important}
+nav .nav-links{gap:1.1rem!important;letter-spacing:0.02em!important;white-space:nowrap}
+nav>div>a:not(.nav-cta){display:none!important}
+nav .nav-cta{white-space:nowrap;padding:0.45rem 0.9rem!important}
+}
+@media(min-width:769px) and (max-width:900px){
+nav .nav-burger{display:block!important;margin-left:auto}
+nav .nav-links{display:none!important}
+nav .nav-links.open{display:flex!important;flex-direction:column;position:absolute;top:100%;left:0;right:0;box-sizing:border-box;background:var(--enclosure2,#e8e9e4);border-bottom:2px solid var(--ink,#16181A);padding:0.8rem 1.2rem;gap:0.9rem;z-index:150;box-shadow:0 8px 20px rgba(0,0,0,0.15);white-space:normal;margin:0!important}
+}
+@media(max-width:900px){
+nav .nav-links.open{align-items:stretch;text-align:left}
+nav .nav-links.open .nav-drop{padding-bottom:0;margin-bottom:0}
+nav .nav-links.open .nav-drop-label{font-weight:700;color:var(--ink,#16181A)}
+nav .nav-links.open .nav-drop-menu{position:static;display:block;padding:0;margin:0.3rem 0 0.2rem}
+nav .nav-links.open .nd-box{border:none;box-shadow:none;background:none;padding:0;min-width:0}
+nav .nav-links.open .nav-drop-menu a,nav .nav-links.open .nd-glabel{padding:0.4rem 0;font-size:0.82rem;white-space:normal}
+nav .nav-links.open .nav-drop-menu a.nd-sub{padding-left:1.8rem}
+nav .nav-links.open .nd-flyout a[aria-current="page"]{padding-left:0.6rem}
+nav .nav-links.open .nd-flyout{position:static;padding:0 0 0.3rem 1.8rem;display:none;max-height:none!important;overflow:visible}
+nav .nav-links.open .nd-flyout .nd-box{column-count:auto!important;display:flex!important}
+nav .nav-links.open .nd-group:hover>.nd-flyout,nav .nav-links.open .nd-group:focus-within>.nd-flyout{display:none}
+nav .nav-links.open .nd-group.open>.nd-flyout{display:block}
+nav .nav-links.open .nd-group.open>.nd-glabel,nav .nav-links.open .nd-group:hover>.nd-glabel{background:none}
+nav .nav-links.open .nd-group.open .nd-arrow{transform:rotate(90deg)}
+nav .nav-links.open .nd-head{padding:0.45rem 0 0.1rem}
+}
+.nav-search{position:relative}
+.nav-search .ns-link{text-decoration:none;display:inline-flex;align-items:center;line-height:1}
+.nav-search .ns-i{display:block}
+.nav-search .ns-link:hover .ns-i,.nav-search .ns-link[aria-current="page"] .ns-i{color:var(--amber-ink,#9A6700)}
+.nav-search .ns-l{display:none}
+nav .nav-links.open .nav-search .ns-l{display:inline;margin-left:0.45rem;font-size:0.82rem}
+.nav-search .ns-form{display:none;position:relative;margin:0}
+.nav-search .ns-form .ns-i{position:absolute;left:0.55rem;top:50%;transform:translateY(-50%);color:var(--muted,#5F5E5A);pointer-events:none}
+.nav-search .ns-in{width:180px;box-sizing:border-box;font:500 0.76rem 'IBM Plex Mono',monospace;letter-spacing:0.02em;text-transform:none;padding:0.45rem 0.6rem 0.45rem 1.95rem;border:1.5px solid var(--ink,#16181A);border-radius:3px;background:var(--plate,#fff);color:var(--ink,#16181A)}
+.nav-search .ns-in:focus{outline:2px solid var(--safety,#F2A900);outline-offset:1px}
+.nav-search .ns-drop{position:absolute;right:0;top:calc(100% + 0.4rem);width:340px}
+.ns-drop{background:var(--enclosure2,#e8e9e4);border:1px solid var(--ink,#16181A);border-radius:3px;box-shadow:0 8px 22px rgba(0,0,0,0.2);z-index:300;padding:0.3rem 0;text-transform:none;letter-spacing:normal;white-space:normal;text-align:left}
+.ns-drop[hidden]{display:none}
+.nav-search .ns-drop a,.nav-search .ns-drop .nd-t,.nav-search .ns-drop .nd-u,.nav-search .ns-drop .nd-none{text-transform:none!important;letter-spacing:normal!important;white-space:normal!important;overflow-wrap:anywhere}
+.ns-drop a{display:block;padding:0.45rem 0.9rem;text-decoration:none;color:var(--ink,#16181A)}
+.ns-drop a.on,.ns-drop a:hover{background:var(--safety,#F2A900)}
+.ns-drop .nd-t{display:block;font:600 0.86rem 'Archivo',sans-serif;line-height:1.3}
+.ns-drop .nd-u{display:block;font:0.66rem 'IBM Plex Mono',monospace;color:var(--muted,#5F5E5A);margin-top:0.1rem}
+.ns-drop .nd-none{padding:0.55rem 0.9rem;font-size:0.82rem;line-height:1.45;color:var(--body,#3d3d3a)}
+.ns-drop .nd-all{border-top:1px solid var(--steel,#B9BDB6);margin-top:0.2rem;font:600 0.7rem 'IBM Plex Mono',monospace;text-transform:uppercase!important;letter-spacing:0.04em!important}
+@media(min-width:1240px){.nav-search .ns-form{display:block}.nav-search .ns-link{display:none}}
+</style>
+<style id="sf-css">
+footer.sf{display:block;text-align:left;padding:2.2rem 3rem 1.6rem;border-top:2px solid var(--ink,#16181A);background:var(--enclosure2,#E8EAE5);color:var(--muted,#5F5E5A);font-family:'Archivo',sans-serif;font-size:.92rem}
+footer.sf a{color:var(--muted,#5F5E5A);text-decoration:none}
+footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
+.sf-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.6rem 2rem;max-width:1100px}
+.sf-col{display:flex;flex-direction:column;gap:.45rem;min-width:0}
+.sf-h{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink,#16181A);font-weight:600;margin-bottom:.2rem}
+.sf-bot{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;align-items:baseline;justify-content:space-between;border-top:1px solid var(--steel,#B9BDB6);margin-top:1.8rem;padding-top:1rem;font-size:.85rem}
+.sf-logo{font-family:'Saira Condensed',sans-serif;color:var(--ink,#16181A);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+@media(max-width:768px){footer.sf{padding:1.8rem 1.2rem}.sf-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1100px){.sec-label,.eyebrow,.np-eyebrow,.np-specs span,.step-label,.def-label,.toc-label,.c-label,.q-k,.plan-label,.os-tag,.pro-tag,.ed,.sb-sub,.sb-sub a,.nd-head,.also-label,figcaption{font-size:11px!important}}
+.sf-swipe{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--amber-ink,#8A6200);text-align:right;margin:.3rem 0 .4rem}
+.sf-swipe[hidden]{display:none}
+</style>
+<style id="vp-css">
+.vp-grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.5rem 1.3rem}
+.vp-card[hidden],.vp-sec[hidden]{display:none}
+.vp-a{display:block;text-decoration:none;color:var(--ink)}
+.vp-th{position:relative;display:block;aspect-ratio:16/9;background:#0a1220;border:2px solid var(--ink);border-radius:3px;overflow:hidden}
+.vp-th img{width:100%;height:100%;object-fit:cover;display:block}
+.vp-th::after{content:'';position:absolute;right:10px;bottom:10px;width:36px;height:36px;border-radius:50%;background:var(--safety) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M16 12l13 8-13 8z' fill='%2316181A'/%3E%3C/svg%3E") center/100%}
+.vp-t{display:block;margin-top:.6rem;font-size:.95rem;font-weight:500;line-height:1.4}
+.vp-a:hover .vp-t{text-decoration:underline;text-underline-offset:4px}
+.vp-g{display:inline-block;margin-top:.3rem;font-size:.88rem;color:var(--amber-ink)}
+.vp-all{display:inline-block;margin-top:1.8rem;border:2px solid var(--ink);border-radius:2px;padding:.65rem 1.3rem;font-family:'Saira Condensed',sans-serif;font-weight:600;font-size:1.05rem;letter-spacing:.03em;text-decoration:none;color:var(--ink);background:var(--plate)}
+.vp-all:hover{background:#fff}
+</style>
+<style>
+.vp-wrap{max-width:1240px;margin:0 auto;padding:2.2rem 2rem 4.5rem}
+.vp-wrap h1{font-family:'Saira Condensed',sans-serif;font-size:clamp(2.2rem,5vw,3.4rem);line-height:1;margin:0 0 .8rem;color:var(--ink)}
+.vp-lead{max-width:64ch;color:var(--body);line-height:1.65;margin:0 0 1.5rem}
+.vp-find{width:100%;max-width:520px;border:2px solid var(--ink);border-radius:3px;background:#fff;padding:.75rem 1rem;font:inherit;font-size:1.05rem;color:var(--ink)}
+.vp-find:focus{outline:3px solid var(--safety);outline-offset:1px}
+.vp-jump{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;margin:1.1rem 0 0;padding:0;list-style:none;font-size:.95rem}
+.vp-jump a{color:var(--ink);text-underline-offset:4px}
+.vp-sec{margin-top:2.8rem;scroll-margin-top:90px}
+.vp-sec h2{font-family:'Saira Condensed',sans-serif;font-size:1.8rem;line-height:1.1;margin:0 0 1.1rem;padding-top:.7rem;border-top:2px solid var(--ink);color:var(--ink)}
+.vp-none{margin-top:2rem;color:var(--body)}
+@media(max-width:600px){.vp-wrap{padding:1.4rem 1.1rem 3rem}.vp-grid{grid-template-columns:1fr 1fr;gap:1.2rem .8rem}.vp-t{font-size:.88rem}}
+</style>
+</head>
+
+
+<body>
+
+<div class="hazard"></div>
+
+<nav>
+  <a href="/" class="logo">Modbus<span>Manager</span><sup style="font-size:.5em;margin-left:.1em">&trade;</sup></a>
+    <button class="nav-burger" aria-label="Menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+  <ul class="nav-links">
+    <li class="nav-drop">
+      <span class="nav-drop-label" tabindex="0">Features &#9662;</span>
+      <div class="nav-drop-menu"><div class="nd-box">
+        <a href="/modbus-scanner.html" class="nd-hot"><span class="ni">&#128269;&#65039;</span>Modbus Scanner</a>
+        <a href="/modbus-slave-simulator.html"><span class="ni">&#129514;&#65039;</span>Slave Simulator</a>
+        <a href="/modbus-rtu-over-tcp.html" class="nd-sub"><span class="ni">&#128257;&#65039;</span>RTU over TCP</a>
+        <a href="/modbus-tcp-security-tls.html" class="nd-sub"><span class="ni">&#128274;&#65039;</span>Modbus TCP Security (TLS)</a>
+        <a href="/modbus-hmi-dashboard.html"><span class="ni">&#128202;&#65039;</span>HMI Dashboard</a>
+        <a href="/modbus-hmi-runtime.html" class="nd-sub"><span class="ni">&#128421;&#65039;</span>HMI Runtime (OEM)</a>
+        <a href="/modbus-data-logger-software.html"><span class="ni">&#128200;&#65039;</span>Data Logger</a>
+        <a href="/modbus-rtu-rs485-data-logger.html" class="nd-sub"><span class="ni">&#128223;&#65039;</span>RTU / RS-485 Logging</a>
+        <a href="/modbus-logging-interval-deadband.html" class="nd-sub"><span class="ni">&#9201;&#65039;</span>Interval &amp; Deadband</a>
+        <a href="/modbus-to-csv-logging.html" class="nd-sub"><span class="ni">&#128196;&#65039;</span>CSV Export</a>
+        <a href="/modbus-alarm-software.html"><span class="ni">&#128276;&#65039;</span>Alarms</a>
+        <a href="/modbus-gateway-software.html"><span class="ni">&#128256;&#65039;</span>Gateway</a>
+        <a href="/modbus-to-mqtt.html" class="nd-sub"><span class="ni">&#128225;&#65039;</span>Modbus to MQTT</a>
+        <a href="/modbus-structured-text-scripting.html"><span class="ni">&#127991;&#65039;</span>Tags &amp; Structured Text</a>
+      </div></div>
+    </li>
+    <li class="nav-drop nd-has">
+      <span class="nav-drop-label" tabindex="0">Guides &#9662;</span>
+      <div class="nav-drop-menu"><div class="nd-box">
+        <a href="/modbus-device-guides.html"><span class="ni">&#128218;&#65039;</span>All guides</a>
+        <a href="/modbus-videos.html" aria-current="page"><span class="ni">&#127909;&#65039;</span>Video tutorials</a>
+        <div class="nd-group" onmouseenter="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.querySelectorAll('a,.nd-head').length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d" onfocusin="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.children.length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#9728;&#65039;</span>Solar &amp; inverters<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/huawei-smartlogger-modbus.html">Huawei SmartLogger</a>
+            <a href="/huawei-sun2000-modbus.html">Huawei SUN2000</a>
+            <a href="/huawei-sun2000-home-assistant.html">SUN2000 &rarr; Home Assistant</a>
+            <a href="/sungrow-inverter-modbus.html">Sungrow Inverters</a>
+            <a href="/sunspec-modbus-sma-fronius-solaredge.html">SunSpec: SMA, Fronius, SolarEdge</a>
+            <a href="/fronius-gen24-modbus.html">Fronius GEN24 inverter</a>
+            <a href="/kostal-plenticore-modbus.html">KOSTAL PLENTICORE inverter</a>
+            <a href="/sma-sunny-tripower-modbus.html">SMA Sunny Tripower</a>
+            <a href="/solaredge-modbus.html">SolarEdge Inverters</a>
+            <a href="/victron-gx-modbus-tcp.html">Victron Cerbo GX</a>
+            <a href="/goodwe-et-hybrid-modbus.html">GoodWe ET Hybrid</a>
+            <a href="/solis-inverter-modbus.html">Solis inverter</a>
+            <a href="/deye-sunsynk-growatt-modbus.html">Deye, Sunsynk &amp; Growatt</a>
+            <a href="/lufft-ws-weather-sensor-modbus.html">Lufft WS weather sensors</a>
+          </div></div>
+        </div>
+        <div class="nd-group" onmouseenter="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.querySelectorAll('a,.nd-head').length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d" onfocusin="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.children.length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#128268;&#65039;</span>EV charging<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/alfen-eve-modbus.html">Alfen Eve EV charger</a>
+            <a href="/keba-kecontact-modbus.html">KEBA KeContact P30 / P40 (EV)</a>
+          </div></div>
+        </div>
+        <div class="nd-group" onmouseenter="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.querySelectorAll('a,.nd-head').length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d" onfocusin="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.children.length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#9889;&#65039;</span>Energy meters<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/schneider-powerlogic-pm5000-modbus.html">Schneider PM5000</a>
+            <a href="/schneider-pm3200-modbus.html">Schneider PM3250</a>
+            <a href="/schneider-iem3000-modbus.html">Schneider iEM3250</a>
+            <a href="/chint-dtsu666-modbus.html">Chint DTSU666 energy meter</a>
+            <a href="/eastron-sdm630-modbus.html">Eastron SDM630</a>
+            <a href="/eastron-sdm120-modbus.html">Eastron SDM120</a>
+            <a href="/eastron-sdm230-sdm72-modbus.html">Eastron SDM230 / SDM72</a>
+            <a href="/carlo-gavazzi-em24-em340-modbus.html">Carlo Gavazzi EM340 / EM24</a>
+            <a href="/janitza-umg-96-pa-modbus.html">Janitza UMG 96-PA</a>
+            <a href="/siemens-pac3200-modbus.html">Siemens SENTRON PAC3200</a>
+            <a href="/socomec-diris-a40-modbus.html">Socomec DIRIS A-40</a>
+            <a href="/wattnode-modbus.html">WattNode</a>
+            <a href="/abb-b23-b24-modbus.html">ABB B23 / B24</a>
+            <a href="/tuf2000-flow-meter-modbus.html">TUF-2000 flow meter</a>
+            <a href="/eh-promag-400-modbus.html">E+H Promag 400</a>
+            <a href="/siemens-fst030-modbus.html">Siemens SITRANS FST030</a>
+            <a href="/kamstrup-multical-modbus.html">Kamstrup MULTICAL</a>
+            <a href="/krohne-ifc300-modbus.html">KROHNE IFC 300</a>
+            <a href="/belimo-energy-valve-modbus.html">Belimo Energy Valve</a>
+          </div></div>
+        </div>
+        <div class="nd-group" onmouseenter="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.querySelectorAll('a,.nd-head').length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d" onfocusin="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.children.length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#9832;&#65039;</span>Heat pumps &amp; HVAC<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/nibe-s-series-modbus.html">NIBE S-series heat pumps</a>
+            <a href="/coolmaster-vrf-modbus.html">CoolMasterNet VRF</a>
+            <a href="/daikin-ekmbdxb-modbus.html">Daikin Modbus Interface (VRV)</a>
+            <a href="/komfovent-c6-modbus.html">Komfovent C6 / C6M (AHU)</a>
+            <a href="/grundfos-magna3-cim-modbus.html">Grundfos MAGNA3 (CIM)</a>
+            <a href="/carel-pco-modbus.html">Carel pCO (chiller / AHU)</a>
+          </div></div>
+        </div>
+        <div class="nd-group" onmouseenter="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.querySelectorAll('a,.nd-head').length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d" onfocusin="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.children.length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#9881;&#65039;</span>Drives &amp; EC fans<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/abb-acs580-modbus.html">ABB ACS580</a>
+            <a href="/abb-acs880-modbus.html">ABB ACS880</a>
+            <a href="/abb-ach580-modbus.html">ABB ACH580</a>
+            <a href="/danfoss-vlt-fc102-fc302-modbus.html">Danfoss FC 102 / FC 302</a>
+            <a href="/schneider-altivar-atv320-atv630-modbus.html">Schneider ATV320 / ATV630</a>
+            <a href="/siemens-sinamics-g120-modbus.html">Siemens SINAMICS G120</a>
+            <a href="/powerflex-525-modbus.html">PowerFlex 525</a>
+            <a href="/durapulse-gs20-modbus.html">DURApulse GS20</a>
+            <a href="/delta-vfd-ms300-modbus.html">Delta MS300 / C2000</a>
+            <a href="/yaskawa-v1000-modbus.html">Yaskawa V1000</a>
+            <a href="/modbus-hmi-ebm-papst.html">ebm-papst EC Fan</a>
+            <a href="/ebm-papst-ec-fan-modbus.html">ebm-papst EC fan registers</a>
+            <a href="/modbus-vfd-speed-reference.html">VFD Speed Registers</a>
+          </div></div>
+        </div>
+        <div class="nd-group" onmouseenter="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.querySelectorAll('a,.nd-head').length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d" onfocusin="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.children.length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#127981;&#65039;</span>Siemens PLCs<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/modbus-hmi-siemens-s7-1200.html">Siemens S7-1200 HMI</a>
+            <a href="/siemens-s7-put-get.html">Siemens S7 PUT/GET</a>
+          </div></div>
+        </div>
+        <div class="nd-group" onmouseenter="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.querySelectorAll('a,.nd-head').length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d" onfocusin="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.children.length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#127899;&#65039;</span>Controllers<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/omron-e5cc-modbus.html">Omron E5CC temperature controller</a>
+            <a href="/danfoss-ak-cc-350-modbus.html">Danfoss AK-CC 350 case controller</a>
+            <a href="/danfoss-erc-21x-modbus.html">Danfoss ERC 21x refrigeration controller</a>
+            <a href="/deepsea-dse7320-modbus.html">Deep Sea DSE7320 generator</a>
+            <a href="/deepsea-dse8610-modbus.html">Deep Sea DSE8610 load share</a>
+            <a href="/woodward-easygen-3000-modbus.html">Woodward easYgen-3000 generator</a>
+            <a href="/smartgen-hgm6100-modbus.html">SmartGen HGM6120NC generator</a>
+          </div></div>
+        </div>
+        <a href="/register-map-service.html"><span class="ni">&#128203;&#65039;</span>Register Map from your PDF</a>
+        <a href="/workspace.html"><span class="ni">&#128190;&#65039;</span>Workspaces: open &amp; use</a>
+        <a href="/manual.html"><span class="ni">&#128214;&#65039;</span>Documentation</a>
+        <a href="/modbus-poll-alternative.html"><span class="ni">&#9878;&#65039;</span>vs Modbus Poll</a>
+      </div></div>
+    </li>
+    <li><a href="/#pro">Pro</a></li>
+    <li><a href="/#pricing">Pricing</a></li>
+    <li><a href="/#support">Support</a></li>
+    <li><a href="https://bacmanager.com">BACManager &#8599;</a></li>
+    <li class="nav-search"><form class="ns-form" role="search" action="/search.html" method="get"><svg class="ns-i" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.6 15.6L21 21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><input class="ns-in" type="search" name="q" placeholder="Search devices…" autocomplete="off" spellcheck="false" aria-label="Search this site"><div class="ns-drop" role="listbox" hidden></div></form><a class="ns-link" href="/search.html" title="Search this site" aria-label="Search this site"><svg class="ns-i" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.6 15.6L21 21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><span class="ns-l">Search</span></a><script src="/search.js" defer></script></li>
+  </ul>
+  <div style="display:flex;gap:12px;align-items:center">
+    <a href="#download" data-dl="github.com/vend123/modbusmanager-downloads/releases/download/pro-v1.10.2/Modbus.Manager.Pro.Setup.1.10.2.exe" style="font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--amber-ink);text-decoration:none;letter-spacing:0.04em" onclick="gtag('event', 'trial_download', {'event_category': 'Download', 'event_label': 'ModbusManagerPro-CSV-NavText', 'product': 'pro', 'value': 1})">Pro trial &#8595;</a>
+    <a href="#download" data-dl="github.com/vend123/modbusmanager-downloads/releases/download/pro-v1.10.2/Modbus.Manager.Pro.Setup.1.10.2.exe" class="nav-cta" onclick="gtag('event', 'trial_download', {'event_category': 'Download', 'event_label': 'ModbusManagerPro-CSV-Nav', 'product': 'pro', 'value': 1})">Download Pro trial</a>
+  </div>
+</nav>
+<div class="slogan-band slim">
+  <span class="sb-main">Every device. One tool. Pay once.</span>
+  <span class="sb-sub">Modbus &middot; BACnet &middot; Siemens S7 &middot; one-time licence &middot; also from us: <a href="https://bacmanager.com">BACManager&nbsp;&#8599;</a></span>
+</div>
+<!-- crumbs (site-crumbs.js) --><style>.sc-crumbs{max-width:1140px;margin:0 auto;padding:.75rem 3rem 0;font-family:'IBM Plex Mono',monospace;font-size:.72rem;line-height:1.5;color:var(--muted,#5F5E5A)}.sc-crumbs a{color:var(--muted,#5F5E5A);text-decoration:none;border-bottom:1px dotted currentColor}.sc-crumbs a:hover{color:var(--ink,#16181A)}.sc-crumbs .sep{margin:0 .45rem;opacity:.7}.sc-crumbs [aria-current]{color:var(--ink,#16181A)}@media(max-width:768px){.sc-crumbs{padding:.6rem 1.2rem 0}}</style><div class="sc-crumbs" role="navigation" aria-label="Breadcrumb"><a href="/">ModbusManager</a><span class="sep">&rsaquo;</span><span aria-current="page">Video Tutorials</span></div><!-- /crumbs -->
+<main class="vp-wrap">
+  <h1>Video tutorials</h1>
+  <p class="vp-lead">114 short videos, sorted by device. Most of them come with a written guide: the register map or object list, the wiring and the settings.</p>
+  <input class="vp-find" id="vpFind" type="search" placeholder="Type a maker or model: SDM630, Daikin, ACS580" aria-label="Find a video">
+  <ul class="vp-jump"><li><a href="#app">Using ModbusManager</a> (15)</li><li><a href="#meters">Energy and flow meters</a> (15)</li><li><a href="#solar">Solar, storage and EV charging</a> (16)</li><li><a href="#drives">Drives and fans</a> (11)</li><li><a href="#hvac">Heat pumps and HVAC</a> (6)</li><li><a href="#plc">Controllers and PLCs</a> (8)</li><li><a href="#bac">Using BACManager (BACnet)</a> (13)</li><li><a href="#bacdev">BACnet devices</a> (30)</li></ul>
+  <section class="vp-sec" id="app">
+    <h2>Using ModbusManager</h2>
+    <ul class="vp-grid">
+      <li class="vp-card" data-t="modbus slave simulator: test the plc master before the device exists"><a class="vp-a" href="https://youtu.be/Z4HadRizg1w" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/Z4HadRizg1w/mqdefault.jpg" width="320" height="180" alt="ModbusManager Pro Slave tab: slave ID 1 with holding registers 0-19 simulating a sine voltage, a counter, a ramp, a cold store and a PID loop, the TCP server on port 5020 and the link panel naming the master" loading="lazy"></span><span class="vp-t">Modbus slave simulator: test the PLC master before the device exists</span></a><a class="vp-g" href="/modbus-slave-simulator.html">Written guide</a></li>
+      <li class="vp-card" data-t="modbus rtu over tcp vs modbus tcp: why the converter never answers"><a class="vp-a" href="https://youtu.be/SzF-y2pxluw" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/SzF-y2pxluw/mqdefault.jpg" width="320" height="180" alt="ModbusManager Pro Serial Monitor on an RS-485 converter: the Modbus TCP header sent without a CRC, then the RTU over TCP frame 01 03 with two CRC bytes and the meter answering 2317" loading="lazy"></span><span class="vp-t">Modbus RTU over TCP vs Modbus TCP: why the converter never answers</span></a><a class="vp-g" href="/modbus-rtu-over-tcp.html">Written guide</a></li>
+      <li class="vp-card" data-t="modbus tcp security (tls, port 802): certificates on both sides"><a class="vp-a" href="https://youtu.be/IkYd-4z6kwE" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/IkYd-4z6kwE/mqdefault.jpg" width="320" height="180" alt="ModbusManager Pro TCP-SEC tab: a meter on Modbus/TCP Security with the client certificate, private key and CA certificate loaded, connected over TLS and reading 2300, tenths of a volt" loading="lazy"></span><span class="vp-t">Modbus TCP Security (TLS, port 802): certificates on both sides</span></a><a class="vp-g" href="/modbus-tcp-security-tls.html">Written guide</a></li>
+      <li class="vp-card" data-t="modbus to mqtt: an sdm630 into home assistant, and writes back"><a class="vp-a" href="https://youtu.be/5YWKIarhUvg" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/5YWKIarhUvg/mqdefault.jpg" width="320" height="180" alt="ModbusManager Pro gateway rows publishing an Eastron SDM630 over MQTT: voltages, currents and power as FLOAT32 input registers with destination MQTT, and a panel showing the topics the broker receives" loading="lazy"></span><span class="vp-t">Modbus to MQTT: an SDM630 into Home Assistant, and writes back</span></a><a class="vp-g" href="/modbus-to-mqtt.html">Written guide</a></li>
+      <li class="vp-card" data-t="modbus to csv: a register snapshot, a logged history, excel in europe"><a class="vp-a" href="https://youtu.be/4JkyKRUmZxs" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/4JkyKRUmZxs/mqdefault.jpg" width="320" height="180" alt="ModbusManager Pro CSV export: a tank level from the Historian exported one row per sample with local time, UTC, milliseconds, scaled and raw values, with semicolons and decimal commas for European Excel" loading="lazy"></span><span class="vp-t">Modbus to CSV: a register snapshot, a logged history, Excel in Europe</span></a><a class="vp-g" href="/modbus-to-csv-logging.html">Written guide</a></li>
+      <li class="vp-card" data-t="modbus gateway: rs-485 meters and a tcp boiler into one plc map"><a class="vp-a" href="https://youtu.be/s0BdL6ab0_g" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/s0BdL6ab0_g/mqdefault.jpg" width="320" height="180" alt="ModbusManager Pro gateway: two energy meters on one RS-485 line and a boiler on Modbus TCP mapped into slave 10, read by a PLC on port 1502, with one meter timed out in red" loading="lazy"></span><span class="vp-t">Modbus gateway: RS-485 meters and a TCP boiler into one PLC map</span></a><a class="vp-g" href="/modbus-gateway-software.html">Written guide</a></li>
+      <li class="vp-card" data-t="data logger: a deadband turns 52 rows into 6"><a class="vp-a" href="https://youtu.be/szRmw1vP85A" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/szRmw1vP85A/mqdefault.jpg" width="320" height="180" alt="Modbus data logger: a deadband turns 52 rows into 6, the same line on the chart" loading="lazy"></span><span class="vp-t">Data logger: a deadband turns 52 rows into 6</span></a><a class="vp-g" href="/modbus-data-logger-software.html">Written guide</a></li>
+      <li class="vp-card" data-t="hmi dashboard: a live pump station, no scada"><a class="vp-a" href="https://youtu.be/9ux-IB1ksv0" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/9ux-IB1ksv0/mqdefault.jpg" width="320" height="180" alt="Modbus HMI dashboard: a live pump station with tank, pump, flowing pipes, KPI cards and a high-level alarm, no SCADA" loading="lazy"></span><span class="vp-t">HMI Dashboard: a live pump station, no SCADA</span></a><a class="vp-g" href="/modbus-hmi-dashboard.html">Written guide</a></li>
+      <li class="vp-card" data-t="alarms: hysteresis, then e-mail, telegram and webhook"><a class="vp-a" href="https://youtu.be/d2LR-PovkLE" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/d2LR-PovkLE/mqdefault.jpg" width="320" height="180" alt="ModbusManager Pro alarms: hysteresis that stops flapping, and e-mail, Telegram and webhook notifications" loading="lazy"></span><span class="vp-t">Alarms: hysteresis, then e-mail, Telegram and webhook</span></a><a class="vp-g" href="/modbus-alarm-software.html">Written guide</a></li>
+      <li class="vp-card" data-t="tags &amp; structured text, step by step: kw from a meter that has none"><a class="vp-a" href="https://youtu.be/YFOZsmIEi1Q" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/YFOZsmIEi1Q/mqdefault.jpg" width="320" height="180" alt="Tags and Structured Text step by step: scaled tags, a 32-bit energy counter and kilowatts computed from a Modbus meter that has no power register" loading="lazy"></span><span class="vp-t">Tags &amp; Structured Text, step by step: kW from a meter that has none</span></a><a class="vp-g" href="/modbus-structured-text-scripting.html">Written guide</a></li>
+      <li class="vp-card" data-t="trial and licence: machine id, buy, 7 more days, activate the key"><a class="vp-a" href="https://youtu.be/KA_0kcAG_Ug" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/KA_0kcAG_Ug/mqdefault.jpg" width="320" height="180" alt="ModbusManager Pro licence window: trial status, Machine ID, Buy, the key field and Activate license" loading="lazy"></span><span class="vp-t">Trial and licence: Machine ID, Buy, 7 more days, activate the key</span></a></li>
+      <li class="vp-card" data-t="slave scan &amp; address scan: every device on an rs-485 line and its registers, step by step"><a class="vp-a" href="https://youtu.be/UKZlqAwFkOQ" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/UKZlqAwFkOQ/mqdefault.jpg" width="320" height="180" alt="ModbusManager Pro Slave Scan finds slave IDs 1, 17 and 32 on an RS-485 line; Address Scan lists the registers each device has" loading="lazy"></span><span class="vp-t">Slave Scan &amp; Address Scan: every device on an RS-485 line and its registers, step by step</span></a><a class="vp-g" href="/modbus-scanner.html">Written guide</a></li>
+      <li class="vp-card" data-t="unknown device? auto-detect + diagnose, step by step"><a class="vp-a" href="https://youtu.be/gsVLXao-IxQ" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/gsVLXao-IxQ/mqdefault.jpg" width="320" height="180" alt="Auto-detect finds slave ID, baud rate and parity; Diagnose explains connection errors" loading="lazy"></span><span class="vp-t">Unknown device? Auto-detect + Diagnose, step by step</span></a><a class="vp-g" href="/modbus-scanner.html">Written guide</a></li>
+      <li class="vp-card" data-t="gateway step by step: rtu + tcp into one plc map"><a class="vp-a" href="https://youtu.be/9i6cqY3fyUA" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/9i6cqY3fyUA/mqdefault.jpg" width="320" height="180" alt="ModbusManager Pro gateway tutorial: two RS-485 meters and a Modbus TCP boiler into one PLC map" loading="lazy"></span><span class="vp-t">Gateway step by step: RTU + TCP into one PLC map</span></a><a class="vp-g" href="/modbus-gateway-software.html">Written guide</a></li>
+      <li class="vp-card" data-t="dashboard hmi tutorial, step by step"><a class="vp-a" href="https://youtu.be/emUcO6zWEzk" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/emUcO6zWEzk/mqdefault.jpg" width="320" height="180" alt="Modbus HMI dashboard step by step: gauge, lamp, tank, trend and a setpoint" loading="lazy"></span><span class="vp-t">Dashboard HMI tutorial, step by step</span></a><a class="vp-g" href="/modbus-hmi-dashboard.html">Written guide</a></li>
+    </ul>
+  </section>
+  <section class="vp-sec" id="meters">
+    <h2>Energy and flow meters</h2>
+    <ul class="vp-grid">
+      <li class="vp-card" data-t="tuf-2000 modbus: real4 low word first, reg0001 is address 0, and heat power in gj/h"><a class="vp-a" href="https://youtu.be/VVyBHptfxq8" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/VVyBHptfxq8/mqdefault.jpg" width="320" height="180" alt="TUF-2000 flow and heat meter dashboard in ModbusManager Pro: flow, heat power, supply and return, totals, signal quality, travel-time ratio and error code" loading="lazy"></span><span class="vp-t">TUF-2000 Modbus: REAL4 low word first, REG0001 is address 0, and heat power in GJ/h</span></a><a class="vp-g" href="/tuf2000-flow-meter-modbus.html">Written guide</a></li>
+      <li class="vp-card" data-t="abb b23 / b24 modbus: 5b00h is the address, and minus one reads 429 million volts"><a class="vp-a" href="https://youtu.be/gpVjh3fFc7o" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/gpVjh3fFc7o/mqdefault.jpg" width="320" height="180" alt="ABB B23 energy meter dashboard in ModbusManager Pro: voltage, current and power per phase, import energy, quadrant and power trend" loading="lazy"></span><span class="vp-t">ABB B23 / B24 Modbus: 5B00h is the address, and minus one reads 429 million volts</span></a><a class="vp-g" href="/abb-b23-b24-modbus.html">Written guide</a></li>
+      <li class="vp-card" data-t="endress+hauser promag 400 modbus: slave 247, byte order 1-0-3-2, and register 3874 is address 3873"><a class="vp-a" href="https://youtu.be/9-Rzb-r_pfk" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/9-Rzb-r_pfk/mqdefault.jpg" width="320" height="180" alt="Endress+Hauser Promag 400 dashboard in ModbusManager Pro: volume flow, mass flow, conductivity, totalizer with overflow, diagnostic, units and line settings" loading="lazy"></span><span class="vp-t">Endress+Hauser Promag 400 Modbus: slave 247, byte order 1-0-3-2, and register 3874 is address 3873</span></a><a class="vp-g" href="/eh-promag-400-modbus.html">Written guide</a></li>
+      <li class="vp-card" data-t="siemens sitrans fst030 modbus: float high word first, unit codes, and path diagnostics"><a class="vp-a" href="https://youtu.be/1p4OVN0lK0A" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/1p4OVN0lK0A/mqdefault.jpg" width="320" height="180" alt="Siemens SITRANS FST030 dashboard in ModbusManager Pro: volume flow, velocity, temperature, totalizer, sound velocity, path state, alarms and path 1 signal quality" loading="lazy"></span><span class="vp-t">Siemens SITRANS FST030 Modbus: float high word first, unit codes, and path diagnostics</span></a><a class="vp-g" href="/siemens-fst030-modbus.html">Written guide</a></li>
+      <li class="vp-card" data-t="carlo gavazzi em340 modbus: low word first, 300001 is address 0"><a class="vp-a" href="https://youtu.be/DEYb_f9Pyxo" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/DEYb_f9Pyxo/mqdefault.jpg" width="320" height="180" alt="Carlo Gavazzi EM340 over Modbus in ModbusManager Pro: the voltages from address 0 read high word first as 151257088, then with Swap as 230.4 V, the L1 current 14.351 A and the three-phase meter dashboard" loading="lazy"></span><span class="vp-t">Carlo Gavazzi EM340 Modbus: low word first, 300001 is address 0</span></a><a class="vp-g" href="/carlo-gavazzi-em24-em340-modbus.html">Written guide</a></li>
+      <li class="vp-card" data-t="siemens pac3200 modbus tcp: offset 1 is address 1, energy as double"><a class="vp-a" href="https://youtu.be/YwBMGrFSp3A" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/YwBMGrFSp3A/mqdefault.jpg" width="320" height="180" alt="Siemens SENTRON PAC3200 over Modbus TCP in ModbusManager Pro: voltage L1-N 231.0 V as a Float at address 1, the energy counter at 801 as a Double, 612850.6 kWh, and the feeder dashboard" loading="lazy"></span><span class="vp-t">Siemens PAC3200 Modbus TCP: offset 1 is address 1, energy as Double</span></a><a class="vp-g" href="/siemens-pac3200-modbus.html">Written guide</a></li>
+      <li class="vp-card" data-t="eastron sdm120 modbus rtu: 2400 baud, fc04, and fc03&#39;s wrong value"><a class="vp-a" href="https://youtu.be/qAg9iH3JQqo" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/qAg9iH3JQqo/mqdefault.jpg" width="320" height="180" alt="Eastron SDM120 over Modbus RTU at 2400 baud in ModbusManager Pro: input registers from address 0 as Floats, 230.8 V, 6.43 A and 1433 W, total energy 20634.0 kWh, and the meter dashboard" loading="lazy"></span><span class="vp-t">Eastron SDM120 Modbus RTU: 2400 baud, FC04, and FC03&#39;s wrong value</span></a><a class="vp-g" href="/eastron-sdm120-modbus.html">Written guide</a></li>
+      <li class="vp-card" data-t="schneider pm3200 modbus: register 3000 is address 2999, and a power factor of 1.08"><a class="vp-a" href="https://youtu.be/N2sqn8YT4rE" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/N2sqn8YT4rE/mqdefault.jpg" width="320" height="180" alt="Schneider PM3200 over Modbus RTU in ModbusManager Pro: phase currents from address 2999, the power factor decoded next to the raw register, and both energy counters on the dashboard" loading="lazy"></span><span class="vp-t">Schneider PM3200 Modbus: register 3000 is address 2999, and a power factor of 1.08</span></a><a class="vp-g" href="/schneider-pm3200-modbus.html">Written guide</a></li>
+      <li class="vp-card" data-t="schneider iem3000 modbus: which model has which registers, and kwh vs wh"><a class="vp-a" href="https://youtu.be/9kmIntbPvK0" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/9kmIntbPvK0/mqdefault.jpg" width="320" height="180" alt="Schneider iEM3255 over Modbus RTU in ModbusManager Pro: currents, voltages and power per phase, the decoded power factor and the energy counters on the dashboard" loading="lazy"></span><span class="vp-t">Schneider iEM3000 Modbus: which model has which registers, and kWh vs Wh</span></a><a class="vp-g" href="/schneider-iem3000-modbus.html">Written guide</a></li>
+      <li class="vp-card" data-t="socomec diris a-40 modbus: two maps, two scales, no floats"><a class="vp-a" href="https://youtu.be/44Sgtk7jGXI" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/44Sgtk7jGXI/mqdefault.jpg" width="320" height="180" alt="Socomec DIRIS A-40 over Modbus TCP in ModbusManager Pro: voltages, currents, power, power factor, distortion and energy in real units on the dashboard" loading="lazy"></span><span class="vp-t">Socomec DIRIS A-40 Modbus: two maps, two scales, no floats</span></a><a class="vp-g" href="/socomec-diris-a40-modbus.html">Written guide</a></li>
+      <li class="vp-card" data-t="chint dtsu666 modbus: 2000h is 8192, and a float that is still not volts"><a class="vp-a" href="https://youtu.be/SCBNknJn314" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/SCBNknJn314/mqdefault.jpg" width="320" height="180" alt="Chint DTSU666 over Modbus RTU in ModbusManager Pro: three phases in volts, amps and kilowatts, both energy counters and the meter&#39;s settings on the dashboard" loading="lazy"></span><span class="vp-t">Chint DTSU666 Modbus: 2000H is 8192, and a float that is still not volts</span></a><a class="vp-g" href="/chint-dtsu666-modbus.html">Written guide</a></li>
+      <li class="vp-card" data-t="eastron sdm230 and sdm72 modbus: pairs of registers, 60 at most"><a class="vp-a" href="https://youtu.be/qPCdvEtMrss" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/qPCdvEtMrss/mqdefault.jpg" width="320" height="180" alt="Eastron SDM72 and SDM230 over Modbus RTU in ModbusManager Pro: the house main meter with three phases, the heat-pump values beside it and both in one trend" loading="lazy"></span><span class="vp-t">Eastron SDM230 and SDM72 Modbus: pairs of registers, 60 at most</span></a><a class="vp-g" href="/eastron-sdm230-sdm72-modbus.html">Written guide</a></li>
+      <li class="vp-card" data-t="janitza umg 96-pa modbus: every value is a float, 19000 onwards"><a class="vp-a" href="https://youtu.be/QMTys76t-mo" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/QMTys76t-mo/mqdefault.jpg" width="320" height="180" alt="Janitza UMG 96-PA over Modbus RTU in ModbusManager Pro: phase voltages at 19000 read as 32-bit floats, the little-endian block at 51768 turned back with Swap, power, cos phi and frequency" loading="lazy"></span><span class="vp-t">Janitza UMG 96-PA Modbus: every value is a float, 19000 onwards</span></a><a class="vp-g" href="/janitza-umg-96-pa-modbus.html">Written guide</a></li>
+      <li class="vp-card" data-t="schneider pm5000 modbus: register 3000 vs 2999, float32, power factor"><a class="vp-a" href="https://youtu.be/-tUbsnmQlnI" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/-tUbsnmQlnI/mqdefault.jpg" width="320" height="180" alt="Schneider PM5000 over Modbus RTU: register 3000 is address 2999, Float32 measurements, and the power factor 1.05 that is 0.95 leading" loading="lazy"></span><span class="vp-t">Schneider PM5000 Modbus: register 3000 vs 2999, Float32, power factor</span></a><a class="vp-g" href="/schneider-powerlogic-pm5000-modbus.html">Written guide</a></li>
+      <li class="vp-card" data-t="eastron sdm630 on modbus rtu: fc04, float32 and the fc03 trap"><a class="vp-a" href="https://youtu.be/utVbj9qZhXc" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/utVbj9qZhXc/mqdefault.jpg" width="320" height="180" alt="Eastron SDM630 over Modbus RTU: function code 4 from 30001, Float32 high word first, and function code 3 answering the demand time" loading="lazy"></span><span class="vp-t">Eastron SDM630 on Modbus RTU: FC04, Float32 and the FC03 trap</span></a><a class="vp-g" href="/eastron-sdm630-modbus.html">Written guide</a></li>
+    </ul>
+  </section>
+  <section class="vp-sec" id="solar">
+    <h2>Solar, storage and EV charging</h2>
+    <ul class="vp-grid">
+      <li class="vp-card" data-t="keba kecontact p30 / p40 modbus tcp: unit id 255, one register per request, write-only 5004"><a class="vp-a" href="https://youtu.be/G-nY2-vzjog" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/G-nY2-vzjog/mqdefault.jpg" width="320" height="180" alt="KEBA KeContact P30 over Modbus TCP in ModbusManager Pro: the charging state at address 1000 with unit ID 255, a block read refused, the current in mA and the power in mW across two words, register 5004 write-only, 10 A written and read back in register 1100, and the free workspace dashboard of the wallbox" loading="lazy"></span><span class="vp-t">KEBA KeContact P30 / P40 Modbus TCP: unit ID 255, one register per request, write-only 5004</span></a><a class="vp-g" href="/keba-kecontact-modbus.html">Written guide</a></li>
+      <li class="vp-card" data-t="kostal plenticore modbus tcp: port 1502, unit 71 and cdab floats"><a class="vp-a" href="https://youtu.be/xSzpIEilVso" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/xSzpIEilVso/mqdefault.jpg" width="320" height="180" alt="KOSTAL PLENTICORE dashboard in ModbusManager Pro: energy flow between PV, battery, house and grid, inverter state, byte order, string and battery values, power limit and minimum SOC" loading="lazy"></span><span class="vp-t">KOSTAL PLENTICORE Modbus TCP: port 1502, unit 71 and CDAB floats</span></a><a class="vp-g" href="/kostal-plenticore-modbus.html">Written guide</a></li>
+      <li class="vp-card" data-t="huawei sun2000 to home assistant over modbus and mqtt, no cloud"><a class="vp-a" href="https://youtu.be/u-eYAtwCK34" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/u-eYAtwCK34/mqdefault.jpg" width="320" height="180" alt="ModbusManager Pro gateway reading a Huawei SUN2000 over Modbus TCP on port 502 and publishing to MQTT: rows with topic, unit and Home Assistant device class, connected to the broker, PV power 7.561 kW" loading="lazy"></span><span class="vp-t">Huawei SUN2000 to Home Assistant over Modbus and MQTT, no cloud</span></a><a class="vp-g" href="/huawei-sun2000-home-assistant.html">Written guide</a></li>
+      <li class="vp-card" data-t="alfen eve modbus tcp: unit 200 or 1, float32, and the 60 s validity"><a class="vp-a" href="https://youtu.be/3NQXmC9uL20" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/3NQXmC9uL20/mqdefault.jpg" width="320" height="180" alt="Alfen Eve over Modbus TCP in ModbusManager Pro: station maximum 16.0 A as a 32-bit float on unit 200, the Mode 3 state C2 in the ASCII column on unit 1, and the charger dashboard with three phase currents" loading="lazy"></span><span class="vp-t">Alfen Eve Modbus TCP: unit 200 or 1, FLOAT32, and the 60 s validity</span></a><a class="vp-g" href="/alfen-eve-modbus.html">Written guide</a></li>
+      <li class="vp-card" data-t="fronius gen24 modbus tcp: 40001 is 40000, and the meter on unit 200"><a class="vp-a" href="https://youtu.be/iby8mSWUE9k" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/iby8mSWUE9k/mqdefault.jpg" width="320" height="180" alt="Fronius Symo GEN24 over Modbus TCP in ModbusManager Pro: SunS in the ASCII column at 40000, model 113 floats with AC power 1855 W, the Smart Meter on unit 200 at -2617 W, and the PV, battery and grid energy flow" loading="lazy"></span><span class="vp-t">Fronius GEN24 Modbus TCP: 40001 is 40000, and the meter on unit 200</span></a><a class="vp-g" href="/fronius-gen24-modbus.html">Written guide</a></li>
+      <li class="vp-card" data-t="sma sunny tripower modbus tcp: unit id 3, 32-bit, and nan at night"><a class="vp-a" href="https://youtu.be/20edm3n5muM" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/20edm3n5muM/mqdefault.jpg" width="320" height="180" alt="SMA Sunny Tripower over Modbus TCP in ModbusManager Pro: AC power 42456 W at 30775 on unit 3, the L1 voltage 277.62 V, condition 307 Ok, and the dashboard with phase values and six DC inputs" loading="lazy"></span><span class="vp-t">SMA Sunny Tripower Modbus TCP: unit ID 3, 32-bit, and NaN at night</span></a><a class="vp-g" href="/sma-sunny-tripower-modbus.html">Written guide</a></li>
+      <li class="vp-card" data-t="solaredge modbus tcp: port 1502, one client, and the scale factors"><a class="vp-a" href="https://youtu.be/WBnX8XDn4-o" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/WBnX8XDn4-o/mqdefault.jpg" width="320" height="180" alt="SolarEdge inverter over Modbus TCP in ModbusManager Pro: SunS at 40000, model 103 with AC power 7781 and its scale factor 0, and the dashboard with the PV, house and grid energy flow and the export meter" loading="lazy"></span><span class="vp-t">SolarEdge Modbus TCP: port 1502, one client, and the scale factors</span></a><a class="vp-g" href="/solaredge-modbus.html">Written guide</a></li>
+      <li class="vp-card" data-t="goodwe et modbus: address 247, not 1, and which way the battery runs"><a class="vp-a" href="https://youtu.be/fSY8LzxSxz8" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/fSY8LzxSxz8/mqdefault.jpg" width="320" height="180" alt="GoodWe ET hybrid inverter over Modbus in ModbusManager Pro: unit 247 read from 35103, PV1 412.6 V and 2960 W, battery mode 3 charging, SOC 64 percent, and the energy flow dashboard" loading="lazy"></span><span class="vp-t">GoodWe ET Modbus: address 247, not 1, and which way the battery runs</span></a><a class="vp-g" href="/goodwe-et-hybrid-modbus.html">Written guide</a></li>
+      <li class="vp-card" data-t="solis inverter modbus: address 254 finds it, and 3004 is signed 32-bit"><a class="vp-a" href="https://youtu.be/3u5k4Ip_5_8" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/3u5k4Ip_5_8/mqdefault.jpg" width="320" height="180" alt="Solis three-phase inverter over Modbus RTU in ModbusManager Pro: power, both strings, the grid side, energy and the status as text on the dashboard" loading="lazy"></span><span class="vp-t">Solis inverter Modbus: address 254 finds it, and 3004 is signed 32-bit</span></a><a class="vp-g" href="/solis-inverter-modbus.html">Written guide</a></li>
+      <li class="vp-card" data-t="deye / sunsynk inverter modbus: +1000 temperatures, signed grid power, low word first"><a class="vp-a" href="https://youtu.be/bDlJ2Pl3xZ0" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/bDlJ2Pl3xZ0/mqdefault.jpg" width="320" height="180" alt="Deye hybrid inverter over Modbus in ModbusManager Pro: PV power, the battery and its charge, the grid buying and selling, the day&#39;s energy and the power flow over time" loading="lazy"></span><span class="vp-t">Deye / Sunsynk inverter Modbus: +1000 temperatures, signed grid power, low word first</span></a><a class="vp-g" href="/deye-sunsynk-growatt-modbus.html">Written guide</a></li>
+      <li class="vp-card" data-t="sunspec modbus: find suns, walk the models, apply every scale factor"><a class="vp-a" href="https://youtu.be/E-jww9dtG70" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/E-jww9dtG70/mqdefault.jpg" width="320" height="180" alt="A SunSpec inverter over Modbus TCP in ModbusManager Pro: AC power, operating state, lifetime energy, voltages, currents, DC side and heat sink, and DC against AC power in one trend" loading="lazy"></span><span class="vp-t">SunSpec Modbus: find SunS, walk the models, apply every scale factor</span></a><a class="vp-g" href="/sunspec-modbus-sma-fronius-solaredge.html">Written guide</a></li>
+      <li class="vp-card" data-t="lufft ws weather sensor modbus: reg. no. or reg. addr., and 65535 is not rain"><a class="vp-a" href="https://youtu.be/LjcspEHmJ28" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/LjcspEHmJ28/mqdefault.jpg" width="320" height="180" alt="Lufft WS501 weather sensor over Modbus RTU in ModbusManager Pro: a wind compass, global radiation, the outdoor values, dew point and wind chill, and the rain sensor shown as not fitted" loading="lazy"></span><span class="vp-t">Lufft WS weather sensor Modbus: Reg. No. or Reg. Addr., and 65535 is not rain</span></a><a class="vp-g" href="/lufft-ws-weather-sensor-modbus.html">Written guide</a></li>
+      <li class="vp-card" data-t="victron cerbo gx modbus tcp: unit-id 100, 227 and scale factors"><a class="vp-a" href="https://youtu.be/2RwZZo2Frrw" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/2RwZZo2Frrw/mqdefault.jpg" width="320" height="180" alt="Victron Cerbo GX over Modbus TCP: exception 11 on unit ID 1, the system values on unit ID 100 with scale factors, and the MultiPlus on unit ID 227" loading="lazy"></span><span class="vp-t">Victron Cerbo GX Modbus TCP: Unit-ID 100, 227 and scale factors</span></a><a class="vp-g" href="/victron-gx-modbus-tcp.html">Written guide</a></li>
+      <li class="vp-card" data-t="sungrow inverter modbus tcp: address minus one, fc04, word order"><a class="vp-a" href="https://youtu.be/-1cUgIW9x_k" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/-1cUgIW9x_k/mqdefault.jpg" width="320" height="180" alt="Sungrow inverter over Modbus TCP: the documented address minus one, FC04 input registers and 32-bit values low word first" loading="lazy"></span><span class="vp-t">Sungrow inverter Modbus TCP: address minus one, FC04, word order</span></a><a class="vp-g" href="/sungrow-inverter-modbus.html">Written guide</a></li>
+      <li class="vp-card" data-t="huawei sun2000 modbus tcp: exception 02, 32-bit pairs and status"><a class="vp-a" href="https://youtu.be/-dvQdsa_oDw" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/-dvQdsa_oDw/mqdefault.jpg" width="320" height="180" alt="Huawei SUN2000 over Modbus TCP: exception 02 on an undefined block, 32-bit register pairs and the device status register" loading="lazy"></span><span class="vp-t">Huawei SUN2000 Modbus TCP: exception 02, 32-bit pairs and status</span></a><a class="vp-g" href="/huawei-sun2000-modbus.html">Written guide</a></li>
+      <li class="vp-card" data-t="huawei smartlogger: 24 inverters, one device id"><a class="vp-a" href="https://youtu.be/ki6C6pywbcc" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/ki6C6pywbcc/mqdefault.jpg" width="320" height="180" alt="Huawei SmartLogger Modbus: 24 SUN2000 inverters behind one device ID" loading="lazy"></span><span class="vp-t">Huawei SmartLogger: 24 inverters, one device ID</span></a><a class="vp-g" href="/huawei-smartlogger-modbus.html">Written guide</a></li>
+    </ul>
+  </section>
+  <section class="vp-sec" id="drives">
+    <h2>Drives and fans</h2>
+    <ul class="vp-grid">
+      <li class="vp-card" data-t="powerflex 525 modbus rtu: node 100, p046 = 3, p047 = 3 and fault 81"><a class="vp-a" href="https://youtu.be/B1VrV9SFZXM" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/B1VrV9SFZXM/mqdefault.jpg" width="320" height="180" alt="PowerFlex 525 over Modbus RTU in ModbusManager Pro: Logic Status 2100H at 8448, P046 and P047 set to 3 Serial/DSI, 45.00 Hz at 2103H with status 1807, fault 81 after five seconds of silence, and the free workspace dashboard" loading="lazy"></span><span class="vp-t">PowerFlex 525 Modbus RTU: node 100, P046 = 3, P047 = 3 and fault 81</span></a><a class="vp-g" href="/powerflex-525-modbus.html">Written guide</a></li>
+      <li class="vp-card" data-t="ebm-papst ec fan modbus: d010 is 53264, speed out of 64000, and exception 04 without the password"><a class="vp-a" href="https://youtu.be/QbwBmyW5SYU" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/QbwBmyW5SYU/mqdefault.jpg" width="320" height="180" alt="ebm-papst EC fan dashboard in ModbusManager Pro: speed and setpoint, power and energy, DC link, set value source, motor status and warning bits" loading="lazy"></span><span class="vp-t">ebm-papst EC fan Modbus: D010 is 53264, speed out of 64000, and exception 04 without the password</span></a><a class="vp-g" href="/ebm-papst-ec-fan-modbus.html">Written guide</a></li>
+      <li class="vp-card" data-t="delta vfd-ms300 modbus: 00-20 is 0014h, 20 registers per read, and 2001h for the frequency"><a class="vp-a" href="https://youtu.be/xWDtBgCjEaM" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/xWDtBgCjEaM/mqdefault.jpg" width="320" height="180" alt="Delta VFD-MS300 dashboard in ModbusManager Pro: output and command frequency, current, status bits decoded, error code and communication parameters" loading="lazy"></span><span class="vp-t">Delta VFD-MS300 Modbus: 00-20 is 0014h, 20 registers per read, and 2001h for the frequency</span></a><a class="vp-g" href="/delta-vfd-ms300-modbus.html">Written guide</a></li>
+      <li class="vp-card" data-t="schneider altivar atv320 / atv630 modbus: address off, no minus one"><a class="vp-a" href="https://youtu.be/eiuRU07h_KQ" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/eiuRU07h_KQ/mqdefault.jpg" width="320" height="180" alt="Schneider Altivar ATV320 in ModbusManager Pro: port settings from 6001 as codes, the scanner at 12741 shown as 0x31C5 with ETA 0x0637 and 1376 rpm, and the drive faceplate dashboard" loading="lazy"></span><span class="vp-t">Schneider Altivar ATV320 / ATV630 Modbus: address OFF, no minus one</span></a><a class="vp-g" href="/schneider-altivar-atv320-atv630-modbus.html">Written guide</a></li>
+      <li class="vp-card" data-t="siemens sinamics g120 modbus rtu: 40110 is 109, and zsw1 bit by bit"><a class="vp-a" href="https://youtu.be/U8plSAf3fiY" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/U8plSAf3fiY/mqdefault.jpg" width="320" height="180" alt="Siemens SINAMICS G120 in ModbusManager Pro: ZSW1 0xE337 and the main actual value 13001 at address 109, the diagnostics from 40340 with 39.65 Hz, and the fan drive faceplate dashboard" loading="lazy"></span><span class="vp-t">Siemens SINAMICS G120 Modbus RTU: 40110 is 109, and ZSW1 bit by bit</span></a><a class="vp-g" href="/siemens-sinamics-g120-modbus.html">Written guide</a></li>
+      <li class="vp-card" data-t="abb acs880 modbus: the control word sequence, and why reads do not stop a 6681 trip"><a class="vp-a" href="https://youtu.be/qe-TGizZ9ME" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/qe-TGizZ9ME/mqdefault.jpg" width="320" height="180" alt="ABB ACS880 over Modbus RTU in ModbusManager Pro: ready and running from the status word bits, output frequency, motor current and the fault lamp on the dashboard" loading="lazy"></span><span class="vp-t">ABB ACS880 Modbus: the control word sequence, and why reads do not stop a 6681 trip</span></a><a class="vp-g" href="/abb-acs880-modbus.html">Written guide</a></li>
+      <li class="vp-card" data-t="abb ach580 modbus: reading parameters, and the low word comes first"><a class="vp-a" href="https://youtu.be/GX6HJyFf3io" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/GX6HJyFf3io/mqdefault.jpg" width="320" height="180" alt="ABB ACH580 over Modbus in ModbusManager Pro: the drive faceplate, status word bits, inputs with the start interlock, warning and fault codes, and frequency with current in one trend" loading="lazy"></span><span class="vp-t">ABB ACH580 Modbus: reading parameters, and the low word comes first</span></a><a class="vp-g" href="/abb-ach580-modbus.html">Written guide</a></li>
+      <li class="vp-card" data-t="ebm-papst ec fans modbus: d010 is 53264, and divide by 640, not 655.35"><a class="vp-a" href="https://youtu.be/GJMuOV9oV_Q" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/GJMuOV9oV_Q/mqdefault.jpg" width="320" height="180" alt="Sixteen ebm-papst EC fans in ModbusManager Pro: every fan with its speed, power and status, fan 3 faster than the rest" loading="lazy"></span><span class="vp-t">ebm-papst EC fans Modbus: D010 is 53264, and divide by 640, not 655.35</span></a><a class="vp-g" href="/modbus-hmi-ebm-papst.html">Written guide</a></li>
+      <li class="vp-card" data-t="yaskawa v1000 modbus (memobus): slave 31, fc06 refused, write with fc16"><a class="vp-a" href="https://youtu.be/TcElmCq6RfU" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/TcElmCq6RfU/mqdefault.jpg" width="320" height="180" alt="Yaskawa V1000 over MEMOBUS / Modbus RTU in ModbusManager Pro: slave 31, exception 1 for FC06, the run command and reference written with FC16, and the V1000 dashboard" loading="lazy"></span><span class="vp-t">Yaskawa V1000 Modbus (MEMOBUS): slave 31, FC06 refused, write with FC16</span></a><a class="vp-g" href="/yaskawa-v1000-modbus.html">Written guide</a></li>
+      <li class="vp-card" data-t="danfoss fc 102 modbus rtu: register 16130 is 16129, and bit 10"><a class="vp-a" href="https://youtu.be/VDgrZxGXbPM" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/VDgrZxGXbPM/mqdefault.jpg" width="320" height="180" alt="Danfoss VLT FC 102 over Modbus RTU in ModbusManager Pro: exception 2 at 16130, Base 1, output frequency 42.5 Hz, the status word 50200 bit by bit and the control word 047C hex" loading="lazy"></span><span class="vp-t">Danfoss FC 102 Modbus RTU: register 16130 is 16129, and bit 10</span></a><a class="vp-g" href="/danfoss-vlt-fc102-fc302-modbus.html">Written guide</a></li>
+      <li class="vp-card" data-t="abb acs580 on modbus rtu: fault 6681 and how to keep it running"><a class="vp-a" href="https://youtu.be/NTEPKFdQpTc" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/NTEPKFdQpTc/mqdefault.jpg" width="320" height="180" alt="ABB ACS580 on Modbus RTU: fault 6681 while the master keeps reading, the fault reset, and the faceplate holding the command" loading="lazy"></span><span class="vp-t">ABB ACS580 on Modbus RTU: fault 6681 and how to keep it running</span></a><a class="vp-g" href="/abb-acs580-modbus.html">Written guide</a></li>
+    </ul>
+  </section>
+  <section class="vp-sec" id="hvac">
+    <h2>Heat pumps and HVAC</h2>
+    <ul class="vp-grid">
+      <li class="vp-card" data-t="komfovent c6 modbus: register 1 = address 0, modes 1-4 and the 39366 alarm reset"><a class="vp-a" href="https://youtu.be/eSGFryLfibg" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/eSGFryLfibg/mqdefault.jpg" width="320" height="180" alt="Komfovent C6 over Modbus TCP in ModbusManager Pro: ON/OFF and the current mode at addresses 0 and 4, FC04 refused, the monitoring block with the 32-bit supply flow, mode 6 refused, the alarm reset 39366, and the free workspace dashboard of the air handling unit" loading="lazy"></span><span class="vp-t">Komfovent C6 Modbus: register 1 = address 0, modes 1-4 and the 39366 alarm reset</span></a><a class="vp-g" href="/komfovent-c6-modbus.html">Written guide</a></li>
+      <li class="vp-card" data-t="daikin ekmbdxb modbus: 30001 = address 0, 64 groups and the copy rule"><a class="vp-a" href="https://youtu.be/BilRxkgWUDs" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/BilRxkgWUDs/mqdefault.jpg" width="320" height="180" alt="Daikin EKMBDXB7V1 over Modbus RTU in ModbusManager Pro: interface status 30001 at address 0, the 1-00 and 2-00 status blocks, a 33-register read refused, and the free workspace dashboard with three indoor faceplates" loading="lazy"></span><span class="vp-t">Daikin EKMBDXB Modbus: 30001 = address 0, 64 groups and the copy rule</span></a><a class="vp-g" href="/daikin-ekmbdxb-modbus.html">Written guide</a></li>
+      <li class="vp-card" data-t="carel pco modbus: a, i and d variables, and the integer threshold"><a class="vp-a" href="https://youtu.be/ExQQ9mofO-w" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/ExQQ9mofO-w/mqdefault.jpg" width="320" height="180" alt="Carel pCO chiller over Modbus RTU in ModbusManager Pro: coil D1 unit on, A11 cooling set point 7.0 degrees as register 11, I12 unit status at register 140, and the chiller dashboard with water out and return" loading="lazy"></span><span class="vp-t">Carel pCO Modbus: A, I and D variables, and the integer threshold</span></a><a class="vp-g" href="/carel-pco-modbus.html">Written guide</a></li>
+      <li class="vp-card" data-t="nibe s1255 modbus tcp: 65497 is -3.9 degrees, 20 registers max"><a class="vp-a" href="https://youtu.be/xJNClKo9ZLU" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/xJNClKo9ZLU/mqdefault.jpg" width="320" height="180" alt="NIBE S1255 heat pump over Modbus TCP in ModbusManager Pro: the outdoor temperature BT1 read as 65497 and as -3.9 degrees with Signed, degree minutes -526 with Swap, and the heat pump dashboard" loading="lazy"></span><span class="vp-t">NIBE S1255 Modbus TCP: 65497 is -3.9 degrees, 20 registers max</span></a><a class="vp-g" href="/nibe-s-series-modbus.html">Written guide</a></li>
+      <li class="vp-card" data-t="grundfos magna3 cim 200 modbus: why the pump ignores your setpoint"><a class="vp-a" href="https://youtu.be/5zkIQvW26Vo" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/5zkIQvW26Vo/mqdefault.jpg" width="320" height="180" alt="Grundfos MAGNA3 with CIM 200 over Modbus RTU in ModbusManager Pro: the pump symbol with speed and power, who has control, the setpoint, liquid temperature, and flow and head over time" loading="lazy"></span><span class="vp-t">Grundfos MAGNA3 CIM 200 Modbus: why the pump ignores your setpoint</span></a><a class="vp-g" href="/grundfos-magna3-cim-modbus.html">Written guide</a></li>
+      <li class="vp-card" data-t="coolmasternet vrf modbus: address 80, va x 16, and 65535 for a lost unit"><a class="vp-a" href="https://youtu.be/KbknI9OOltI" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/KbknI9OOltI/mqdefault.jpg" width="320" height="180" alt="CoolMasterNet VRF gateway in ModbusManager Pro: every indoor unit with its mode, fan, setpoint and room, its malfunction code, the offline one marked, and the room temperatures over time" loading="lazy"></span><span class="vp-t">CoolMasterNet VRF Modbus: address 80, VA x 16, and 65535 for a lost unit</span></a><a class="vp-g" href="/coolmaster-vrf-modbus.html">Written guide</a></li>
+    </ul>
+  </section>
+  <section class="vp-sec" id="plc">
+    <h2>Controllers and PLCs</h2>
+    <ul class="vp-grid">
+      <li class="vp-card" data-t="smartgen hgm6120nc modbus: running hours split in decimal, and remote start over fc05"><a class="vp-a" href="https://youtu.be/xZrwmYxka1c" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/xZrwmYxka1c/mqdefault.jpg" width="320" height="180" alt="SmartGen HGM6120NC genset dashboard in ModbusManager Pro: generator and transfer switch, mode, genset status, engine values, run hours and the power trend" loading="lazy"></span><span class="vp-t">SmartGen HGM6120NC Modbus: running hours split in decimal, and remote start over FC05</span></a><a class="vp-g" href="/smartgen-hgm6100-modbus.html">Written guide</a></li>
+      <li class="vp-card" data-t="deep sea dse7320 modbus (gencomm): page x 256, and 65535 is no value"><a class="vp-a" href="https://youtu.be/0ohR-mVMJSY" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/0ohR-mVMJSY/mqdefault.jpg" width="320" height="180" alt="Deep Sea DSE7320 over Modbus RTU in ModbusManager Pro: control mode 772 = Auto, oil pressure, battery 27.4 V and 1499 rpm from page 4, the mains currents at 65535, and the generator and transfer switch dashboard" loading="lazy"></span><span class="vp-t">Deep Sea DSE7320 Modbus (GenComm): page x 256, and 65535 is no value</span></a><a class="vp-g" href="/deepsea-dse7320-modbus.html">Written guide</a></li>
+      <li class="vp-card" data-t="danfoss ak-cc 350 modbus rtu: pnu minus one, and 65516 is -7.8 °c"><a class="vp-a" href="https://youtu.be/okYtxn5ZrDs" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/okYtxn5ZrDs/mqdefault.jpg" width="320" height="180" alt="Danfoss AK-CC 350 over Modbus RTU in ModbusManager Pro: air temperature u17 at address 2531, the evaporator register 65516 read as signed -7.8 degrees, and the display case dashboard with relays, state and alarms" loading="lazy"></span><span class="vp-t">Danfoss AK-CC 350 Modbus RTU: PNU minus one, and 65516 is -7.8 °C</span></a><a class="vp-g" href="/danfoss-ak-cc-350-modbus.html">Written guide</a></li>
+      <li class="vp-card" data-t="woodward easygen-3000 modbus: 450001 is 50000, data protocol 5010"><a class="vp-a" href="https://youtu.be/5gwCODbAY8w" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/5gwCODbAY8w/mqdefault.jpg" width="320" height="180" alt="Woodward easYgen-3000 over Modbus in ModbusManager Pro: data protocol 5010 read from address 50000, generator frequency 49.98 Hz, state 13211 emergency run, and the genset dashboard with breakers and engine values" loading="lazy"></span><span class="vp-t">Woodward easYgen-3000 Modbus: 450001 is 50000, data protocol 5010</span></a><a class="vp-g" href="/woodward-easygen-3000-modbus.html">Written guide</a></li>
+      <li class="vp-card" data-t="siemens s7 put/get from a pc: allow it, and no optimized dbs"><a class="vp-a" href="https://youtu.be/f6xVS2XuYn0" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/f6xVS2XuYn0/mqdefault.jpg" width="320" height="180" alt="ModbusManager Pro reading a Siemens S7 PLC over PUT/GET: the PLC added at rack 0 slot 1, a test read of DB1,REAL0 returning 21.502443, and the supply temperature loop on a dashboard" loading="lazy"></span><span class="vp-t">Siemens S7 PUT/GET from a PC: allow it, and no optimized DBs</span></a><a class="vp-g" href="/siemens-s7-put-get.html">Written guide</a></li>
+      <li class="vp-card" data-t="deep sea dse8610 mkii modbus: the bus, ffff for no mains, and function 16 only"><a class="vp-a" href="https://youtu.be/wn4Lavi5uXY" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/wn4Lavi5uXY/mqdefault.jpg" width="320" height="180" alt="Deep Sea DSE8610 MKII in ModbusManager Pro: the set, the bus load, the engine values and the named alarms as words on the dashboard" loading="lazy"></span><span class="vp-t">Deep Sea DSE8610 MKII Modbus: the bus, FFFF for no mains, and function 16 only</span></a><a class="vp-g" href="/deepsea-dse8610-modbus.html">Written guide</a></li>
+      <li class="vp-card" data-t="omron e5cc modbus: exception 04 on a write, and where the decimal point is"><a class="vp-a" href="https://youtu.be/L8yxE3Q1hsw" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/L8yxE3Q1hsw/mqdefault.jpg" width="320" height="180" alt="Omron E5CC over Modbus RTU in ModbusManager Pro: a PID faceplate with the process value climbing to the new set point, the heating output, RUN or STOP and the alarm" loading="lazy"></span><span class="vp-t">Omron E5CC Modbus: exception 04 on a write, and where the decimal point is</span></a><a class="vp-g" href="/omron-e5cc-modbus.html">Written guide</a></li>
+      <li class="vp-card" data-t="danfoss erc 214 modbus: the pnu minus one, and a float that is one register"><a class="vp-a" href="https://youtu.be/6SJQC8vhI7E" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/6SJQC8vhI7E/mqdefault.jpg" width="320" height="180" alt="Danfoss ERC 214 in ModbusManager Pro: the cold room with air and evaporator temperatures, the compressor, defrost, fan and alarm relays, the controller status and a trend" loading="lazy"></span><span class="vp-t">Danfoss ERC 214 Modbus: the PNU minus one, and a Float that is one register</span></a><a class="vp-g" href="/danfoss-erc-21x-modbus.html">Written guide</a></li>
+    </ul>
+  </section>
+  <section class="vp-sec" id="bac">
+    <h2>Using BACManager (BACnet)</h2>
+    <ul class="vp-grid">
+      <li class="vp-card" data-t="bacnet ede export: a device&#39;s object list to an ede 2.3 file in one click"><a class="vp-a" href="https://youtu.be/GjtKhG4yYSI" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/GjtKhG4yYSI/mqdefault.jpg" width="320" height="180" alt="BACnet EDE export in BACManager: the simulated air handler AHU-1 is discovered, the EDE button exports its 16 objects, the real AHU-1_EDE.csv is shown with its header block, the five mandatory columns, settable and unit codes, then the plain CSV export and the Gap setting for a slow device" loading="lazy"></span><span class="vp-t">BACnet EDE export: a device&#39;s object list to an EDE 2.3 file in one click</span></a><a class="vp-g" href="https://bacmanager.com/bacnet-ede-export.html">Written guide</a></li>
+      <li class="vp-card" data-t="bacnet cov subscriptions: live values without polling, lifetime, renewal and cov increment"><a class="vp-a" href="https://youtu.be/HErlgmnD0es" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/HErlgmnD0es/mqdefault.jpg" width="320" height="180" alt="BACnet COV subscriptions in BACManager: with Poll off three objects of the simulated controller AHU-1 are subscribed with the antenna icon, each change arrives as a COV notification in the activity log, a tag follows between its polls, the Traffic view shows SubscribeCOV and the notifications, cov-increment is written, and the subscriptions come back after reopening" loading="lazy"></span><span class="vp-t">BACnet COV subscriptions: live values without polling, lifetime, renewal and COV increment</span></a><a class="vp-g" href="https://bacmanager.com/bacnet-cov-subscription.html">Written guide</a></li>
+      <li class="vp-card" data-t="bacnet to modbus gateway: both directions from one pc"><a class="vp-a" href="https://youtu.be/aV0a3EWsDfU" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/aV0a3EWsDfU/mqdefault.jpg" width="320" height="180" alt="BACManager gateway running: a Modbus TCP energy meter and the BACnet rooftop unit RTU-12 as sources, five mapping rows with their directions and live values in volts, kilowatts and degrees Fahrenheit" loading="lazy"></span><span class="vp-t">BACnet to Modbus gateway: both directions from one PC</span></a><a class="vp-g" href="https://bacmanager.com/bacnet-modbus-gateway.html">Written guide</a></li>
+      <li class="vp-card" data-t="bacnet ms/tp on rs-485: a duplicate mac breaks the token ring"><a class="vp-a" href="https://youtu.be/lLi6eWBjwog" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/lLi6eWBjwog/mqdefault.jpg" width="320" height="180" alt="BACManager MS/TP bus view at 38400 baud with MAC 1: this PC and FCU-12 with their token and frame counts, the token round time, bad-CRC frames, and the list of frames between the two stations" loading="lazy"></span><span class="vp-t">BACnet MS/TP on RS-485: a duplicate MAC breaks the token ring</span></a><a class="vp-g" href="https://bacmanager.com/bacnet-mstp-rs485.html">Written guide</a></li>
+      <li class="vp-card" data-t="bacnet bbmd and foreign device: discover across a router"><a class="vp-a" href="https://youtu.be/dRRzVt-flp4" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/dRRzVt-flp4/mqdefault.jpg" width="320" height="180" alt="BACManager after registering as a foreign device with a BBMD, TTL 300 and registered: Discover has found AHU-9 in building B, device 7400, with its supply and return air temperatures, setpoint and fan status" loading="lazy"></span><span class="vp-t">BACnet BBMD and foreign device: Discover across a router</span></a><a class="vp-g" href="https://bacmanager.com/bacnet-bbmd-foreign-device.html">Written guide</a></li>
+      <li class="vp-card" data-t="basrouter bacnet/ip to ms/tp: one who-is finds the whole trunk"><a class="vp-a" href="https://youtu.be/gLLksuEZVS8" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/gLLksuEZVS8/mqdefault.jpg" width="320" height="180" alt="BACManager dashboard of a BASrouter plant: a drive, a valve and a boiler on MS/TP behind one router, written from BACnet/IP" loading="lazy"></span><span class="vp-t">BASrouter BACnet/IP to MS/TP: one Who-Is finds the whole trunk</span></a><a class="vp-g" href="https://bacmanager.com/basrouter-bacnet-router.html">Written guide</a></li>
+      <li class="vp-card" data-t="bacnet to mqtt and home assistant: discovery, write back, offline"><a class="vp-a" href="https://youtu.be/FJOlI2sasUk" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/FJOlI2sasUk/mqdefault.jpg" width="320" height="180" alt="BACManager gateway rows from an air handler on BACnet/IP to MQTT topics with Home Assistant discovery, and a setpoint written back from MQTT" loading="lazy"></span><span class="vp-t">BACnet to MQTT and Home Assistant: discovery, write back, offline</span></a><a class="vp-g" href="https://bacmanager.com/bacnet-to-mqtt-home-assistant.html">Written guide</a></li>
+      <li class="vp-card" data-t="bacnet traffic analyzer: why did that read fail? no wireshark"><a class="vp-a" href="https://youtu.be/RCOptFcqzyY" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/RCOptFcqzyY/mqdefault.jpg" width="320" height="180" alt="BACManager Traffic view: Who-Is and I-Am, ReadPropertyMultiple with its milliseconds, reject-unrecognized-service errors by name, and the MS/TP bus view with the token" loading="lazy"></span><span class="vp-t">BACnet traffic analyzer: why did that read fail? No Wireshark</span></a><a class="vp-g" href="https://bacmanager.com/bacnet-traffic-analyzer.html">Written guide</a></li>
+      <li class="vp-card" data-t="bacnet/sc (secure connect): certificates, hub, failover, read"><a class="vp-a" href="https://youtu.be/xpTGx_9LjFU" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/xpTGx_9LjFU/mqdefault.jpg" width="320" height="180" alt="BACManager on BACnet/SC: the certificate store with this computer's certificate and the site CA, connected to the primary hub, then moved to the failover hub" loading="lazy"></span><span class="vp-t">BACnet/SC (Secure Connect): certificates, hub, failover, read</span></a><a class="vp-g" href="https://bacmanager.com/bacnet-sc-secure-connect.html">Written guide</a></li>
+      <li class="vp-card" data-t="bacnet schedules and holiday calendar: edit them in the controller"><a class="vp-a" href="https://youtu.be/T3aIjo9fBtI" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/T3aIjo9fBtI/mqdefault.jpg" width="320" height="180" alt="BACManager schedule editor: the weekly schedule of an air handler fan with On and Off times, Monday copied to Tuesday to Friday, and the Holidays calendar" loading="lazy"></span><span class="vp-t">BACnet schedules and holiday calendar: edit them in the controller</span></a><a class="vp-g" href="https://bacmanager.com/bacnet-schedule-editor.html">Written guide</a></li>
+      <li class="vp-card" data-t="bacnet device alarms: read and acknowledge them in the controller"><a class="vp-a" href="https://youtu.be/XtbeP1ZCrks" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/XtbeP1ZCrks/mqdefault.jpg" width="320" height="180" alt="BACManager active alarms from a BACnet controller: a critical supply air temperature alarm at priority 40 and a filter warning at priority 160, each with an Ack button" loading="lazy"></span><span class="vp-t">BACnet device alarms: read and acknowledge them in the controller</span></a><a class="vp-g" href="https://bacmanager.com/bacnet-alarms.html">Written guide</a></li>
+      <li class="vp-card" data-t="bacnet priority array: who holds the point, and how to release it"><a class="vp-a" href="https://youtu.be/ZsF_ssfM5Rk" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/ZsF_ssfM5Rk/mqdefault.jpg" width="320" height="180" alt="BACManager priority overview: 21 commandable points of a building controller with who holds each one, three of them held at priority 8 with a release button" loading="lazy"></span><span class="vp-t">BACnet priority array: who holds the point, and how to release it</span></a><a class="vp-g" href="https://bacmanager.com/bacnet-priority-array.html">Written guide</a></li>
+      <li class="vp-card" data-t="bacmanager: read a bacnet trend log the controller already kept"><a class="vp-a" href="https://youtu.be/qtEnMGiOQ2s" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/qtEnMGiOQ2s/mqdefault.jpg" width="320" height="180" alt="BACnet Trend Log in BACManager: the log a controller kept, read with ReadRange, charted and kept in History" loading="lazy"></span><span class="vp-t">BACManager: read a BACnet Trend Log the controller already kept</span></a><a class="vp-g" href="https://bacmanager.com/bacnet-trend-log.html">Written guide</a></li>
+    </ul>
+  </section>
+  <section class="vp-sec" id="bacdev">
+    <h2>BACnet devices</h2>
+    <ul class="vp-grid">
+      <li class="vp-card" data-t="honeywell tb3026b on bacnet ms/tp: device 9999, 480-byte apdu, oe outputs, bv-40 priority"><a class="vp-a" href="https://youtu.be/0SONQ834OlQ" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/0SONQ834OlQ/mqdefault.jpg" width="320" height="180" alt="BACManager dashboard of Honeywell TB3026B fan-coil thermostats on BACnet MS/TP behind a router: two rooms, BV-40 priorities, a factory-new unit with BV-2 and valve stroke time" loading="lazy"></span><span class="vp-t">Honeywell TB3026B on BACnet MS/TP: device 9999, 480-byte APDU, OE outputs, BV-40 priority</span></a><a class="vp-g" href="https://bacmanager.com/honeywell-tb3026b-bacnet.html">Written guide</a></li>
+      <li class="vp-card" data-t="komfovent c6 on bacnet: device id 60, positive integer value flows, mode 2-5, reset 39366"><a class="vp-a" href="https://youtu.be/_Oqaw71YISE" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/_Oqaw71YISE/mqdefault.jpg" width="320" height="180" alt="BACManager dashboard of a Komfovent C6 air handling unit over BACnet/IP: supply and extract fans, temperatures, mode, Normal setpoint and flow, alarm reset" loading="lazy"></span><span class="vp-t">Komfovent C6 on BACnet: device ID 60, Positive Integer Value flows, mode 2-5, reset 39366</span></a><a class="vp-g" href="https://bacmanager.com/komfovent-c6-bacnet.html">Written guide</a></li>
+      <li class="vp-card" data-t="samsung dvm s on bacnet: one device per indoor unit, device id from the address (dms 2.5)"><a class="vp-a" href="https://youtu.be/bE7M5XquG9s" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/bE7M5XquG9s/mqdefault.jpg" width="320" height="180" alt="BACManager dashboard of three Samsung DVM S indoor units through the DMS 2.5 BACnet Gateway: room temperature, set temperature, mode, fan, error code and energy" loading="lazy"></span><span class="vp-t">Samsung DVM S on BACnet: one device per indoor unit, Device ID from the address (DMS 2.5)</span></a><a class="vp-g" href="https://bacmanager.com/samsung-dms-bacnet.html">Written guide</a></li>
+      <li class="vp-card" data-t="lg multi v bacnet: instance = address × 256 + point, and heat is mode 5"><a class="vp-a" href="https://youtu.be/TgQnCBXF0Zg" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/TgQnCBXF0Zg/mqdefault.jpg" width="320" height="180" alt="BACManager dashboard of LG Multi V indoor units through the ACP BACnet gateway: room temperature, setpoint, mode, fan, lock and error code" loading="lazy"></span><span class="vp-t">LG Multi V BACnet: instance = address × 256 + point, and Heat is mode 5</span></a><a class="vp-g" href="https://bacmanager.com/lg-multi-v-bacnet.html">Written guide</a></li>
+      <li class="vp-card" data-t="viessmann vitocrossal bacnet: write mv-1 = 3, and keep writing it"><a class="vp-a" href="https://youtu.be/u_VRrEs3W58" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/u_VRrEs3W58/mqdefault.jpg" width="320" height="180" alt="BACManager dashboard of a Viessmann Vitocrossal 200 CI2: temperatures, burner modulation, both burners, circuits and the three BMS writes" loading="lazy"></span><span class="vp-t">Viessmann Vitocrossal BACnet: write MV-1 = 3, and keep writing it</span></a><a class="vp-g" href="https://bacmanager.com/viessmann-vitocrossal-200-bacnet.html">Written guide</a></li>
+      <li class="vp-card" data-t="veris e51 bacnet: av1 always reads 0, and kvarh that says kwh"><a class="vp-a" href="https://youtu.be/A2pFBgO_9CY" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/A2pFBgO_9CY/mqdefault.jpg" width="320" height="180" alt="BACManager dashboard of a Veris E51H2 meter: voltage, current and power per phase, demand, energy, CT size and the alarm bitmap" loading="lazy"></span><span class="vp-t">Veris E51 BACnet: AV1 always reads 0, and kvarh that says kWh</span></a><a class="vp-g" href="https://bacmanager.com/veris-e51-bacnet.html">Written guide</a></li>
+      <li class="vp-card" data-t="schneider se8300 bacnet: write relinquish_default, not present_value"><a class="vp-a" href="https://youtu.be/Go94SlfP9U4" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/Go94SlfP9U4/mqdefault.jpg" width="320" height="180" alt="BACManager dashboard of a Schneider SE8300 room controller on a fan coil: room, setpoints, occupancy, fan outputs and the AV40 priority array" loading="lazy"></span><span class="vp-t">Schneider SE8300 BACnet: write Relinquish_Default, not Present_Value</span></a><a class="vp-g" href="https://bacmanager.com/schneider-se8000-bacnet.html">Written guide</a></li>
+      <li class="vp-card" data-t="aerco benchmark bacnet: two settings before the bms setpoint counts"><a class="vp-a" href="https://youtu.be/MEIonHXhuWo" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/MEIonHXhuWo/mqdefault.jpg" width="320" height="180" alt="BACManager dashboard of an AERCO Benchmark 3000 boiler: temperatures, valve position, flame, unit status and the four BMS writes" loading="lazy"></span><span class="vp-t">AERCO Benchmark BACnet: two settings before the BMS setpoint counts</span></a><a class="vp-g" href="https://bacmanager.com/aerco-benchmark-bacnet.html">Written guide</a></li>
+      <li class="vp-card" data-t="trane symbio 700 bacnet: why the rtu ignores the bas setpoint"><a class="vp-a" href="https://youtu.be/ktpgbx6g6BY" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/ktpgbx6g6BY/mqdefault.jpg" width="320" height="180" alt="BACManager dashboard of a Trane Precedent rooftop unit with Symbio 700: filter, DX coil and supply fan, two compressors, capacity, space temperature and active setpoint, and BAS commands at priority 8" loading="lazy"></span><span class="vp-t">Trane Symbio 700 BACnet: why the RTU ignores the BAS setpoint</span></a><a class="vp-g" href="https://bacmanager.com/trane-symbio-700-bacnet.html">Written guide</a></li>
+      <li class="vp-card" data-t="abb ach580 bacnet: why the drive trips on 6681 efb comm loss"><a class="vp-a" href="https://youtu.be/ug-ugPrEPwE" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/ug-ugPrEPwE/mqdefault.jpg" width="320" height="180" alt="BACManager dashboard of an ABB ACH580 running an AHU supply fan: output frequency, motor speed, current and power, run status, and the BMS commands Run and Input Reference at 80 percent with Fault reset" loading="lazy"></span><span class="vp-t">ABB ACH580 BACnet: why the drive trips on 6681 EFB comm loss</span></a><a class="vp-g" href="https://bacmanager.com/abb-ach580-bacnet.html">Written guide</a></li>
+      <li class="vp-card" data-t="daikin microtech iii bacnet: why the chiller setpoint does not stick"><a class="vp-a" href="https://youtu.be/M-Qmd2WoRls" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/M-Qmd2WoRls/mqdefault.jpg" width="320" height="180" alt="BACManager dashboard of a Daikin MicroTech III chiller: evaporator and condenser water circuits with pumps, compressor capacity at 80 percent, network commands at priority 8 and a cool setpoint of 42 °F" loading="lazy"></span><span class="vp-t">Daikin MicroTech III BACnet: why the chiller setpoint does not stick</span></a><a class="vp-g" href="https://bacmanager.com/daikin-microtech-iii-bacnet.html">Written guide</a></li>
+      <li class="vp-card" data-t="lennox core bacnet: write it again within five minutes"><a class="vp-a" href="https://youtu.be/zJMkEg7cois" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/zJMkEg7cois/mqdefault.jpg" width="320" height="180" alt="BACManager dashboard of a Lennox rooftop unit with the CORE controller in mode of operation Backup: space temperature, setpoint in force, occupancy, and network commands with the cooling occupied setpoint at 73" loading="lazy"></span><span class="vp-t">Lennox CORE BACnet: write it again within five minutes</span></a><a class="vp-g" href="https://bacmanager.com/lennox-core-bacnet.html">Written guide</a></li>
+      <li class="vp-card" data-t="siemens g120p bacnet: why start alone does not run the fan"><a class="vp-a" href="https://youtu.be/m7hC8rf5_2o" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/m7hC8rf5_2o/mqdefault.jpg" width="320" height="180" alt="BACManager dashboard of a Siemens SINAMICS G120P running a supply fan: the drive faceplate with frequency, speed and setpoint in percent, current and power, and the control-word bits override, OFF2, OFF3 and enable" loading="lazy"></span><span class="vp-t">Siemens G120P BACnet: why Start alone does not run the fan</span></a><a class="vp-g" href="https://bacmanager.com/siemens-g120p-bacnet.html">Written guide</a></li>
+      <li class="vp-card" data-t="belimo energy valve bacnet: why the valve ignores sprel, and the bus watchdog"><a class="vp-a" href="https://youtu.be/6M-gVIyGBkA" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/6M-gVIyGBkA/mqdefault.jpg" width="320" height="180" alt="BACManager dashboard of a Belimo Energy Valve on a chilled-water coil: flow, position, setpoint source, control mode and the bus watchdog" loading="lazy"></span><span class="vp-t">Belimo Energy Valve BACnet: why the valve ignores SpRel, and the bus watchdog</span></a><a class="vp-g" href="https://bacmanager.com/belimo-energy-valve-bacnet.html">Written guide</a></li>
+      <li class="vp-card" data-t="carrier 30rc chiller bacnet: write _wr, read _rd, and why it ignores the bms"><a class="vp-a" href="https://youtu.be/PJeK8cyx2PE" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/PJeK8cyx2PE/mqdefault.jpg" width="320" height="180" alt="BACManager dashboard of a Carrier 30RC chiller: network commands, setpoints, both refrigerant circuits, the leaving water and the alarm" loading="lazy"></span><span class="vp-t">Carrier 30RC chiller BACnet: write _wr, read _rd, and why it ignores the BMS</span></a><a class="vp-g" href="https://bacmanager.com/carrier-30rc-bacnet.html">Written guide</a></li>
+      <li class="vp-card" data-t="mitsubishi ae-200 bacnet: the instance number rule, and setup vs state"><a class="vp-a" href="https://youtu.be/sUp3S39ZiJU" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/sUp3S39ZiJU/mqdefault.jpg" width="320" height="180" alt="BACManager dashboard of a Mitsubishi AE-200 with three groups of indoor units: on/off, set points, modes and room temperatures" loading="lazy"></span><span class="vp-t">Mitsubishi AE-200 BACnet: the instance number rule, and Setup vs State</span></a><a class="vp-g" href="https://bacmanager.com/mitsubishi-ae200-bacnet.html">Written guide</a></li>
+      <li class="vp-card" data-t="daikin itm bacnet: a router with a device per indoor unit, and no on/off object"><a class="vp-a" href="https://youtu.be/iQw9a1ZO1Sg" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/iQw9a1ZO1Sg/mqdefault.jpg" width="320" height="180" alt="BACManager dashboard of a Daikin iTM with three rooms and the System Control device: occupancy mode, set points and room temperatures" loading="lazy"></span><span class="vp-t">Daikin iTM BACnet: a router with a device per indoor unit, and no on/off object</span></a><a class="vp-g" href="https://bacmanager.com/daikin-itm-bacnet.html">Written guide</a></li>
+      <li class="vp-card" data-t="swegon gold bacnet: device id 0, write 793 but read 592"><a class="vp-a" href="https://youtu.be/nSIRetiNkUE" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/nSIRetiNkUE/mqdefault.jpg" width="320" height="180" alt="BACManager dashboard of a Swegon GOLD air handler with its fans, heat recovery wheel, filters, operation level and supply air set point" loading="lazy"></span><span class="vp-t">Swegon GOLD BACnet: device ID 0, write 793 but read 592</span></a><a class="vp-g" href="https://bacmanager.com/swegon-gold-bacnet.html">Written guide</a></li>
+      <li class="vp-card" data-t="kmc conquest vav bacnet: which setpoint to write, and which one is in force"><a class="vp-a" href="https://youtu.be/ua1PbJmQSls" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/ua1PbJmQSls/mqdefault.jpg" width="320" height="180" alt="BACManager dashboard of a KMC Conquest VAV box: the room, the damper and airflow, occupancy and the setpoints a BMS writes" loading="lazy"></span><span class="vp-t">KMC Conquest VAV BACnet: which setpoint to write, and which one is in force</span></a><a class="vp-g" href="https://bacmanager.com/kmc-conquest-vav-bacnet.html">Written guide</a></li>
+      <li class="vp-card" data-t="lochinvar crest bacnet: why the boiler ignores av 2, and the bas timer"><a class="vp-a" href="https://youtu.be/qG2HKFE37Ik" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/qG2HKFE37Ik/mqdefault.jpg" width="320" height="180" alt="BACManager dashboard of a Lochinvar Crest boiler: firing rate, temperatures, pumps and the three BMS writes" loading="lazy"></span><span class="vp-t">Lochinvar Crest BACnet: why the boiler ignores AV 2, and the BAS timer</span></a><a class="vp-g" href="https://bacmanager.com/lochinvar-crest-bacnet.html">Written guide</a></li>
+      <li class="vp-card" data-t="vertiv liebert icom bacnet: data ids as names, and null does not release"><a class="vp-a" href="https://youtu.be/lskPJVT2eyE" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/lskPJVT2eyE/mqdefault.jpg" width="320" height="180" alt="BACManager dashboard of a Vertiv Liebert DS with iCOM: the unit, its compressors, the room and rack inlet, and the three set points" loading="lazy"></span><span class="vp-t">Vertiv Liebert iCOM BACnet: data IDs as names, and NULL does not release</span></a><a class="vp-g" href="https://bacmanager.com/liebert-icom-bacnet.html">Written guide</a></li>
+      <li class="vp-card" data-t="accuenergy acuvim ii bacnet: setting s38, read only, and poll it"><a class="vp-a" href="https://youtu.be/kACKxEHHmws" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/kACKxEHHmws/mqdefault.jpg" width="320" height="180" alt="BACManager dashboard of an Accuenergy Acuvim II: three phases with volts, amps, power and power factor, the total power, neutral current and unbalance" loading="lazy"></span><span class="vp-t">Accuenergy Acuvim II BACnet: setting S38, read only, and poll it</span></a><a class="vp-g" href="https://bacmanager.com/acuvim-ii-bacnet.html">Written guide</a></li>
+      <li class="vp-card" data-t="aaon vccx2 bacnet: no priority array, and an override stays until auto"><a class="vp-a" href="https://youtu.be/3_F-R_J8cXQ" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/3_F-R_J8cXQ/mqdefault.jpg" width="320" height="180" alt="BACManager dashboard of an AAON rooftop unit with VCCX2: the air path, both compressors, the setpoints and the overrides a BMS uses" loading="lazy"></span><span class="vp-t">AAON VCCX2 BACnet: no priority array, and an override stays until Auto</span></a><a class="vp-g" href="https://bacmanager.com/aaon-vccx2-bacnet.html">Written guide</a></li>
+      <li class="vp-card" data-t="grundfos magna3 cim 300 bacnet: the write order that keeps the pump running"><a class="vp-a" href="https://youtu.be/yInnUxdna0c" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/yInnUxdna0c/mqdefault.jpg" width="320" height="180" alt="BACManager dashboard of a Grundfos MAGNA3 with CIM 300: the pump, its values, the control source and the writes in the order the profile asks for" loading="lazy"></span><span class="vp-t">Grundfos MAGNA3 CIM 300 BACnet: the write order that keeps the pump running</span></a><a class="vp-g" href="https://bacmanager.com/grundfos-cim-bacnet.html">Written guide</a></li>
+      <li class="vp-card" data-t="wilo-stratos maxo bacnet: the bus command timer, set or local"><a class="vp-a" href="https://youtu.be/bmkKavh3M9o" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/bmkKavh3M9o/mqdefault.jpg" width="320" height="180" alt="BACManager dashboard of a Wilo-Stratos MAXO pump: the pump, its values, the control function, the duty point and the bus command timer" loading="lazy"></span><span class="vp-t">Wilo-Stratos MAXO BACnet: the bus command timer, SET or local</span></a><a class="vp-g" href="https://bacmanager.com/wilo-cif-bacnet.html">Written guide</a></li>
+      <li class="vp-card" data-t="schneider atv630 bacnet: start accepted and the pump stays still"><a class="vp-a" href="https://youtu.be/N8gdHqwud7k" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/N8gdHqwud7k/mqdefault.jpg" width="320" height="180" alt="BACManager dashboard of a Schneider ATV630 on a chilled-water pump: the pump, frequency, speed, current, power and the BMS commands" loading="lazy"></span><span class="vp-t">Schneider ATV630 BACnet: Start accepted and the pump stays still</span></a><a class="vp-g" href="https://bacmanager.com/schneider-atv600-bacnet.html">Written guide</a></li>
+      <li class="vp-card" data-t="danfoss fc 102 bacnet: terminal 27, bus control, and the 8-03 timeout"><a class="vp-a" href="https://youtu.be/kCkEh4dhyyE" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/kCkEh4dhyyE/mqdefault.jpg" width="320" height="180" alt="BACManager dashboard of a Danfoss FC 102 on a supply fan: a drive faceplate, the fan, frequency, speed, current and the protection points" loading="lazy"></span><span class="vp-t">Danfoss FC 102 BACnet: terminal 27, bus control, and the 8-03 timeout</span></a><a class="vp-g" href="https://bacmanager.com/danfoss-fc102-bacnet.html">Written guide</a></li>
+      <li class="vp-card" data-t="systemair access bacnet: unit code 95, and a service stop alarm"><a class="vp-a" href="https://youtu.be/zwHPNs63-IA" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/zwHPNs63-IA/mqdefault.jpg" width="320" height="180" alt="BACManager dashboard of a Systemair Geniox air handler: the unit, both fans, the heat exchanger and the commands at priority 8" loading="lazy"></span><span class="vp-t">Systemair Access BACnet: unit code 95, and a service stop alarm</span></a><a class="vp-g" href="https://bacmanager.com/systemair-access-bacnet.html">Written guide</a></li>
+      <li class="vp-card" data-t="york ylaa chiller bacnet: local ignores the bms, and the operational codes"><a class="vp-a" href="https://youtu.be/J4tqDxVGoeU" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/J4tqDxVGoeU/mqdefault.jpg" width="320" height="180" alt="BACManager dashboard of a York YLAA chiller: both refrigerant systems, their operational codes, the setpoint and the BMS commands" loading="lazy"></span><span class="vp-t">York YLAA chiller BACnet: LOCAL ignores the BMS, and the operational codes</span></a><a class="vp-g" href="https://bacmanager.com/york-ylaa-bacnet.html">Written guide</a></li>
+      <li class="vp-card" data-t="yaskawa hv600 bacnet: run from the network, and ce does not stop the fan"><a class="vp-a" href="https://youtu.be/q-k9fHu0DNw" target="_blank" rel="noopener"><span class="vp-th"><img src="https://i.ytimg.com/vi/q-k9fHu0DNw/mqdefault.jpg" width="320" height="180" alt="BACManager dashboard of a Yaskawa HV600 on an exhaust fan: a drive faceplate, the fan, ramps, status bits and the communication error" loading="lazy"></span><span class="vp-t">Yaskawa HV600 BACnet: run from the network, and CE does not stop the fan</span></a><a class="vp-g" href="https://bacmanager.com/yaskawa-hv600-bacnet.html">Written guide</a></li>
+    </ul>
+  </section>
+  <p class="vp-none" id="vpNone" hidden>No video for that yet. The <a href="/search.html">site search</a> also covers the written guides.</p>
+</main>
+<script>
+document.getElementById('vpFind').addEventListener('input', function () {
+  var q = this.value.trim().toLowerCase().split(/\s+/), any = false;
+  document.querySelectorAll('.vp-sec').forEach(function (s) {
+    var n = 0;
+    s.querySelectorAll('.vp-card').forEach(function (c) { var hit = q.every(function (w) { return c.dataset.t.indexOf(w) >= 0; }); c.hidden = !hit; if (hit) n++; });
+    s.hidden = !n; if (n) any = true;
+  });
+  document.getElementById('vpNone').hidden = any;
+});
+document.querySelector('.vp-wrap').addEventListener('click', function (e) {
+  var a = e.target.closest('.vp-a'); if (a && typeof gtag === 'function') gtag('event', 'tutorial_video_click', { event_category: 'Video', event_label: a.textContent.trim().slice(0, 80) });
+});
+</script>
+
+<footer class="sf" id="support">
+  <div class="sf-cols">
+    <div class="sf-col"><div class="sf-h">Features</div>
+      <a href="/modbus-hmi-dashboard.html">HMI Dashboard</a>
+      <a href="/modbus-data-logger-software.html">Data Logger</a>
+      <a href="/modbus-rtu-rs485-data-logger.html">RTU logging</a>
+      <a href="/modbus-to-csv-logging.html">CSV export</a>
+      <a href="/modbus-alarm-software.html">Alarms</a>
+      <a href="/modbus-slave-simulator.html">Slave simulator</a>
+      <a href="/modbus-gateway-software.html">Gateway</a>
+      <a href="/modbus-to-mqtt.html">Modbus to MQTT</a>
+      <a href="/modbus-structured-text-scripting.html">Tags &amp; scripting</a>
+    </div>
+    <div class="sf-col"><div class="sf-h">Devices</div>
+      <a href="/eastron-sdm630-modbus.html">Energy meters</a>
+      <a href="/modbus-vfd-speed-reference.html">VFD drives</a>
+      <a href="/huawei-smartlogger-modbus.html">Solar / inverters</a>
+    </div>
+    <div class="sf-col"><div class="sf-h">Help</div>
+      <a href="/manual.html">Documentation</a>
+      <a href="/#install">Install notes</a>
+      <a href="/linux-mac.html">Linux / Pi / Mac waitlist</a>
+      <a href="mailto:support@modbusmanager.com">Support</a>
+    </div>
+    <div class="sf-col"><div class="sf-h">Company</div>
+      <a href="/">Home</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/license-terms.html">License terms</a>
+      <a href="https://bacmanager.com">BACManager (BACnet) &#8599;</a>
+    </div>
+  </div>
+  <div class="sf-bot"><span class="sf-logo">ModbusManager&trade;</span><span>Every device. One tool. Pay once.</span><span>&copy; 2026 E-Netter O&Uuml;. ModbusManager&trade; and BACManager&trade; are trademarks of E-Netter O&Uuml;.</span><a href="mailto:support@modbusmanager.com">support@modbusmanager.com</a></div>
+<script id="sf-js">(function(){
+  function box(t){for(var e=t,i=0;e&&i<3;e=e.parentElement,i++){var o=getComputedStyle(e).overflowX;if(o==='auto'||o==='scroll')return e}return null}
+  function check(b){var h=b.previousElementSibling,wide=b.scrollWidth>b.clientWidth+4;
+    if(!h||!h.classList.contains('sf-swipe')){if(!wide)return;h=document.createElement('div');h.className='sf-swipe';h.textContent='Table continues \u2014 swipe sideways \u2192';b.parentNode.insertBefore(h,b);
+      b.addEventListener('scroll',function(){if(b.scrollLeft>20)h.hidden=true},{passive:true})}
+    if(!wide)h.hidden=true;else if(b.scrollLeft<=20)h.hidden=false}
+  function run(){var seen=[];document.querySelectorAll('table').forEach(function(t){var b=box(t);if(b&&seen.indexOf(b)<0){seen.push(b);check(b);if(window.ResizeObserver)new ResizeObserver(function(){check(b)}).observe(b)}})}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();</script>
+</footer>
+
+<script>
+function toggleFaq(el) {
+  var item = el.parentElement;
+  item.classList.toggle('open');
+}
+</script>
+
+<style>
+#mm-consent{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:var(--ink,#16181A);color:#E6E8E3;border-top:3px solid var(--safety,#F2A900);padding:1rem 1.4rem;display:none;font-family:'Archivo',sans-serif;font-size:0.88rem;line-height:1.5}
+#mm-consent.show{display:flex;gap:1rem 1.4rem;align-items:center;flex-wrap:wrap;justify-content:center}
+#mm-consent p{margin:0;max-width:720px}
+#mm-consent a{color:var(--safety,#F2A900);text-decoration:underline}
+#mm-consent .mm-btns{display:flex;gap:.6rem;flex-shrink:0}
+#mm-consent button{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;padding:.6rem 1.1rem;border:2px solid var(--safety,#F2A900);border-radius:3px;cursor:pointer}
+#mm-consent .mm-accept{background:var(--safety,#F2A900);color:var(--ink,#16181A);font-weight:600}
+#mm-consent .mm-decline{background:transparent;color:var(--safety,#F2A900)}
+</style>
+<div id="mm-consent" role="dialog" aria-label="Cookie consent">
+  <p>We use Google Analytics cookies to see how the site is used. You can accept or decline &mdash; declining keeps analytics off. See our <a href="/privacy.html">Privacy Policy</a>.</p>
+  <div class="mm-btns">
+    <button class="mm-decline" type="button" onclick="mmConsent(false)">Decline</button>
+    <button class="mm-accept" type="button" onclick="mmConsent(true)">Accept</button>
+  </div>
+</div>
+<script>
+(function(){
+  function apply(g){ if(typeof gtag==='function'){ gtag('consent','update',{'analytics_storage': g?'granted':'denied'}); } }
+  window.mmConsent=function(ok){
+    try{ localStorage.setItem('mm_consent', ok?'granted':'denied'); }catch(e){}
+    apply(ok);
+    var b=document.getElementById('mm-consent'); if(b){ b.classList.remove('show'); }
+  };
+  function init(){
+    var c=null; try{ c=localStorage.getItem('mm_consent'); }catch(e){}
+    if(c==='granted'){ apply(true); }
+    else if(c==='denied'){ apply(false); }
+    else { var b=document.getElementById('mm-consent'); if(b){ b.classList.add('show'); } }
+  }
+  if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', init); } else { init(); }
+})();
+</script>
+<script src="/email-capture.js" defer></script>
+
+<script>
+/* Download buttons (2026-10-26): the installer is fetched on a click, not
+   through the link's href, so crawlers that follow every link no longer count
+   as downloads on GitHub. data-dl is the address without https://.
+   Each click is also counted in our own Google Sheet (Apps Script), cookie
+   consent or not: site, product, version, page, referrer, language, time
+   zone. No cookies, no IP address. The download never waits for it.
+   A workspace (.json or .zip on this site) is counted as product "Workspace" with
+   the file name as its version, a manual (.pdf) as product "Manual"; both
+   download as before. */
+function dlCount(product, version) {
+  try {
+    navigator.sendBeacon('https://script.google.com/macros/s/AKfycbyx9RacY_l5KDK0RBBmLk41uKv3McyR_UJmCTWqnRqklh6fYgeXvYecddcQDGzRx5-F/exec', JSON.stringify({
+      site: location.hostname, product: product, version: version,
+      source: /[?&]utm_medium=update_notice(&|$)/.test(location.search) ? 'app-update' : '',
+      page: location.pathname, referrer: document.referrer, lang: navigator.language,
+      tz: (window.Intl && Intl.DateTimeFormat().resolvedOptions().timeZone) || ''
+    }));
+  } catch (err) {}
+}
+document.addEventListener('click', function (e) {
+  if (!e.target.closest) return;
+  var w = e.target.closest('a[href$=".json"], a[href$=".zip"], a[href$=".zap15_1"]');
+  if (w) { dlCount('Workspace', (w.getAttribute('href').match(/([^\/]+)\.(?:json|zip|zap15_1)$/) || [])[1] || ''); return; }
+  var m = e.target.closest('a[href$=".pdf"]');
+  if (m) { dlCount('Manual', (m.getAttribute('href').match(/([^\/]+)\.pdf$/) || [])[1] || ''); return; }
+  var a = e.target.closest('a[data-dl]');
+  if (!a || e.defaultPrevented) return;
+  e.preventDefault();
+  var dl = a.getAttribute('data-dl');
+  dlCount(/bacmanager/i.test(dl) ? 'BACManager' : (/Pro\.Setup|pro-v/i.test(dl) ? 'ModbusManager Pro' : 'ModbusManager Standard'),
+    (dl.match(/(\d+(?:\.\d+)+)\.exe$/) || [])[1] || '');
+  window.location.href = 'https://' + dl;
+});
+</script>
+<script src="/count.js" defer></script>
+</body>
+</html>
