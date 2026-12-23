@@ -14,6 +14,8 @@
     b.textContent = '\u25B6 Open in ModbusManager Pro';
     b.title = 'Opens this workspace in ModbusManager Pro 1.9.9 or newer on this PC (asks before replacing yours)';
     if (!a.className) b.style.marginRight = '0.8rem';
+    // an inline button wraps over its neighbour on a phone (2026-12-22)
+    else if (getComputedStyle(a).display === 'inline') [a, b].forEach(function (x) { x.style.display = 'inline-block'; x.style.margin = '0.25rem 0.15rem'; });
     b.addEventListener('click', function () {
       // An older version, or none, does not know the link: nothing opens, or
       // Windows offers to look for an app (which takes the focus, so the focus
