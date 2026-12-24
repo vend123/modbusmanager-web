@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modbus Exception Codes 01, 02, 03, 04, 0A, 0B: Causes and Fixes</title>
+<meta name="description" content="What each Modbus exception code means and what to check first: illegal function, illegal data address, device failure, gateway errors. With a reply decoder.">
+<meta name="keywords" content="Modbus exception codes, Modbus error codes, Modbus exception code 2, illegal data address, illegal function, illegal data value, Modbus exception 11, gateway target device failed to respond, Modbus 0x83, Modbus timeout">
+<meta name="author" content="ModbusManager">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://modbusmanager.com/modbus-exception-codes.html">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+<meta property="og:site_name" content="ModbusManager">
+<meta property="og:title" content="Modbus Exception Codes 01, 02, 03, 04, 0A, 0B: Causes and Fixes">
+<meta property="og:description" content="What each Modbus exception code means and what to check first: illegal function, illegal data address, device failure, gateway errors. With a reply decoder.">
+<meta property="og:url" content="https://modbusmanager.com/modbus-exception-codes.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://modbusmanager.com/og-modbus-exception-codes.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-12-24T00:00:00Z">
+<meta property="article:section" content="Guides">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Modbus Exception Codes 01, 02, 03, 04, 0A, 0B: Causes and Fixes">
+<meta name="twitter:description" content="What each Modbus exception code means and what to check first: illegal function, illegal data address, device failure, gateway errors. With a reply decoder.">
+<meta name="twitter:image" content="https://modbusmanager.com/og-modbus-exception-codes.png">
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "Modbus Exception Codes: What They Mean and What to Fix",
+ "description": "What each Modbus exception code means and what to check first: illegal function, illegal data address, device failure, gateway errors. With a reply decoder.",
+ "url": "https://modbusmanager.com/modbus-exception-codes.html",
+ "image": "https://modbusmanager.com/og-modbus-exception-codes.png",
+ "datePublished": "2026-12-24",
+ "author": {
+  "@type": "Organization",
+  "name": "ModbusManager",
+  "url": "https://modbusmanager.com"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "ModbusManager",
+  "url": "https://modbusmanager.com"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What does Modbus exception code 2 mean?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Illegal data address: at least one register in the block you asked for does not exist in the device. Read a single register first, then try the address one lower, because many manuals count from 1 while the wire counts from 0."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What does 0x83 mean in a Modbus reply?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The device refused a read of holding registers. It repeats the function code with 0x80 added, so FC03 becomes 0x83. The next byte is the exception code."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is a timeout a Modbus exception?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. An exception is an answer from the device, or from a gateway. A timeout means that nothing came back: a wrong slave ID, wrong serial settings, wiring, or a device that is off."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the difference between exception 0A and 0B?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Both come from a gateway. 0A means the gateway has no path to the slave you asked for, so its settings are wrong or it is overloaded. 0B means it asked the slave and got no reply."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does an exception mean my wiring is good?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "For codes 01 to 08, yes: the request arrived whole and the reply came back whole. For 0A and 0B it only proves the way to the gateway. The wiring behind it may still be wrong."
+   }
+  }
+ ]
+}
+</script>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+:root{--enclosure:#D8DAD5;--enclosure2:#E6E8E3;--plate:#F4F5F2;--ink:#16181A;--body:#3A3E40;--muted:#5F5E5A;--steel:#B9BDB6;--safety:#F2A900;--amber-ink:#9A6700;--run:#1E7A4F;--bad:#A32D2D}
+body{font-family:'Archivo',sans-serif;background:var(--enclosure);color:var(--ink);min-height:100vh}
+nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 2rem;border-bottom:2px solid var(--ink);position:sticky;top:0;background:var(--enclosure2);z-index:100}
+.logo{font-family:'Saira Condensed',sans-serif;font-size:1.25rem;font-weight:700;color:var(--ink);letter-spacing:0.05em;text-transform:uppercase;text-decoration:none}
+.logo span{color:var(--amber-ink)}
+.nav-links{display:flex;gap:1.1rem;list-style:none;font-family:'IBM Plex Mono',monospace;font-size:0.74rem;letter-spacing:0.04em;color:var(--muted);flex-wrap:wrap}
+.nav-links a{color:inherit;text-decoration:none;text-transform:uppercase;white-space:nowrap}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{background:var(--ink);color:var(--safety);padding:0.5rem 1.3rem;border-radius:2px;font-family:'Saira Condensed',sans-serif;font-size:0.95rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;text-decoration:none}
+.nav-cta:hover{color:#fff}
+.hazard{height:10px;background:repeating-linear-gradient(45deg,var(--safety) 0 14px,var(--ink) 14px 28px)}
+.article-wrap{max-width:860px;margin:0 auto;padding:3rem 2rem 5rem}
+.section{max-width:860px;margin:0 auto;padding:1rem 2rem 4.5rem}
+.sec-label{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.7rem}
+.sec-title{font-family:'Saira Condensed',sans-serif;font-size:2.2rem;font-weight:700;text-transform:uppercase;letter-spacing:0.02em;line-height:1.1;margin-bottom:1.4rem}
+@media(max-width:640px){.section{padding:0.5rem 1.2rem 3.5rem}.sec-title{font-size:1.7rem}}
+h1{font-family:'Saira Condensed',sans-serif;font-size:2.6rem;font-weight:700;line-height:1.05;text-transform:uppercase;letter-spacing:0.01em;margin-bottom:1rem}
+h2{font-family:'Saira Condensed',sans-serif;font-size:1.5rem;font-weight:700;text-transform:uppercase;letter-spacing:0.03em;margin:2.5rem 0 0.8rem;padding-top:0.5rem;border-top:2px solid var(--ink)}
+h3{font-family:'Saira Condensed',sans-serif;font-size:1.1rem;font-weight:600;text-transform:uppercase;letter-spacing:0.03em;margin:1.5rem 0 0.5rem;color:var(--amber-ink)}
+p{font-size:0.93rem;color:var(--body);line-height:1.75;margin-bottom:1rem}
+ul{font-size:0.93rem;color:var(--body);line-height:1.75;margin:0 0 1rem 1.2rem;padding-left:0.6rem}
+li{margin-bottom:0.4rem}
+.lead{font-size:1.05rem;color:var(--ink);line-height:1.7;margin-bottom:2rem;border-left:3px solid var(--safety);padding-left:1rem}
+code{font-family:'IBM Plex Mono',monospace;font-size:0.82rem;background:#fff;border:1px solid var(--steel);padding:1px 5px;border-radius:2px}
+pre{font-family:'IBM Plex Mono',monospace;font-size:0.8rem;background:var(--ink);color:#E6E8E3;padding:1.2rem 1.4rem;border-radius:3px;overflow-x:auto;margin:1.2rem 0;line-height:1.6}
+pre .c{color:#888}
+pre .v{color:#F2A900}
+pre .k{color:#7ec8e3}
+table{width:100%;border-collapse:collapse;font-size:0.83rem;margin:1.2rem 0;background:var(--plate);border:2px solid var(--ink)}
+th{text-align:left;padding:0.65rem 0.9rem;border-bottom:2px solid var(--ink);background:var(--enclosure2);font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted)}
+td{padding:0.6rem 0.9rem;border-bottom:1px solid var(--steel);color:var(--body)}
+tr:hover td{background:#ECEEE9}
+td.mono{font-family:'IBM Plex Mono',monospace;font-size:0.78rem}
+td.formula{font-family:'IBM Plex Mono',monospace;font-size:0.78rem;color:var(--amber-ink)}
+.callout{background:var(--plate);border:1.5px solid var(--ink);border-left:4px solid var(--safety);padding:1rem 1.2rem;border-radius:2px;margin:1.5rem 0;font-size:0.88rem;color:var(--body);line-height:1.6}
+.callout strong{color:var(--ink)}
+.callout.tip{border-left-color:var(--run)}
+.callout.warn{border-left-color:var(--bad)}
+.step-num{display:inline-block;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:0.85rem;background:var(--ink);color:var(--safety);padding:2px 8px;border-radius:2px;margin-right:8px;letter-spacing:0.05em}
+.cta-box{background:var(--ink);color:var(--enclosure);padding:2rem 2.2rem;border-radius:3px;margin:3rem 0;display:flex;gap:2rem;align-items:center;flex-wrap:wrap}
+.cta-box h3{color:var(--safety);margin:0 0 0.4rem;font-size:1.2rem;border:none;padding:0}
+.cta-box p{color:#B9BDB6;font-size:0.85rem;margin:0}
+.cta-box a{background:var(--safety);color:var(--ink);padding:0.65rem 1.4rem;border-radius:2px;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:1rem;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.cta-box a:hover{background:#fff}
+.download-box{border:2px solid var(--ink);background:var(--enclosure2);padding:1.4rem 1.8rem;border-radius:3px;margin:2rem 0;display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.download-box h3{margin:0 0 0.3rem;font-size:1rem;border:none;padding:0;overflow-wrap:anywhere;font-family:'IBM Plex Mono',monospace;color:var(--ink)}
+.download-box p{margin:0;font-size:0.82rem;color:var(--muted);max-width:46ch}
+.download-box a{background:var(--ink);color:var(--enclosure);padding:0.6rem 1.3rem;border-radius:2px;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:0.95rem;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.download-box a:hover{background:var(--safety);color:var(--ink)}
+footer{border-top:2px solid var(--ink);padding:2rem 3rem;display:flex;justify-content:space-between;align-items:center;font-size:0.8rem;color:var(--muted);flex-wrap:wrap;gap:1rem;background:var(--enclosure2)}
+.footer-logo{font-family:'Saira Condensed',sans-serif;color:var(--ink);font-weight:700;text-transform:uppercase;letter-spacing:0.05em}
+footer a{color:var(--muted);text-decoration:none}
+footer a:hover{color:var(--ink)}
+@media(max-width:640px){nav .nav-links{display:none}.article-wrap{padding:2rem 1.2rem 4rem}h1{font-size:2rem}}
+
+@media(max-width:680px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}td,th{white-space:normal;word-break:break-word}}
+
+@media(max-width:680px){nav{padding:0.7rem 1rem;gap:0.6rem}.nav-cta{padding:0.4rem 0.7rem;font-size:0.75rem}nav>div>a:first-child:not(.nav-cta){display:none}}
+
+
+.nav-burger{display:none;background:none;border:none;font-size:1.5rem;color:var(--ink,#16181A);cursor:pointer;padding:0 0.3rem;line-height:1}
+@media(max-width:768px){
+.nav-burger{display:block;margin-left:auto}
+nav .nav-links.open{display:flex!important;flex-direction:column;position:absolute;top:100%;left:0;right:0;box-sizing:border-box;background:var(--enclosure2,#e8e9e4);border-bottom:2px solid var(--ink,#16181A);padding:0.8rem 1.2rem;gap:0.9rem;z-index:150;box-shadow:0 8px 20px rgba(0,0,0,0.15)}
+}
+
+@media(max-width:768px){nav>div>a:first-child:not(.nav-cta){display:none}.nav-cta{padding:0.4rem 0.7rem;font-size:0.75rem}.compare-table{min-width:0!important}}
+
+@media(max-width:768px){nav .nav-links.open a,nav .nav-links.open .nav-drop-label{white-space:normal!important;word-break:break-word}}
+
+@media(max-width:680px){pre,code{white-space:pre-wrap;word-break:break-word;max-width:100%;overflow-x:auto}}
+
+/* family slogan band, slim (2026-10-22) */
+.slogan-band.slim{background:var(--safety,#F2A900);border-bottom:2px solid var(--ink,#16181A);padding:0.5rem 1rem;text-align:center;color:var(--ink,#16181A);display:flex;gap:0.3rem 1rem;justify-content:center;align-items:baseline;flex-wrap:wrap}
+.slogan-band.slim .sb-main{font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:1.3rem;line-height:1.1;letter-spacing:0.05em;text-transform:uppercase}
+.slogan-band.slim .sb-sub{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;letter-spacing:0.05em;text-transform:uppercase}
+.slogan-band.slim a{color:var(--ink,#16181A);font-weight:700}
+@media(max-width:768px){.slogan-band.slim .sb-main{font-size:1.05rem}.slogan-band.slim .sb-sub{display:none}}
+</style>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-42Q8HEKC0X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    'ad_storage': 'denied',
+    'ad_user_data': 'denied',
+    'ad_personalization': 'denied',
+    'analytics_storage': 'denied'
+  });
+  try { if (localStorage.getItem('mm_consent') === 'granted') { gtag('consent', 'update', {'analytics_storage': 'granted'}); } } catch(e) {}
+  gtag('js', new Date());
+  gtag('config', 'G-42Q8HEKC0X');
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "ModbusManager",
+   "item": "https://modbusmanager.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Guides",
+   "item": "https://modbusmanager.com/modbus-device-guides.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Modbus exception codes",
+   "item": "https://modbusmanager.com/modbus-exception-codes.html"
+  }
+ ]
+}
+</script>
+<style id="site-nav">
+/* site menu (tools/web-research/site-nav.js) */
+.nav-drop{position:relative;padding-bottom:0.6rem;margin-bottom:-0.6rem}
+.nav-drop-label{cursor:pointer;text-transform:uppercase;white-space:nowrap;color:inherit;display:inline-block}
+.nav-drop.nd-has>.nav-drop-label{color:var(--ink,#16181A);font-weight:600}
+.nav-drop-menu{position:absolute;top:100%;left:0;padding-top:0.6rem;display:none;z-index:200}
+.nav-drop:hover>.nav-drop-menu,.nav-drop:focus-within>.nav-drop-menu{display:block}
+.nd-box{display:flex;flex-direction:column;background:var(--enclosure2,#e8e9e4);border:1px solid var(--ink,#16181A);border-radius:3px;box-shadow:0 6px 20px rgba(0,0,0,0.18);padding:0.35rem 0;min-width:210px}
+.nav-drop-menu a,.nd-glabel{display:flex;align-items:center;gap:0.55rem;padding:0.45rem 1rem;white-space:nowrap;text-transform:none;font-family:'IBM Plex Mono',monospace;font-size:0.78rem;letter-spacing:0.02em;color:var(--ink,#16181A);text-decoration:none;background:none;border:none;text-align:left;cursor:pointer;width:100%;box-sizing:border-box}
+.nav-drop-menu a:hover,.nd-glabel:hover,.nd-group:hover>.nd-glabel,.nd-group.open>.nd-glabel{background:var(--safety,#F2A900);color:var(--ink,#16181A)}
+.nav-drop-menu .ni{display:inline-block;width:1.25rem;text-align:center;flex:none;font-size:0.9rem;line-height:1}
+.nav-drop-menu a.nd-sub{padding-left:2.1rem;font-size:0.75rem}
+.nav-drop-menu .nd-hot{color:#9A6700;font-weight:600}
+.nav-drop-menu a[aria-current="page"]{font-weight:700;box-shadow:inset 3px 0 0 var(--safety,#F2A900)}
+.nd-group.nd-has>.nd-glabel{font-weight:700}
+.nd-arrow{margin-left:auto;padding-left:1rem;font-size:0.7rem;color:var(--muted,#5F5E5A);display:inline-block;transform-origin:calc(50% + 0.5rem) 50%}
+.nd-group{position:relative}
+.nd-flyout{display:none;position:absolute;left:100%;top:-0.4rem;padding-left:0.25rem;z-index:210}
+.nd-group:hover>.nd-flyout,.nd-group:focus-within>.nd-flyout,.nd-group.open>.nd-flyout{display:block}
+/* long fly-outs (bm Device guides: 29 devices, 2026-12-14): the group's onmouseenter sets 1-3 columns from the room to the right and a max-height to the window bottom */
+.nd-flyout{max-height:calc(100vh - 7rem);overflow-y:auto;overscroll-behavior:contain}
+.nd-flyout .nd-box>*,.nd-sec{break-inside:avoid}
+.nd-flyout .nd-head{break-after:avoid}
+.nd-flyout .nd-box[style*="column-count"]{column-gap:0}
+.nd-head{font-family:'IBM Plex Mono',monospace;font-size:0.64rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted,#5F5E5A);padding:0.55rem 1rem 0.15rem;border-top:1px solid var(--steel,#B9BDB6);margin-top:0.25rem}
+.nd-box>.nd-head:first-child{border-top:none;margin-top:0}
+/* tablet (769-1100px): logo, six menu items and the button need ~840px; below that the menu
+   wrapped to two or three lines and the download button ran off the screen (2026-11-10).
+   769-900px gets the ☰ menu as on phones (the pages' own phone rules stop at 768px);
+   901-1100px keeps the row, tighter. The small text download link repeats the button,
+   so it goes in this range, as it already does on phones. */
+@media(min-width:769px) and (max-width:1100px){
+nav{gap:1rem!important;padding-left:1.2rem!important;padding-right:1.2rem!important}
+nav .nav-links{gap:1.1rem!important;letter-spacing:0.02em!important;white-space:nowrap}
+nav>div>a:not(.nav-cta){display:none!important}
+nav .nav-cta{white-space:nowrap;padding:0.45rem 0.9rem!important}
+}
+@media(min-width:769px) and (max-width:900px){
+nav .nav-burger{display:block!important;margin-left:auto}
+nav .nav-links{display:none!important}
+nav .nav-links.open{display:flex!important;flex-direction:column;position:absolute;top:100%;left:0;right:0;box-sizing:border-box;background:var(--enclosure2,#e8e9e4);border-bottom:2px solid var(--ink,#16181A);padding:0.8rem 1.2rem;gap:0.9rem;z-index:150;box-shadow:0 8px 20px rgba(0,0,0,0.15);white-space:normal;margin:0!important}
+}
+@media(max-width:900px){
+nav .nav-links.open{align-items:stretch;text-align:left}
+nav .nav-links.open .nav-drop{padding-bottom:0;margin-bottom:0}
+nav .nav-links.open .nav-drop-label{font-weight:700;color:var(--ink,#16181A)}
+nav .nav-links.open .nav-drop-menu{position:static;display:block;padding:0;margin:0.3rem 0 0.2rem}
+nav .nav-links.open .nd-box{border:none;box-shadow:none;background:none;padding:0;min-width:0}
+nav .nav-links.open .nav-drop-menu a,nav .nav-links.open .nd-glabel{padding:0.4rem 0;font-size:0.82rem;white-space:normal}
+nav .nav-links.open .nav-drop-menu a.nd-sub{padding-left:1.8rem}
+nav .nav-links.open .nd-flyout a[aria-current="page"]{padding-left:0.6rem}
+nav .nav-links.open .nd-flyout{position:static;padding:0 0 0.3rem 1.8rem;display:none;max-height:none!important;overflow:visible}
+nav .nav-links.open .nd-flyout .nd-box{column-count:auto!important;display:flex!important}
+nav .nav-links.open .nd-group:hover>.nd-flyout,nav .nav-links.open .nd-group:focus-within>.nd-flyout{display:none}
+nav .nav-links.open .nd-group.open>.nd-flyout{display:block}
+nav .nav-links.open .nd-group.open>.nd-glabel,nav .nav-links.open .nd-group:hover>.nd-glabel{background:none}
+nav .nav-links.open .nd-group.open .nd-arrow{transform:rotate(90deg)}
+nav .nav-links.open .nd-head{padding:0.45rem 0 0.1rem}
+}
+.nav-search{position:relative}
+.nav-search .ns-link{text-decoration:none;display:inline-flex;align-items:center;line-height:1}
+.nav-search .ns-i{display:block}
+.nav-search .ns-link:hover .ns-i,.nav-search .ns-link[aria-current="page"] .ns-i{color:var(--amber-ink,#9A6700)}
+.nav-search .ns-l{display:none}
+nav .nav-links.open .nav-search .ns-l{display:inline;margin-left:0.45rem;font-size:0.82rem}
+.nav-search .ns-form{display:none;position:relative;margin:0}
+.nav-search .ns-form .ns-i{position:absolute;left:0.55rem;top:50%;transform:translateY(-50%);color:var(--muted,#5F5E5A);pointer-events:none}
+.nav-search .ns-in{width:180px;box-sizing:border-box;font:500 0.76rem 'IBM Plex Mono',monospace;letter-spacing:0.02em;text-transform:none;padding:0.45rem 0.6rem 0.45rem 1.95rem;border:1.5px solid var(--ink,#16181A);border-radius:3px;background:var(--plate,#fff);color:var(--ink,#16181A)}
+.nav-search .ns-in:focus{outline:2px solid var(--safety,#F2A900);outline-offset:1px}
+.nav-search .ns-drop{position:absolute;right:0;top:calc(100% + 0.4rem);width:340px}
+.ns-drop{background:var(--enclosure2,#e8e9e4);border:1px solid var(--ink,#16181A);border-radius:3px;box-shadow:0 8px 22px rgba(0,0,0,0.2);z-index:300;padding:0.3rem 0;text-transform:none;letter-spacing:normal;white-space:normal;text-align:left}
+.ns-drop[hidden]{display:none}
+.nav-search .ns-drop a,.nav-search .ns-drop .nd-t,.nav-search .ns-drop .nd-u,.nav-search .ns-drop .nd-none{text-transform:none!important;letter-spacing:normal!important;white-space:normal!important;overflow-wrap:anywhere}
+.ns-drop a{display:block;padding:0.45rem 0.9rem;text-decoration:none;color:var(--ink,#16181A)}
+.ns-drop a.on,.ns-drop a:hover{background:var(--safety,#F2A900)}
+.ns-drop .nd-t{display:block;font:600 0.86rem 'Archivo',sans-serif;line-height:1.3}
+.ns-drop .nd-u{display:block;font:0.66rem 'IBM Plex Mono',monospace;color:var(--muted,#5F5E5A);margin-top:0.1rem}
+.ns-drop .nd-none{padding:0.55rem 0.9rem;font-size:0.82rem;line-height:1.45;color:var(--body,#3d3d3a)}
+.ns-drop .nd-all{border-top:1px solid var(--steel,#B9BDB6);margin-top:0.2rem;font:600 0.7rem 'IBM Plex Mono',monospace;text-transform:uppercase!important;letter-spacing:0.04em!important}
+@media(min-width:1240px){.nav-search .ns-form{display:block}.nav-search .ns-link{display:none}}
+</style>
+<style id="sf-css">
+footer.sf{display:block;text-align:left;padding:2.2rem 3rem 1.6rem;border-top:2px solid var(--ink,#16181A);background:var(--enclosure2,#E8EAE5);color:var(--muted,#5F5E5A);font-family:'Archivo',sans-serif;font-size:.92rem}
+footer.sf a{color:var(--muted,#5F5E5A);text-decoration:none}
+footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
+.sf-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.6rem 2rem;max-width:1100px}
+.sf-col{display:flex;flex-direction:column;gap:.45rem;min-width:0}
+.sf-h{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink,#16181A);font-weight:600;margin-bottom:.2rem}
+.sf-bot{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;align-items:baseline;justify-content:space-between;border-top:1px solid var(--steel,#B9BDB6);margin-top:1.8rem;padding-top:1rem;font-size:.85rem}
+.sf-logo{font-family:'Saira Condensed',sans-serif;color:var(--ink,#16181A);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+@media(max-width:768px){footer.sf{padding:1.8rem 1.2rem}.sf-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1100px){.sec-label,.eyebrow,.np-eyebrow,.np-specs span,.step-label,.def-label,.toc-label,.c-label,.q-k,.plan-label,.os-tag,.pro-tag,.ed,.sb-sub,.sb-sub a,.nd-head,.also-label,figcaption{font-size:11px!important}}
+.sf-swipe{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--amber-ink,#8A6200);text-align:right;margin:.3rem 0 .4rem}
+.sf-swipe[hidden]{display:none}
+</style>
+<style>
+.article-wrap h2{scroll-margin-top:90px}
+.article-wrap h3{text-transform:none}
+.article-wrap ol{font-size:.93rem;color:var(--body);line-height:1.75;margin:0 0 1rem 1.2rem;padding-left:.6rem}
+.article-wrap p a,.article-wrap li a,.article-wrap td a{color:var(--amber-ink);text-underline-offset:3px}
+.xc-main{font-size:.9rem}
+.xc-main td:first-child{font-family:'IBM Plex Mono',monospace;font-weight:600;white-space:nowrap}
+.article-wrap figure{margin:1.6rem 0;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--ink)}
+.article-wrap figure img{width:100%;height:auto;display:block}
+.article-wrap figcaption{font-size:.82rem;line-height:1.5;color:var(--steel);padding:.6rem .9rem}
+.xc-dec{border:2px solid var(--ink);border-radius:3px;background:var(--plate);padding:1.2rem 1.3rem;margin:1.2rem 0}
+.xc-dec label{display:block;font-weight:600;font-size:.9rem;margin-bottom:.4rem;color:var(--ink)}
+.xc-dec input{width:100%;border:2px solid var(--ink);border-radius:3px;background:#fff;padding:.7rem .9rem;font-family:'IBM Plex Mono',monospace;font-size:1.05rem;color:var(--ink)}
+.xc-dec input:focus{outline:3px solid var(--safety);outline-offset:1px}
+.xc-ex{font-size:.85rem;color:var(--muted);margin:.6rem 0 1rem}
+.xc-ex button{background:none;border:0;border-bottom:1px solid var(--amber-ink);color:var(--ink);font:inherit;cursor:pointer;padding:.25rem 0;margin-left:.9rem}
+.xc-out{min-height:6.2rem;color:var(--body);font-size:.93rem;line-height:1.65}
+.xc-out b{display:block;font-family:'Saira Condensed',sans-serif;font-size:1.45rem;line-height:1.2;color:var(--ink);margin-bottom:.3rem}
+@media(max-width:680px){.article-wrap .xc-main{display:table}.xc-main th:nth-child(3),.xc-main td:nth-child(3){display:none}.xc-main td,.xc-main th{padding:.55rem .6rem}.article-wrap .xc-main td{word-break:normal}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="logo">Modbus<span>Manager</span><sup style="font-size:.5em;margin-left:.1em">&trade;</sup></a>
+    <button class="nav-burger" aria-label="Menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+  <ul class="nav-links">
+    <li class="nav-drop nd-has">
+      <span class="nav-drop-label" tabindex="0">Features &#9662;</span>
+      <div class="nav-drop-menu"><div class="nd-box">
+        <a href="/modbus-scanner.html" class="nd-hot"><span class="ni">&#128269;&#65039;</span>Modbus Scanner</a>
+        <a href="/modbus-test-software.html"><span class="ni">&#128300;&#65039;</span>Modbus Test Software</a>
+        <a href="/modbus-exception-codes.html" class="nd-sub" aria-current="page"><span class="ni">&#9888;&#65039;</span>Exception Codes</a>
+        <a href="/modbus-slave-simulator.html"><span class="ni">&#129514;&#65039;</span>Slave Simulator</a>
+        <a href="/modbus-rtu-over-tcp.html" class="nd-sub"><span class="ni">&#128257;&#65039;</span>RTU over TCP</a>
+        <a href="/modbus-tcp-security-tls.html" class="nd-sub"><span class="ni">&#128274;&#65039;</span>Modbus TCP Security (TLS)</a>
+        <a href="/modbus-hmi-dashboard.html"><span class="ni">&#128202;&#65039;</span>HMI Dashboard</a>
+        <a href="/modbus-hmi-runtime.html" class="nd-sub"><span class="ni">&#128421;&#65039;</span>HMI Runtime (OEM)</a>
+        <a href="/modbus-data-logger-software.html"><span class="ni">&#128200;&#65039;</span>Data Logger</a>
+        <a href="/modbus-rtu-rs485-data-logger.html" class="nd-sub"><span class="ni">&#128223;&#65039;</span>RTU / RS-485 Logging</a>
+        <a href="/modbus-logging-interval-deadband.html" class="nd-sub"><span class="ni">&#9201;&#65039;</span>Interval &amp; Deadband</a>
+        <a href="/modbus-to-csv-logging.html" class="nd-sub"><span class="ni">&#128196;&#65039;</span>CSV Export</a>
+        <a href="/modbus-alarm-software.html"><span class="ni">&#128276;&#65039;</span>Alarms</a>
+        <a href="/modbus-gateway-software.html"><span class="ni">&#128256;&#65039;</span>Gateway</a>
+        <a href="/modbus-to-mqtt.html" class="nd-sub"><span class="ni">&#128225;&#65039;</span>Modbus to MQTT</a>
+        <a href="/modbus-structured-text-scripting.html"><span class="ni">&#127991;&#65039;</span>Tags &amp; Structured Text</a>
+      </div></div>
+    </li>
+    <li class="nav-drop">
+      <span class="nav-drop-label" tabindex="0">Guides &#9662;</span>
+      <div class="nav-drop-menu"><div class="nd-box">
+        <a href="/modbus-device-guides.html"><span class="ni">&#128218;&#65039;</span>All guides</a>
+        <a href="/modbus-videos.html"><span class="ni">&#127909;&#65039;</span>Video tutorials</a>
+        <div class="nd-group" onmouseenter="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.querySelectorAll('a,.nd-head').length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d" onfocusin="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.children.length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#9728;&#65039;</span>Solar &amp; inverters<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/huawei-smartlogger-modbus.html">Huawei SmartLogger</a>
+            <a href="/huawei-sun2000-modbus.html">Huawei SUN2000</a>
+            <a href="/huawei-sun2000-home-assistant.html">SUN2000 &rarr; Home Assistant</a>
+            <a href="/sungrow-inverter-modbus.html">Sungrow Inverters</a>
+            <a href="/sunspec-modbus-sma-fronius-solaredge.html">SunSpec: SMA, Fronius, SolarEdge</a>
+            <a href="/fronius-gen24-modbus.html">Fronius GEN24 inverter</a>
+            <a href="/kostal-plenticore-modbus.html">KOSTAL PLENTICORE inverter</a>
+            <a href="/sma-sunny-tripower-modbus.html">SMA Sunny Tripower</a>
+            <a href="/solaredge-modbus.html">SolarEdge Inverters</a>
+            <a href="/victron-gx-modbus-tcp.html">Victron Cerbo GX</a>
+            <a href="/goodwe-et-hybrid-modbus.html">GoodWe ET Hybrid</a>
+            <a href="/solis-inverter-modbus.html">Solis inverter</a>
+            <a href="/deye-sunsynk-growatt-modbus.html">Deye, Sunsynk &amp; Growatt</a>
+            <a href="/lufft-ws-weather-sensor-modbus.html">Lufft WS weather sensors</a>
+          </div></div>
+        </div>
+        <div class="nd-group" onmouseenter="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.querySelectorAll('a,.nd-head').length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d" onfocusin="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.children.length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#128268;&#65039;</span>EV charging<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/alfen-eve-modbus.html">Alfen Eve EV charger</a>
+            <a href="/keba-kecontact-modbus.html">KEBA KeContact P30 / P40 (EV)</a>
+          </div></div>
+        </div>
+        <div class="nd-group" onmouseenter="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.querySelectorAll('a,.nd-head').length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d" onfocusin="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.children.length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#9889;&#65039;</span>Energy meters<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/schneider-powerlogic-pm5000-modbus.html">Schneider PM5000</a>
+            <a href="/schneider-pm3200-modbus.html">Schneider PM3250</a>
+            <a href="/schneider-iem3000-modbus.html">Schneider iEM3250</a>
+            <a href="/chint-dtsu666-modbus.html">Chint DTSU666 energy meter</a>
+            <a href="/eastron-sdm630-modbus.html">Eastron SDM630</a>
+            <a href="/eastron-sdm120-modbus.html">Eastron SDM120</a>
+            <a href="/eastron-sdm230-sdm72-modbus.html">Eastron SDM230 / SDM72</a>
+            <a href="/carlo-gavazzi-em24-em340-modbus.html">Carlo Gavazzi EM340 / EM24</a>
+            <a href="/janitza-umg-96-pa-modbus.html">Janitza UMG 96-PA</a>
+            <a href="/siemens-pac3200-modbus.html">Siemens SENTRON PAC3200</a>
+            <a href="/socomec-diris-a40-modbus.html">Socomec DIRIS A-40</a>
+            <a href="/wattnode-modbus.html">WattNode</a>
+            <a href="/abb-b23-b24-modbus.html">ABB B23 / B24</a>
+            <a href="/tuf2000-flow-meter-modbus.html">TUF-2000 flow meter</a>
+            <a href="/eh-promag-400-modbus.html">E+H Promag 400</a>
+            <a href="/siemens-fst030-modbus.html">Siemens SITRANS FST030</a>
+            <a href="/kamstrup-multical-modbus.html">Kamstrup MULTICAL</a>
+            <a href="/krohne-ifc300-modbus.html">KROHNE IFC 300</a>
+            <a href="/belimo-energy-valve-modbus.html">Belimo Energy Valve</a>
+          </div></div>
+        </div>
+        <div class="nd-group" onmouseenter="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.querySelectorAll('a,.nd-head').length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d" onfocusin="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.children.length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#9832;&#65039;</span>Heat pumps &amp; HVAC<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/nibe-s-series-modbus.html">NIBE S-series heat pumps</a>
+            <a href="/coolmaster-vrf-modbus.html">CoolMasterNet VRF</a>
+            <a href="/daikin-ekmbdxb-modbus.html">Daikin Modbus Interface (VRV)</a>
+            <a href="/komfovent-c6-modbus.html">Komfovent C6 / C6M (AHU)</a>
+            <a href="/grundfos-magna3-cim-modbus.html">Grundfos MAGNA3 (CIM)</a>
+            <a href="/carel-pco-modbus.html">Carel pCO (chiller / AHU)</a>
+          </div></div>
+        </div>
+        <div class="nd-group" onmouseenter="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.querySelectorAll('a,.nd-head').length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d" onfocusin="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.children.length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#9881;&#65039;</span>Drives &amp; EC fans<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/abb-acs580-modbus.html">ABB ACS580</a>
+            <a href="/abb-acs880-modbus.html">ABB ACS880</a>
+            <a href="/abb-ach580-modbus.html">ABB ACH580</a>
+            <a href="/danfoss-vlt-fc102-fc302-modbus.html">Danfoss FC 102 / FC 302</a>
+            <a href="/schneider-altivar-atv320-atv630-modbus.html">Schneider ATV320 / ATV630</a>
+            <a href="/siemens-sinamics-g120-modbus.html">Siemens SINAMICS G120</a>
+            <a href="/powerflex-525-modbus.html">PowerFlex 525</a>
+            <a href="/durapulse-gs20-modbus.html">DURApulse GS20</a>
+            <a href="/delta-vfd-ms300-modbus.html">Delta MS300 / C2000</a>
+            <a href="/yaskawa-v1000-modbus.html">Yaskawa V1000</a>
+            <a href="/modbus-hmi-ebm-papst.html">ebm-papst EC Fan</a>
+            <a href="/ebm-papst-ec-fan-modbus.html">ebm-papst EC fan registers</a>
+            <a href="/modbus-vfd-speed-reference.html">VFD Speed Registers</a>
+          </div></div>
+        </div>
+        <div class="nd-group" onmouseenter="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.querySelectorAll('a,.nd-head').length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d" onfocusin="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.children.length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#127981;&#65039;</span>Siemens PLCs<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/modbus-hmi-siemens-s7-1200.html">Siemens S7-1200 HMI</a>
+            <a href="/siemens-s7-put-get.html">Siemens S7 PUT/GET</a>
+          </div></div>
+        </div>
+        <div class="nd-group" onmouseenter="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.querySelectorAll('a,.nd-head').length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d" onfocusin="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.children.length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#127899;&#65039;</span>Controllers<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/omron-e5cc-modbus.html">Omron E5CC temperature controller</a>
+            <a href="/danfoss-ak-cc-350-modbus.html">Danfoss AK-CC 350 case controller</a>
+            <a href="/danfoss-erc-21x-modbus.html">Danfoss ERC 21x refrigeration controller</a>
+            <a href="/deepsea-dse7320-modbus.html">Deep Sea DSE7320 generator</a>
+            <a href="/deepsea-dse8610-modbus.html">Deep Sea DSE8610 load share</a>
+            <a href="/woodward-easygen-3000-modbus.html">Woodward easYgen-3000 generator</a>
+            <a href="/smartgen-hgm6100-modbus.html">SmartGen HGM6120NC generator</a>
+          </div></div>
+        </div>
+        <a href="/register-map-service.html"><span class="ni">&#128203;&#65039;</span>Register Map from your PDF</a>
+        <a href="/workspace.html"><span class="ni">&#128190;&#65039;</span>Workspaces: open &amp; use</a>
+        <a href="/manual.html"><span class="ni">&#128214;&#65039;</span>Documentation</a>
+        <a href="/modbus-poll-alternative.html"><span class="ni">&#9878;&#65039;</span>vs Modbus Poll</a>
+      </div></div>
+    </li>
+    <li><a href="/#pro">Pro</a></li>
+    <li><a href="/#pricing">Pricing</a></li>
+    <li><a href="/#support">Support</a></li>
+    <li><a href="https://bacmanager.com">BACManager &#8599;</a></li>
+    <li class="nav-search"><form class="ns-form" role="search" action="/search.html" method="get"><svg class="ns-i" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.6 15.6L21 21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><input class="ns-in" type="search" name="q" placeholder="Search devices…" autocomplete="off" spellcheck="false" aria-label="Search this site"><div class="ns-drop" role="listbox" hidden></div></form><a class="ns-link" href="/search.html" title="Search this site" aria-label="Search this site"><svg class="ns-i" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.6 15.6L21 21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><span class="ns-l">Search</span></a><script src="/search.js" defer></script></li>
+  </ul>
+  <div style="display:flex;gap:12px;align-items:center">
+    <a href="#download" data-dl="github.com/vend123/modbusmanager-downloads/releases/download/pro-v1.10.3/Modbus.Manager.Pro.Setup.1.10.3.exe" class="nav-cta" onclick="gtag('event', 'trial_download', {'event_category': 'Download', 'event_label': 'ModbusManagerPro-ModbusTLS-Nav', 'product': 'pro', 'value': 1})">Download free Pro trial</a>
+  </div>
+</nav>
+<div class="slogan-band slim">
+  <span class="sb-main">Every device. One tool. Pay once.</span>
+  <span class="sb-sub">Modbus &middot; BACnet &middot; Siemens S7 &middot; one-time licence &middot; also from us: <a href="https://bacmanager.com">BACManager&nbsp;&#8599;</a></span>
+</div>
+<div class="hazard"></div>
+<!-- crumbs (site-crumbs.js) --><style>.sc-crumbs{max-width:1140px;margin:0 auto;padding:.75rem 3rem 0;font-family:'IBM Plex Mono',monospace;font-size:.72rem;line-height:1.5;color:var(--muted,#5F5E5A)}.sc-crumbs a{color:var(--muted,#5F5E5A);text-decoration:none;border-bottom:1px dotted currentColor}.sc-crumbs a:hover{color:var(--ink,#16181A)}.sc-crumbs .sep{margin:0 .45rem;opacity:.7}.sc-crumbs [aria-current]{color:var(--ink,#16181A)}@media(max-width:768px){.sc-crumbs{padding:.6rem 1.2rem 0}}</style><div class="sc-crumbs" role="navigation" aria-label="Breadcrumb"><a href="/">ModbusManager</a><span class="sep">&rsaquo;</span><a href="/modbus-device-guides.html">Guides</a><span class="sep">&rsaquo;</span><span aria-current="page">Modbus exception codes</span></div><!-- /crumbs -->
+
+<div class="article-wrap">
+
+  <h1>Modbus Exception Codes: What They Mean and What to Fix</h1>
+
+  <p class="lead">An exception is an answer. The device received your request, checked it and refused it, and one byte says why. So the cable, the baud rate and the slave ID are usually fine, and the fault is in <em>what</em> you asked for. The two exceptions to that are 0A and 0B, which come from a gateway and not from the device.</p>
+
+  <a href="https://youtu.be/nzkNgslgEgA" target="_blank" rel="noopener" onclick="gtag('event', 'tutorial_video_click', {'event_category': 'Video', 'event_label': 'ModbusExceptionCodes-Guide'})" style="display:flex;flex-wrap:wrap;align-items:center;gap:0 0.9rem;text-decoration:none;color:inherit;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--plate);max-width:560px;margin:1.4rem 0">
+    <div style="position:relative;flex-shrink:0;width:160px;aspect-ratio:16/9;background:#000">
+      <img src="https://i.ytimg.com/vi/nzkNgslgEgA/hqdefault.jpg" alt="ModbusManager Pro Diagnose: a room unit with exception 11 behind a gateway, a heat pump with exception 2 illegal data address, and a silent flow meter, each with what to check" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
+        <div style="width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;border:1.5px solid #fff">
+          <div style="width:0;height:0;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:10px solid #fff;margin-left:2px"></div>
+        </div>
+      </div>
+    </div>
+    <div style="flex:1 1 220px;font-family:'IBM Plex Mono',monospace;font-size:0.82rem;color:var(--ink);padding:0.6rem 0.8rem">&#9654; Watch it in under three minutes &mdash; exceptions 1, 2 and 11 and a timeout, what each one means, and two of them fixed</div>
+  </a>
+
+  <table class="xc-main">
+    <tr><th>Code</th><th>Name</th><th>What it means</th><th>Check first</th></tr>
+    <tr><td><a href="#code-1">01</a></td><td>Illegal function</td><td>The device does not support this function code</td><td>FC03 instead of FC04, or FC16 instead of FC06</td></tr>
+    <tr><td><a href="#code-2">02</a></td><td>Illegal data address</td><td>At least one register in the block does not exist</td><td>Address one too high, or the block too long</td></tr>
+    <tr><td><a href="#code-3">03</a></td><td>Illegal data value</td><td>The request itself is not valid</td><td>Quantity, or a value the device does not accept</td></tr>
+    <tr><td><a href="#code-4">04</a></td><td>Server device failure</td><td>The device tried and failed</td><td>Its own fault display, or a write lock</td></tr>
+    <tr><td><a href="#code-5">05</a></td><td>Acknowledge</td><td>Accepted, but it will take long</td><td>Wait, then ask again</td></tr>
+    <tr><td><a href="#code-5">06</a></td><td>Server device busy</td><td>The device is working on something else</td><td>Poll less often</td></tr>
+    <tr><td><a href="#code-8">08</a></td><td>Memory parity error</td><td>Damaged file record in the device</td><td>Rare: FC20 and FC21 only</td></tr>
+    <tr><td><a href="#code-11">0A</a> (10)</td><td>Gateway path unavailable</td><td>The gateway has no route to that slave ID</td><td>The gateway&rsquo;s own settings</td></tr>
+    <tr><td><a href="#code-11">0B</a> (11)</td><td>Gateway target device failed to respond</td><td>The gateway asked, the device stayed silent</td><td>Slave ID, power and wiring behind the gateway</td></tr>
+  </table>
+  <p>Any other number, such as 0x21 on a <a href="/yaskawa-v1000-modbus.html">Yaskawa V1000</a> or 0xF0 on a <a href="/siemens-pac3200-modbus.html">Siemens PAC3200</a>, is the maker&rsquo;s own code and only its manual explains it.</p>
+
+  <h2 id="decoder">Paste the Reply, Get the Meaning</h2>
+  <p>Copy the bytes the device sent back from your log. RTU and TCP both work.</p>
+  <div class="xc-dec">
+    <label for="xcIn">Reply in hex</label>
+    <input id="xcIn" type="text" value="01 83 02 C0 F1" spellcheck="false" autocomplete="off">
+    <div class="xc-ex">Try: <button type="button" data-x="01 83 02 C0 F1">RTU, code 02</button><button type="button" data-x="00 01 00 00 00 03 07 83 0B">TCP, code 0B</button><button type="button" data-x="01 86 04 43 A3">refused write</button></div>
+    <div id="xcOut" class="xc-out" role="status"></div>
+  </div>
+
+  <h2>How a Refusal Looks on the Wire</h2>
+  <p>The device repeats your function code with the top bit set, so 0x80 is added to it, and puts the exception code in the next byte. That is all there is.</p>
+  <pre>Request   01 03 00 60 00 05 85 D7
+Reply     01 83 02 C0 F1</pre>
+  <p>Slave 1 was asked with FC03 for 5 registers from address 96 (0x60). It answers 0x83, which is FC03 refused, with code 02. The last two bytes are the CRC.</p>
+  <table>
+    <tr><th>Second byte (RTU)</th><th>You sent</th></tr>
+    <tr><td>81, 82</td><td>FC01 read coils, FC02 read discrete inputs</td></tr>
+    <tr><td>83, 84</td><td>FC03 read holding registers, FC04 read input registers</td></tr>
+    <tr><td>85, 86</td><td>FC05 write one coil, FC06 write one register</td></tr>
+    <tr><td>8F, 90</td><td>FC15 write coils, FC16 write registers</td></tr>
+  </table>
+
+  <h2 id="code-1">01 Illegal Function</h2>
+  <p>The device has no such function code at all, or not in its present state. The usual cause is reading holding registers from a device that keeps its measurements in input registers, or the other way round. Many meters have only one of the two.</p>
+  <ul>
+    <li>Swap FC03 and FC04. A <a href="/komfovent-c6-modbus.html">Komfovent C6</a>, for example, has no input registers: temperatures and alarms are holding registers too.</li>
+    <li>If a write is refused, try the other write: FC16 with one register instead of FC06. Some devices take only one of them.</li>
+  </ul>
+
+  <h2 id="code-2">02 Illegal Data Address</h2>
+  <p>This is the one most people meet. The device checks the start address <em>together with</em> the quantity, so one missing register refuses the whole block. The Modbus specification has the clearest example: a device with 100 registers, addressed 0 to 99, answers a read of 4 registers from 96, but a read of 5 from the same place gets code 02.</p>
+  <ol>
+    <li><strong>Read one register.</strong> If that works, the start is right and the block is too long or crosses a gap.</li>
+    <li><strong>Try the address one lower.</strong> Manuals that count from 1, or write 40001, mean address 0 on the wire. A <a href="/danfoss-erc-21x-modbus.html">Danfoss ERC 21x</a> parameter 2530 is read at 2529.</li>
+    <li><strong>Split the block at the gaps.</strong> An <a href="/abb-ach580-modbus.html">ABB ACH580</a> has no register for a parameter that does not exist, and a block that crosses one is refused whole.</li>
+    <li><strong>Check that it can be read at all.</strong> Command registers are often write-only: <a href="/keba-kecontact-modbus.html">KEBA&rsquo;s</a> guide says reading one may give code 02.</li>
+  </ol>
+
+  <h2 id="code-3">03 Illegal Data Value</h2>
+  <p>By the specification this is about the form of the request, not about your process value: a quantity of 0, more than 125 registers in one read, or a byte count that does not match. Makers stretch it, though.</p>
+  <ul>
+    <li>Keep one read to 125 registers or fewer. Many devices allow much less.</li>
+    <li>Read 32-bit values in pairs. An <a href="/omron-e5cc-modbus.html">Omron E5CC</a> answers 03 when you ask for one register, or an odd address, in its 4-byte area.</li>
+    <li>On a write, check the limits. A <a href="/daikin-ekmbdxb-modbus.html">Daikin DIII interface</a> answers 03 to a mode the unit cannot run.</li>
+  </ul>
+
+  <h2 id="code-4">04 Server Device Failure</h2>
+  <p>The request was fine, and carrying it out went wrong. That can be a real fault, but more often a write is locked:</p>
+  <ul>
+    <li>An <a href="/omron-e5cc-modbus.html">Omron E5CC</a> refuses every write with 04 until communications writing is switched on.</li>
+    <li>An <a href="/ebm-papst-ec-fan-modbus.html">ebm-papst EC fan</a> does the same until the password has been written first.</li>
+    <li>If a <em>read</em> returns 04, look at the device&rsquo;s own display and try fewer registers.</li>
+  </ul>
+
+  <h2 id="code-5">05 Acknowledge and 06 Server Device Busy</h2>
+  <p>Neither says that your request is wrong. 05 means the device has accepted a long job and does not want you to time out. 06 means it is busy with one now. Wait and ask again, and if 06 keeps coming back, raise the poll interval.</p>
+
+  <h2 id="code-8">08 Memory Parity Error</h2>
+  <p>Only for file records (FC20 and FC21): the device found damaged data in its extended memory. Try again. If it stays, the device needs service.</p>
+
+  <h2 id="code-11">0A and 0B: the Gateway Answers, the Device Does Not</h2>
+  <p>A TCP to RS-485 gateway sends these on behalf of a slave it cannot reach. Your network, the IP address and port 502 are therefore fine. Look on the far side of the gateway.</p>
+  <ul>
+    <li><strong>0B</strong> (often shown as 11): nobody answered on that slave ID. Check the ID, the device&rsquo;s power, the A/B wires, and that the gateway&rsquo;s baud rate and parity match the device.</li>
+    <li><strong>0A</strong> (often shown as 10): the gateway does not know where to send it. It is set up wrongly or overloaded.</li>
+    <li>An inverter can be a gateway too. A <a href="/fronius-gen24-modbus.html">Fronius GEN24</a> answers 0B when you ask for a meter that is not connected behind it.</li>
+  </ul>
+
+  <h2>No Exception, Just Silence</h2>
+  <p>A timeout is a different fault, because a device that sees a damaged frame, or another slave&rsquo;s ID, must not answer at all.</p>
+  <table>
+    <tr><th>What you see</th><th>Look at</th></tr>
+    <tr><td>Nothing answers on RS-485</td><td>COM port, baud rate, parity, A/B swapped, slave ID</td></tr>
+    <tr><td>Nothing answers over TCP, but it connects</td><td>Unit ID (try 1, 255 and 0). A serial converter may need <a href="/modbus-rtu-over-tcp.html">RTU over TCP</a></td></tr>
+    <tr><td>One slave is silent, the others answer</td><td>That slave&rsquo;s ID, power and own wires. Not the bus settings</td></tr>
+    <tr><td>One block is silent, the same slave answers others</td><td>Address and quantity: some devices say nothing instead of 02</td></tr>
+    <tr><td>Answers come and go</td><td>Loose connector, termination at both ends, too short a timeout</td></tr>
+    <tr><td>The device closes the connection</td><td>Another master is connected: some devices take one at a time</td></tr>
+  </table>
+
+  <h2>Let the Program Read the Error</h2>
+  <p>ModbusManager shows the code, its name and the first thing to check in the window that failed. In Pro, <strong>Diagnose</strong> in the status bar looks at all windows together. That is how it can tell a wrong slave ID from a bad cable: the others on the same line still answer.</p>
+  <figure>
+    <img src="/exception-codes-diagnose.png" width="736" height="1024" loading="lazy" decoding="async" alt="ModbusManager Pro Diagnose: Room unit 7 fails with exception 11, the gateway answers but the device does not; Heat pump fails with exception 2, illegal data address; Flow meter on slave ID 12 does not answer while others do">
+    <figcaption>Four devices on one connection, three different faults. The energy meter reads normally, so it is not in the list.</figcaption>
+  </figure>
+  <figure>
+    <img src="/exception-codes-window.png" width="1400" height="600" loading="lazy" decoding="async" alt="ModbusManager Pro register window for a heat pump: five registers from address 96 refused with Modbus exception 2, illegal data address, with advice to check the address and quantity">
+    <figcaption>The same refusal in its own window: 5 registers from address 96, on a device that ends at 99.</figcaption>
+  </figure>
+  <p>To see how your own software handles a refusal, the <a href="/modbus-slave-simulator.html">slave simulator</a> gives you a device to ask wrong questions of.</p>
+
+  <div class="cta-box">
+    <div>
+      <h3>Find out why your device refuses</h3>
+      <p>Free 14-day trial of Pro, no credit card. Windows 10/11.</p>
+    </div>
+    <a href="#download" data-dl="github.com/vend123/modbusmanager-downloads/releases/download/pro-v1.10.3/Modbus.Manager.Pro.Setup.1.10.3.exe" onclick="gtag('event', 'trial_download', {'event_category': 'Download', 'event_label': 'ModbusManagerPro-ExceptionCodes-Body', 'product': 'pro', 'value': 1})">Download Free Trial</a>
+  </div>
+
+  <h2>Frequently Asked Questions</h2>
+
+  <h3>What does Modbus exception code 2 mean?</h3>
+  <p>Illegal data address: at least one register in the block you asked for does not exist in the device. Read a single register first, then try the address one lower, because many manuals count from 1 while the wire counts from 0.</p>
+
+  <h3>What does 0x83 mean in a Modbus reply?</h3>
+  <p>The device refused a read of holding registers. It repeats the function code with 0x80 added, so FC03 becomes 0x83. The next byte is the exception code.</p>
+
+  <h3>Is a timeout a Modbus exception?</h3>
+  <p>No. An exception is an answer from the device, or from a gateway. A timeout means that nothing came back: a wrong slave ID, wrong serial settings, wiring, or a device that is off.</p>
+
+  <h3>What is the difference between exception 0A and 0B?</h3>
+  <p>Both come from a gateway. 0A means the gateway has no path to the slave you asked for, so its settings are wrong or it is overloaded. 0B means it asked the slave and got no reply.</p>
+
+  <h3>Does an exception mean my wiring is good?</h3>
+  <p>For codes 01 to 08, yes: the request arrived whole and the reply came back whole. For 0A and 0B it only proves the way to the gateway. The wiring behind it may still be wrong.</p>
+
+  <h2>Sources</h2>
+  <p style="font-size:0.85rem">Modbus-IDA, <em>MODBUS Application Protocol Specification</em> V1.1b, section 7, &ldquo;MODBUS Exception Responses&rdquo;: names and meanings of the codes, and the 96 to 99 example. Device behaviour is from the makers&rsquo; manuals, listed on each linked page.</p>
+
+</div>
+
+<div class="hazard"></div>
+<script>
+(function () {
+  var N = { 1: ['Illegal function', 'The device does not support this function code. Swap FC03 and FC04, or use the other write function.'],
+    2: ['Illegal data address', 'At least one register in the block does not exist. Read one register, then try the address one lower.'],
+    3: ['Illegal data value', 'The request is not valid. Check the quantity (125 registers at most), and on a write the value itself.'],
+    4: ['Server device failure', 'The device tried and failed. Look at its own fault display. On a write, check for a write lock or a password.'],
+    5: ['Acknowledge', 'Accepted, but it will take long. Wait and ask again.'], 6: ['Server device busy', 'The device is working on something else. Poll less often.'],
+    8: ['Memory parity error', 'Damaged file record in the device. Try again; if it stays, the device needs service.'],
+    10: ['Gateway path unavailable', 'The gateway has no route to this slave ID. Check the gateway settings.'],
+    11: ['Gateway target device failed to respond', 'The gateway asked the device and got no reply. Check the slave ID, power and wiring behind the gateway.'] };
+  var F = { 1: 'read coils', 2: 'read discrete inputs', 3: 'read holding registers', 4: 'read input registers', 5: 'write one coil', 6: 'write one register', 15: 'write coils', 16: 'write registers', 20: 'read file record', 21: 'write file record', 22: 'mask write', 23: 'read and write registers' };
+  var inp = document.getElementById('xcIn'), out = document.getElementById('xcOut');
+  function hx(n) { return ('0' + n.toString(16).toUpperCase()).slice(-2); }
+  function crcOk(b) { var c = 65535; b.slice(0, -2).forEach(function (x) { c ^= x; for (var i = 0; i < 8; i++) c = c & 1 ? (c >> 1) ^ 40961 : c >> 1; }); return (c & 255) === b[b.length - 2] && (c >> 8) === b[b.length - 1]; }
+  function say(head, text) { out.textContent = ''; var b = document.createElement('b'); b.textContent = head; out.appendChild(b); out.appendChild(document.createTextNode(text)); }
+  function run() {
+    var s = inp.value.replace(/0x/gi, '').replace(/[^0-9a-f]/gi, '');
+    if (!s) return say('Waiting for the reply', 'Paste the bytes the device sent back, for example 01 83 02 C0 F1.');
+    if (s.length % 2) return say('Half a byte is missing', 'Every byte is two hex digits. Check the start and the end of what you copied.');
+    var b = s.match(/../g).map(function (x) { return parseInt(x, 16); }), tcp = b.length >= 9 && !b[2] && !b[3] && b[4] * 256 + b[5] === b.length - 6;
+    var p = tcp ? b.slice(6) : b, crc = !tcp && p.length >= 4 ? (crcOk(p) ? ' The CRC is right.' : ' The CRC does not match, so check that you copied the whole reply.') : '';
+    if (p.length < 3) return say('Too short', 'An exception has a slave ID, a function byte and a code' + (tcp ? '.' : ', and a CRC of two bytes on RTU.'));
+    if (p[1] < 128) return say('Not an exception', 'The function byte is ' + hx(p[1]) + '. In a refusal it is 81 or higher. This looks like a normal reply, or like the request itself.' + crc);
+    if (!tcp && p.length > 5) return say('Too long for an exception', 'An RTU exception is exactly 5 bytes. Paste only the reply, without the request before it.');
+    var fc = p[1] - 128, e = N[p[2]], who = 'Slave ' + p[0] + ' refused FC' + (fc < 10 ? '0' : '') + fc + (F[fc] ? ', ' + F[fc] : '') + '. ';
+    say('Code ' + hx(p[2]) + ': ' + (e ? e[0] : 'the maker\'s own code'), (p[2] === 10 || p[2] === 11 ? 'A gateway answered for slave ' + p[0] + '. ' : who) + (e ? e[1] : 'It is not in the Modbus specification. Look in the device manual.') + crc);
+  }
+  inp.addEventListener('input', run); run();
+  document.querySelector('.xc-ex').addEventListener('click', function (ev) { var x = ev.target.dataset.x; if (x) { inp.value = x; run(); } });
+})();
+</script>
+<footer class="sf" id="support">
+  <div class="sf-cols">
+    <div class="sf-col"><div class="sf-h">Features</div>
+      <a href="/modbus-hmi-dashboard.html">HMI Dashboard</a>
+      <a href="/modbus-data-logger-software.html">Data Logger</a>
+      <a href="/modbus-rtu-rs485-data-logger.html">RTU logging</a>
+      <a href="/modbus-to-csv-logging.html">CSV export</a>
+      <a href="/modbus-alarm-software.html">Alarms</a>
+      <a href="/modbus-slave-simulator.html">Slave simulator</a>
+      <a href="/modbus-gateway-software.html">Gateway</a>
+      <a href="/modbus-to-mqtt.html">Modbus to MQTT</a>
+      <a href="/modbus-structured-text-scripting.html">Tags &amp; scripting</a>
+    </div>
+    <div class="sf-col"><div class="sf-h">Devices</div>
+      <a href="/eastron-sdm630-modbus.html">Energy meters</a>
+      <a href="/modbus-vfd-speed-reference.html">VFD drives</a>
+      <a href="/huawei-smartlogger-modbus.html">Solar / inverters</a>
+    </div>
+    <div class="sf-col"><div class="sf-h">Help</div>
+      <a href="/manual.html">Documentation</a>
+      <a href="/#install">Install notes</a>
+      <a href="/linux-mac.html">Linux / Pi / Mac waitlist</a>
+      <a href="mailto:support@modbusmanager.com">Support</a>
+    </div>
+    <div class="sf-col"><div class="sf-h">Company</div>
+      <a href="/">Home</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/license-terms.html">License terms</a>
+      <a href="https://bacmanager.com">BACManager (BACnet) &#8599;</a>
+    </div>
+  </div>
+  <div class="sf-bot"><span class="sf-logo">ModbusManager&trade;</span><span>Every device. One tool. Pay once.</span><span>&copy; 2026 E-Netter O&Uuml;. ModbusManager&trade; and BACManager&trade; are trademarks of E-Netter O&Uuml;.</span><a href="mailto:support@modbusmanager.com">support@modbusmanager.com</a></div>
+<script id="sf-js">(function(){
+  function box(t){for(var e=t,i=0;e&&i<3;e=e.parentElement,i++){var o=getComputedStyle(e).overflowX;if(o==='auto'||o==='scroll')return e}return null}
+  function check(b){var h=b.previousElementSibling,wide=b.scrollWidth>b.clientWidth+4;
+    if(!h||!h.classList.contains('sf-swipe')){if(!wide)return;h=document.createElement('div');h.className='sf-swipe';h.textContent='Table continues \u2014 swipe sideways \u2192';b.parentNode.insertBefore(h,b);
+      b.addEventListener('scroll',function(){if(b.scrollLeft>20)h.hidden=true},{passive:true})}
+    if(!wide)h.hidden=true;else if(b.scrollLeft<=20)h.hidden=false}
+  function run(){var seen=[];document.querySelectorAll('table').forEach(function(t){var b=box(t);if(b&&seen.indexOf(b)<0){seen.push(b);check(b);if(window.ResizeObserver)new ResizeObserver(function(){check(b)}).observe(b)}})}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();</script>
+</footer>
+
+
+<!-- Cookie consent (Google Analytics) -->
+<style>
+#mm-consent{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:var(--ink,#16181A);color:#E6E8E3;border-top:3px solid var(--safety,#F2A900);padding:1rem 1.4rem;display:none;font-family:'Archivo',sans-serif;font-size:0.88rem;line-height:1.5}
+#mm-consent.show{display:flex;gap:1rem 1.4rem;align-items:center;flex-wrap:wrap;justify-content:center}
+#mm-consent p{margin:0;max-width:720px;color:#F4F4F2}
+#mm-consent a{color:var(--safety,#F2A900);text-decoration:underline}
+#mm-consent .mm-btns{display:flex;gap:.6rem;flex-shrink:0}
+#mm-consent button{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;padding:.6rem 1.1rem;border:2px solid var(--safety,#F2A900);border-radius:3px;cursor:pointer}
+#mm-consent .mm-accept{background:var(--safety,#F2A900);color:var(--ink,#16181A);font-weight:600}
+#mm-consent .mm-decline{background:transparent;color:var(--safety,#F2A900)}
+</style>
+<div id="mm-consent" role="dialog" aria-label="Cookie consent">
+  <p>We use Google Analytics cookies to see how the site is used. You can accept or decline &mdash; declining keeps analytics off. See our <a href="/privacy.html">Privacy Policy</a>.</p>
+  <div class="mm-btns">
+    <button class="mm-decline" type="button" onclick="mmConsent(false)">Decline</button>
+    <button class="mm-accept" type="button" onclick="mmConsent(true)">Accept</button>
+  </div>
+</div>
+<script>
+(function(){
+  function apply(g){ if(typeof gtag==='function'){ gtag('consent','update',{'analytics_storage': g?'granted':'denied'}); } }
+  window.mmConsent=function(ok){
+    try{ localStorage.setItem('mm_consent', ok?'granted':'denied'); }catch(e){}
+    apply(ok);
+    var b=document.getElementById('mm-consent'); if(b){ b.classList.remove('show'); }
+  };
+  function init(){
+    var c=null; try{ c=localStorage.getItem('mm_consent'); }catch(e){}
+    if(c==='granted'){ apply(true); }
+    else if(c==='denied'){ apply(false); }
+    else { var b=document.getElementById('mm-consent'); if(b){ b.classList.add('show'); } }
+  }
+  if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', init); } else { init(); }
+})();
+</script>
+
+<script src="/email-capture.js" defer></script>
+
+<script>
+/* Download buttons (2026-10-26): the installer is fetched on a click, not
+   through the link's href, so crawlers that follow every link no longer count
+   as downloads on GitHub. data-dl is the address without https://.
+   Each click is also counted in our own Google Sheet (Apps Script), cookie
+   consent or not: site, product, version, page, referrer, language, time
+   zone. No cookies, no IP address. The download never waits for it.
+   A workspace (.json or .zip on this site) is counted as product "Workspace" with
+   the file name as its version, a manual (.pdf) as product "Manual"; both
+   download as before. */
+function dlCount(product, version) {
+  try {
+    navigator.sendBeacon('https://script.google.com/macros/s/AKfycbyx9RacY_l5KDK0RBBmLk41uKv3McyR_UJmCTWqnRqklh6fYgeXvYecddcQDGzRx5-F/exec', JSON.stringify({
+      site: location.hostname, product: product, version: version,
+      source: /[?&]utm_medium=update_notice(&|$)/.test(location.search) ? 'app-update' : '',
+      page: location.pathname, referrer: document.referrer, lang: navigator.language,
+      tz: (window.Intl && Intl.DateTimeFormat().resolvedOptions().timeZone) || ''
+    }));
+  } catch (err) {}
+}
+document.addEventListener('click', function (e) {
+  if (!e.target.closest) return;
+  var w = e.target.closest('a[href$=".json"], a[href$=".zip"], a[href$=".zap15_1"]');
+  if (w) { dlCount('Workspace', (w.getAttribute('href').match(/([^\/]+)\.(?:json|zip|zap15_1)$/) || [])[1] || ''); return; }
+  var m = e.target.closest('a[href$=".pdf"]');
+  if (m) { dlCount('Manual', (m.getAttribute('href').match(/([^\/]+)\.pdf$/) || [])[1] || ''); return; }
+  var a = e.target.closest('a[data-dl]');
+  if (!a || e.defaultPrevented) return;
+  e.preventDefault();
+  var dl = a.getAttribute('data-dl');
+  dlCount(/bacmanager/i.test(dl) ? 'BACManager' : (/Pro\.Setup|pro-v/i.test(dl) ? 'ModbusManager Pro' : 'ModbusManager Standard'),
+    (dl.match(/(\d+(?:\.\d+)+)\.exe$/) || [])[1] || '');
+  window.location.href = 'https://' + dl;
+});
+</script>
+<script src="/count.js" defer></script>
+</body>
+</html>

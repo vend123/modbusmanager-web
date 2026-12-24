@@ -418,6 +418,8 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
       <span class="nav-drop-label" tabindex="0">Features &#9662;</span>
       <div class="nav-drop-menu"><div class="nd-box">
         <a href="/modbus-scanner.html" class="nd-hot"><span class="ni">&#128269;&#65039;</span>Modbus Scanner</a>
+        <a href="/modbus-test-software.html"><span class="ni">&#128300;&#65039;</span>Modbus Test Software</a>
+        <a href="/modbus-exception-codes.html" class="nd-sub"><span class="ni">&#9888;&#65039;</span>Exception Codes</a>
         <a href="/modbus-slave-simulator.html"><span class="ni">&#129514;&#65039;</span>Slave Simulator</a>
         <a href="/modbus-rtu-over-tcp.html" class="nd-sub"><span class="ni">&#128257;&#65039;</span>RTU over TCP</a>
         <a href="/modbus-tcp-security-tls.html" class="nd-sub"><span class="ni">&#128274;&#65039;</span>Modbus TCP Security (TLS)</a>
@@ -677,7 +679,7 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
 <li><b>New poll window</b> (+ Window or <span class="kbd">Ctrl</span>+<span class="kbd">M</span>): Name, Function, Start address, Quantity (max 125), Slave ID, Interval (ms). In Pro, <b>&#8593; Import CSV</b> loads a register map with descriptions.</li>
 <li><b>Base 0 / Base 1</b>: Base 0 is protocol addressing (first register = 0), Base 1 documentation addressing (first register = 1). Choose what your device manual uses. A &ldquo;40001&rdquo;-style manual usually means Base 1 with FC03.</li>
 <li><b>Interval</b> is per window; <b>Delay</b> is a global gap between requests, useful for slow serial devices.</li>
-<li>A window that gets only an <b>exception</b> says so: a red mark in the window list, and above the table the exception with a hint &mdash; 11/10: check the Slave ID; 2: the address (a manual that counts from 1 needs one lower, or Base 1); 3: the quantity; 1: the function code; 4: the device&rsquo;s own fault display; 5/6: the device is busy, poll it less often &mdash; with the time of the last good read. A window that never answered shows no other window&rsquo;s rows.</li>
+<li>A window that gets only an <b>exception</b> says so: a red mark in the window list, and above the table the exception with a hint &mdash; 11/10: check the Slave ID; 2: the address (a manual that counts from 1 needs one lower, or Base 1); 3: the quantity; 1: the function code; 4: the device&rsquo;s own fault display; 5/6: the device is busy, poll it less often &mdash; with the time of the last good read. A window that never answered shows no other window&rsquo;s rows. All codes with their causes: <a class="inline-link" href="/modbus-exception-codes.html">Modbus exception codes</a>.</li>
 </ul>
 <h3>The register table</h3>
 <p>Every value is shown at once as <b>Decimal, Hex, Binary, ASCII, 32-bit signed/unsigned, 64-bit signed/unsigned and 64-bit float</b>, plus a <b>Description</b>. A value that changed since the last poll is marked &#9650;.</p>
@@ -709,7 +711,7 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
 <ul class="body-list">
 <li><b>Chart</b>: up to three charts, each one register with its slave, format, name and Y range. <b>Cursor</b> reads values off the line, and <b>Log</b> records the series to a file you can download.</li>
 <li><b>Serial Monitor</b>: the bytes on the wire, as HEX or ASCII with timestamps &mdash; on Modbus TCP the whole MBAP frame (transaction ID, unit ID), on RTU one line per frame even when the adapter delivers it in pieces. It keeps running across a reconnect. <b>Download</b> saves the capture.</li>
-<li><b>Test Center</b>: compose one request by hand &mdash; FC01&ndash;06, 15, 16, 22, 23, 08 (diagnostics, with sub-codes), 11 (comm event counter), 17 (report server ID) and 43/14 (device identification) &mdash; and inspect the reply with the sent and received frames (TX / RX) and the response time. FC22 has AND and OR mask fields, FC23 a write address beside the read address and quantity, FC08 a data word next to the sub-code, FC43 the read code (basic, regular, extended or one object) and an object ID; FC17 shows the run status. A value that is not a number is refused, not sent as 0. Without a connection <b>Send</b> is off and its tooltip says why. A history keeps the last requests.</li>
+<li><b>Test Center</b>: compose one request by hand &mdash; FC01&ndash;06, 15, 16, 22, 23, 08 (diagnostics, with sub-codes), 11 (comm event counter), 17 (report server ID) and 43/14 (device identification) &mdash; and inspect the reply with the sent and received frames (TX / RX) and the response time. FC22 has AND and OR mask fields, FC23 a write address beside the read address and quantity, FC08 a data word next to the sub-code, FC43 the read code (basic, regular, extended or one object) and an object ID; FC17 shows the run status. A value that is not a number is refused, not sent as 0. Without a connection <b>Send</b> is off and its tooltip says why. A history keeps the last requests. Step by step with an unknown device: <a class="inline-link" href="/modbus-test-software.html">Modbus test software</a>.</li>
 </ul>
 </section>
 
@@ -1137,7 +1139,7 @@ function toggleFaq(el){var item=el.parentElement;item.classList.toggle('open');}
 <style>
 #mm-consent{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:var(--ink,#16181A);color:#E6E8E3;border-top:3px solid var(--safety,#F2A900);padding:1rem 1.4rem;display:none;font-family:'Archivo',sans-serif;font-size:0.88rem;line-height:1.5}
 #mm-consent.show{display:flex;gap:1rem 1.4rem;align-items:center;flex-wrap:wrap;justify-content:center}
-#mm-consent p{margin:0;max-width:720px}
+#mm-consent p{margin:0;max-width:720px;color:#F4F4F2}
 #mm-consent a{color:var(--safety,#F2A900);text-decoration:underline}
 #mm-consent .mm-btns{display:flex;gap:.6rem;flex-shrink:0}
 #mm-consent button{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;padding:.6rem 1.1rem;border:2px solid var(--safety,#F2A900);border-radius:3px;cursor:pointer}
