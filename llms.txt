@@ -8,7 +8,7 @@ ModbusManager is a native Windows desktop application from E-Netter OÜ (Estonia
 
 - Standard, $49 one-time: Modbus RTU, ASCII and TCP master; RTU over TCP / UDP; Modbus TCP Security (TLS); slave simulator (TCP and RTU, up to 247 slave IDs); slave and address scan; Serial Monitor and Test Center; 32/64-bit and float formats; workspaces.
 - Pro, $119 one-time: everything in Standard plus auto-detect of baud rate, parity and slave IDs, tags and Structured Text scripting, drag-and-drop HMI dashboard (Classic and Modern themes, device elements such as drives, meters, generators, chillers), Historian with CSV export, alarms with e-mail / Telegram / webhook notifications, Modbus gateway (one register map for a PLC), MQTT output with Home Assistant discovery, Siemens S7 PUT/GET tags and an S7 server.
-- Runtime, $59 per machine: a dashboard designed in Pro, run full screen on OEM machines (kiosk mode, no editor).
+- Runtime, $59 per machine (Runtime+, $79: also history, alarm list, CSV report and remote view at the machine): a dashboard designed in Pro, run full screen on OEM machines (kiosk mode, no editor).
 - Licence: perpetual, one machine, 12 months of free updates, 30-day money-back guarantee. Volume pricing from 5 seats.
 - Trial: 14 days, all Pro features, no credit card.
 - Languages: English, German, Spanish, French, Portuguese, Ukrainian (Russian in Standard), Chinese, Polish, Estonian.
