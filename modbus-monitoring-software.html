@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modbus Monitoring Software: Dashboard, Log, Alarms</title>
+<meta name="description" content="Monitor Modbus RTU and TCP devices on one Windows PC: dashboard, history, alarms by e-mail or Telegram. With a calculator for how often you can poll.">
+<meta name="keywords" content="Modbus monitoring software, Modbus monitor, Modbus monitoring, Modbus TCP monitoring, Modbus RTU monitoring, Modbus device monitoring, Modbus alarm e-mail, Modbus polling time calculator">
+<meta name="author" content="ModbusManager">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://modbusmanager.com/modbus-monitoring-software.html">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+<meta property="og:site_name" content="ModbusManager">
+<meta property="og:title" content="Modbus Monitoring Software: Dashboard, Log, Alarms">
+<meta property="og:description" content="Monitor Modbus RTU and TCP devices on one Windows PC: dashboard, history, alarms by e-mail or Telegram. With a calculator for how often you can poll.">
+<meta property="og:url" content="https://modbusmanager.com/modbus-monitoring-software.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://modbusmanager.com/og-modbus-monitoring-software.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-12-24T00:00:00Z">
+<meta property="article:section" content="Guides">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Modbus Monitoring Software: Dashboard, Log, Alarms">
+<meta name="twitter:description" content="Monitor Modbus RTU and TCP devices on one Windows PC: dashboard, history, alarms by e-mail or Telegram. With a calculator for how often you can poll.">
+<meta name="twitter:image" content="https://modbusmanager.com/og-modbus-monitoring-software.png">
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "Modbus Monitoring Software: See It, Log It, Get the Message",
+ "description": "Monitor Modbus RTU and TCP devices on one Windows PC: dashboard, history, alarms by e-mail or Telegram. With a calculator for how often you can poll.",
+ "url": "https://modbusmanager.com/modbus-monitoring-software.html",
+ "image": "https://modbusmanager.com/og-modbus-monitoring-software.png",
+ "datePublished": "2026-12-24",
+ "author": {
+  "@type": "Organization",
+  "name": "ModbusManager",
+  "url": "https://modbusmanager.com"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "ModbusManager",
+  "url": "https://modbusmanager.com"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is Modbus monitoring?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Reading values from Modbus devices all the time, comparing them with limits, keeping them for later and telling somebody when something is wrong. A Modbus tester answers one question now; monitoring runs for months."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is there free Modbus monitoring software?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "ModbusManager Pro has a free 14-day trial with every function and no credit card. After that it is $119, paid once, with no fee per device or per register."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How can I monitor Modbus devices from different brands in one dashboard?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Give every device its own poll window or a row in the Device Table, with its own slave ID, address and data type. A meter, a drive and an inverter can then share one screen. Devices on different IP addresses or COM ports are joined by the built-in gateway."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many devices can I monitor?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The program sets no fixed number per licence. The line does: at 9600 baud, 16 devices with 20 registers each take about 1.4 seconds per round, and 100 devices about 9 seconds. RS-485 itself carries 32 to 247 devices, depending on their transceivers."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I get a Modbus alarm on my phone?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, in a Telegram chat or group or by e-mail. The PC needs an internet connection for that. A webhook can pass the alarm on to other systems."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does monitoring disturb the PLC?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "On Modbus TCP usually not, as long as the PLC has a free connection. On an RS-485 line there can be only one master: if a PLC already polls it, a second program must not. Read the values from the PLC instead."
+   }
+  }
+ ]
+}
+</script>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+:root{--enclosure:#D8DAD5;--enclosure2:#E6E8E3;--plate:#F4F5F2;--ink:#16181A;--body:#3A3E40;--muted:#5F5E5A;--steel:#B9BDB6;--safety:#F2A900;--amber-ink:#9A6700;--run:#1E7A4F;--bad:#A32D2D}
+body{font-family:'Archivo',sans-serif;background:var(--enclosure);color:var(--ink);min-height:100vh}
+nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 2rem;border-bottom:2px solid var(--ink);position:sticky;top:0;background:var(--enclosure2);z-index:100}
+.logo{font-family:'Saira Condensed',sans-serif;font-size:1.25rem;font-weight:700;color:var(--ink);letter-spacing:0.05em;text-transform:uppercase;text-decoration:none}
+.logo span{color:var(--amber-ink)}
+.nav-links{display:flex;gap:1.1rem;list-style:none;font-family:'IBM Plex Mono',monospace;font-size:0.74rem;letter-spacing:0.04em;color:var(--muted);flex-wrap:wrap}
+.nav-links a{color:inherit;text-decoration:none;text-transform:uppercase;white-space:nowrap}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{background:var(--ink);color:var(--safety);padding:0.5rem 1.3rem;border-radius:2px;font-family:'Saira Condensed',sans-serif;font-size:0.95rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;text-decoration:none}
+.nav-cta:hover{color:#fff}
+.hazard{height:10px;background:repeating-linear-gradient(45deg,var(--safety) 0 14px,var(--ink) 14px 28px)}
+.article-wrap{max-width:860px;margin:0 auto;padding:3rem 2rem 5rem}
+.section{max-width:860px;margin:0 auto;padding:1rem 2rem 4.5rem}
+.sec-label{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.7rem}
+.sec-title{font-family:'Saira Condensed',sans-serif;font-size:2.2rem;font-weight:700;text-transform:uppercase;letter-spacing:0.02em;line-height:1.1;margin-bottom:1.4rem}
+@media(max-width:640px){.section{padding:0.5rem 1.2rem 3.5rem}.sec-title{font-size:1.7rem}}
+h1{font-family:'Saira Condensed',sans-serif;font-size:2.6rem;font-weight:700;line-height:1.05;text-transform:uppercase;letter-spacing:0.01em;margin-bottom:1rem}
+h2{font-family:'Saira Condensed',sans-serif;font-size:1.5rem;font-weight:700;text-transform:uppercase;letter-spacing:0.03em;margin:2.5rem 0 0.8rem;padding-top:0.5rem;border-top:2px solid var(--ink)}
+h3{font-family:'Saira Condensed',sans-serif;font-size:1.1rem;font-weight:600;text-transform:uppercase;letter-spacing:0.03em;margin:1.5rem 0 0.5rem;color:var(--amber-ink)}
+p{font-size:0.93rem;color:var(--body);line-height:1.75;margin-bottom:1rem}
+ul{font-size:0.93rem;color:var(--body);line-height:1.75;margin:0 0 1rem 1.2rem;padding-left:0.6rem}
+li{margin-bottom:0.4rem}
+.lead{font-size:1.05rem;color:var(--ink);line-height:1.7;margin-bottom:2rem;border-left:3px solid var(--safety);padding-left:1rem}
+code{font-family:'IBM Plex Mono',monospace;font-size:0.82rem;background:#fff;border:1px solid var(--steel);padding:1px 5px;border-radius:2px}
+pre{font-family:'IBM Plex Mono',monospace;font-size:0.8rem;background:var(--ink);color:#E6E8E3;padding:1.2rem 1.4rem;border-radius:3px;overflow-x:auto;margin:1.2rem 0;line-height:1.6}
+pre .c{color:#888}
+pre .v{color:#F2A900}
+pre .k{color:#7ec8e3}
+table{width:100%;border-collapse:collapse;font-size:0.83rem;margin:1.2rem 0;background:var(--plate);border:2px solid var(--ink)}
+th{text-align:left;padding:0.65rem 0.9rem;border-bottom:2px solid var(--ink);background:var(--enclosure2);font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted)}
+td{padding:0.6rem 0.9rem;border-bottom:1px solid var(--steel);color:var(--body)}
+tr:hover td{background:#ECEEE9}
+td.mono{font-family:'IBM Plex Mono',monospace;font-size:0.78rem}
+td.formula{font-family:'IBM Plex Mono',monospace;font-size:0.78rem;color:var(--amber-ink)}
+.callout{background:var(--plate);border:1.5px solid var(--ink);border-left:4px solid var(--safety);padding:1rem 1.2rem;border-radius:2px;margin:1.5rem 0;font-size:0.88rem;color:var(--body);line-height:1.6}
+.callout strong{color:var(--ink)}
+.callout.tip{border-left-color:var(--run)}
+.callout.warn{border-left-color:var(--bad)}
+.step-num{display:inline-block;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:0.85rem;background:var(--ink);color:var(--safety);padding:2px 8px;border-radius:2px;margin-right:8px;letter-spacing:0.05em}
+.cta-box{background:var(--ink);color:var(--enclosure);padding:2rem 2.2rem;border-radius:3px;margin:3rem 0;display:flex;gap:2rem;align-items:center;flex-wrap:wrap}
+.cta-box h3{color:var(--safety);margin:0 0 0.4rem;font-size:1.2rem;border:none;padding:0}
+.cta-box p{color:#B9BDB6;font-size:0.85rem;margin:0}
+.cta-box a{background:var(--safety);color:var(--ink);padding:0.65rem 1.4rem;border-radius:2px;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:1rem;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.cta-box a:hover{background:#fff}
+.download-box{border:2px solid var(--ink);background:var(--enclosure2);padding:1.4rem 1.8rem;border-radius:3px;margin:2rem 0;display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.download-box h3{margin:0 0 0.3rem;font-size:1rem;border:none;padding:0;overflow-wrap:anywhere;font-family:'IBM Plex Mono',monospace;color:var(--ink)}
+.download-box p{margin:0;font-size:0.82rem;color:var(--muted);max-width:46ch}
+.download-box a{background:var(--ink);color:var(--enclosure);padding:0.6rem 1.3rem;border-radius:2px;font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:0.95rem;letter-spacing:0.04em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.download-box a:hover{background:var(--safety);color:var(--ink)}
+footer{border-top:2px solid var(--ink);padding:2rem 3rem;display:flex;justify-content:space-between;align-items:center;font-size:0.8rem;color:var(--muted);flex-wrap:wrap;gap:1rem;background:var(--enclosure2)}
+.footer-logo{font-family:'Saira Condensed',sans-serif;color:var(--ink);font-weight:700;text-transform:uppercase;letter-spacing:0.05em}
+footer a{color:var(--muted);text-decoration:none}
+footer a:hover{color:var(--ink)}
+@media(max-width:640px){nav .nav-links{display:none}.article-wrap{padding:2rem 1.2rem 4rem}h1{font-size:2rem}}
+
+@media(max-width:680px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}td,th{white-space:normal;word-break:break-word}}
+
+@media(max-width:680px){nav{padding:0.7rem 1rem;gap:0.6rem}.nav-cta{padding:0.4rem 0.7rem;font-size:0.75rem}nav>div>a:first-child:not(.nav-cta){display:none}}
+
+
+.nav-burger{display:none;background:none;border:none;font-size:1.5rem;color:var(--ink,#16181A);cursor:pointer;padding:0 0.3rem;line-height:1}
+@media(max-width:768px){
+.nav-burger{display:block;margin-left:auto}
+nav .nav-links.open{display:flex!important;flex-direction:column;position:absolute;top:100%;left:0;right:0;box-sizing:border-box;background:var(--enclosure2,#e8e9e4);border-bottom:2px solid var(--ink,#16181A);padding:0.8rem 1.2rem;gap:0.9rem;z-index:150;box-shadow:0 8px 20px rgba(0,0,0,0.15)}
+}
+
+@media(max-width:768px){nav>div>a:first-child:not(.nav-cta){display:none}.nav-cta{padding:0.4rem 0.7rem;font-size:0.75rem}.compare-table{min-width:0!important}}
+
+@media(max-width:768px){nav .nav-links.open a,nav .nav-links.open .nav-drop-label{white-space:normal!important;word-break:break-word}}
+
+@media(max-width:680px){pre,code{white-space:pre-wrap;word-break:break-word;max-width:100%;overflow-x:auto}}
+
+/* family slogan band, slim (2026-10-22) */
+.slogan-band.slim{background:var(--safety,#F2A900);border-bottom:2px solid var(--ink,#16181A);padding:0.5rem 1rem;text-align:center;color:var(--ink,#16181A);display:flex;gap:0.3rem 1rem;justify-content:center;align-items:baseline;flex-wrap:wrap}
+.slogan-band.slim .sb-main{font-family:'Saira Condensed',sans-serif;font-weight:700;font-size:1.3rem;line-height:1.1;letter-spacing:0.05em;text-transform:uppercase}
+.slogan-band.slim .sb-sub{font-family:'IBM Plex Mono',monospace;font-size:0.68rem;letter-spacing:0.05em;text-transform:uppercase}
+.slogan-band.slim a{color:var(--ink,#16181A);font-weight:700}
+@media(max-width:768px){.slogan-band.slim .sb-main{font-size:1.05rem}.slogan-band.slim .sb-sub{display:none}}
+</style>
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-42Q8HEKC0X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    'ad_storage': 'denied',
+    'ad_user_data': 'denied',
+    'ad_personalization': 'denied',
+    'analytics_storage': 'denied'
+  });
+  try { if (localStorage.getItem('mm_consent') === 'granted') { gtag('consent', 'update', {'analytics_storage': 'granted'}); } } catch(e) {}
+  gtag('js', new Date());
+  gtag('config', 'G-42Q8HEKC0X');
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "ModbusManager",
+   "item": "https://modbusmanager.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Guides",
+   "item": "https://modbusmanager.com/modbus-device-guides.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Modbus monitoring software",
+   "item": "https://modbusmanager.com/modbus-monitoring-software.html"
+  }
+ ]
+}
+</script>
+<style id="site-nav">
+/* site menu (tools/web-research/site-nav.js) */
+.nav-drop{position:relative;padding-bottom:0.6rem;margin-bottom:-0.6rem}
+.nav-drop-label{cursor:pointer;text-transform:uppercase;white-space:nowrap;color:inherit;display:inline-block}
+.nav-drop.nd-has>.nav-drop-label{color:var(--ink,#16181A);font-weight:600}
+.nav-drop-menu{position:absolute;top:100%;left:0;padding-top:0.6rem;display:none;z-index:200}
+.nav-drop:hover>.nav-drop-menu,.nav-drop:focus-within>.nav-drop-menu{display:block}
+.nd-box{display:flex;flex-direction:column;background:var(--enclosure2,#e8e9e4);border:1px solid var(--ink,#16181A);border-radius:3px;box-shadow:0 6px 20px rgba(0,0,0,0.18);padding:0.35rem 0;min-width:210px}
+.nav-drop-menu a,.nd-glabel{display:flex;align-items:center;gap:0.55rem;padding:0.45rem 1rem;white-space:nowrap;text-transform:none;font-family:'IBM Plex Mono',monospace;font-size:0.78rem;letter-spacing:0.02em;color:var(--ink,#16181A);text-decoration:none;background:none;border:none;text-align:left;cursor:pointer;width:100%;box-sizing:border-box}
+.nav-drop-menu a:hover,.nd-glabel:hover,.nd-group:hover>.nd-glabel,.nd-group.open>.nd-glabel{background:var(--safety,#F2A900);color:var(--ink,#16181A)}
+.nav-drop-menu .ni{display:inline-block;width:1.25rem;text-align:center;flex:none;font-size:0.9rem;line-height:1}
+.nav-drop-menu a.nd-sub{padding-left:2.1rem;font-size:0.75rem}
+.nav-drop-menu .nd-hot{color:#9A6700;font-weight:600}
+.nav-drop-menu a[aria-current="page"]{font-weight:700;box-shadow:inset 3px 0 0 var(--safety,#F2A900)}
+.nd-group.nd-has>.nd-glabel{font-weight:700}
+.nd-arrow{margin-left:auto;padding-left:1rem;font-size:0.7rem;color:var(--muted,#5F5E5A);display:inline-block;transform-origin:calc(50% + 0.5rem) 50%}
+.nd-group{position:relative}
+.nd-flyout{display:none;position:absolute;left:100%;top:-0.4rem;padding-left:0.25rem;z-index:210}
+.nd-group:hover>.nd-flyout,.nd-group:focus-within>.nd-flyout,.nd-group.open>.nd-flyout{display:block}
+/* long fly-outs (bm Device guides: 29 devices, 2026-12-14): the group's onmouseenter sets 1-3 columns from the room to the right and a max-height to the window bottom */
+.nd-flyout{max-height:calc(100vh - 7rem);overflow-y:auto;overscroll-behavior:contain}
+.nd-flyout .nd-box>*,.nd-sec{break-inside:avoid}
+.nd-flyout .nd-head{break-after:avoid}
+.nd-flyout .nd-box[style*="column-count"]{column-gap:0}
+.nd-head{font-family:'IBM Plex Mono',monospace;font-size:0.64rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted,#5F5E5A);padding:0.55rem 1rem 0.15rem;border-top:1px solid var(--steel,#B9BDB6);margin-top:0.25rem}
+.nd-box>.nd-head:first-child{border-top:none;margin-top:0}
+/* tablet (769-1100px): logo, six menu items and the button need ~840px; below that the menu
+   wrapped to two or three lines and the download button ran off the screen (2026-11-10).
+   769-900px gets the ☰ menu as on phones (the pages' own phone rules stop at 768px);
+   901-1100px keeps the row, tighter. The small text download link repeats the button,
+   so it goes in this range, as it already does on phones. */
+@media(min-width:769px) and (max-width:1100px){
+nav{gap:1rem!important;padding-left:1.2rem!important;padding-right:1.2rem!important}
+nav .nav-links{gap:1.1rem!important;letter-spacing:0.02em!important;white-space:nowrap}
+nav>div>a:not(.nav-cta){display:none!important}
+nav .nav-cta{white-space:nowrap;padding:0.45rem 0.9rem!important}
+}
+@media(min-width:769px) and (max-width:900px){
+nav .nav-burger{display:block!important;margin-left:auto}
+nav .nav-links{display:none!important}
+nav .nav-links.open{display:flex!important;flex-direction:column;position:absolute;top:100%;left:0;right:0;box-sizing:border-box;background:var(--enclosure2,#e8e9e4);border-bottom:2px solid var(--ink,#16181A);padding:0.8rem 1.2rem;gap:0.9rem;z-index:150;box-shadow:0 8px 20px rgba(0,0,0,0.15);white-space:normal;margin:0!important}
+}
+@media(max-width:900px){
+nav .nav-links.open{align-items:stretch;text-align:left}
+nav .nav-links.open .nav-drop{padding-bottom:0;margin-bottom:0}
+nav .nav-links.open .nav-drop-label{font-weight:700;color:var(--ink,#16181A)}
+nav .nav-links.open .nav-drop-menu{position:static;display:block;padding:0;margin:0.3rem 0 0.2rem}
+nav .nav-links.open .nd-box{border:none;box-shadow:none;background:none;padding:0;min-width:0}
+nav .nav-links.open .nav-drop-menu a,nav .nav-links.open .nd-glabel{padding:0.4rem 0;font-size:0.82rem;white-space:normal}
+nav .nav-links.open .nav-drop-menu a.nd-sub{padding-left:1.8rem}
+nav .nav-links.open .nd-flyout a[aria-current="page"]{padding-left:0.6rem}
+nav .nav-links.open .nd-flyout{position:static;padding:0 0 0.3rem 1.8rem;display:none;max-height:none!important;overflow:visible}
+nav .nav-links.open .nd-flyout .nd-box{column-count:auto!important;display:flex!important}
+nav .nav-links.open .nd-group:hover>.nd-flyout,nav .nav-links.open .nd-group:focus-within>.nd-flyout{display:none}
+nav .nav-links.open .nd-group.open>.nd-flyout{display:block}
+nav .nav-links.open .nd-group.open>.nd-glabel,nav .nav-links.open .nd-group:hover>.nd-glabel{background:none}
+nav .nav-links.open .nd-group.open .nd-arrow{transform:rotate(90deg)}
+nav .nav-links.open .nd-head{padding:0.45rem 0 0.1rem}
+}
+.nav-search{position:relative}
+.nav-search .ns-link{text-decoration:none;display:inline-flex;align-items:center;line-height:1}
+.nav-search .ns-i{display:block}
+.nav-search .ns-link:hover .ns-i,.nav-search .ns-link[aria-current="page"] .ns-i{color:var(--amber-ink,#9A6700)}
+.nav-search .ns-l{display:none}
+nav .nav-links.open .nav-search .ns-l{display:inline;margin-left:0.45rem;font-size:0.82rem}
+.nav-search .ns-form{display:none;position:relative;margin:0}
+.nav-search .ns-form .ns-i{position:absolute;left:0.55rem;top:50%;transform:translateY(-50%);color:var(--muted,#5F5E5A);pointer-events:none}
+.nav-search .ns-in{width:180px;box-sizing:border-box;font:500 0.76rem 'IBM Plex Mono',monospace;letter-spacing:0.02em;text-transform:none;padding:0.45rem 0.6rem 0.45rem 1.95rem;border:1.5px solid var(--ink,#16181A);border-radius:3px;background:var(--plate,#fff);color:var(--ink,#16181A)}
+.nav-search .ns-in:focus{outline:2px solid var(--safety,#F2A900);outline-offset:1px}
+.nav-search .ns-drop{position:absolute;right:0;top:calc(100% + 0.4rem);width:340px}
+.ns-drop{background:var(--enclosure2,#e8e9e4);border:1px solid var(--ink,#16181A);border-radius:3px;box-shadow:0 8px 22px rgba(0,0,0,0.2);z-index:300;padding:0.3rem 0;text-transform:none;letter-spacing:normal;white-space:normal;text-align:left}
+.ns-drop[hidden]{display:none}
+.nav-search .ns-drop a,.nav-search .ns-drop .nd-t,.nav-search .ns-drop .nd-u,.nav-search .ns-drop .nd-none{text-transform:none!important;letter-spacing:normal!important;white-space:normal!important;overflow-wrap:anywhere}
+.ns-drop a{display:block;padding:0.45rem 0.9rem;text-decoration:none;color:var(--ink,#16181A)}
+.ns-drop a.on,.ns-drop a:hover{background:var(--safety,#F2A900)}
+.ns-drop .nd-t{display:block;font:600 0.86rem 'Archivo',sans-serif;line-height:1.3}
+.ns-drop .nd-u{display:block;font:0.66rem 'IBM Plex Mono',monospace;color:var(--muted,#5F5E5A);margin-top:0.1rem}
+.ns-drop .nd-none{padding:0.55rem 0.9rem;font-size:0.82rem;line-height:1.45;color:var(--body,#3d3d3a)}
+.ns-drop .nd-all{border-top:1px solid var(--steel,#B9BDB6);margin-top:0.2rem;font:600 0.7rem 'IBM Plex Mono',monospace;text-transform:uppercase!important;letter-spacing:0.04em!important}
+@media(min-width:1240px){.nav-search .ns-form{display:block}.nav-search .ns-link{display:none}}
+</style>
+<style id="sf-css">
+footer.sf{display:block;text-align:left;padding:2.2rem 3rem 1.6rem;border-top:2px solid var(--ink,#16181A);background:var(--enclosure2,#E8EAE5);color:var(--muted,#5F5E5A);font-family:'Archivo',sans-serif;font-size:.92rem}
+footer.sf a{color:var(--muted,#5F5E5A);text-decoration:none}
+footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
+.sf-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.6rem 2rem;max-width:1100px}
+.sf-col{display:flex;flex-direction:column;gap:.45rem;min-width:0}
+.sf-h{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink,#16181A);font-weight:600;margin-bottom:.2rem}
+.sf-bot{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;align-items:baseline;justify-content:space-between;border-top:1px solid var(--steel,#B9BDB6);margin-top:1.8rem;padding-top:1rem;font-size:.85rem}
+.sf-logo{font-family:'Saira Condensed',sans-serif;color:var(--ink,#16181A);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+@media(max-width:768px){footer.sf{padding:1.8rem 1.2rem}.sf-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1100px){.sec-label,.eyebrow,.np-eyebrow,.np-specs span,.step-label,.def-label,.toc-label,.c-label,.q-k,.plan-label,.os-tag,.pro-tag,.ed,.sb-sub,.sb-sub a,.nd-head,.also-label,figcaption{font-size:11px!important}}
+.sf-swipe{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--amber-ink,#8A6200);text-align:right;margin:.3rem 0 .4rem}
+.sf-swipe[hidden]{display:none}
+</style>
+<style>
+.article-wrap h2{scroll-margin-top:90px}
+.article-wrap h3{text-transform:none}
+.article-wrap ol{font-size:.93rem;color:var(--body);line-height:1.75;margin:0 0 1rem 1.2rem;padding-left:.6rem}
+.article-wrap p a,.article-wrap li a,.article-wrap td a{color:var(--amber-ink);text-underline-offset:3px}
+.article-wrap figure{margin:1.6rem 0;border:2px solid var(--ink);border-radius:3px;overflow:hidden;background:var(--ink)}
+.article-wrap figure img{width:100%;height:auto;display:block}
+.article-wrap figcaption{font-size:.82rem;line-height:1.5;color:var(--steel);padding:.6rem .9rem}
+.mt-b{border:2px solid var(--ink);border-radius:3px;background:var(--plate);padding:1.2rem 1.3rem;margin:1.2rem 0}
+.mt-f{display:grid;grid-template-columns:1.9fr 1fr 1fr 1fr 1fr;gap:.8rem}
+.mt-f label{font-weight:600;font-size:.85rem;color:var(--ink);min-width:0}
+.mt-f input,.mt-f select{display:block;width:100%;margin-top:.3rem;border:2px solid var(--ink);border-radius:3px;background:#fff;padding:.6rem .7rem;font-family:'IBM Plex Mono',monospace;font-size:.95rem;color:var(--ink);height:2.9rem}
+.mt-f input:focus,.mt-f select:focus{outline:3px solid var(--safety);outline-offset:1px}
+#mnOut{min-height:7rem;margin-top:1rem;color:var(--body);font-size:.9rem;line-height:1.6}
+#mnOut b{display:block;color:var(--ink);font-size:1.15rem}
+@media(max-width:680px){.article-wrap td:first-child,.article-wrap th:first-child{min-width:7.6rem;overflow-wrap:normal;word-break:normal}.mt-f{grid-template-columns:1fr 1fr}.mt-f label:first-child{grid-column:1/-1}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="logo">Modbus<span>Manager</span><sup style="font-size:.5em;margin-left:.1em">&trade;</sup></a>
+    <button class="nav-burger" aria-label="Menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+  <ul class="nav-links">
+    <li class="nav-drop nd-has">
+      <span class="nav-drop-label" tabindex="0">Features &#9662;</span>
+      <div class="nav-drop-menu"><div class="nd-box">
+        <a href="/modbus-scanner.html" class="nd-hot"><span class="ni">&#128269;&#65039;</span>Modbus Scanner</a>
+        <a href="/modbus-test-software.html"><span class="ni">&#128300;&#65039;</span>Modbus Test Software</a>
+        <a href="/modbus-exception-codes.html" class="nd-sub"><span class="ni">&#9888;&#65039;</span>Exception Codes</a>
+        <a href="/modbus-slave-simulator.html"><span class="ni">&#129514;&#65039;</span>Slave Simulator</a>
+        <a href="/modbus-rtu-over-tcp.html" class="nd-sub"><span class="ni">&#128257;&#65039;</span>RTU over TCP</a>
+        <a href="/modbus-tcp-security-tls.html" class="nd-sub"><span class="ni">&#128274;&#65039;</span>Modbus TCP Security (TLS)</a>
+        <a href="/modbus-hmi-dashboard.html"><span class="ni">&#128202;&#65039;</span>HMI Dashboard</a>
+        <a href="/modbus-hmi-runtime.html" class="nd-sub"><span class="ni">&#128421;&#65039;</span>HMI Runtime (OEM)</a>
+        <a href="/modbus-data-logger-software.html"><span class="ni">&#128200;&#65039;</span>Data Logger</a>
+        <a href="/modbus-rtu-rs485-data-logger.html" class="nd-sub"><span class="ni">&#128223;&#65039;</span>RTU / RS-485 Logging</a>
+        <a href="/modbus-logging-interval-deadband.html" class="nd-sub"><span class="ni">&#9201;&#65039;</span>Interval &amp; Deadband</a>
+        <a href="/modbus-to-csv-logging.html" class="nd-sub"><span class="ni">&#128196;&#65039;</span>CSV Export</a>
+        <a href="/modbus-monitoring-software.html" aria-current="page"><span class="ni">&#128065;&#65039;</span>Monitoring</a>
+        <a href="/modbus-alarm-software.html"><span class="ni">&#128276;&#65039;</span>Alarms</a>
+        <a href="/modbus-gateway-software.html"><span class="ni">&#128256;&#65039;</span>Gateway</a>
+        <a href="/modbus-to-mqtt.html" class="nd-sub"><span class="ni">&#128225;&#65039;</span>Modbus to MQTT</a>
+        <a href="/modbus-structured-text-scripting.html"><span class="ni">&#127991;&#65039;</span>Tags &amp; Structured Text</a>
+      </div></div>
+    </li>
+    <li class="nav-drop">
+      <span class="nav-drop-label" tabindex="0">Guides &#9662;</span>
+      <div class="nav-drop-menu"><div class="nd-box">
+        <a href="/modbus-device-guides.html"><span class="ni">&#128218;&#65039;</span>All guides</a>
+        <a href="/modbus-videos.html"><span class="ni">&#127909;&#65039;</span>Video tutorials</a>
+        <div class="nd-group" onmouseenter="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.querySelectorAll('a,.nd-head').length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d" onfocusin="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.children.length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#9728;&#65039;</span>Solar &amp; inverters<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/huawei-smartlogger-modbus.html">Huawei SmartLogger</a>
+            <a href="/huawei-sun2000-modbus.html">Huawei SUN2000</a>
+            <a href="/huawei-sun2000-home-assistant.html">SUN2000 &rarr; Home Assistant</a>
+            <a href="/sungrow-inverter-modbus.html">Sungrow Inverters</a>
+            <a href="/sunspec-modbus-sma-fronius-solaredge.html">SunSpec: SMA, Fronius, SolarEdge</a>
+            <a href="/fronius-gen24-modbus.html">Fronius GEN24 inverter</a>
+            <a href="/kostal-plenticore-modbus.html">KOSTAL PLENTICORE inverter</a>
+            <a href="/sma-sunny-tripower-modbus.html">SMA Sunny Tripower</a>
+            <a href="/solaredge-modbus.html">SolarEdge Inverters</a>
+            <a href="/victron-gx-modbus-tcp.html">Victron Cerbo GX</a>
+            <a href="/goodwe-et-hybrid-modbus.html">GoodWe ET Hybrid</a>
+            <a href="/solis-inverter-modbus.html">Solis inverter</a>
+            <a href="/deye-sunsynk-growatt-modbus.html">Deye, Sunsynk &amp; Growatt</a>
+            <a href="/lufft-ws-weather-sensor-modbus.html">Lufft WS weather sensors</a>
+          </div></div>
+        </div>
+        <div class="nd-group" onmouseenter="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.querySelectorAll('a,.nd-head').length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d" onfocusin="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.children.length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#128268;&#65039;</span>EV charging<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/alfen-eve-modbus.html">Alfen Eve EV charger</a>
+            <a href="/keba-kecontact-modbus.html">KEBA KeContact P30 / P40 (EV)</a>
+          </div></div>
+        </div>
+        <div class="nd-group" onmouseenter="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.querySelectorAll('a,.nd-head').length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d" onfocusin="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.children.length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#9889;&#65039;</span>Energy meters<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/schneider-powerlogic-pm5000-modbus.html">Schneider PM5000</a>
+            <a href="/schneider-pm3200-modbus.html">Schneider PM3250</a>
+            <a href="/schneider-iem3000-modbus.html">Schneider iEM3250</a>
+            <a href="/chint-dtsu666-modbus.html">Chint DTSU666 energy meter</a>
+            <a href="/eastron-sdm630-modbus.html">Eastron SDM630</a>
+            <a href="/eastron-sdm120-modbus.html">Eastron SDM120</a>
+            <a href="/eastron-sdm230-sdm72-modbus.html">Eastron SDM230 / SDM72</a>
+            <a href="/carlo-gavazzi-em24-em340-modbus.html">Carlo Gavazzi EM340 / EM24</a>
+            <a href="/janitza-umg-96-pa-modbus.html">Janitza UMG 96-PA</a>
+            <a href="/siemens-pac3200-modbus.html">Siemens SENTRON PAC3200</a>
+            <a href="/socomec-diris-a40-modbus.html">Socomec DIRIS A-40</a>
+            <a href="/wattnode-modbus.html">WattNode</a>
+            <a href="/abb-b23-b24-modbus.html">ABB B23 / B24</a>
+            <a href="/tuf2000-flow-meter-modbus.html">TUF-2000 flow meter</a>
+            <a href="/eh-promag-400-modbus.html">E+H Promag 400</a>
+            <a href="/siemens-fst030-modbus.html">Siemens SITRANS FST030</a>
+            <a href="/kamstrup-multical-modbus.html">Kamstrup MULTICAL</a>
+            <a href="/krohne-ifc300-modbus.html">KROHNE IFC 300</a>
+            <a href="/belimo-energy-valve-modbus.html">Belimo Energy Valve</a>
+          </div></div>
+        </div>
+        <div class="nd-group" onmouseenter="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.querySelectorAll('a,.nd-head').length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d" onfocusin="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.children.length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#9832;&#65039;</span>Heat pumps &amp; HVAC<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/nibe-s-series-modbus.html">NIBE S-series heat pumps</a>
+            <a href="/coolmaster-vrf-modbus.html">CoolMasterNet VRF</a>
+            <a href="/daikin-ekmbdxb-modbus.html">Daikin Modbus Interface (VRV)</a>
+            <a href="/komfovent-c6-modbus.html">Komfovent C6 / C6M (AHU)</a>
+            <a href="/grundfos-magna3-cim-modbus.html">Grundfos MAGNA3 (CIM)</a>
+            <a href="/carel-pco-modbus.html">Carel pCO (chiller / AHU)</a>
+          </div></div>
+        </div>
+        <div class="nd-group" onmouseenter="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.querySelectorAll('a,.nd-head').length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d" onfocusin="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.children.length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#9881;&#65039;</span>Drives &amp; EC fans<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/abb-acs580-modbus.html">ABB ACS580</a>
+            <a href="/abb-acs880-modbus.html">ABB ACS880</a>
+            <a href="/abb-ach580-modbus.html">ABB ACH580</a>
+            <a href="/danfoss-vlt-fc102-fc302-modbus.html">Danfoss FC 102 / FC 302</a>
+            <a href="/schneider-altivar-atv320-atv630-modbus.html">Schneider ATV320 / ATV630</a>
+            <a href="/siemens-sinamics-g120-modbus.html">Siemens SINAMICS G120</a>
+            <a href="/powerflex-525-modbus.html">PowerFlex 525</a>
+            <a href="/durapulse-gs20-modbus.html">DURApulse GS20</a>
+            <a href="/delta-vfd-ms300-modbus.html">Delta MS300 / C2000</a>
+            <a href="/yaskawa-v1000-modbus.html">Yaskawa V1000</a>
+            <a href="/modbus-hmi-ebm-papst.html">ebm-papst EC Fan</a>
+            <a href="/ebm-papst-ec-fan-modbus.html">ebm-papst EC fan registers</a>
+            <a href="/modbus-vfd-speed-reference.html">VFD Speed Registers</a>
+          </div></div>
+        </div>
+        <div class="nd-group" onmouseenter="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.querySelectorAll('a,.nd-head').length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d" onfocusin="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.children.length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#127981;&#65039;</span>Siemens PLCs<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/modbus-hmi-siemens-s7-1200.html">Siemens S7-1200 HMI</a>
+            <a href="/siemens-s7-put-get.html">Siemens S7 PUT/GET</a>
+          </div></div>
+        </div>
+        <div class="nd-group" onmouseenter="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.querySelectorAll('a,.nd-head').length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d" onfocusin="var f=this.querySelector('.nd-flyout'),b=f&&f.firstElementChild;if(!b)return;b.style.columnCount='';b.style.display='';f.style.maxHeight='';if(innerWidth<=900)return;var d=f.style.display;f.style.display='block';var r=f.getBoundingClientRect(),w=b.offsetWidth,n=b.children.length,c=n>14?Math.max(1,Math.min(3,Math.ceil(n/13),Math.floor((innerWidth-r.left-16)/w))):1;if(c>1){b.style.display='block';b.style.columnCount=c}f.style.maxHeight=Math.max(200,innerHeight-r.top-12)+'px';f.style.display=d">
+          <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#127899;&#65039;</span>Controllers<span class="nd-arrow">&#9656;</span></button>
+          <div class="nd-flyout"><div class="nd-box">
+            <a href="/omron-e5cc-modbus.html">Omron E5CC temperature controller</a>
+            <a href="/danfoss-ak-cc-350-modbus.html">Danfoss AK-CC 350 case controller</a>
+            <a href="/danfoss-erc-21x-modbus.html">Danfoss ERC 21x refrigeration controller</a>
+            <a href="/deepsea-dse7320-modbus.html">Deep Sea DSE7320 generator</a>
+            <a href="/deepsea-dse8610-modbus.html">Deep Sea DSE8610 load share</a>
+            <a href="/woodward-easygen-3000-modbus.html">Woodward easYgen-3000 generator</a>
+            <a href="/smartgen-hgm6100-modbus.html">SmartGen HGM6120NC generator</a>
+          </div></div>
+        </div>
+        <a href="/register-map-service.html"><span class="ni">&#128203;&#65039;</span>Register Map from your PDF</a>
+        <a href="/workspace.html"><span class="ni">&#128190;&#65039;</span>Workspaces: open &amp; use</a>
+        <a href="/manual.html"><span class="ni">&#128214;&#65039;</span>Documentation</a>
+        <a href="/modbus-poll-alternative.html"><span class="ni">&#9878;&#65039;</span>vs Modbus Poll</a>
+      </div></div>
+    </li>
+    <li><a href="/#pro">Pro</a></li>
+    <li><a href="/#pricing">Pricing</a></li>
+    <li><a href="/#support">Support</a></li>
+    <li><a href="https://bacmanager.com">BACManager &#8599;</a></li>
+    <li class="nav-search"><form class="ns-form" role="search" action="/search.html" method="get"><svg class="ns-i" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.6 15.6L21 21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><input class="ns-in" type="search" name="q" placeholder="Search devices…" autocomplete="off" spellcheck="false" aria-label="Search this site"><div class="ns-drop" role="listbox" hidden></div></form><a class="ns-link" href="/search.html" title="Search this site" aria-label="Search this site"><svg class="ns-i" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.6 15.6L21 21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><span class="ns-l">Search</span></a><script src="/search.js" defer></script></li>
+  </ul>
+  <div style="display:flex;gap:12px;align-items:center">
+    <a href="#download" data-dl="github.com/vend123/modbusmanager-downloads/releases/download/pro-v1.10.3/Modbus.Manager.Pro.Setup.1.10.3.exe" class="nav-cta" onclick="gtag('event', 'trial_download', {'event_category': 'Download', 'event_label': 'ModbusManagerPro-ModbusTLS-Nav', 'product': 'pro', 'value': 1})">Download free Pro trial</a>
+  </div>
+</nav>
+<div class="slogan-band slim">
+  <span class="sb-main">Every device. One tool. Pay once.</span>
+  <span class="sb-sub">Modbus &middot; BACnet &middot; Siemens S7 &middot; one-time licence &middot; also from us: <a href="https://bacmanager.com">BACManager&nbsp;&#8599;</a></span>
+</div>
+<div class="hazard"></div>
+<!-- crumbs (site-crumbs.js) --><style>.sc-crumbs{max-width:1140px;margin:0 auto;padding:.75rem 3rem 0;font-family:'IBM Plex Mono',monospace;font-size:.72rem;line-height:1.5;color:var(--muted,#5F5E5A)}.sc-crumbs a{color:var(--muted,#5F5E5A);text-decoration:none;border-bottom:1px dotted currentColor}.sc-crumbs a:hover{color:var(--ink,#16181A)}.sc-crumbs .sep{margin:0 .45rem;opacity:.7}.sc-crumbs [aria-current]{color:var(--ink,#16181A)}@media(max-width:768px){.sc-crumbs{padding:.6rem 1.2rem 0}}</style><div class="sc-crumbs" role="navigation" aria-label="Breadcrumb"><a href="/">ModbusManager</a><span class="sep">&rsaquo;</span><a href="/modbus-device-guides.html">Guides</a><span class="sep">&rsaquo;</span><span aria-current="page">Modbus monitoring software</span></div><!-- /crumbs -->
+
+<div class="article-wrap">
+
+  <h1>Modbus Monitoring Software: See It, Log It, Get the Message</h1>
+
+  <p class="lead">Reading a Modbus device once is easy. Monitoring means that somebody is told when a value goes wrong at three in the morning. This page shows how to set that up on one Windows PC: what to watch, how often you can read, and who gets the message.</p>
+
+  <figure>
+    <img src="/modbus-monitoring-dashboard.png" width="1410" height="900" decoding="async" alt="ModbusManager Pro dashboard monitoring six cold rooms over Modbus: a table with temperature, set point, compressor and door of each room, room 4 marked because its door is open, room 6 dimmed because its controller does not answer, and a trend of two freezer rooms">
+    <figcaption>Six room controllers in one table. Room 4 is warming up with its door open, so its row is marked and the alarm bar shows it. Room 6 has stopped answering: its row is dimmed, so nobody takes the old numbers for new ones.</figcaption>
+  </figure>
+
+  <h2 id="what">What to Watch</h2>
+  <p>Good monitoring answers three questions. Most set-ups cover the first and forget the last.</p>
+  <table>
+    <tr><th>Question</th><th>What you set up</th></tr>
+    <tr><td>What is happening now?</td><td>A <a href="/modbus-hmi-dashboard.html">dashboard</a>. For many devices of one kind, the Device Table gives each one a row: set it up once, and the slave ID or the address moves on from row to row</td></tr>
+    <tr><td>Is a value out of its limits?</td><td><a href="/modbus-alarm-software.html">Alarms</a> with a warning and a critical limit, and a message by e-mail, Telegram or webhook</td></tr>
+    <tr><td>Is the device still there?</td><td>Its poll window shows the error, and its values on the dashboard are dimmed</td></tr>
+  </table>
+  <p>And afterwards: what happened during the night? <a href="/modbus-data-logger-software.html">History</a> keeps the values, with a trend and CSV export.</p>
+
+  <h2 id="how-often">How Often Can You Read?</h2>
+  <p>On RS-485 all devices share one line and answer one at a time. Fill in your line to see how long one round takes. Nothing can be updated faster than that, whatever program you use.</p>
+  <div class="mt-b">
+    <div class="mt-f">
+      <label>Connection<select id="mnBaud"><option value="9600">RS-485, 9600 baud</option><option value="19200">RS-485, 19200 baud</option><option value="38400">RS-485, 38400 baud</option><option value="115200">RS-485, 115200 baud</option><option value="0">Modbus TCP</option></select></label>
+      <label>Devices<input id="mnDev" type="text" inputmode="numeric" value="16" autocomplete="off"></label>
+      <label>Registers each<input id="mnReg" type="text" inputmode="numeric" value="20" autocomplete="off"></label>
+      <label>Reply delay, ms<input id="mnDly" type="text" inputmode="numeric" value="20" autocomplete="off"></label>
+      <label>Timeout, ms<input id="mnTmo" type="text" inputmode="numeric" value="1000" autocomplete="off"></label>
+    </div>
+    <div id="mnOut" role="status"></div>
+  </div>
+  <p>The sum counts one request per device, 11 bits per byte and the silence the standard asks for between frames. Three things make a round shorter:</p>
+  <ul>
+    <li><strong>One request for a block.</strong> Twenty registers in one request take far less time than twenty requests of one.</li>
+    <li><strong>Slow values slowly.</strong> A room temperature every 10 seconds is enough. Each poll window has its own interval.</li>
+    <li><strong>A short timeout.</strong> A device that is switched off costs its whole timeout in every round. If your devices answer in 50&nbsp;ms, 300&nbsp;ms is plenty.</li>
+  </ul>
+
+  <h2 id="silent">When a Device Stops Answering</h2>
+  <p>A power cut in one cabinet should not stop the rest. This is what happens in ModbusManager Pro:</p>
+  <table>
+    <tr><th>What fails</th><th>What the program does</th></tr>
+    <tr><td>One device</td><td>The others are read as before. Its window shows the error and its values on the dashboard are dimmed</td></tr>
+    <tr><td>The cable or the network</td><td>It connects again by itself, first after 2 to 15 seconds, later every 30 seconds, for as long as it takes. Polling then goes on</td></tr>
+    <tr><td>A converter that hangs with the connection open</td><td>After 30 seconds without any answer the connection is closed and opened again</td></tr>
+  </table>
+  <p>In version 1.10.3 an alarm is judged on a value that was read, so a device that stops answering is shown on the screen but sends no message by itself.</p>
+
+  <h2 id="message">Who Gets the Message</h2>
+  <p>An alarm nobody sees is only a line in a list. Three settings decide whether people still read the messages after a month:</p>
+  <ul>
+    <li><strong>A delay</strong> so that a door opened for a minute sends nothing.</li>
+    <li><strong>Hysteresis</strong> so that a value on the edge of its limit does not raise the same alarm twenty times.</li>
+    <li><strong>A pause between repeats.</strong> The same alarm is sent again only after a number of minutes. When many alarms come at once, one message lists them all.</li>
+  </ul>
+  <p>Messages go out by e-mail through your own mail server, to a Telegram group, or as a webhook to systems such as Home Assistant, Node-RED or n8n. They say which site, which alarm, the value and the limit, and also when the value is back to normal.</p>
+
+  <h2 id="remote">Look From Another Room</h2>
+  <p>With Remote view on, a browser on a phone or another PC shows the screen of the monitoring PC, refreshed about once a second. It needs a password and only shows: nothing can be changed from there. Use it in your own network or over a VPN, and do not open its port to the internet.</p>
+  <figure>
+    <img src="/modbus-monitoring-remote.jpg" width="1600" height="894" loading="lazy" decoding="async" alt="The Remote view picture of ModbusManager Pro as a web browser on the same network shows it: the cold room dashboard with its table, trend and alarm bar">
+    <figcaption>The picture a browser gets through Remote view.</figcaption>
+  </figure>
+
+  <h2 id="months">A PC That Runs for Months</h2>
+  <ul>
+    <li><strong>Switch off sleep in Windows.</strong> A sleeping PC reads nothing and sends no message.</li>
+    <li><strong>Set the PC to start after a power cut.</strong> The setting is in its BIOS, often called &ldquo;Restore on AC power loss&rdquo;.</li>
+    <li><strong>Test the message once a month.</strong> Move a limit so that the alarm goes off, and see that somebody gets the mail.</li>
+    <li><strong>For a screen in the plant, use the Runtime edition.</strong> It opens your dashboard full screen when the PC starts and keeps the settings behind a PIN. <a href="/modbus-hmi-runtime.html">Runtime</a> costs $59 per machine; Runtime+ for $79 adds history, the alarm list and Remote view.</li>
+  </ul>
+
+  <h2 id="limits">When Another Tool Fits Better</h2>
+  <p>ModbusManager runs on one Windows PC and watches while that PC is on. If you already run Zabbix or PRTG for servers and network, both can read Modbus values too, and a few extra registers belong there. For hundreds of sites in one place you need a SCADA or cloud system; the <a href="/modbus-to-mqtt.html">MQTT gateway</a> can feed it. The program itself holds one connection. Devices on several converters or IP addresses are joined into one map by the <a href="/modbus-gateway-software.html">gateway</a>, and the dashboard reads that.</p>
+
+  <h2 id="editions">What You Need</h2>
+  <p>A Windows 10 or 11 PC and, for RS-485, a USB adapter. Dashboard, alarms, messages, history, gateway and Remote view are in ModbusManager Pro, $119 paid once. Standard ($49) reads and shows values but has no alarms. The pictures here are from Pro 1.10.3 with simulated controllers.</p>
+
+  <div class="cta-box">
+    <div>
+      <h3>Watch your first device today</h3>
+      <p>Free 14-day trial of Pro, no credit card. Windows 10/11.</p>
+    </div>
+    <a href="#download" data-dl="github.com/vend123/modbusmanager-downloads/releases/download/pro-v1.10.3/Modbus.Manager.Pro.Setup.1.10.3.exe" onclick="gtag('event', 'trial_download', {'event_category': 'Download', 'event_label': 'ModbusManagerPro-Monitoring-Body', 'product': 'pro', 'value': 1})">Download Free Trial</a>
+  </div>
+
+  <h2>Frequently Asked Questions</h2>
+
+  <h3>What is Modbus monitoring?</h3>
+  <p>Reading values from Modbus devices all the time, comparing them with limits, keeping them for later and telling somebody when something is wrong. A Modbus tester answers one question now; monitoring runs for months.</p>
+
+  <h3>Is there free Modbus monitoring software?</h3>
+  <p>ModbusManager Pro has a free 14-day trial with every function and no credit card. After that it is $119, paid once, with no fee per device or per register.</p>
+
+  <h3>How can I monitor Modbus devices from different brands in one dashboard?</h3>
+  <p>Give every device its own poll window or a row in the Device Table, with its own slave ID, address and data type. A meter, a drive and an inverter can then share one screen. Devices on different IP addresses or COM ports are joined by the built-in gateway.</p>
+
+  <h3>How many devices can I monitor?</h3>
+  <p>The program sets no fixed number per licence. The line does: at 9600 baud, 16 devices with 20 registers each take about 1.4 seconds per round, and 100 devices about 9 seconds. RS-485 itself carries 32 to 247 devices, depending on their transceivers.</p>
+
+  <h3>Can I get a Modbus alarm on my phone?</h3>
+  <p>Yes, in a Telegram chat or group or by e-mail. The PC needs an internet connection for that. A webhook can pass the alarm on to other systems.</p>
+
+  <h3>Does monitoring disturb the PLC?</h3>
+  <p>On Modbus TCP usually not, as long as the PLC has a free connection. On an RS-485 line there can be only one master: if a PLC already polls it, a second program must not. Read the values from the PLC instead.</p>
+
+  <h2>Sources</h2>
+  <p style="font-size:0.85rem">Modbus-IDA, <em>MODBUS over Serial Line</em> V1.02 (11-bit characters, 3.5-character silence, frame length). Zabbix documentation, item key <em>modbus.get</em>. Paessler, PRTG sensors <em>Modbus TCP Custom</em> and <em>Modbus RTU Custom</em>.</p>
+
+</div>
+
+<div class="hazard"></div>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, out = $('mnOut');
+  function num(i, lo, hi) { var s = $(i).value.trim(), n = Number(s); return /^[0-9]+$/.test(s) && n >= lo && n <= hi ? n : null; }
+  function sec(ms) { return ms < 1000 ? Math.round(ms) + ' ms' : (ms / 1000).toFixed(ms < 10000 ? 1 : 0) + ' s'; }
+  function add(tag, text) { var e = document.createElement(tag); e.textContent = text; out.appendChild(e); }
+  function run() {
+    var baud = +$('mnBaud').value, d = num('mnDev', 1, 1000), r = num('mnReg', 1, 125), y = num('mnDly', 0, 10000), t = num('mnTmo', 50, 60000);
+    out.textContent = '';
+    if (d === null) return add('b', 'Devices: a number from 1 to 1000.');
+    if (r === null) return add('b', 'Registers: from 1 to 125 in one request.');
+    if (y === null) return add('b', 'Reply delay: from 0 to 10000 ms.');
+    if (t === null) return add('b', 'Timeout: from 50 to 60000 ms.');
+    // RTU: 8 bytes there, 5 + 2n back, 11 bits a byte, 3.5 characters of silence after each frame (1.75 ms above 19200)
+    var ch = baud ? 11000 / baud : 0, gap = baud ? (baud > 19200 ? 1.75 : 3.5 * ch) : 0;
+    var one = (13 + 2 * r) * ch + 2 * gap + y + (baud ? 0 : 1), all = one * d;
+    add('b', 'One round: about ' + sec(all));
+    add('div', 'One request takes about ' + sec(one) + '. A poll interval shorter than ' + sec(all) + ' brings nothing.');
+    add('div', 'With one device switched off, a round takes about ' + sec(all - one + t) + '.');
+    if (baud && d > 247) add('div', 'One RS-485 line has slave IDs for 247 devices. Split them over several lines.');
+    else if (baud && d > 32) add('div', 'More than 32 devices on one line need transceivers made for it, or a repeater.');
+  }
+  document.querySelector('.mt-f').addEventListener('input', run); run();
+})();
+</script>
+<footer class="sf" id="support">
+  <div class="sf-cols">
+    <div class="sf-col"><div class="sf-h">Features</div>
+      <a href="/modbus-hmi-dashboard.html">HMI Dashboard</a>
+      <a href="/modbus-data-logger-software.html">Data Logger</a>
+      <a href="/modbus-rtu-rs485-data-logger.html">RTU logging</a>
+      <a href="/modbus-to-csv-logging.html">CSV export</a>
+      <a href="/modbus-alarm-software.html">Alarms</a>
+      <a href="/modbus-slave-simulator.html">Slave simulator</a>
+      <a href="/modbus-gateway-software.html">Gateway</a>
+      <a href="/modbus-to-mqtt.html">Modbus to MQTT</a>
+      <a href="/modbus-structured-text-scripting.html">Tags &amp; scripting</a>
+    </div>
+    <div class="sf-col"><div class="sf-h">Devices</div>
+      <a href="/eastron-sdm630-modbus.html">Energy meters</a>
+      <a href="/modbus-vfd-speed-reference.html">VFD drives</a>
+      <a href="/huawei-smartlogger-modbus.html">Solar / inverters</a>
+    </div>
+    <div class="sf-col"><div class="sf-h">Help</div>
+      <a href="/manual.html">Documentation</a>
+      <a href="/#install">Install notes</a>
+      <a href="/linux-mac.html">Linux / Pi / Mac waitlist</a>
+      <a href="mailto:support@modbusmanager.com">Support</a>
+    </div>
+    <div class="sf-col"><div class="sf-h">Company</div>
+      <a href="/">Home</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/license-terms.html">License terms</a>
+      <a href="https://bacmanager.com">BACManager (BACnet) &#8599;</a>
+    </div>
+  </div>
+  <div class="sf-bot"><span class="sf-logo">ModbusManager&trade;</span><span>Every device. One tool. Pay once.</span><span>&copy; 2026 E-Netter O&Uuml;. ModbusManager&trade; and BACManager&trade; are trademarks of E-Netter O&Uuml;.</span><a href="mailto:support@modbusmanager.com">support@modbusmanager.com</a></div>
+<script id="sf-js">(function(){
+  function box(t){for(var e=t,i=0;e&&i<3;e=e.parentElement,i++){var o=getComputedStyle(e).overflowX;if(o==='auto'||o==='scroll')return e}return null}
+  function check(b){var h=b.previousElementSibling,wide=b.scrollWidth>b.clientWidth+4;
+    if(!h||!h.classList.contains('sf-swipe')){if(!wide)return;h=document.createElement('div');h.className='sf-swipe';h.textContent='Table continues \u2014 swipe sideways \u2192';b.parentNode.insertBefore(h,b);
+      b.addEventListener('scroll',function(){if(b.scrollLeft>20)h.hidden=true},{passive:true})}
+    if(!wide)h.hidden=true;else if(b.scrollLeft<=20)h.hidden=false}
+  function run(){var seen=[];document.querySelectorAll('table').forEach(function(t){var b=box(t);if(b&&seen.indexOf(b)<0){seen.push(b);check(b);if(window.ResizeObserver)new ResizeObserver(function(){check(b)}).observe(b)}})}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();</script>
+</footer>
+
+
+<!-- Cookie consent (Google Analytics) -->
+<style>
+#mm-consent{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:var(--ink,#16181A);color:#E6E8E3;border-top:3px solid var(--safety,#F2A900);padding:1rem 1.4rem;display:none;font-family:'Archivo',sans-serif;font-size:0.88rem;line-height:1.5}
+#mm-consent.show{display:flex;gap:1rem 1.4rem;align-items:center;flex-wrap:wrap;justify-content:center}
+#mm-consent p{margin:0;max-width:720px;color:#F4F4F2}
+#mm-consent a{color:var(--safety,#F2A900);text-decoration:underline}
+#mm-consent .mm-btns{display:flex;gap:.6rem;flex-shrink:0}
+#mm-consent button{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;padding:.6rem 1.1rem;border:2px solid var(--safety,#F2A900);border-radius:3px;cursor:pointer}
+#mm-consent .mm-accept{background:var(--safety,#F2A900);color:var(--ink,#16181A);font-weight:600}
+#mm-consent .mm-decline{background:transparent;color:var(--safety,#F2A900)}
+</style>
+<div id="mm-consent" role="dialog" aria-label="Cookie consent">
+  <p>We use Google Analytics cookies to see how the site is used. You can accept or decline &mdash; declining keeps analytics off. See our <a href="/privacy.html">Privacy Policy</a>.</p>
+  <div class="mm-btns">
+    <button class="mm-decline" type="button" onclick="mmConsent(false)">Decline</button>
+    <button class="mm-accept" type="button" onclick="mmConsent(true)">Accept</button>
+  </div>
+</div>
+<script>
+(function(){
+  function apply(g){ if(typeof gtag==='function'){ gtag('consent','update',{'analytics_storage': g?'granted':'denied'}); } }
+  window.mmConsent=function(ok){
+    try{ localStorage.setItem('mm_consent', ok?'granted':'denied'); }catch(e){}
+    apply(ok);
+    var b=document.getElementById('mm-consent'); if(b){ b.classList.remove('show'); }
+  };
+  function init(){
+    var c=null; try{ c=localStorage.getItem('mm_consent'); }catch(e){}
+    if(c==='granted'){ apply(true); }
+    else if(c==='denied'){ apply(false); }
+    else { var b=document.getElementById('mm-consent'); if(b){ b.classList.add('show'); } }
+  }
+  if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', init); } else { init(); }
+})();
+</script>
+
+<script src="/email-capture.js" defer></script>
+
+<script>
+/* Download buttons (2026-10-26): the installer is fetched on a click, not
+   through the link's href, so crawlers that follow every link no longer count
+   as downloads on GitHub. data-dl is the address without https://.
+   Each click is also counted in our own Google Sheet (Apps Script), cookie
+   consent or not: site, product, version, page, referrer, language, time
+   zone. No cookies, no IP address. The download never waits for it.
+   A workspace (.json or .zip on this site) is counted as product "Workspace" with
+   the file name as its version, a manual (.pdf) as product "Manual"; both
+   download as before. */
+function dlCount(product, version) {
+  try {
+    navigator.sendBeacon('https://script.google.com/macros/s/AKfycbyx9RacY_l5KDK0RBBmLk41uKv3McyR_UJmCTWqnRqklh6fYgeXvYecddcQDGzRx5-F/exec', JSON.stringify({
+      site: location.hostname, product: product, version: version,
+      source: /[?&]utm_medium=update_notice(&|$)/.test(location.search) ? 'app-update' : '',
+      page: location.pathname, referrer: document.referrer, lang: navigator.language,
+      tz: (window.Intl && Intl.DateTimeFormat().resolvedOptions().timeZone) || ''
+    }));
+  } catch (err) {}
+}
+document.addEventListener('click', function (e) {
+  if (!e.target.closest) return;
+  var w = e.target.closest('a[href$=".json"], a[href$=".zip"], a[href$=".zap15_1"]');
+  if (w) { dlCount('Workspace', (w.getAttribute('href').match(/([^\/]+)\.(?:json|zip|zap15_1)$/) || [])[1] || ''); return; }
+  var m = e.target.closest('a[href$=".pdf"]');
+  if (m) { dlCount('Manual', (m.getAttribute('href').match(/([^\/]+)\.pdf$/) || [])[1] || ''); return; }
+  var a = e.target.closest('a[data-dl]');
+  if (!a || e.defaultPrevented) return;
+  e.preventDefault();
+  var dl = a.getAttribute('data-dl');
+  dlCount(/bacmanager/i.test(dl) ? 'BACManager' : (/Pro\.Setup|pro-v/i.test(dl) ? 'ModbusManager Pro' : 'ModbusManager Standard'),
+    (dl.match(/(\d+(?:\.\d+)+)\.exe$/) || [])[1] || '');
+  window.location.href = 'https://' + dl;
+});
+</script>
+<script src="/count.js" defer></script>
+</body>
+</html>

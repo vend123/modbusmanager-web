@@ -402,6 +402,7 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
         <a href="/modbus-rtu-rs485-data-logger.html" class="nd-sub"><span class="ni">&#128223;&#65039;</span>RTU / RS-485 Logging</a>
         <a href="/modbus-logging-interval-deadband.html" class="nd-sub"><span class="ni">&#9201;&#65039;</span>Interval &amp; Deadband</a>
         <a href="/modbus-to-csv-logging.html" class="nd-sub"><span class="ni">&#128196;&#65039;</span>CSV Export</a>
+        <a href="/modbus-monitoring-software.html"><span class="ni">&#128065;&#65039;</span>Monitoring</a>
         <a href="/modbus-alarm-software.html"><span class="ni">&#128276;&#65039;</span>Alarms</a>
         <a href="/modbus-gateway-software.html"><span class="ni">&#128256;&#65039;</span>Gateway</a>
         <a href="/modbus-to-mqtt.html" class="nd-sub"><span class="ni">&#128225;&#65039;</span>Modbus to MQTT</a>
@@ -632,8 +633,7 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
         A rough figure worth knowing before you set an interval: at 9600&nbsp;baud one short
         read plus its reply takes roughly 30&ndash;60&nbsp;ms including the silent gap between
         frames. Thirty reads per cycle therefore needs about two seconds, and asking for one
-        second will simply build a backlog. At 115200&nbsp;baud the same cycle is comfortable.
-      </p>
+        second will simply build a backlog. At 115200&nbsp;baud the same cycle is comfortable. The <a href="/modbus-monitoring-software.html#how-often" style="color:var(--amber-ink)">polling time calculator</a> works it out for your line.</p>
     </div>
 
     <div style="background:var(--plate);border:1px solid var(--steel);padding:1.3rem">

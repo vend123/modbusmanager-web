@@ -30,6 +30,7 @@ ModbusManager is a native Windows desktop application from E-Netter OÜ (Estonia
 
 - [Modbus scanner](https://modbusmanager.com/modbus-scanner.html): find unknown devices, slave IDs, serial settings and register ranges
 - [Modbus slave simulator](https://modbusmanager.com/modbus-slave-simulator.html): simulate slave devices over TCP and RTU with sine, ramp, counter, random and PID values
+- [Modbus monitoring software](https://modbusmanager.com/modbus-monitoring-software.html): watch devices all day, alarms by e-mail, Telegram or webhook, Remote view, polling time calculator
 - [Modbus test software](https://modbusmanager.com/modbus-test-software.html): send one request with any function code, read the reply frame, serial monitor, request frame and CRC builder
 - [Modbus exception codes](https://modbusmanager.com/modbus-exception-codes.html): what 01, 02, 03, 04, 0A and 0B mean and what to check, with a reply decoder
 - [Modbus RTU over TCP](https://modbusmanager.com/modbus-rtu-over-tcp.html): RTU over TCP vs Modbus TCP, and which a serial device server needs

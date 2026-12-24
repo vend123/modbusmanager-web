@@ -1439,6 +1439,7 @@
           "addrStep": 25,
           "cols": [
             {
+              "id": 1,
               "src": "register",
               "name": "Status",
               "unit": "",
@@ -1455,6 +1456,7 @@
               "states": "0=Standby:#7f93ad, 1=Standby:#7f93ad, 2=Standby:#7f93ad, 3=Standby:#7f93ad, 256=Starting:#3b82f6, 512=On-grid:#00d4aa, 513=Power limited:#ffb23f, 514=Derating:#ffb23f, 515=Off-grid:#3b82f6, 768=Fault:#ff4d5e, 769=Stopped:#7f93ad, 770=Shutdown:#7f93ad, 771=Shutdown:#7f93ad, 772=Shutdown:#7f93ad, 773=Shutdown:#7f93ad, 774=Shutdown:#7f93ad, 775=Shutdown:#7f93ad, 776=Shutdown:#7f93ad, 1536=Inspecting:#3b82f6, 1792=AFCI check:#3b82f6, 2048=I-V scan:#3b82f6, 2304=DC detection:#3b82f6, 40960=Night:#7f93ad, 45056=No comm:#ff4d5e, 49152=Updating:#ffb23f"
             },
             {
+              "id": 2,
               "src": "register",
               "name": "Active power",
               "unit": "kW",
@@ -1470,6 +1472,7 @@
               "color": "#f0c040"
             },
             {
+              "id": 3,
               "src": "register",
               "name": "DC current",
               "unit": "A",
@@ -1485,6 +1488,7 @@
               "color": "#3b82f6"
             },
             {
+              "id": 4,
               "src": "register",
               "name": "Power factor",
               "unit": "",
@@ -1500,6 +1504,7 @@
               "color": "#a78bfa"
             },
             {
+              "id": 5,
               "src": "register",
               "name": "Cabinet",
               "unit": "°C",
@@ -1515,6 +1520,7 @@
               "color": "#f97316"
             },
             {
+              "id": 6,
               "src": "register",
               "name": "Reactive power",
               "unit": "kvar",
@@ -1530,6 +1536,7 @@
               "color": "#00d4aa"
             },
             {
+              "id": 7,
               "src": "register",
               "name": "Input power",
               "unit": "kW",
@@ -1545,6 +1552,7 @@
               "color": "#00d4aa"
             },
             {
+              "id": 8,
               "src": "register",
               "name": "Insulation",
               "unit": "MΩ",
@@ -1560,6 +1568,7 @@
               "color": "#00d4aa"
             },
             {
+              "id": 9,
               "src": "register",
               "name": "Major fault",
               "unit": "",
@@ -1575,6 +1584,7 @@
               "color": "#00d4aa"
             },
             {
+              "id": 10,
               "src": "register",
               "name": "Minor fault",
               "unit": "",
@@ -1590,6 +1600,7 @@
               "color": "#00d4aa"
             },
             {
+              "id": 11,
               "src": "register",
               "name": "Warning",
               "unit": "",
