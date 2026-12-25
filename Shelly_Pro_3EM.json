@@ -1,0 +1,849 @@
+{
+  "version": 2,
+  "polls": [
+    {
+      "name": "Live values 31000-31074",
+      "fc": 4,
+      "addr": 1000,
+      "qty": 75,
+      "slaveId": 1,
+      "interval": 1000,
+      "disabled": false,
+      "addrBase": 0,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 1000,
+      "chartName": "Live values 31000-31074 [1000]",
+      "logFile": "log_Live_values_31000_31074.txt"
+    },
+    {
+      "name": "Energy counters 31160-31225",
+      "fc": 4,
+      "addr": 1160,
+      "qty": 66,
+      "slaveId": 1,
+      "interval": 5000,
+      "disabled": false,
+      "addrBase": 0,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 1160,
+      "chartName": "Energy counters 31160-31225 [1160]",
+      "logFile": "log_Energy_counters_31160_31225.txt"
+    }
+  ],
+  "activePoll": 0,
+  "condColors": {},
+  "scaling": {},
+  "valueNames": {},
+  "chartSeries": [],
+  "slaveBlocks": [],
+  "dashTheme": "modern",
+  "dashFx": true,
+  "dashBgColor": "#0d1117",
+  "dashPages": [
+    {
+      "id": 1,
+      "name": "Pro 3EM",
+      "elements": [
+        {
+          "id": 1,
+          "value": 0,
+          "type": "statictext",
+          "x": 20,
+          "y": 10,
+          "w": 840,
+          "h": 30,
+          "text": "House main  ·  Shelly Pro 3EM  ·  Modbus TCP, read-only",
+          "fontSize": 20,
+          "bold": true,
+          "color": "#e6eef8"
+        },
+        {
+          "id": 2,
+          "value": 0,
+          "type": "meter3",
+          "x": 20,
+          "y": 50,
+          "w": 330,
+          "h": 218,
+          "label": "Pro 3EM · triphase",
+          "unitId": 1,
+          "nomV": 230,
+          "ratedA": 63,
+          "pUnit": "kW",
+          "vUnbal": 5,
+          "iUnbal": 1000,
+          "lostPct": 50,
+          "showLL": false,
+          "showEnergy": true,
+          "view": "full",
+          "phaseColors": "iec",
+          "flagTag": "",
+          "tpl": "sdm630",
+          "pts": {
+            "v1": {
+              "src": "tag",
+              "tagName": "U_A"
+            },
+            "v2": {
+              "src": "tag",
+              "tagName": "U_B"
+            },
+            "v3": {
+              "src": "tag",
+              "tagName": "U_C"
+            },
+            "i1": {
+              "src": "tag",
+              "tagName": "I_A"
+            },
+            "i2": {
+              "src": "tag",
+              "tagName": "I_B"
+            },
+            "i3": {
+              "src": "tag",
+              "tagName": "I_C"
+            },
+            "p1": {
+              "src": "tag",
+              "tagName": "P_A_kW"
+            },
+            "p2": {
+              "src": "tag",
+              "tagName": "P_B_kW"
+            },
+            "p3": {
+              "src": "tag",
+              "tagName": "P_C_kW"
+            },
+            "pt": {
+              "src": "tag",
+              "tagName": "P_total_kW"
+            },
+            "pf1": {
+              "src": "tag",
+              "tagName": "PF_A"
+            },
+            "pf2": {
+              "src": "tag",
+              "tagName": "PF_B"
+            },
+            "pf3": {
+              "src": "tag",
+              "tagName": "PF_C"
+            },
+            "hz": {
+              "src": "tag",
+              "tagName": "Hz_A"
+            },
+            "eimp": {
+              "src": "tag",
+              "tagName": "Imp_kWh"
+            },
+            "eexp": {
+              "src": "tag",
+              "tagName": "Exp_kWh"
+            }
+          }
+        },
+        {
+          "id": 3,
+          "value": 0,
+          "type": "text",
+          "x": 370,
+          "y": 50,
+          "w": 240,
+          "h": 66,
+          "label": "Total power 31013 (netted)",
+          "unit": "kW",
+          "decimals": 3,
+          "fontSize": 24,
+          "color": "#00d4aa",
+          "sourceType": "tag",
+          "tagName": "P_total_kW"
+        },
+        {
+          "id": 4,
+          "value": 0,
+          "type": "text",
+          "x": 620,
+          "y": 50,
+          "w": 240,
+          "h": 66,
+          "label": "Neutral current 31007",
+          "unit": "A",
+          "decimals": 2,
+          "fontSize": 24,
+          "color": "#58a6ff",
+          "sourceType": "tag",
+          "tagName": "I_N"
+        },
+        {
+          "id": 5,
+          "value": 0,
+          "type": "text",
+          "x": 370,
+          "y": 126,
+          "w": 240,
+          "h": 66,
+          "label": "Import counter 31162",
+          "unit": "kWh",
+          "decimals": 2,
+          "fontSize": 24,
+          "color": "#f0c040",
+          "sourceType": "tag",
+          "tagName": "Imp_kWh"
+        },
+        {
+          "id": 6,
+          "value": 0,
+          "type": "text",
+          "x": 620,
+          "y": 126,
+          "w": 240,
+          "h": 66,
+          "label": "Export counter 31164",
+          "unit": "kWh",
+          "decimals": 2,
+          "fontSize": 24,
+          "color": "#f0c040",
+          "sourceType": "tag",
+          "tagName": "Exp_kWh"
+        },
+        {
+          "id": 7,
+          "value": 0,
+          "type": "text",
+          "x": 370,
+          "y": 202,
+          "w": 240,
+          "h": 66,
+          "label": "Netted import, since opened",
+          "unit": "kWh",
+          "decimals": 3,
+          "fontSize": 24,
+          "color": "#00d4aa",
+          "sourceType": "tag",
+          "tagName": "Net_imp_kWh"
+        },
+        {
+          "id": 8,
+          "value": 0,
+          "type": "text",
+          "x": 620,
+          "y": 202,
+          "w": 240,
+          "h": 66,
+          "label": "Netted export, since opened",
+          "unit": "kWh",
+          "decimals": 3,
+          "fontSize": 24,
+          "color": "#00d4aa",
+          "sourceType": "tag",
+          "tagName": "Net_exp_kWh"
+        },
+        {
+          "id": 9,
+          "value": 0,
+          "type": "multistate",
+          "x": 20,
+          "y": 278,
+          "w": 160,
+          "h": 66,
+          "label": "Meter error 31002-05",
+          "states": "0=OK:#3fd28a,1=ERROR:#ff5a4f",
+          "sourceType": "tag",
+          "tagName": "Meter_error"
+        },
+        {
+          "id": 10,
+          "value": 0,
+          "type": "multistate",
+          "x": 190,
+          "y": 278,
+          "w": 160,
+          "h": 66,
+          "label": "Phase sequence 31006",
+          "states": "0=OK:#3fd28a,1=WRONG ORDER:#f0c040",
+          "sourceType": "tag",
+          "tagName": "Err_seq"
+        },
+        {
+          "id": 11,
+          "value": 0,
+          "type": "text",
+          "x": 370,
+          "y": 278,
+          "w": 240,
+          "h": 66,
+          "label": "Total current 31011",
+          "unit": "A",
+          "decimals": 2,
+          "fontSize": 24,
+          "color": "#58a6ff",
+          "sourceType": "tag",
+          "tagName": "I_total"
+        },
+        {
+          "id": 12,
+          "value": 0,
+          "type": "text",
+          "x": 620,
+          "y": 278,
+          "w": 240,
+          "h": 66,
+          "label": "Apparent power 31015",
+          "unit": "kVA",
+          "decimals": 2,
+          "fontSize": 24,
+          "color": "#58a6ff",
+          "sourceType": "tag",
+          "tagName": "S_total_kVA"
+        },
+        {
+          "id": 13,
+          "value": 0,
+          "type": "multitend",
+          "x": 20,
+          "y": 360,
+          "w": 840,
+          "h": 180,
+          "label": "Active power per phase and total (kW, negative = export)",
+          "maxPoints": 1200,
+          "decimals": 2,
+          "sampleMs": 1000,
+          "items": [
+            {
+              "name": "Total 31013",
+              "sourceType": "tag",
+              "tagName": "P_total_kW",
+              "color": "#00d4aa",
+              "value": 0
+            },
+            {
+              "name": "A 31024",
+              "sourceType": "tag",
+              "tagName": "P_A_kW",
+              "color": "#b5733f",
+              "value": 0
+            },
+            {
+              "name": "B 31044",
+              "sourceType": "tag",
+              "tagName": "P_B_kW",
+              "color": "#c9d1d9",
+              "value": 0
+            },
+            {
+              "name": "C 31064",
+              "sourceType": "tag",
+              "tagName": "P_C_kW",
+              "color": "#808080",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "tags": [
+    {
+      "name": "Updated",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 1000,
+      "dataType": "uint32",
+      "wordOrder": "little",
+      "scale": 1,
+      "offset": 0,
+      "description": "timestamp of the last update (register 31000 = wire address 1000)"
+    },
+    {
+      "name": "I_N",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 1007,
+      "dataType": "float32",
+      "wordOrder": "little",
+      "scale": 1,
+      "offset": 0,
+      "description": "neutral current, A (register 31007 = wire address 1007)"
+    },
+    {
+      "name": "I_total",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 1011,
+      "dataType": "float32",
+      "wordOrder": "little",
+      "scale": 1,
+      "offset": 0,
+      "description": "total current, A (register 31011 = wire address 1011)"
+    },
+    {
+      "name": "P_total_kW",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 1013,
+      "dataType": "float32",
+      "wordOrder": "little",
+      "scale": 0.001,
+      "offset": 0,
+      "description": "total active power, netted over the phases, W -> kW (register 31013 = wire address 1013)"
+    },
+    {
+      "name": "S_total_kVA",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 1015,
+      "dataType": "float32",
+      "wordOrder": "little",
+      "scale": 0.001,
+      "offset": 0,
+      "description": "total apparent power, VA -> kVA (register 31015 = wire address 1015)"
+    },
+    {
+      "name": "U_A",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 1020,
+      "dataType": "float32",
+      "wordOrder": "little",
+      "scale": 1,
+      "offset": 0,
+      "description": "phase A voltage, V (register 31020 = wire address 1020)"
+    },
+    {
+      "name": "I_A",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 1022,
+      "dataType": "float32",
+      "wordOrder": "little",
+      "scale": 1,
+      "offset": 0,
+      "description": "phase A current, A (register 31022 = wire address 1022)"
+    },
+    {
+      "name": "P_A_kW",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 1024,
+      "dataType": "float32",
+      "wordOrder": "little",
+      "scale": 0.001,
+      "offset": 0,
+      "description": "phase A active power, W -> kW, negative = export (register 31024 = wire address 1024)"
+    },
+    {
+      "name": "S_A_kVA",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 1026,
+      "dataType": "float32",
+      "wordOrder": "little",
+      "scale": 0.001,
+      "offset": 0,
+      "description": "phase A apparent power, VA -> kVA (register 31026 = wire address 1026)"
+    },
+    {
+      "name": "PF_A",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 1028,
+      "dataType": "float32",
+      "wordOrder": "little",
+      "scale": 1,
+      "offset": 0,
+      "description": "phase A power factor (register 31028 = wire address 1028)"
+    },
+    {
+      "name": "Hz_A",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 1033,
+      "dataType": "float32",
+      "wordOrder": "little",
+      "scale": 1,
+      "offset": 0,
+      "description": "phase A frequency, Hz (register 31033 = wire address 1033)"
+    },
+    {
+      "name": "Imp_A_kWh",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 1182,
+      "dataType": "float32",
+      "wordOrder": "little",
+      "scale": 0.001,
+      "offset": 0,
+      "description": "phase A active energy, perpetual, Wh -> kWh (register 31182 = wire address 1182)"
+    },
+    {
+      "name": "Exp_A_kWh",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 1184,
+      "dataType": "float32",
+      "wordOrder": "little",
+      "scale": 0.001,
+      "offset": 0,
+      "description": "phase A returned energy, perpetual, Wh -> kWh (register 31184 = wire address 1184)"
+    },
+    {
+      "name": "Err_A",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 1002,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "phase A meter error, 1 = error (register 31002 = wire address 1002)"
+    },
+    {
+      "name": "U_B",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 1040,
+      "dataType": "float32",
+      "wordOrder": "little",
+      "scale": 1,
+      "offset": 0,
+      "description": "phase B voltage, V (register 31040 = wire address 1040)"
+    },
+    {
+      "name": "I_B",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 1042,
+      "dataType": "float32",
+      "wordOrder": "little",
+      "scale": 1,
+      "offset": 0,
+      "description": "phase B current, A (register 31042 = wire address 1042)"
+    },
+    {
+      "name": "P_B_kW",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 1044,
+      "dataType": "float32",
+      "wordOrder": "little",
+      "scale": 0.001,
+      "offset": 0,
+      "description": "phase B active power, W -> kW, negative = export (register 31044 = wire address 1044)"
+    },
+    {
+      "name": "S_B_kVA",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 1046,
+      "dataType": "float32",
+      "wordOrder": "little",
+      "scale": 0.001,
+      "offset": 0,
+      "description": "phase B apparent power, VA -> kVA (register 31046 = wire address 1046)"
+    },
+    {
+      "name": "PF_B",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 1048,
+      "dataType": "float32",
+      "wordOrder": "little",
+      "scale": 1,
+      "offset": 0,
+      "description": "phase B power factor (register 31048 = wire address 1048)"
+    },
+    {
+      "name": "Hz_B",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 1053,
+      "dataType": "float32",
+      "wordOrder": "little",
+      "scale": 1,
+      "offset": 0,
+      "description": "phase B frequency, Hz (register 31053 = wire address 1053)"
+    },
+    {
+      "name": "Imp_B_kWh",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 1202,
+      "dataType": "float32",
+      "wordOrder": "little",
+      "scale": 0.001,
+      "offset": 0,
+      "description": "phase B active energy, perpetual, Wh -> kWh (register 31202 = wire address 1202)"
+    },
+    {
+      "name": "Exp_B_kWh",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 1204,
+      "dataType": "float32",
+      "wordOrder": "little",
+      "scale": 0.001,
+      "offset": 0,
+      "description": "phase B returned energy, perpetual, Wh -> kWh (register 31204 = wire address 1204)"
+    },
+    {
+      "name": "Err_B",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 1003,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "phase B meter error, 1 = error (register 31003 = wire address 1003)"
+    },
+    {
+      "name": "U_C",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 1060,
+      "dataType": "float32",
+      "wordOrder": "little",
+      "scale": 1,
+      "offset": 0,
+      "description": "phase C voltage, V (register 31060 = wire address 1060)"
+    },
+    {
+      "name": "I_C",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 1062,
+      "dataType": "float32",
+      "wordOrder": "little",
+      "scale": 1,
+      "offset": 0,
+      "description": "phase C current, A (register 31062 = wire address 1062)"
+    },
+    {
+      "name": "P_C_kW",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 1064,
+      "dataType": "float32",
+      "wordOrder": "little",
+      "scale": 0.001,
+      "offset": 0,
+      "description": "phase C active power, W -> kW, negative = export (register 31064 = wire address 1064)"
+    },
+    {
+      "name": "S_C_kVA",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 1066,
+      "dataType": "float32",
+      "wordOrder": "little",
+      "scale": 0.001,
+      "offset": 0,
+      "description": "phase C apparent power, VA -> kVA (register 31066 = wire address 1066)"
+    },
+    {
+      "name": "PF_C",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 1068,
+      "dataType": "float32",
+      "wordOrder": "little",
+      "scale": 1,
+      "offset": 0,
+      "description": "phase C power factor (register 31068 = wire address 1068)"
+    },
+    {
+      "name": "Hz_C",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 1073,
+      "dataType": "float32",
+      "wordOrder": "little",
+      "scale": 1,
+      "offset": 0,
+      "description": "phase C frequency, Hz (register 31073 = wire address 1073)"
+    },
+    {
+      "name": "Imp_C_kWh",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 1222,
+      "dataType": "float32",
+      "wordOrder": "little",
+      "scale": 0.001,
+      "offset": 0,
+      "description": "phase C active energy, perpetual, Wh -> kWh (register 31222 = wire address 1222)"
+    },
+    {
+      "name": "Exp_C_kWh",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 1224,
+      "dataType": "float32",
+      "wordOrder": "little",
+      "scale": 0.001,
+      "offset": 0,
+      "description": "phase C returned energy, perpetual, Wh -> kWh (register 31224 = wire address 1224)"
+    },
+    {
+      "name": "Err_C",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 1004,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "phase C meter error, 1 = error (register 31004 = wire address 1004)"
+    },
+    {
+      "name": "Err_N",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 1005,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "neutral meter error, 1 = error (register 31005 = wire address 1005)"
+    },
+    {
+      "name": "Err_seq",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 1006,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "phase sequence error, 1 = error (register 31006 = wire address 1006)"
+    },
+    {
+      "name": "Imp_kWh",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 1162,
+      "dataType": "float32",
+      "wordOrder": "little",
+      "scale": 0.001,
+      "offset": 0,
+      "description": "active energy, sum of the phase counters (NOT netted), Wh -> kWh (register 31162 = wire address 1162)"
+    },
+    {
+      "name": "Exp_kWh",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "inputRegisters",
+      "address": 1164,
+      "dataType": "float32",
+      "wordOrder": "little",
+      "scale": 0.001,
+      "offset": 0,
+      "description": "returned energy, sum of the phase counters (NOT netted), Wh -> kWh (register 31164 = wire address 1164)"
+    },
+    {
+      "name": "Net_imp_kWh",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "import netted over the three phases, since the workspace was opened"
+    },
+    {
+      "name": "Net_exp_kWh",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "export netted over the three phases, since the workspace was opened"
+    },
+    {
+      "name": "Meter_error",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "1 = any phase or neutral meter error"
+    }
+  ],
+  "script": "(* The Shelly counts import and export per phase and adds them up. A grid *)\n(* meter that nets the phases counts the sum of the powers, as here:       *)\n(* kW once a second / 3600 = kWh. Keep the script interval at 1000 ms.     *)\nIF P_total_kW > 0 THEN Net_imp_kWh := Net_imp_kWh + P_total_kW / 3600.0;\nELSE Net_exp_kWh := Net_exp_kWh - P_total_kW / 3600.0; END_IF;\nIF Err_A + Err_B + Err_C + Err_N > 0 THEN Meter_error := 1; ELSE Meter_error := 0; END_IF;\n",
+  "scriptInterval": "1000",
+  "historianLogging": {
+    "registers": [],
+    "tags": []
+  },
+  "saved": "2026-12-25T12:00:00.000Z"
+}

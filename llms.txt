@@ -80,6 +80,7 @@ ModbusManager is a native Windows desktop application from E-Netter OÜ (Estonia
 - [Chint DTSU666](https://modbusmanager.com/chint-dtsu666-modbus.html): 0.1 V floats, CT ratio
 - [WattNode](https://modbusmanager.com/wattnode-modbus.html): the CT rating step before any reading
 - [ABB B23 / B24](https://modbusmanager.com/abb-b23-b24-modbus.html): hex addresses on the wire as printed, 64-bit energy in 0.01 kWh, FFFF instead of exceptions, Steel models import only
+- [Shelly Pro 3EM](https://modbusmanager.com/shelly-pro-3em-modbus.html): Modbus TCP off by default, FC04, address = number minus 30000, float low word first, energy counters per phase and not netted
 - [TUF-2000 flow meter](https://modbusmanager.com/tuf2000-flow-meter-modbus.html): ultrasonic flow / heat meter, REG0001 = address 0, REAL4 low word first, pipe size registers not in the manual
 - [Endress+Hauser Promag 400](https://modbusmanager.com/eh-promag-400-modbus.html): electromagnetic flowmeter, Modbus RS485, 1-based registers, factory address 247, byte order 1-0-3-2, volume flow 3874 (firmware 01: 2007), totalizer value + overflow
 - [Siemens SITRANS FST030](https://modbusmanager.com/siemens-fst030-modbus.html): clamp-on ultrasonic flowmeter, Modbus RTU, volume flow 3000, big-endian floats, units registers, float totalizers, path diagnostics

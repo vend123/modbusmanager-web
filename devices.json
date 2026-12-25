@@ -525,6 +525,15 @@
       "page": "abb-b23-b24-modbus.html"
     },
     {
+      "id": "shelly-pro-3em",
+      "name": "Shelly Pro 3EM energy meter",
+      "cat": "meters",
+      "proto": "Modbus TCP",
+      "desc": "Triphase profile, FC04: V, A, kW, kVA, PF per phase, total 31013, import and export counters, and both netted over the phases",
+      "ws": "Shelly_Pro_3EM.json",
+      "page": "shelly-pro-3em-modbus.html"
+    },
+    {
       "id": "delta-vfd-ms300",
       "name": "Delta VFD-MS300 / C2000 (drive)",
       "cat": "drives",

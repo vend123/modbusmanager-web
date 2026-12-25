@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Modbus Device Guides: Inverters, Meters, Drives, PLCs</title>
-<meta name="description" content="67 Modbus guides: Huawei, Sungrow, Victron, Eastron, Schneider, ABB, Danfoss, Siemens and more — register maps from vendor documents, traps, free workspaces.">
+<meta name="description" content="65 Modbus guides: Huawei, Sungrow, Victron, Eastron, Schneider, ABB, Danfoss, Siemens and more — register maps from vendor documents, traps, free workspaces.">
 <meta name="keywords" content="Modbus device guides, Modbus register map, Modbus inverter, Modbus energy meter, Modbus VFD, Modbus PLC">
 <meta name="author" content="ModbusManager">
 <meta name="robots" content="index, follow">
@@ -337,6 +337,7 @@ nav .nav-links.open .nav-search .ns-l{display:inline;margin-left:0.45rem;font-si
             <a href="/socomec-diris-a40-modbus.html">Socomec DIRIS A-40</a>
             <a href="/wattnode-modbus.html">WattNode</a>
             <a href="/abb-b23-b24-modbus.html">ABB B23 / B24</a>
+            <a href="/shelly-pro-3em-modbus.html">Shelly Pro 3EM</a>
             <a href="/tuf2000-flow-meter-modbus.html">TUF-2000 flow meter</a>
             <a href="/eh-promag-400-modbus.html">E+H Promag 400</a>
             <a href="/siemens-fst030-modbus.html">Siemens SITRANS FST030</a>
@@ -420,7 +421,7 @@ nav .nav-links.open .nav-search .ns-l{display:inline;margin-left:0.45rem;font-si
 
   <h1>Modbus Device Guides and How-tos</h1>
 
-  <p class="lead">Every guide on this site in one place: 67 pages on reading real devices over Modbus &mdash; inverters, energy meters, drives, PLCs &mdash; and on the protocol details that trip people up. Each device guide has its register map from the vendor's own documents, the traps an integrator meets, and most come with a free ModbusManager workspace you can open and point at your device &mdash; <a href="/workspace.html">how workspaces work</a>.</p>
+  <p class="lead">Every guide on this site in one place: 65 pages on reading real devices over Modbus &mdash; inverters, energy meters, drives, PLCs &mdash; and on the protocol details that trip people up. Each device guide has its register map from the vendor's own documents, the traps an integrator meets, and most come with a free ModbusManager workspace you can open and point at your device &mdash; <a href="/workspace.html">how workspaces work</a>.</p>
 <!-- site-search-box (build-search.js) -->
 <style>
 .hub-search{max-width:640px;margin:1.4rem 0 1.6rem;text-align:left}
@@ -486,6 +487,7 @@ nav .nav-links.open .nav-search .ns-l{display:inline;margin-left:0.45rem;font-si
       <a class="gh-card" href="/socomec-diris-a40-modbus.html"><span class="gh-name">Socomec DIRIS A-40</span><span class="gh-ws">free workspace</span><span class="gh-desc">Socomec DIRIS A-40 Modbus table: legacy block 50512 (power in 10 W) vs 18476 (W), frequency Hz/100 vs mHz, THD and harmonics. Free workspace.</span></a>
       <a class="gh-card" href="/wattnode-modbus.html"><span class="gh-name">WattNode</span><span class="gh-desc">Why a new WattNode reads voltage correctly but power wrong, which register fixes it, and how to commission the meter over RS-485 in minutes.</span></a>
       <a class="gh-card" href="/abb-b23-b24-modbus.html"><span class="gh-name">ABB B23 / B24</span><span class="gh-ws">free workspace</span><span class="gh-desc">ABB B23 and B24 on Modbus RTU: 5000h energy (U64, 0.01 kWh), 5B00h values (power S32, 0.01 W), no minus one, which type codes have RS-485. Free workspace.</span></a>
+      <a class="gh-card" href="/shelly-pro-3em-modbus.html"><span class="gh-name">Shelly Pro 3EM</span><span class="gh-ws">free workspace</span><span class="gh-desc">Shelly Pro 3EM over Modbus TCP: enable it, FC04, number minus 30000, float low word first, 31013 total power, counters not netted. Free workspace.</span></a>
       <a class="gh-card" href="/tuf2000-flow-meter-modbus.html"><span class="gh-name">TUF-2000 flow meter</span><span class="gh-ws">free workspace</span><span class="gh-desc">TUF-2000M/B flow meter on Modbus RTU: 1-based REG numbers, REAL4 low word first, LONG totalizers, error bits, pipe registers. Free workspace.</span></a>
       <a class="gh-card" href="/eh-promag-400-modbus.html"><span class="gh-name">E+H Promag 400</span><span class="gh-ws">free workspace</span><span class="gh-desc">Promag 400 on Modbus RTU: 1-based registers, byte order 1-0-3-2, address 247, flow 3874 or 2007 by firmware, totalizer overflow. Free workspace.</span></a>
       <a class="gh-card" href="/siemens-fst030-modbus.html"><span class="gh-name">Siemens SITRANS FST030</span><span class="gh-ws">free workspace</span><span class="gh-desc">SITRANS FS230 / FST030 on Modbus RTU: flow 3000, big-endian floats, unit registers, float totalizers, path diagnostics. Free workspace.</span></a>
@@ -540,9 +542,6 @@ nav .nav-links.open .nav-search .ns-l{display:inline;margin-left:0.45rem;font-si
 
   <h2 class="gh-group">Modbus how-to</h2>
   <div class="gh-grid">
-      <a class="gh-card" href="/modbus-rtu-over-tcp.html"><span class="gh-name">Modbus RTU to TCP: RTU over TCP vs Modbus TCP Converters</span><span class="gh-desc">RTU over TCP sends the serial frame with its CRC; Modbus TCP adds an MBAP header. How to tell which your serial device server needs, and how to test it.</span></a>
-      <a class="gh-card" href="/modbus-tcp-security-tls.html"><span class="gh-name">Modbus TCP Security (TLS, Port 802): Certificates and Testing</span><span class="gh-desc">Modbus/TCP Security wraps Modbus in TLS on port 802 with X.509 certificates on both sides. What you need, test certificates with OpenSSL, how to connect.</span></a>
-      <a class="gh-card" href="/modbus-to-mqtt.html"><span class="gh-name">Modbus to MQTT Gateway for Windows (RTU &amp; TCP, Home Assistant)</span><span class="gh-ws">free workspace</span><span class="gh-desc">Publish Modbus RTU and TCP registers to MQTT: one retained topic per value, Home Assistant discovery, writes over /set. No code. Free SDM630 workspace.</span></a>
       <a class="gh-card" href="/workspace.html"><span class="gh-name">ModbusManager Workspaces: What They Are and How to Use Them</span><span class="gh-desc">A workspace is one .json file with poll windows, dashboard, tags and script. Open a ready one from a device guide, connect your device, save your own.</span></a>
   </div>
 
