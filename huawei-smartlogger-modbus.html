@@ -199,13 +199,13 @@ nav .nav-links.open{display:flex!important;flex-direction:column;position:absolu
 {
   "@context": "https://schema.org",
   "@type": "VideoObject",
-  "name": "Huawei SmartLogger Modbus: 24 inverters behind one device ID",
-  "description": "How a Huawei SmartLogger remaps 24 SUN2000 inverters into one sequential Modbus address space on logic device ID 0: the address formula 51000 + 25 x (N-1), reading a whole inverter in one FC03 request, the 32-bit pair that makes active power look plausible and wrong, status 0xB000, and the plant-level registers.",
-  "thumbnailUrl": "https://modbusmanager.com/smartlogger-video-thumb.jpg",
-  "uploadDate": "2026-09-14T12:00:00+03:00",
-  "duration": "PT4M48S",
-  "embedUrl": "https://www.youtube-nocookie.com/embed/ki6C6pywbcc",
-  "contentUrl": "https://www.youtube.com/watch?v=ki6C6pywbcc",
+  "name": "Huawei SmartLogger Modbus TCP: 24 inverters, one device ID, one table",
+  "description": "How a Huawei SmartLogger remaps 24 SUN2000 inverters into one sequential Modbus address space on logic device ID 0: the address formula 51000 + 25 x (N-1), reading a whole inverter in one FC03 request, the 32-bit pair that makes active power look plausible and wrong, status 0xB000, the plant-level registers, Modbus TCP that is off by default, and all inverters in one device table.",
+  "thumbnailUrl": "https://modbusmanager.com/smartlogger-video-thumb-2.jpg",
+  "uploadDate": "2026-12-26T16:12:00+02:00",
+  "duration": "PT4M18S",
+  "embedUrl": "https://www.youtube-nocookie.com/embed/PsQkLOvYS4w",
+  "contentUrl": "https://www.youtube.com/watch?v=PsQkLOvYS4w",
   "publisher": {"@type": "Organization", "name": "ModbusManager", "url": "https://modbusmanager.com"}
 }
 </script>
@@ -475,16 +475,16 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
     <div id="slVideo" style="position:relative;cursor:pointer;line-height:0" onclick="slPlayVideo()"
          role="button" tabindex="0" aria-label="Play the Huawei SmartLogger Modbus walkthrough"
          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();slPlayVideo();}">
-      <img src="/smartlogger-video-thumb.jpg" width="1280" height="800" loading="lazy" decoding="async"
-           alt="ModbusManager Pro showing a Huawei SmartLogger plant overview: total active power, today's yield and a status lamp for each of 24 inverters, one of them red"
+      <img src="/smartlogger-video-thumb-2.jpg" width="1280" height="800" loading="lazy" decoding="async"
+           alt="ModbusManager Pro showing a Huawei SmartLogger plant: total active power, today's yield and a table of 24 inverters with status, power, current and temperature, inverter 7 red with No comm"
            style="width:100%;height:auto;display:block">
       <span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(22,24,26,.35)">
         <span style="display:flex;align-items:center;justify-content:center;width:78px;height:78px;border-radius:50%;background:var(--safety);color:var(--ink);font-size:30px;padding-left:6px">&#9654;</span>
       </span>
-      <span style="position:absolute;right:10px;bottom:10px;background:rgba(22,24,26,.85);color:#E6E8E3;font-family:'IBM Plex Mono',monospace;font-size:.72rem;padding:2px 7px;border-radius:2px">4:48</span>
+      <span style="position:absolute;right:10px;bottom:10px;background:rgba(22,24,26,.85);color:#E6E8E3;font-family:'IBM Plex Mono',monospace;font-size:.72rem;padding:2px 7px;border-radius:2px">4:18</span>
     </div>
     <figcaption style="font-family:'IBM Plex Mono',monospace;font-size:.68rem;color:var(--steel);padding:.6rem .9rem;background:var(--ink)">
-      The address formula, the 32-bit trap, status 0xB000 and the ready-made 24-inverter workspace &mdash; against a simulated SmartLogger.
+      The address formula, the 32-bit power, status 0xB000, and all 24 inverters in one table &mdash; against a simulated SmartLogger.
     </figcaption>
   </figure>
   <script>
@@ -495,8 +495,8 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
     // nocookie, and only now — before this click the page has asked YouTube
     // for nothing at all.
     box.innerHTML = '<div style="position:relative;padding-top:62.5%">' +
-      '<iframe src="https://www.youtube-nocookie.com/embed/ki6C6pywbcc?autoplay=1&rel=0" ' +
-      'title="Huawei SmartLogger Modbus: 24 inverters behind one device ID" ' +
+      '<iframe src="https://www.youtube-nocookie.com/embed/PsQkLOvYS4w?autoplay=1&rel=0" ' +
+      'title="Huawei SmartLogger Modbus TCP: 24 inverters, one device ID, one table" ' +
       'style="position:absolute;inset:0;width:100%;height:100%;border:0" ' +
       'allow="accelerometer; autoplay; encrypted-media; picture-in-picture" ' +
       'allowfullscreen></iframe></div>';
