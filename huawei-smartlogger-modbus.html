@@ -57,7 +57,7 @@
       "name": "Can I use Modbus TCP instead of RS485?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. The SmartLogger supports Modbus TCP on port 502. The register map is identical \u2014 the same address formula and scaling applies. Connect ModbusManager via TCP to the SmartLogger's IP address, logic device ID 0."
+        "text": "Yes. The SmartLogger supports Modbus TCP on port 502, but it is disabled by default: set Link setting to Enable(Limited) with your PC's IP address in the Modbus TCP settings. The register map is identical \u2014 the same address formula and scaling applies. Connect ModbusManager via TCP to the SmartLogger's IP address, logic device ID 0."
       }
     },
     {
@@ -601,6 +601,7 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
   <h2>Step-by-Step: Polling with ModbusManager</h2>
 
   <p><span class="step-num">1</span> <strong>Connect</strong> — Set up an RS485 or TCP connection to the SmartLogger. For Modbus-TCP, the logic device ID is <code>0</code> (the SmartLogger itself). Baud rate for RS485 is usually 9600 or 19200 (check SmartLogger &rsaquo; Settings &rsaquo; RS485).</p>
+  <p><strong>Nothing answers on TCP?</strong> Modbus TCP is disabled on a new SmartLogger. In its web page open the Modbus TCP settings and set <em>Link setting</em> to <em>Enable(Limited)</em>, with the IP address of your PC as the client, or to <em>Enable(Unlimited)</em> for any address. Huawei's manual warns that Modbus TCP has no login and no encryption, so prefer the limited one. The port is 502 by default.</p>
 
   <p><span class="step-num">2</span> <strong>Open a poll window</strong> — Choose Function Code <code>03</code> (Read Holding Registers), slave / logic device ID <code>0</code>. Enter the start address for inverter 1: <code>51000</code>. Set quantity to <code>25</code>.</p>
 
@@ -675,7 +676,7 @@ footer.sf a:hover{color:var(--ink,#16181A);text-decoration:underline}
   <h2>Frequently Asked Questions</h2>
 
   <h3>Can I use Modbus TCP instead of RS485?</h3>
-  <p>Yes. The SmartLogger supports Modbus TCP on port 502. The register map is identical — the same address formula and scaling applies. Connect ModbusManager via TCP to the SmartLogger's IP address, logic device ID 0.</p>
+  <p>Yes. The SmartLogger supports Modbus TCP on port 502, but it is disabled by default: set <em>Link setting</em> to <em>Enable(Limited)</em> with your PC's IP address in the Modbus TCP settings. The register map is identical — the same address formula and scaling applies. Connect ModbusManager via TCP to the SmartLogger's IP address, logic device ID 0.</p>
 
   <h3>My inverter reads 0 even though it is running</h3>
   <p>Check that the SmartLogger has detected the inverter (SmartLogger web UI &rsaquo; Device List). If the inverter shows "undetected", the RS485 wiring between SmartLogger and inverter is the issue, not the Modbus polling side.</p>
