@@ -102,6 +102,15 @@
       "page": "schneider-iem3000-modbus.html"
     },
     {
+      "id": "abb-acs550",
+      "name": "ABB ACS550 (read-only)",
+      "cat": "drives",
+      "proto": "Modbus RTU",
+      "desc": "Status word 40004, group 01 values, last faults, command sources 1001 / 1103, link loss 3018, port settings group 53",
+      "ws": "ABB_ACS550_monitor.json",
+      "page": "abb-acs550-modbus.html"
+    },
+    {
       "id": "abb-acs580",
       "name": "ABB ACS580",
       "cat": "drives",

@@ -1,0 +1,1086 @@
+{
+  "version": 2,
+  "polls": [
+    {
+      "name": "Control and status 40001-40012",
+      "fc": 3,
+      "addr": 0,
+      "qty": 12,
+      "slaveId": 1,
+      "interval": 1000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 0,
+      "chartName": "Control and status 40001-40012 [0]",
+      "logFile": "log_Control_and_status_40001_40012.txt"
+    },
+    {
+      "name": "Values 0101-0107",
+      "fc": 3,
+      "addr": 100,
+      "qty": 7,
+      "slaveId": 1,
+      "interval": 1000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 100,
+      "chartName": "Values 0101-0107 [100]",
+      "logFile": "log_Values_0101_0107.txt"
+    },
+    {
+      "name": "Values 0109-0116",
+      "fc": 3,
+      "addr": 108,
+      "qty": 8,
+      "slaveId": 1,
+      "interval": 2000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 108,
+      "chartName": "Values 0109-0116 [108]",
+      "logFile": "log_Values_0109_0116.txt"
+    },
+    {
+      "name": "Fault history 0401-0413",
+      "fc": 3,
+      "addr": 400,
+      "qty": 13,
+      "slaveId": 1,
+      "interval": 2000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 400,
+      "chartName": "Fault history 0401-0413 [400]",
+      "logFile": "log_Fault_history_0401_0413.txt"
+    },
+    {
+      "name": "Start and direction 1001-1003",
+      "fc": 3,
+      "addr": 1000,
+      "qty": 3,
+      "slaveId": 1,
+      "interval": 5000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 1000,
+      "chartName": "Start and direction 1001-1003 [1000]",
+      "logFile": "log_Start_and_direction_1001_1003.txt"
+    },
+    {
+      "name": "References 1101-1108",
+      "fc": 3,
+      "addr": 1100,
+      "qty": 8,
+      "slaveId": 1,
+      "interval": 5000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 1100,
+      "chartName": "References 1101-1108 [1100]",
+      "logFile": "log_References_1101_1108.txt"
+    },
+    {
+      "name": "Link loss 3018-3019",
+      "fc": 3,
+      "addr": 3017,
+      "qty": 2,
+      "slaveId": 1,
+      "interval": 5000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 3017,
+      "chartName": "Link loss 3018-3019 [3017]",
+      "logFile": "log_Link_loss_3018_3019.txt"
+    },
+    {
+      "name": "Modbus port 5301-5320",
+      "fc": 3,
+      "addr": 5300,
+      "qty": 20,
+      "slaveId": 1,
+      "interval": 5000,
+      "disabled": false,
+      "chart": {
+        "paused": false,
+        "crosshair": false,
+        "cursorX": null,
+        "dragging": false,
+        "layout": null,
+        "data": []
+      },
+      "log": {
+        "active": false,
+        "buffer": [],
+        "startTime": null,
+        "count": 0
+      },
+      "chartReg": 5300,
+      "chartName": "Modbus port 5301-5320 [5300]",
+      "logFile": "log_Modbus_port_5301_5320.txt"
+    }
+  ],
+  "activePoll": 0,
+  "condColors": {},
+  "scaling": {},
+  "valueNames": {},
+  "chartSeries": [],
+  "slaveBlocks": [],
+  "dashTheme": "modern",
+  "dashFx": true,
+  "dashBgColor": "#0d1117",
+  "dashPages": [
+    {
+      "id": 1,
+      "name": "ACS550",
+      "elements": [
+        {
+          "id": 1,
+          "value": 0,
+          "type": "statictext",
+          "x": 20,
+          "y": 10,
+          "w": 840,
+          "h": 30,
+          "text": "Booster pump P-101  ·  ABB ACS550  ·  Modbus RTU, unit 1, read-only",
+          "fontSize": 20,
+          "bold": true,
+          "color": "#e6eef8"
+        },
+        {
+          "id": 2,
+          "value": 0,
+          "type": "drive",
+          "x": 20,
+          "y": 50,
+          "w": 300,
+          "h": 190,
+          "label": "P-101 ACS550",
+          "unit": "Hz",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "powerUnit": "kW",
+          "fbTimeout": 10,
+          "startVal": 1,
+          "stopVal": 0,
+          "resetVal": 1,
+          "resetBack": 0,
+          "resetMs": 1000,
+          "items": [
+            {
+              "role": "run",
+              "name": "RUN",
+              "sourceType": "tag",
+              "tagName": "Running"
+            },
+            {
+              "role": "ready",
+              "name": "READY",
+              "sourceType": "register",
+              "slaveId": 1,
+              "regType": "holdingRegisters",
+              "address": 3,
+              "bit": 0
+            },
+            {
+              "role": "atSp",
+              "name": "AT SP",
+              "sourceType": "register",
+              "slaveId": 1,
+              "regType": "holdingRegisters",
+              "address": 3,
+              "bit": 8
+            },
+            {
+              "role": "warn",
+              "name": "WARN",
+              "sourceType": "register",
+              "slaveId": 1,
+              "regType": "holdingRegisters",
+              "address": 3,
+              "bit": 7
+            },
+            {
+              "role": "fault",
+              "name": "FAULT",
+              "sourceType": "tag",
+              "tagName": "Tripped"
+            },
+            {
+              "role": "hand",
+              "name": "HAND",
+              "sourceType": "tag",
+              "tagName": "Local_mode"
+            },
+            {
+              "role": "faultCode",
+              "name": "CODE",
+              "sourceType": "tag",
+              "tagName": "Active_fault"
+            },
+            {
+              "role": "freq",
+              "name": "HZ",
+              "sourceType": "tag",
+              "tagName": "Out_Hz"
+            },
+            {
+              "role": "current",
+              "name": "A",
+              "sourceType": "tag",
+              "tagName": "Out_A"
+            },
+            {
+              "role": "power",
+              "name": "P",
+              "sourceType": "tag",
+              "tagName": "Power_kW"
+            },
+            {
+              "role": "speedAct",
+              "name": "SPEED",
+              "sourceType": "tag",
+              "tagName": "Out_Hz"
+            },
+            {
+              "role": "ref",
+              "name": "REF"
+            },
+            {
+              "role": "hours",
+              "name": "H",
+              "sourceType": "tag",
+              "tagName": "Run_h"
+            },
+            {
+              "role": "runCmd",
+              "name": "RUN CMD"
+            },
+            {
+              "role": "resetCmd",
+              "name": "RESET"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "value": 0,
+          "type": "text",
+          "x": 20,
+          "y": 248,
+          "w": 145,
+          "h": 64,
+          "label": "Reference 40002 in Hz",
+          "unit": "Hz",
+          "decimals": 1,
+          "fontSize": 20,
+          "color": "#9fb3cc",
+          "sourceType": "tag",
+          "tagName": "Ref_Hz"
+        },
+        {
+          "id": 4,
+          "value": 0,
+          "type": "text",
+          "x": 175,
+          "y": 248,
+          "w": 145,
+          "h": 64,
+          "label": "Speed 0101",
+          "unit": "rpm",
+          "decimals": 0,
+          "fontSize": 20,
+          "color": "#9fb3cc",
+          "sourceType": "tag",
+          "tagName": "Speed_rpm"
+        },
+        {
+          "id": 5,
+          "value": 0,
+          "type": "text",
+          "x": 20,
+          "y": 320,
+          "w": 145,
+          "h": 64,
+          "label": "Torque 0105",
+          "unit": "%",
+          "decimals": 1,
+          "fontSize": 20,
+          "color": "#9fb3cc",
+          "sourceType": "tag",
+          "tagName": "Torque_pct"
+        },
+        {
+          "id": 6,
+          "value": 0,
+          "type": "text",
+          "x": 175,
+          "y": 320,
+          "w": 145,
+          "h": 64,
+          "label": "DC bus 0107",
+          "unit": "V",
+          "decimals": 0,
+          "fontSize": 20,
+          "color": "#9fb3cc",
+          "sourceType": "tag",
+          "tagName": "DCbus_V"
+        },
+        {
+          "id": 7,
+          "value": 0,
+          "type": "bitword",
+          "x": 340,
+          "y": 50,
+          "w": 300,
+          "h": 190,
+          "label": "Status word 40004",
+          "sourceType": "register",
+          "slaveId": 1,
+          "regType": "holdingRegisters",
+          "address": 3,
+          "wsize": 16,
+          "wordOrder": "hl",
+          "view": "all",
+          "bitCols": 1,
+          "showNums": true,
+          "emptyText": "",
+          "bits": [
+            {
+              "bit": 0,
+              "name": "Ready to switch on",
+              "kind": "ok"
+            },
+            {
+              "bit": 1,
+              "name": "Ready to operate",
+              "kind": "ok"
+            },
+            {
+              "bit": 2,
+              "name": "Operation enabled",
+              "kind": "ok"
+            },
+            {
+              "bit": 3,
+              "name": "Tripped",
+              "kind": "alarm"
+            },
+            {
+              "bit": 6,
+              "name": "Switch-on inhibited",
+              "kind": "warn"
+            },
+            {
+              "bit": 7,
+              "name": "Alarm",
+              "kind": "warn"
+            },
+            {
+              "bit": 8,
+              "name": "At setpoint",
+              "kind": "ok"
+            },
+            {
+              "bit": 9,
+              "name": "Remote (EXT1 / EXT2)",
+              "kind": "info"
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "value": 0,
+          "type": "text",
+          "x": 340,
+          "y": 248,
+          "w": 145,
+          "h": 64,
+          "label": "Output voltage 0109",
+          "unit": "V",
+          "decimals": 0,
+          "fontSize": 20,
+          "color": "#9fb3cc",
+          "sourceType": "tag",
+          "tagName": "Out_V"
+        },
+        {
+          "id": 9,
+          "value": 0,
+          "type": "text",
+          "x": 495,
+          "y": 248,
+          "w": 145,
+          "h": 64,
+          "label": "Drive temp. 0110",
+          "unit": "°C",
+          "decimals": 1,
+          "fontSize": 20,
+          "color": "#9fb3cc",
+          "sourceType": "tag",
+          "tagName": "Drive_C"
+        },
+        {
+          "id": 10,
+          "value": 0,
+          "type": "text",
+          "x": 340,
+          "y": 320,
+          "w": 145,
+          "h": 64,
+          "label": "Energy 0115",
+          "unit": "kWh",
+          "decimals": 0,
+          "fontSize": 20,
+          "color": "#9fb3cc",
+          "sourceType": "tag",
+          "tagName": "Energy_kWh"
+        },
+        {
+          "id": 11,
+          "value": 0,
+          "type": "multistate",
+          "x": 495,
+          "y": 320,
+          "w": 145,
+          "h": 64,
+          "label": "Last fault 0401",
+          "states": "0=No record:#3fd28a,1=OVERCURRENT:#f0c040,2=DC OVERVOLT:#f0c040,3=DEV OVERTEMP:#f0c040,4=SHORT CIRC:#f0c040,6=DC UNDERVOLT:#f0c040,7=AI1 LOSS:#f0c040,8=AI2 LOSS:#f0c040,9=MOT OVERTEMP:#f0c040,10=PANEL LOSS:#f0c040,11=ID RUN FAIL:#f0c040,12=MOTOR STALL:#f0c040,14=EXT FAULT 1:#f0c040,15=EXT FAULT 2:#f0c040,16=EARTH FAULT:#f0c040,18=THERM FAIL:#f0c040,19=OPEX LINK:#f0c040,20=OPEX PWR:#f0c040,21=CURR MEAS:#f0c040,22=SUPPLY PHASE:#f0c040,23=ENCODER ERR:#f0c040,24=OVERSPEED:#f0c040,26=DRIVE ID:#f0c040,27=CONFIG FILE:#f0c040,28=SERIAL 1 ERR:#f0c040,29=EFB CON FILE:#f0c040,30=FORCE TRIP:#f0c040,34=MOTOR PHASE:#f0c040,35=OUTP WIRING:#f0c040,37=CB OVERTEMP:#f0c040",
+          "sourceType": "tag",
+          "tagName": "Last_fault"
+        },
+        {
+          "id": 12,
+          "value": 0,
+          "type": "statictext",
+          "x": 660,
+          "y": 50,
+          "w": 200,
+          "h": 24,
+          "text": "Port and sources",
+          "fontSize": 15,
+          "bold": true,
+          "color": "#9fb3cc"
+        },
+        {
+          "id": 13,
+          "value": 0,
+          "type": "multistate",
+          "x": 660,
+          "y": 78,
+          "w": 200,
+          "h": 42,
+          "label": "Parity 5304",
+          "states": "0=8N1:#3fd28a,1=8N2:#3fd28a,2=8E1:#3fd28a,3=8O1:#3fd28a",
+          "sourceType": "tag",
+          "tagName": "Com_parity"
+        },
+        {
+          "id": 14,
+          "value": 0,
+          "type": "multistate",
+          "x": 660,
+          "y": 122,
+          "w": 200,
+          "h": 42,
+          "label": "Profile 5305",
+          "states": "0=ABB DRV LIM:#3fd28a,1=DCU PROFILE:#f0c040,2=ABB DRV FULL:#3fd28a",
+          "sourceType": "tag",
+          "tagName": "Com_profile"
+        },
+        {
+          "id": 15,
+          "value": 0,
+          "type": "multistate",
+          "x": 660,
+          "y": 166,
+          "w": 200,
+          "h": 42,
+          "label": "Start from 1001",
+          "states": "0=Not selected:#f0c040,1=DI1:#f0c040,2=DI1 / DI2:#f0c040,8=Keypad:#f0c040,10=Modbus (COMM):#3fd28a",
+          "sourceType": "tag",
+          "tagName": "Src_run"
+        },
+        {
+          "id": 16,
+          "value": 0,
+          "type": "multistate",
+          "x": 660,
+          "y": 210,
+          "w": 200,
+          "h": 42,
+          "label": "Reference from 1103",
+          "states": "0=Keypad:#f0c040,1=AI1:#f0c040,2=AI2:#f0c040,8=Modbus (COMM):#3fd28a,9=COMM + AI1:#3fd28a,10=COMM x AI1:#3fd28a",
+          "sourceType": "tag",
+          "tagName": "Src_ref"
+        },
+        {
+          "id": 17,
+          "value": 0,
+          "type": "multistate",
+          "x": 660,
+          "y": 254,
+          "w": 200,
+          "h": 42,
+          "label": "On link loss 3018",
+          "states": "0=Keeps running:#f0c040,1=Fault 28 and coast:#3fd28a,2=Constant speed 7:#f0c040,3=Last speed:#f0c040",
+          "sourceType": "tag",
+          "tagName": "Loss_func"
+        },
+        {
+          "id": 18,
+          "value": 0,
+          "type": "text",
+          "x": 660,
+          "y": 298,
+          "w": 95,
+          "h": 64,
+          "label": "Time 3019",
+          "unit": "s",
+          "decimals": 1,
+          "fontSize": 20,
+          "color": "#9fb3cc",
+          "sourceType": "tag",
+          "tagName": "Loss_time_s"
+        },
+        {
+          "id": 19,
+          "value": 0,
+          "type": "text",
+          "x": 765,
+          "y": 298,
+          "w": 95,
+          "h": 64,
+          "label": "Bad frames",
+          "unit": "",
+          "decimals": 0,
+          "fontSize": 20,
+          "color": "#9fb3cc",
+          "sourceType": "tag",
+          "tagName": "Com_errors"
+        },
+        {
+          "id": 20,
+          "value": 0,
+          "type": "multitend",
+          "x": 20,
+          "y": 396,
+          "w": 840,
+          "h": 148,
+          "label": "Output frequency 0103 and reference 40002 (Hz)",
+          "maxPoints": 1200,
+          "decimals": 1,
+          "sampleMs": 500,
+          "items": [
+            {
+              "name": "Output 0103",
+              "sourceType": "tag",
+              "tagName": "Out_Hz",
+              "color": "#00d4aa",
+              "value": 0
+            },
+            {
+              "name": "Reference",
+              "sourceType": "tag",
+              "tagName": "Ref_Hz",
+              "color": "#f0c040",
+              "value": 0
+            }
+          ],
+          "yMin": 0,
+          "yMax": 50
+        }
+      ]
+    }
+  ],
+  "tags": [
+    {
+      "name": "CW",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "Control word, ABB drives profile (5305 = 0 or 2) (register 40001 = wire address 0)"
+    },
+    {
+      "name": "Ref1",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 1,
+      "dataType": "int16",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "Reference 1, 20000 = parameter 1105 (register 40002 = wire address 1)"
+    },
+    {
+      "name": "SW",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 3,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "Status word, ABB drives profile (register 40004 = wire address 3)"
+    },
+    {
+      "name": "Speed_rpm",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 100,
+      "dataType": "int16",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "0101 speed and direction, rpm, negative = reverse (register 40101 = wire address 100)"
+    },
+    {
+      "name": "Out_Hz",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 102,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "scale": 0.1,
+      "offset": 0,
+      "description": "0103 output frequency, 0.1 Hz (register 40103 = wire address 102)"
+    },
+    {
+      "name": "Out_A",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 103,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "scale": 0.1,
+      "offset": 0,
+      "description": "0104 current, 0.1 A (register 40104 = wire address 103)"
+    },
+    {
+      "name": "Torque_pct",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 104,
+      "dataType": "int16",
+      "wordOrder": "big",
+      "scale": 0.1,
+      "offset": 0,
+      "description": "0105 torque, 0.1 % (register 40105 = wire address 104)"
+    },
+    {
+      "name": "Power_kW",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 105,
+      "dataType": "int16",
+      "wordOrder": "big",
+      "scale": 0.1,
+      "offset": 0,
+      "description": "0106 power, 0.1 kW (register 40106 = wire address 105)"
+    },
+    {
+      "name": "DCbus_V",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 106,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "0107 DC bus voltage, V (register 40107 = wire address 106)"
+    },
+    {
+      "name": "Out_V",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 108,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "0109 output voltage, V (register 40109 = wire address 108)"
+    },
+    {
+      "name": "Drive_C",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 109,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "scale": 0.1,
+      "offset": 0,
+      "description": "0110 drive temperature, 0.1 degC (register 40110 = wire address 109)"
+    },
+    {
+      "name": "Location",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 112,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "0113 control location: 0 LOCAL, 1 EXT1, 2 EXT2 (register 40113 = wire address 112)"
+    },
+    {
+      "name": "Run_h",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 113,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "0114 run time, h (register 40114 = wire address 113)"
+    },
+    {
+      "name": "Energy_kWh",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 114,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "0115 kWh counter, rolls over at 65535 (register 40115 = wire address 114)"
+    },
+    {
+      "name": "Last_fault",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 400,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "0401 last recorded fault, stays after a reset (register 40401 = wire address 400)"
+    },
+    {
+      "name": "Prev_fault1",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 411,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "0412 previous fault 1 (register 40412 = wire address 411)"
+    },
+    {
+      "name": "Prev_fault2",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 412,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "0413 previous fault 2 (register 40413 = wire address 412)"
+    },
+    {
+      "name": "Src_run",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 1000,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "1001 EXT1 COMMANDS: 10 = COMM (register 41001 = wire address 1000)"
+    },
+    {
+      "name": "Src_ref",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 1102,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "1103 REF1 SELECT: 8 = COMM (register 41103 = wire address 1102)"
+    },
+    {
+      "name": "Ref1_max_Hz",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 1104,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "scale": 0.1,
+      "offset": 0,
+      "description": "1105 REF1 MAX, 0.1 Hz: what 20000 means (register 41105 = wire address 1104)"
+    },
+    {
+      "name": "Loss_func",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 3017,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "3018 COMM FAULT FUNC (register 43018 = wire address 3017)"
+    },
+    {
+      "name": "Loss_time_s",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 3018,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "scale": 0.1,
+      "offset": 0,
+      "description": "3019 COMM FAULT TIME, 0.1 s (register 43019 = wire address 3018)"
+    },
+    {
+      "name": "Com_parity",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 5303,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "5304 EFB PARITY (register 45304 = wire address 5303)"
+    },
+    {
+      "name": "Com_profile",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 5304,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "5305 EFB CTRL PROFILE (register 45305 = wire address 5304)"
+    },
+    {
+      "name": "Com_ok",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 5305,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "5306 EFB OK MESSAGES (register 45306 = wire address 5305)"
+    },
+    {
+      "name": "Com_crc",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 5306,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "5307 EFB CRC ERRORS (register 45307 = wire address 5306)"
+    },
+    {
+      "name": "Com_uart",
+      "type": "register",
+      "slaveId": 1,
+      "regType": "holdingRegisters",
+      "address": 5307,
+      "dataType": "uint16",
+      "wordOrder": "big",
+      "scale": 1,
+      "offset": 0,
+      "description": "5308 EFB UART ERRORS (register 45308 = wire address 5307)"
+    },
+    {
+      "name": "Ref_Hz",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "reference 40002 in Hz, by the script: Ref1 / 20000 x 1105"
+    },
+    {
+      "name": "Running",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "1 while the output frequency is above 0, by the script"
+    },
+    {
+      "name": "Tripped",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "status word bit 3, by the script"
+    },
+    {
+      "name": "Active_fault",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "last fault 0401 while the drive is tripped, else 0, by the script"
+    },
+    {
+      "name": "Local_mode",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "1 = control panel in LOC, by the script"
+    },
+    {
+      "name": "Com_errors",
+      "type": "internal",
+      "slaveId": 0,
+      "regType": "holdingRegisters",
+      "address": 0,
+      "dataType": "float32",
+      "wordOrder": "big",
+      "value": 0,
+      "description": "5307 + 5308, by the script"
+    }
+  ],
+  "script": "(* 20000 in register 40002 means parameter 1105, REF1 MAX. *)\nRef_Hz := Ref1 / 20000.0 * Ref1_max_Hz;\nIF Out_Hz > 0 THEN Running := 1; ELSE Running := 0; END_IF;\n(* Status word bit 3 = tripped. 0401 is history: it stays after a reset. *)\nIF (SW MOD 16) >= 8 THEN Tripped := 1; Active_fault := Last_fault;\nELSE Tripped := 0; Active_fault := 0; END_IF;\nIF Location = 0 THEN Local_mode := 1; ELSE Local_mode := 0; END_IF;\nCom_errors := Com_crc + Com_uart;\n",
+  "scriptInterval": "1000",
+  "historianLogging": {
+    "registers": [],
+    "tags": []
+  },
+  "saved": "2026-12-27T12:00:00.000Z"
+}

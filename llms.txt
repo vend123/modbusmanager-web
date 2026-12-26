@@ -91,6 +91,7 @@ ModbusManager is a native Windows desktop application from E-Netter OÜ (Estonia
 ## Device guides: drives and EC fans
 
 - [ABB ACS580](https://modbusmanager.com/abb-acs580-modbus.html), [ACS880](https://modbusmanager.com/abb-acs880-modbus.html), [ACH580](https://modbusmanager.com/abb-ach580-modbus.html): ABB Drives profile control word, references
+- [ABB ACS550](https://modbusmanager.com/abb-acs550-modbus.html): Modbus RTU registers from the ACS550-01/U1 manual Rev H: 9802 = 1, parameter 0103 = register 40103 = address 102, no 0108 / 0117 (exception 02), start sequence 0x0006-0x006F, 20000 = parameter 1105, 3018 link loss, fault codes, differences to the ACS580, free workspace
 - [Danfoss VLT FC 102 / FC 302](https://modbusmanager.com/danfoss-vlt-fc102-fc302-modbus.html): register = 10 x parameter, CTW 50000
 - [Yaskawa V1000 / GA500](https://modbusmanager.com/yaskawa-v1000-modbus.html): MEMOBUS, slave 31, why FC06 is rejected
 - [Siemens SINAMICS G120](https://modbusmanager.com/siemens-sinamics-g120-modbus.html): STW1 40100, ZSW1 40110

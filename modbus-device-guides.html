@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Modbus Device Guides: Inverters, Meters, Drives, PLCs</title>
-<meta name="description" content="65 Modbus guides: Huawei, Sungrow, Victron, Eastron, Schneider, ABB, Danfoss, Siemens and more — register maps from vendor documents, traps, free workspaces.">
+<meta name="description" content="66 Modbus guides: Huawei, Sungrow, Victron, Eastron, Schneider, ABB, Danfoss, Siemens and more — register maps from vendor documents, traps, free workspaces.">
 <meta name="keywords" content="Modbus device guides, Modbus register map, Modbus inverter, Modbus energy meter, Modbus VFD, Modbus PLC">
 <meta name="author" content="ModbusManager">
 <meta name="robots" content="index, follow">
@@ -361,6 +361,7 @@ nav .nav-links.open .nav-search .ns-l{display:inline;margin-left:0.45rem;font-si
           <button type="button" class="nd-glabel" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')"><span class="ni">&#9881;&#65039;</span>Drives &amp; EC fans<span class="nd-arrow">&#9656;</span></button>
           <div class="nd-flyout"><div class="nd-box">
             <a href="/abb-acs580-modbus.html">ABB ACS580</a>
+            <a href="/abb-acs550-modbus.html">ABB ACS550</a>
             <a href="/abb-acs880-modbus.html">ABB ACS880</a>
             <a href="/abb-ach580-modbus.html">ABB ACH580</a>
             <a href="/danfoss-vlt-fc102-fc302-modbus.html">Danfoss FC 102 / FC 302</a>
@@ -421,7 +422,7 @@ nav .nav-links.open .nav-search .ns-l{display:inline;margin-left:0.45rem;font-si
 
   <h1>Modbus Device Guides and How-tos</h1>
 
-  <p class="lead">Every guide on this site in one place: 65 pages on reading real devices over Modbus &mdash; inverters, energy meters, drives, PLCs &mdash; and on the protocol details that trip people up. Each device guide has its register map from the vendor's own documents, the traps an integrator meets, and most come with a free ModbusManager workspace you can open and point at your device &mdash; <a href="/workspace.html">how workspaces work</a>.</p>
+  <p class="lead">Every guide on this site in one place: 66 pages on reading real devices over Modbus &mdash; inverters, energy meters, drives, PLCs &mdash; and on the protocol details that trip people up. Each device guide has its register map from the vendor's own documents, the traps an integrator meets, and most come with a free ModbusManager workspace you can open and point at your device &mdash; <a href="/workspace.html">how workspaces work</a>.</p>
 <!-- site-search-box (build-search.js) -->
 <style>
 .hub-search{max-width:640px;margin:1.4rem 0 1.6rem;text-align:left}
@@ -509,6 +510,7 @@ nav .nav-links.open .nav-search .ns-l{display:inline;margin-left:0.45rem;font-si
   <h2 class="gh-group">Drives &amp; EC fans</h2>
   <div class="gh-grid">
       <a class="gh-card" href="/abb-acs580-modbus.html"><span class="gh-name">ABB ACS580</span><span class="gh-ws">free workspace</span><span class="gh-desc">Control word, status word, speed reference and actual value registers for ACS580 over Modbus RTU, plus a free ready-made workspace for Windows.</span></a>
+      <a class="gh-card" href="/abb-acs550-modbus.html"><span class="gh-name">ABB ACS550</span><span class="gh-ws">free workspace</span><span class="gh-desc">ABB ACS550 over Modbus RTU: 9802 = 1, parameter 0103 = register 40103, control word 40001, start sequence, fault codes, ACS580 differences. Free workspace.</span></a>
       <a class="gh-card" href="/abb-acs880-modbus.html"><span class="gh-name">ABB ACS880</span><span class="gh-ws">free workspace</span><span class="gh-desc">Embedded fieldbus or FSCA-01 adapter, ABB Drives profile control word, status and reference registers, plus a free ready-made workspace for Windows.</span></a>
       <a class="gh-card" href="/abb-ach580-modbus.html"><span class="gh-name">ABB ACH580</span><span class="gh-ws">free workspace</span><span class="gh-desc">ABB ACH580 Modbus RTU: holding registers, group 58 setup, control word 0x047F, 20000 = 46.02 scaling, DI4 start interlock, Act2 = 0. Free workspace.</span></a>
       <a class="gh-card" href="/danfoss-vlt-fc102-fc302-modbus.html"><span class="gh-name">Danfoss FC 102 / FC 302</span><span class="gh-ws">free workspace</span><span class="gh-desc">Danfoss VLT FC 102 / FC 302 on Modbus RTU: 8-30 setup, register = 10 x parameter, conversion index, CTW 50000, STW 50200, 0x047C. Free workspace.</span></a>
